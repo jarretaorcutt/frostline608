@@ -22,6 +22,14 @@ const M={
  gas:(therm,afue)=>therm*10/(afue/100),
  electric:(kwh,cop)=>kwh*293/cop,
  tons:(gpm,a,b)=>gpm*(a-b)/24,
+ ratio:(suction,head)=>(head+14.7)/(suction+14.7),
+ // Field estimate for a fixed metering device: return wet bulb, outdoor dry bulb
+ target:(wb,db)=>(3*wb-80-db)/2,
+ farads:(amps,volts)=>amps*1e6/(2*Math.PI*60*volts),
+ // Air through a wet pad follows its wet bulb line
+ pad(db,rh,eff){const a=M.air(db,rh),t=db-eff/100*(db-a.wb),w=((1093-.556*a.wb)*M.w(M.pws(a.wb))-.24*(t-a.wb))/(1093+.444*t-a.wb),pw=14.696*w/(.621945+w);return{wb:a.wb,t,rh:Math.min(100,pw/M.pws(t)*100)}},
+ gpm:(btu,dt)=>btu/(500*dt),
+ defrost:(box,coil)=>coil>=30?['Not needed',20,22]:box>=35?['Off-cycle, fans on',16,16]:['Hot gas or electric',18,22],
  // 29 CFR 1910.252(c)(2): mechanical ventilation if any one of these is true
  vent(L,W,H,n,blocked){const each=L*W*H/n,why=[];if(each<10000)why.push('there is less than 10,000 cubic feet for each person');if(H<16)why.push('the ceiling is under 16 ft');if(blocked)why.push('partitions block cross ventilation');return{each,why,cfm:why.length?2000*n:0}}
 };
@@ -45,6 +53,10 @@ const svg=(w,h,s,label)=>`<svg viewBox="0 0 ${w} ${h}" ${label?`role="img" aria-
 const txt=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
 const bar=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w).toFixed(1)}" height="${h}" rx="3" fill="${c}" ${o}/>`;
 const bars=(rows,max,u,dp=0,w=480)=>{const H=38,L=128,R=86;return svg(w,rows.length*H,rows.map(([n,v,c],i)=>txt(0,i*H+21,n)+bar(L,i*H+6,w-L-R,22,'#122c3e')+bar(L,i*H+6,Math.max(2,(w-L-R)*clamp(v/max,0,1)),22,c)+txt(w-R+9,i*H+22,u(v,dp),'class="n"')).join(''))};
+
+// A ruler from lo to hi. spans: [from,to,color]. marks: [value,label,color,label height]
+const ruler=(lo,hi,spans,marks,h=116)=>{const X=n=>20+(clamp(n,lo,hi)-lo)/(hi-lo)*420,Y=52;return svg(460,h,bar(20,Y,420,10,'#1d3a4d')+spans.map(([a,b,c])=>bar(Math.min(X(a),X(b)),Y,Math.abs(X(b)-X(a)),10,c)).join('')+marks.map(([n,s,c,y])=>`<path d="M${X(n)} ${y<Y?y+6:Y+10}V${y<Y?Y:y-15}" stroke="${c}" stroke-width="2"/><circle cx="${X(n)}" cy="${Y+5}" r="8" fill="${c}"/>`+txt(clamp(X(n),s.length*4.1,460-s.length*4.1),y,s,'text-anchor="middle"')).join(''))};
+const inch=n=>{const w=Math.floor(n),e=Math.round((n-w)*8);return(e===8?w+1:w||(e?'':0))+(e%8?['','⅛','¼','⅜','½','⅝','¾','⅞'][e]:'')};
 
 /* ---------- reference values ---------- */
 const PT=[[107,35],[118,40],[130,45],[143,50],[296,95],[318,100],[341,105],[365,110],[391,115],[418,120]];
@@ -133,7 +145,64 @@ vent:{title:'OSHA’s air test for brazing',hint:'Any one problem is enough to r
  run({l,w,h,n,b,d}){const r=M.vent(l,w,h,n,b),need=r.why.length>0,ok=!need||d;
   return{view:bars([['Cu ft each',r.each,r.each<1e4?C.hot:C.good],['Ceiling, ft',h*1e4/16,h<16?C.hot:C.good]],2e4,(x,_)=>'').replace('</svg>',`<path d="M261 0V76" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>${txt(403,22,f(r.each),'class="n"')}${txt(403,60,h,'class="n"')}</svg>`),
    read:[['Mechanical ventilation',need?'Required':'Not required','',need?'bad':'good'],...(need?[['Room exhaust needed',d?'0':f(r.cfm),'cfm']]:[])],
-   say:need?`It is required because ${r.why.join(' and ').replace(/ and (?=.* and )/g,', ')}. ${d?'Local hoods can meet the rule if they pull 100 ft per minute at the work.':`That is 2,000 cfm for each of ${n} ${n===1?'person':'people'}, or a hood at each bench.`}`:`Each person has ${f(r.each)} cubic feet, the ceiling is at least 16 ft and air can cross the room. General ventilation is enough.`}}}
+   say:need?`It is required because ${r.why.join(' and ').replace(/ and (?=.* and )/g,', ')}. ${d?'Local hoods can meet the rule if they pull 100 ft per minute at the work.':`That is 2,000 cfm for each of ${n} ${n===1?'person':'people'}, or a hood at each bench.`}`:`Each person has ${f(r.each)} cubic feet, the ceiling is at least 16 ft and air can cross the room. General ventilation is enough.`}}},
+
+ratio:{title:'How many times over?',hint:'The top bar is the suction pressure. Count how many times it fits in the pressure going out. Both are absolute.',
+ fields:[{k:'a',label:'Suction pressure',min:0,max:160,step:2,val:118,unit:' psig'},{k:'b',label:'Head pressure',min:180,max:450,step:2,val:318,unit:' psig'},{k:'two',label:'Split the work between two stages',check:true,val:false}],
+ run({a,b,two}){const p=a+14.7,q=b+14.7,r=M.ratio(a,b),s=Math.sqrt(r),mid=p*s,X=n=>n/465*440,H=two?58:68;
+  const row=(y,n,by,name,c,d)=>{let o='';for(let k=0;k*by<n-.5;k++)o+=bar(10+X(k*by),y,Math.max(1.5,X(Math.min(by,n-k*by))-2),22,k%2?d:c);return txt(10,y-8,name)+o};
+  return{view:svg(460,H*(two?3:2)+6,row(24,p,p,`In: ${f(p,1)} psia`,C.cool,C.cool)+(two?row(24+H,mid,p,`Between stages: ${f(mid,1)} psia`,C.warm,'#d9a03c'):'')+row(24+H*(two?2:1),q,two?mid:p,`Out: ${f(q,1)} psia`,C.hot,'#c9604c')),
+   read:[['Compression ratio',f(r,1)+' to 1','',!two&&r>10?'bad':''],...(two?[['Each stage',f(s,1)+' to 1','','good']]:[])],
+   say:two?`Each compressor does ${f(s,1)} to 1. The vapor is cooled between them, so the second one does not start hot.`:`(${f(b)} + 14.7) ÷ (${f(a)} + 14.7) = ${f(r,1)}. ${r<4?'This is easy work. Air conditioners usually run down here.':r<=10?'This is harder work. Each turn moves less vapor, and the discharge runs hotter.':'This is a lot to ask of one stage. The discharge can get hot enough to ruin the oil, so designers usually split the job.'}`}}},
+
+target:{title:'Does the superheat match the weather?',hint:'For a fixed orifice or capillary tube. Set the two air temperatures, then the superheat you measured.',
+ fields:[{k:'wb',label:'Return air, wet bulb',min:54,max:76,val:67,unit:'°F'},{k:'db',label:'Outdoor air, dry bulb',min:65,max:110,val:95,unit:'°F'},{k:'sh',label:'Superheat you measured',min:0,max:45,val:28,unit:'°F'}],
+ run({wb,db,sh}){const t=M.target(wb,db),d=sh-t,none=t<5,ok=Math.abs(d)<=5;
+  return{view:none?ruler(0,50,[],[[sh,`measured ${f(sh)}°`,C.cool,92]]):ruler(0,50,[[t-5,t+5,C.good],...(ok?[]:[[d>0?t+5:t-5,sh,C.hot]])],[[t,`target ${f(t)}°`,C.good,26],[sh,`measured ${f(sh)}°`,ok?C.good:C.hot,92]]),
+   read:none?[['Target superheat','Too low to use','','text'],['You measured',f(sh)+'°F']]:[['Target superheat',f(t)+'°F'],['You measured',f(sh)+'°F'],['Difference',(d>.5?'+':'')+f(d)+'°F','',ok?'good':'bad']],
+   say:none?'The target is under 5°F here, and charts leave these conditions blank. Weigh the charge in, or come back when the weather is different.':ok?'Within 5°F of the target. Leave the charge alone.':d>0?'The evaporator is short of refrigerant. A low charge does this. So does a blocked line. Find out which before you add any.':'Too much liquid is getting through the coil. Check the filter, the coil and the blower, then look for an overcharge.'}}},
+
+capacitor:{title:'Is the run capacitor still good?',hint:'Enter two live readings taken by a trained person, then what the label says.',
+ fields:[{k:'a',label:'Amps in the start winding wire',min:.5,max:15,step:.1,val:5,dp:1,unit:' A'},{k:'v',label:'Volts across the capacitor',min:200,max:480,step:2,val:370,unit:' V'},{k:'c',label:'Label rating',min:5,max:80,step:2.5,val:40,dp:1,unit:' µF'},{k:'t',label:'Label tolerance',options:[[5,'± 5%'],[6,'± 6%'],[10,'± 10%']],val:6}],
+ run({a,v,c,t}){const u=M.farads(a,v),p=(u/c-1)*100,ok=Math.abs(p)<=+t,lo=c*(1-t/100),hi=c*(1+t/100);
+  return{view:ruler(c*.6,c*1.4,[[lo,hi,C.good]],[[c,`label ${f(c,1)} µF`,'#fff',26],[u,`working ${f(u,1)} µF`,ok?C.good:C.hot,92]]),
+   read:[['Working value',f(u,1),'µF',ok?'good':'bad'],['Label allows',`${f(lo,1)} to ${f(hi,1)}`,'µF'],['Off by',(p>.05?'+':'')+f(p,1)+'%','',ok?'good':'bad']],
+   say:`${f(a,1)} × 2,652 ÷ ${f(v)} = ${f(u,1)} µF. ${ok?'It is inside its tolerance. Look somewhere else.':p<0?'It is weak. The motor runs hotter and may not start. Replace it, and match the label rating.':'It reads above its label. Check the meter first, then check that someone installed the right part.'}`}}},
+
+filter:{title:'Is the filter big enough?',hint:'Set the airflow and the filter, then the pressure drop you measured. The dashed line is the limit: 300 ft per minute for a quiet home, and the pressure on the label.',
+ fields:[{k:'c',label:'Airflow',min:400,max:2400,step:50,val:1200,unit:' cfm'},{k:'s',label:'Filter size',options:['14x20','16x20','16x25','20x20','20x25','24x24'].map(x=>[x,x.replace('x',' × ')+' in']),val:'20x25'},{k:'n',label:'Filters side by side',min:1,max:3,val:1},{k:'p',label:'Pressure drop now',min:.05,max:1.2,step:.05,val:.3,dp:2,unit:' in'},{k:'m',label:'Change it at',min:.3,max:1,step:.05,val:.5,dp:2,unit:' in'}],
+ run({c,s,n,p,m}){let k=0;const [w,h]=s.split('x').map(Number),area=w*h/144*n,v=M.velocity(c,w,h*n),old=p>=m-1e-9,fast=v>300;
+  return{view:bars([['Air speed',v/3,fast?C.warm:C.good],['Pressure drop',p/m*100,old?C.hot:C.cool]],200,()=>k++?f(p,2)+' in':f(v)+' fpm').replace('</svg>',`<path d="M261 0V76" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/></svg>`),
+   read:[['Filter area',f(area,2),'sq ft'],['Air speed through it',f(v),'ft per min'],['This filter',old?'Change it':'Still good','',old?'bad':'good']],
+   say:`${f(c)} ÷ ${f(area,2)} = ${f(v)} ft per minute. ${v>500?'That is too fast for a home system. Add filter area before you raise the rating.':fast?'Many home systems aim for 300 or less. More filter area would make it quieter and easier on the fan.':'That is slow enough for a quiet home system, with room for a higher rating.'}`}}},
+
+hydronic:{title:'Size the flow, then slow the pump',hint:'Set the heat the zone needs. Then change the pump speed and see what it costs.',
+ fields:[{k:'q',label:'Heat needed',min:10000,max:400000,step:5000,val:100000,unit:' Btu/h'},{k:'d',label:'Temperature drop around the loop',min:5,max:40,val:20,unit:'°F'},{k:'s',label:'Pump speed',min:40,max:110,step:5,val:100,unit:'%'}],
+ run({q,d,s}){const g=M.gpm(q,d),k=s/100;
+  return{view:bars([['Flow',k*100,C.cool],['Head',k*k*100,C.warm],['Pump power',k**3*100,C.hot]],135,n=>f(n)+'%'),
+   read:[['Flow the zone needs',f(g,1),'gal per min'],['Flow at this speed',f(g*k,1),'gal per min'],['Drop at this speed',f(d/k)+'°F']],
+   say:`${f(q)} ÷ (500 × ${d}) = ${f(g,1)} gallons per minute at full speed. ${s<100?`At ${s}% speed the pump uses about ${f(k**3*100)}% of the power. To carry the same heat, the water has to cool ${f(d/k)}°F.`:s>100?`Running ${s-100}% faster takes about ${f((k**3-1)*100)}% more power.`:'Slow the pump down and watch the power.'}`}}},
+
+swamp:{title:'How cool can a wet pad get the air?',hint:'Set the outdoor air and the pad. Sea level.',
+ fields:[{k:'db',label:'Outdoor temperature',min:75,max:115,val:100,unit:'°F'},{k:'rh',label:'Outdoor humidity',min:3,max:80,val:15,unit:'%'},{k:'e',label:'Pad effectiveness',min:40,max:95,step:5,val:85,unit:'%'}],
+ run({db,rh,e}){const p=M.pad(db,rh,e),t=Math.round(p.t),good=t<=72,poor=t>78;
+  return{view:ruler(45,115,[[p.t,db,poor?C.hot:C.cool]],[[p.wb,`wet bulb ${f(p.wb)}°`,'#fff',92],[p.t,`air out ${t}°`,poor?C.hot:C.cool,26],[db,`outdoors ${db}°`,C.warm,112]],120),
+   read:[['Air out',t+'°F','',poor?'bad':good?'good':''],['Cooler than outdoors by',f(db-p.t)+'°F'],['Humidity of that air',f(p.rh)+'%']],
+   say:good?'That will cool a house, as long as the damp air has a way out.':poor?'That is about as warm as the room you want to cool. This climate needs a system that removes moisture.':'That helps, but it will not feel like air conditioning. Expect it to fall behind in the afternoon.'}}},
+
+walkin:{title:'Size the walk-in',hint:'Start with the heat for a whole day. Then pick the box and the coil.',
+ fields:[{k:'q',label:'Heat in 24 hours',min:20000,max:400000,step:4000,val:160000,unit:' Btu'},{k:'b',label:'Box temperature',min:-20,max:50,val:35,unit:'°F'},{k:'d',label:'Coil colder than box by',min:6,max:22,val:10,unit:'°F'},{k:'h',label:'Hours it can run',min:14,max:24,val:16}],
+ run({q,b,d,h}){const c=b-d,[how,lo,hi]=M.defrost(b,c),cap=q/h,wet=d<=9?'90 to 95%':d<=12?'80 to 90%':d<=16?'65 to 80%':'50 to 65%',over=h>hi;
+  return{view:ruler(-45,55,[[c,b,C.cool]],[[c,`coil ${f(c)}°`,C.cool,26],[b,`box ${f(b)}°`,C.warm,92]]),
+   read:[['Compressor size',f(cap),'Btu per hour'],['At a coil temperature of',f(c)+'°F'],['Box humidity, about',wet],['Defrost',how,'','text']],
+   say:`${f(q)} ÷ ${h} = ${f(cap)} Btu per hour. ${over?`That leaves too little time to defrost. Plan on ${lo===hi?lo:lo+' to '+hi} hours for this one.`:how==='Not needed'?'The coil stays near or above freezing, so it should not frost.':how[0]==='O'?'The compressor rests, the fans keep running, and box air melts the frost.':'The box is too cold to melt frost on its own, so the coil needs heat.'}`}}},
+
+tube:{title:'Will this bend work?',hint:'Pick the tube by its outside diameter, then set the radius you have room for. The dashed line is the tightest safe bend.',
+ fields:[{k:'o',label:'Outside diameter',options:[.25,.375,.5,.625,.75,.875,1.125,1.375,1.625].map(n=>[n,inch(n)+' in']),val:.875},{k:'r',label:'Bend radius you have room for',min:1,max:10,step:.25,val:4,dp:2,unit:' in'}],
+ run({o,r}){o=+o;const m=5*o,ok=r>=m,S=180/Math.max(m*1.35,r+o/2),c1=ok?'#e0925c':C.hot,arc=(R,c,w,x='')=>`<path d="M20 ${200-R*S}A${R*S} ${R*S} 0 0 1 ${20+R*S} 200" fill="none" stroke="${c}" stroke-width="${w}" ${x}/>`;
+  return{view:svg(460,212,arc(r,c1,Math.max(4,o*S).toFixed(1))+arc(m,'#fff',2,'stroke-dasharray="6 5"')+`<circle cx="20" cy="200" r="4" fill="${C.cool}"/><path d="M240 72H272" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/><path d="M240 104H272" stroke="${c1}" stroke-width="10"/><circle cx="256" cy="136" r="4" fill="${C.cool}"/>`+txt(284,77,`tightest safe, ${inch(m)} in`)+txt(284,109,`your bend, ${inch(r)} in`)+txt(284,141,'center of the bend')),
+   read:[['Tightest safe radius',inch(m)+' in','',ok?'text':'text bad'],['A plumber calls this tube',inch(o-.125)+' in','','text'],['Overlap if you swage it',inch(o)+' in','','text']],
+   say:ok?`5 × ${inch(o)} = ${inch(m)} in, and you have ${inch(r)} in. Use a bender and go slowly.`:`5 × ${inch(o)} = ${inch(m)} in, and you only have ${inch(r)} in. The tube will flatten or kink. Use an elbow.`}}}
 };
 
 /* ---------- custom pieces ---------- */
@@ -174,6 +243,16 @@ sorter(el){deck(el,'Which card does this job need?','Choose the certification. S
  ['The refrigerated cargo box on a delivery truck.',[1],'It cools freight, not people. EPA treats it as an appliance under Section 608.'],
  ['A low-pressure centrifugal chiller in a hospital.',[2],'Low-pressure equipment is Type III.'],
  ['You recharge your own car in your own driveway, with no payment.',[4],'Section 609 certification covers service for payment. Venting the refrigerant is still illegal.']])},
+
+faults(el){deck(el,'What is wrong with this unit?','One R-410A air conditioner, a 95°F day. When it is healthy it reads: suction 130 psig, head 365 psig, superheat 10°F, subcooling 10°F.',['Low charge','Overcharge','Air in the system','Dirty condenser','Too little indoor airflow','Blocked liquid line'],[
+ ['Suction 107, head 318. Superheat 25°F, subcooling 2°F. Bubbles in the sight glass.',[0],'Both pressures are low, the coil is starving and almost no liquid is waiting in the condenser. Find the leak, then fix it.'],
+ ['Suction 107, head 341. Superheat 9°F, subcooling 9°F. The coil is starting to frost.',[4],'The expansion valve and the charge both look right. There is not enough warm air to boil the refrigerant. Start at the filter.'],
+ ['Suction 130, head 418. Superheat 9°F, subcooling 10°F. The outdoor unit sits beside a cottonwood tree.',[3],'Head pressure is high, and subcooling is normal, so the charge is fine. The condenser cannot get rid of heat. Clean it.'],
+ ['Suction 133, head 418. Superheat 10°F, subcooling 22°F. After it sat off, the pressure matched the chart for the outdoor temperature.',[1],'Extra liquid is backed up in the condenser. At rest the refrigerant matched the chart, so nothing else is mixed in.'],
+ ['Suction 133, head 418. Superheat 10°F, subcooling 22°F. After it sat off, the pressure was 30 psi above the chart for the outdoor temperature.',[2],'It looks just like an overcharge while it runs. The resting pressure gives it away. Recover, evacuate and weigh in a new charge.'],
+ ['Suction 88, head 391. Superheat 30°F, subcooling 19°F. The liquid line is 12°F colder after the filter drier than before it.',[5],'The evaporator is starving while liquid piles up behind the drier. The temperature drop shows you where the block is.'],
+ ['This one has a fixed orifice. Suction 143, head 418. Superheat 1°F, subcooling 21°F. The suction line sweats all the way to the compressor. At rest, the pressure matches the chart.',[1],'A fixed orifice cannot hold back the extra refrigerant. Liquid is close to reaching the compressor, so shut it down before you recover some.'],
+ ['Suction 110, head 318. Superheat 22°F, subcooling 1°F. The owner says a friend “topped it off” last spring.',[0],'A sealed system does not use up refrigerant. It was low last spring, and it is low again, so it leaks.']])},
 
 symbols(el){
  const w='<path d="M10 60H70M130 60H190"/>',S=[

@@ -11,6 +11,16 @@ let a=M.air(75,50);near(a.dew,55.1,.3,'dew');near(a.wb,62.6,.3,'wet bulb');near(
 a=M.air(95,40);near(a.dew,66.7,.5,'dew 95');near(a.wb,75,.6,'wet bulb 95');a=M.air(70,100);near(a.dew,70,.1,'saturated');near(a.wb,70,.1,'saturated wet bulb');
 // OSHA 1910.252(c)(2): each trigger on its own, and the edges.
 assert.deepStrictEqual(M.vent(50,50,16,4,false).why,[]);assert.strictEqual(M.vent(50,50,16,5,false).cfm,10000);assert.strictEqual(M.vent(100,100,14,3,false).why.length,1);assert.strictEqual(M.vent(100,100,20,1,true).cfm,2000);
+// Compression ratio in absolute pressure, and the same two pressures the cycle module uses.
+near(M.ratio(118,318),2.507,.001,'ratio');near(M.ratio(45,285),5.02,.01,'ratio quiz');
+// Target superheat. The printed chart gives 13.9 at 68/95, 19.0 at 68/85 and 17.8 at 70/95.
+near(M.target(67,95),13,0,'target');for(const [wb,db,chart] of [[68,95,13.9],[68,85,19],[70,95,17.8],[64,95,5.6],[72,110,15.3]])near(M.target(wb,db),chart,3,'target '+wb+'/'+db);
+// 1,000,000 ÷ (2 × π × 60) = 2,652.6
+near(M.farads(1,1),2652.58,.01,'capacitor');near(M.farads(5.58,370),40,.05,'40 microfarads');
+// Wet pad. Published example: 40°C air with a 24°C wet bulb and 85% gives 26.4°C at 82%. 27% humidity gives that wet bulb.
+a=M.pad(104,27,85);near((a.wb-32)/1.8,24,.4,'pad wet bulb');near((a.t-32)/1.8,26.4,.4,'pad supply');near(a.rh,82,1.5,'pad humidity');near(M.pad(90,40,100).rh,100,.2,'a perfect pad saturates');
+near(M.gpm(100000,20),10,0,'water flow');near(M.velocity(1200,20,25),345.6,.1,'filter speed');
+assert.deepStrictEqual([M.defrost(45,35)[0],M.defrost(36,26)[1],M.defrost(0,-10)[0]],['Not needed',16,'Hot gas or electric']);
 // Every calculator gives clean text at each end of each control.
 let n=0;for(const [name,t] of Object.entries(TOOLS)){const base=Object.fromEntries(t.fields.map(x=>[x.k,x.val]));
  const tries=[base];for(const x of t.fields)for(const v of x.check?[true,false]:x.options?x.options.map(o=>o[0]):[x.min,x.max])tries.push({...base,[x.k]:v});

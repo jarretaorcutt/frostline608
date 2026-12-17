@@ -11,16 +11,16 @@ ROOT = Path(__file__).resolve().parent
 SRC = ROOT / 'src'
 BASE = 'https://jarretaorcutt.github.io/frostline608/'
 PERSON = BASE + 'instructor.html#jarret-orcutt'
-VERSION = '3.0'
+VERSION = '3.1'
 
 NAV = [('simulator.html', 'Simulator'), ('design.html', 'Lab design'), ('course.html', 'Course'), ('library.html', 'Library'), ('instructor.html', 'Instructor')]
 GROUPS = [
-    ('The cycle', ['heat', 'cycle', 'superheat'], '#ff8f78', '#ffaa69'),
-    ('Refrigerant work', ['refrigerants', 'recovery', 'vehicles'], '#ffaa69', '#ffc759'),
-    ('Air', ['airflow', 'moist-air'], '#ffc759', '#e9dfa8'),
-    ('Controls', ['electricity', 'schematics'], '#e9dfa8', '#b9eaf8'),
-    ('Systems', ['heating', 'loads', 'chillers'], '#b9eaf8', '#55eafa'),
-    ('The shop', ['lab-safety'], '#55eafa', '#2a9fc0'),
+    ('The cycle', ['heat', 'cycle', 'superheat', 'compressors'], '#ff8f78', '#ffaa69'),
+    ('Refrigerant work', ['refrigerants', 'recovery', 'charging', 'vehicles'], '#ffaa69', '#ffc759'),
+    ('Air', ['airflow', 'moist-air', 'filters'], '#ffc759', '#e9dfa8'),
+    ('Controls', ['electricity', 'schematics', 'motors'], '#e9dfa8', '#b9eaf8'),
+    ('Systems', ['heating', 'boilers', 'loads', 'chillers', 'evaporative', 'walk-ins'], '#b9eaf8', '#55eafa'),
+    ('The shop', ['tubing', 'lab-safety'], '#55eafa', '#2a9fc0'),
 ]
 
 
@@ -185,7 +185,7 @@ def course_index():
 {FOOT}
 <script src="course/course.js"></script>
 </body>'''
-    return page('course.html', 'Free HVAC/R course: 14 modules with practice | Frostline', 'Learn refrigeration, superheat, airflow, 24 V controls, heat pumps, chillers and lab safety in 14 short modules with calculators, worked examples and quizzes.',
+    return page('course.html', f'Free HVAC/R course: {len(MODULES)} modules with practice | Frostline', f'Learn refrigeration, charging, airflow, controls, motors, heat pumps, boilers, chillers and lab safety in {len(MODULES)} short modules with calculators and quizzes.',
                 ['site.css'], body, 'Course', {'educationalLevel': 'Postsecondary', 'provider': {'@id': PERSON}, 'hasPart': [{'@type': 'LearningResource', 'name': m['title'], 'url': f'{BASE}course/{m["slug"]}.html'} for m in MODULES]})
 
 
@@ -196,6 +196,9 @@ def library():
             if m not in uses.setdefault(key, []):
                 uses[key].append(m)
     def used(key):
+        rest = [m for m in MODULES if m not in uses.get(key, [])]
+        if len(rest) < 3:   # Shorter to say what is missing.
+            return 'every module' + (' except ' + ' and '.join(f'<a href="course/{m["slug"]}.html">{escape(m["title"])}</a>' for m in rest) if rest else '')
         return ', '.join(f'<a href="course/{m["slug"]}.html">{escape(m["title"])}</a>' for m in uses.get(key, []))
     def book(b):
         link = f' <a href="{b["href"]}">{b.get("linkText", "Publisher page")}</a>' if b.get('href') else ''
@@ -227,8 +230,8 @@ def build():
     run = ''.join(f'<section><h3>{name}</h3><ol>' + ''.join(f'<li><a href="course/{s}.html" data-m="{s}">{escape(by[s]["title"])}</a></li>' for s in slugs) + '</ol></section>' for name, slugs, *_ in GROUPS)
     # Links to the old one-page site (index.html#calls and others) go on to the simulator.
     hop = "<script>/^#(calls|inside|pt|controls|ai|guided|exam|author|sources)$/.test(location.hash)&&location.replace('simulator.html'+location.hash)</script>\n"
-    urls.append(page('index.html', 'Frostline | Free HVAC simulator, course and lab design studio', 'Practice EPA 608 service calls in a free HVAC simulator, learn the refrigeration cycle in 14 short modules, and design a safe, accessible training lab.',
-                     ['site.css', 'showcase.css'], f'<body class="hub">\n{bar("index.html")}\n<main id="main">\n{read("home.html").replace("<!--RUN-->", run).rstrip()}\n</main>\n{FOOT}\n<script src="course/course.js"></script>\n<script src="showcase-depth.js"></script>\n<script src="showcase.js"></script>\n<script src="home.js"></script>\n</body>', head=hop))
+    urls.append(page('index.html', 'Frostline | Free HVAC simulator, course and lab design studio', f'Practice EPA 608 service calls in a free HVAC simulator, learn the trade in {len(MODULES)} short modules, and design a safe, accessible training lab.',
+                     ['site.css', 'showcase.css'], f'<body class="hub">\n{bar("index.html")}\n<main id="main">\n{read("home.html").replace("<!--RUN-->", run).replace("<!--COUNT-->", str(len(MODULES))).rstrip()}\n</main>\n{FOOT}\n<script src="course/course.js"></script>\n<script src="showcase-depth.js"></script>\n<script src="showcase.js"></script>\n<script src="home.js"></script>\n</body>', head=hop))
     learn = {'educationalLevel': 'Postsecondary', 'applicationCategory': 'EducationalApplication', 'softwareVersion': VERSION, 'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}
     urls.append(page('simulator.html', 'Frostline 608 | HVAC Simulator & EPA 608 Practice by Jarret Orcutt', 'Practice EPA Section 608 service calls, explore a 3D cooling cycle and diagnose HVAC controls in a free lab by Jarret Orcutt, EPA 608 Universal certified technician.',
                      ['lab.css', 'service.css', 'showcase.css', 'opening.css'], read('simulator.html'), ['WebApplication', 'LearningResource'],
@@ -243,8 +246,8 @@ def build():
     urls.append(page('instructor.html', 'Jarret Orcutt | EPA 608 Universal Technician & Frostline Creator', 'Jarret A. Orcutt’s HVAC/R teaching portfolio, EPA Section 608 Universal certification, and two ready lesson plans: superheat and accessible lab design.',
                      ['site.css', 'pages.css'], f'<body class="guide">\n{bar("instructor.html")}\n{sheets}\n{FOOT}\n</body>', 'ProfilePage', {'mainEntity': {'@id': PERSON}}, 'sim'))
     # The old lessons page now lives in the course.
-    page('lessons.html', 'The lessons moved | Frostline', 'The Frostline lessons are now a 14-module course.', ['site.css'],
-         f'<body class="read">\n{bar("course.html")}\n<div class="frame solo"><main class="paper" id="main"><h1>The lessons moved</h1><p class="lede">They are now a 14-module course.</p><div class="do"><a class="button" href="course.html">Open the course</a></div></main></div>\n{FOOT}\n</body>', index=False,
+    page('lessons.html', 'The lessons moved | Frostline', f'The Frostline lessons are now a {len(MODULES)}-module course.', ['site.css'],
+         f'<body class="read">\n{bar("course.html")}\n<div class="frame solo"><main class="paper" id="main"><h1>The lessons moved</h1><p class="lede">They are now a {len(MODULES)}-module course.</p><div class="do"><a class="button" href="course.html">Open the course</a></div></main></div>\n{FOOT}\n</body>', index=False,
          head=f'<link rel="canonical" href="{BASE}course.html">\n<meta http-equiv="refresh" content="2;url=course.html">\n')
     page('404.html', 'Page not found | Frostline', 'That page is not here.', [], f'''<body><style>body{{font:18px/1.55 'Segoe UI',system-ui,sans-serif;background:#08131d;color:#edf6fb;margin:12vh 8vw}}h1{{font-size:2.6rem;letter-spacing:-.04em;line-height:1.05;margin:0 0 .4em}}a{{color:#55eafa}}</style><h1>That page is not here.</h1><p>Try the <a href="{BASE}">home page</a>, the <a href="{BASE}simulator.html">simulator</a>, the <a href="{BASE}design.html">Lab Design Studio</a> or the <a href="{BASE}course.html">course</a>.</p></body>''', index=False)
     missing = ROOT / '404.html'   # GitHub Pages serves this from any depth, so its own links must be absolute.

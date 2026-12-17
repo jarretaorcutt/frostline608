@@ -244,6 +244,7 @@ ul.plain,ol.steps{padding-left:1.25em!important}ul.plain li,ol.steps li{margin:.
 .rule2,.shelf>li{grid-template-columns:1fr}
 .stations>section{grid-template-columns:22px minmax(0,1fr)}.stations h2,.stations ol{grid-column:2}.stations h2{padding:16px 0 8px}
 .read table{font-size:.9rem}.read td,.read th{padding:.5em .55em}
+.read tr:has(>:nth-child(5)){font-size:.84rem}.read tr:has(>:nth-child(5))>*{padding:.5em .35em}
 .turns a+a{text-align:left}
 }
 @page{size:letter;margin:.6in}

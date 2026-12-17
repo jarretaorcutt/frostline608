@@ -25,6 +25,8 @@
    {"id": "osha252", "title": "Welding, cutting and brazing, 29 CFR 1910.252", "href": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.252", "use": "Fire watch, the 35 ft rule and ventilation."},
    {"id": "osha253", "title": "Oxygen and fuel gas, 29 CFR 1910.253", "href": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.253", "use": "How far apart cylinders have to be, and what barrier can stand in."},
    {"id": "ada", "title": "2010 ADA Standards for Accessible Design", "href": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/", "use": "Routes, turning space, reach and work surfaces."}]},
+  {"group": "Teaching", "items": [
+   {"id": "goals2007", "title": "New developments in goal-setting research, Latham and Locke, 2007", "href": "https://doi.org/10.1027/1016-9040.12.4.290", "use": "Why the lab design lesson asks students for a method before it asks for a score."}]},
   {"group": "More practice", "items": [
    {"id": "escopractice", "title": "ESCO Institute practice tests", "href": "https://www.escogroup.org/Practice/Default.aspx", "use": "Outside practice for the Section 608 exam."},
    {"id": "school", "title": "HVAC School on dew and bubble points", "href": "https://www.hvacrschool.com/videos/bubcool-and-dewperheat-bubble-and-dew-point-explained/", "use": "A clear video for blends with two saturation temperatures."},

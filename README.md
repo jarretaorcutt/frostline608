@@ -5,7 +5,7 @@ EPA Section 608 Universal certified technician · BAS in Career and Technical Ed
 
 ![An HVAC training lab drawn in the Lab Design Studio](assets/lab-hero.webp)
 
-One website with four parts. Run service calls in a simulator, design a real training lab against OSHA and ADA rules, work through a 14-module course, and look up the book or regulation behind each idea.
+One website with four parts. Run service calls in a simulator, design a real training lab against OSHA and ADA rules, work through a 22-module course, and look up the book or regulation behind each idea.
 
 ## Start here
 
@@ -16,7 +16,7 @@ Open `index.html` in a current browser. Nothing to install, no login, no API key
 | `index.html` | Home |
 | `simulator.html` | Frostline 608: service calls, 3D cutaway, P–T bench, 24 V controls, guided labs, exam prep and Check AI |
 | `design.html` | Lab Design Studio |
-| `course.html`, `course/` | 14 modules with calculators, worked examples and questions |
+| `course.html`, `course/` | 22 modules with calculators, worked examples and questions |
 | `library.html` | The books, public sources and coursework behind the site |
 | `instructor.html` | Teaching portfolio and two printable lesson plans |
 
@@ -79,7 +79,7 @@ The studio is a teaching tool. A real lab needs its local code official, fire ma
 
 ## The course
 
-Fourteen modules in six groups: the cycle, refrigerant work, air, controls, systems and the shop. Each has something to try, a worked example and three questions, and ends with the book chapters to read next. The text is original. The books are cited, never copied or hosted.
+Twenty-two modules in six groups: the cycle, refrigerant work, air, controls, systems and the shop. Each has something to try, a worked example and three questions, and ends with the book chapters to read next. The text is original. The books are cited, never copied or hosted.
 
 ## For instructors
 

@@ -67,7 +67,7 @@ with sync_playwright() as p:
         box.locator('button').nth(right).click()
         assert box.locator('.why').inner_text().startswith('Yes.')
     assert 'You got 2 of 3 on the first try' in page.locator('.tally').inner_text()
-    assert page.locator('.rail a.done').count() == 1 and '1 of 14' in page.locator('.rail .count').inner_text()
+    assert page.locator('.rail a.done').count() == 1 and f"1 of {page.locator('.rail a').count()}" in page.locator('.rail .count').inner_text()
     page.goto(BASE + 'course.html')
     assert page.locator('.stations a.done').count() == 1
     assert page.locator('[data-continue]').get_attribute('href') == 'course/cycle.html'
@@ -100,10 +100,10 @@ with sync_playwright() as p:
     page.keyboard.press('Enter')
     assert page.locator('.calc dd').first.inner_text() == 'Evaporator'
 
-    # Sorter and symbols: play each deck to the end.
-    for name, cards in (('vehicles', 8), ('schematics', 10)):
+    # Sorter, symbols and faults: play each deck to the end.
+    for name, tool, cards in (('vehicles', 'sorter', 8), ('schematics', 'symbols', 10), ('charging', 'faults', 8)):
         page.goto(BASE + f'course/{name}.html')
-        deck = page.locator('.calc').first
+        deck = page.locator(f'[data-calc={tool}]')
         for k in range(cards):
             for b in range(deck.locator('.choices button').count()):
                 if deck.locator('[data-next]').is_visible():
@@ -114,7 +114,8 @@ with sync_playwright() as p:
         assert deck.locator('.foot span').inner_text() == f'1 of {cards}'
 
     # Ladder: close the thermostat, then find every hidden fault with the meter.
-    ladder = page.locator('.calc').nth(1)
+    page.goto(BASE + 'course/schematics.html')
+    ladder = page.locator('[data-calc=ladder]')
     ladder.get_by_role('button', name=re.compile('^Thermostat, Y: open')).click()
     assert 'Running' in ladder.locator('dl').inner_text()
     for _ in range(6):
