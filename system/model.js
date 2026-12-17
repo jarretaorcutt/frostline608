@@ -132,22 +132,64 @@ function schoolTest(d){
 
 /* ---------- data center: 100 racks ---------- */
 const DC={racks:100,unit:150};
-function data(d,T){
- const heat=d.it*1.06,o={T,it:d.it,heat,perRack:d.it/DC.racks},airKw=d.liquid?heat*.3:heat;
+// What the neighbors feel. A saved design that lacks one of these gets the default.
+const DEF={site:'town',quiet:false,wall:false,grid:'coal',solar:0,store:0,backup:'diesel2',reuse:'none',rain:false,scale:'hall'};
+const SITE={town:150,edge:600,far:2000};          // feet to the nearest home
+const GRID={clean:242,avg:767,coal:1397};         // lb CO2 per MWh (EPA eGRID: 242.1, 767.2, 1,397.3)
+const SRC={dry:[70,62],adia:[58,50],tower:[60,52],ground:[45,45]};   // dBA at 10 m, standard and quiet. Air-cooled chiller 70; dry or spray cooler 58; tower 60 (rated at 1 m, low confidence). Ground: pumps only, our assumption
+const GEN={dba:75,m:7,kw:2000,hours:100};         // enclosed set, 75 dBA at 7 m (noise#11); sets of 2 MW are our assumption; test hours cap per 40 CFR 60.4211(f)
+const COC=4,SUN=1308,ACRE=8,BATT=334,BORE=300;    // cycles of concentration; kWh per kW of solar a year (Chicago-like); acres per MW; $ per kWh of battery (2024); ft of bore per ton
+const RAINGAL=196*96*34*.623*.9;                  // gal a year: roof 196 x 96 ft, 34 in of rain, .623 gal per ft2 per inch, 90% caught
+const NOX={diesel2:[6.6,.20],diesel4:[.67,.03]};  // g per kWh, NOx and PM: Tier 2, Tier 4 final
+const HOMES=500,HOMEMWH=17.9;                     // homes on the heating main, MWh of heat each a year
+const LIMIT={dbaLot:55,dbaHome:45,wue:.4,pue:1.2,hourly:.9,erf:.1};   // Loudoun County at the lot line; Eden, WI at night; Climate Neutral Data Centre Pact; Germany 2026; power#2; Germany 2026
+const fill=d=>({...DEF,...d});
+const dist=(l,ft,ref=32.8)=>l-20*Math.log10(ft/ref);   // 6 dB less for each doubling of distance
+// The school next door, as the model above has it: 600 students, outdoor air at 10 cfm each.
+const NEXT={plant:'water',n:2,size:60,kids:600,oa:10,econ:true,tower:'mid',dt:14};
+const DEG=year(t=>Math.max(0,65-t));              // degree-hours below 65°F, to spread the heating main's yearly load over the weather
+/** kW of heat the neighbor can take at this outdoor temperature. */
+const taker=(k,T)=>k==='school'?school(NEXT,T).heat/KW:k==='district'?HOMES*HOMEMWH*1000*Math.max(0,65-T)/DEG:0;
+function dataRun(d,T,rain){
+ const heat=d.it*1.06,o={T,it:d.it,heat,perRack:d.it/DC.racks},airKw=d.liquid?heat*.3:heat,R=d.reject,air=R==='dry'||R==='adia',gnd=R==='ground';
  o.airRack=o.perRack*(d.liquid?.3:1);o.liqTons=(heat-airKw)*KW/TON;o.tons=airKw*KW/TON;
  o.cfm=airKw*KW/(1.08*20)*(d.wrap?1.1:1.5);o.mix=d.wrap?2:6+Math.min(8,.5*o.airRack);
- o.need=Math.ceil(o.tons/DC.unit-1e-6);o.cap=d.n*DC.unit;const did=Math.min(o.tons,o.cap);
- const chw=d.supply-14,tower=wet(T)+7,dry=d.reject==='dry';o.chw=chw;o.tower=dry?null:Math.max(45,tower);
- const cold=dry?T+10:tower+3,ret=chw+14;                     // Outdoor water colder than the return can do part of the job.
+ o.need=Math.ceil(o.tons/DC.unit-1e-6);o.cap=d.n*DC.unit;
+ o.offer=d.it*(d.liquid?.7:.3);o.reuse=Math.min(o.offer,taker(d.reuse,T));          // heat on offer, and what the neighbor takes (heat-small#8, #15)
+ const did=Math.max(0,Math.min(o.tons,o.cap)-o.reuse*KW/TON);o.did=did;            // reused heat never reaches the cooling plant
+ const chw=d.supply-14,tower=gnd?60:wet(T)+7;o.chw=chw;o.tower=air||gnd?null:Math.max(45,tower);
+ const cold=air?T+(R==='adia'?8:10):tower+3,ret=chw+14;                     // Outdoor water colder than the return can do part of the job.
  o.free=clamp((ret-cold)/(ret-chw),0,1);const mech=did*(1-o.free);
- const base=dry?1.18*clamp(1-.011*(HOT-T),.45,1.15):.58*(1-.015*(85-Math.max(65,tower)));o.kwt=Math.max(.15,base*(1-.018*(chw-44)));
+ const base=air?1.18*clamp(1-.011*(HOT-T),.45,1.15)*(R==='adia'?.92:1):.58*(1-.015*(85-Math.max(65,tower)))*(gnd?.85:1);o.kwt=Math.max(.15,base*(1-.018*(chw-44)));
  o.on=mech>1?Math.min(d.n,Math.ceil(did/DC.unit-1e-6)):0;
- o.kwChill=mech*o.kwt;o.gpm=did*24/14;o.kwPump=pump(o.gpm,70)+(dry?0:pump(did*3,45));o.kwFan=fan(o.cfm,1.6);o.kwOut=did*.05+(d.liquid?o.liqTons*.06:0);
+ o.kwChill=mech*o.kwt;o.gpm=did*24/14;o.kwPump=pump(o.gpm,70)+(air?0:pump(did*3,gnd?70:45));o.kwFan=fan(o.cfm,1.6);o.kwOut=did*.05+(d.liquid?o.liqTons*.06:0);
  o.kwLoss=d.it*.06+d.it*.02;o.kwCool=o.kwChill+o.kwPump+o.kwFan+o.kwOut;o.kw=d.it+o.kwCool+o.kwLoss;o.pue=o.kw/d.it;
- o.water=dry?0:did*EVAP;o.short=Math.max(0,o.tons-o.cap);
+ // Gallons an hour: tower makeup is evaporation plus blowdown, 1.33 x at 4 cycles (water#13); a spray cooler uses .2 L per IT kWh (water#7)
+ o.water=(R==='tower'?did*EVAP*COC/(COC-1):R==='adia'?.2*d.it/3.785:0)*(1-rain);o.short=Math.max(0,o.tons-o.cap);
  o.inlet=d.supply+o.mix+(o.short?clamp(o.short/o.tons*70,4,40):0)+(o.airRack>30?(o.airRack-30)*.6:0);o.hot=o.inlet+(d.wrap?22:16);
+ const ft=SITE[d.site],lv=SRC[R][d.quiet?1:0]+10*Math.log10(Math.max(1,d.n))-(d.wall?10:0);   // sound: one unit's level, plus 10 log n for n units (standard acoustics), less the wall (noise#26)
+ o.dbaHome=dist(lv,ft);o.dbaLot=dist(lv,ft/2);o.hum=(R==='dry'||R==='adia')&&!d.quiet;           // a tone near 63 Hz that dBA discounts by 26 dB (noise#31-32)
  o.mode=o.free>=1?'mild':'cool';o.cost=o.kw*.09;return o
 }
+const memo=new Map;
+/** Yearly totals for one design. Run once and kept, because every hour of the year runs the plant. */
+function yearly(d){
+ const key=JSON.stringify(d);let e=memo.get(key);if(e)return e;
+ let kwh=0,gal=0,re=0;for(const [t,h] of YEAR){const o=dataRun(d,t,0);kwh+=o.kw*h;gal+=o.water*h;re+=o.reuse*h}
+ const hot=dataRun(d,HOT,0),it=d.it*8760,R=d.reject,e0={};
+ const rainGal=R==='tower'&&d.rain?Math.min(RAINGAL,gal):0,liters=(gal-rainGal)*3.785,pue=kwh/it;
+ const sunKwh=d.solar*1000*SUN,annual=Math.min(1,sunKwh/kwh),day=Math.min(.5,.3*sunKwh/kwh);   // a big field covers every daylight hour; a small one covers part of them (spec said .30 flat)
+ const hourly=Math.min(annual,day+d.store/24*.85),avg=kwh/8760,wue=liters/it;              // .85 battery round trip (power#12)
+ const sets=Math.ceil(hot.kw/GEN.kw),batt=d.backup==='batt',ng=NOX[d.backup]||[0,0];
+ const erf=re/kwh,Th=(150-32)*5/9+273.15,Tc=((d.liquid?113:90)-32)*5/9+273.15;
+ Object.assign(e0,{kwhYear:kwh,pueYear:pue,rainGal,rainShare:gal?rainGal/gal:0,galYear:gal-rainGal,households:(gal-rainGal)/365/300,wue,waterSource:wue+pue*4.52*(1-hourly),
+  solarKwh:sunKwh,acres:d.solar*ACRE,annualMatch:annual,hourlyMatch:hourly,tco2:kwh*(1-hourly)*GRID[d.grid]*.4536/1e6,battCost:avg*d.store*BATT,backupCost:batt?avg*4*BATT:0,
+  boreFt:R==='ground'?BORE*hot.did:0,reuseKwh:re,erf,ere:(1-erf)*pue,cop:Math.min(6,.45*Th/(Th-Tc)),hpKwh:re/Math.min(6,.45*Th/(Th-Tc)),   // The heat pump's electricity belongs to whoever buys the heat, so it stays out of PUE but is shown.
+ 
+  genSets:batt?0:sets,genDba:batt?0:dist(GEN.dba+10*Math.log10(sets)-(d.wall?10:0),SITE[d.site],GEN.m*3.281),noxKg:hot.kw*GEN.hours*ng[0]/1000,pmKg:hot.kw*GEN.hours*ng[1]/1000});
+ if(memo.size>400)memo.clear();memo.set(key,e0);return e0
+}
+function data(d,T){d=fill(d);const e=yearly(d);return Object.assign(dataRun(d,T,e.rainShare),e)}
 function dataTest(d){
  const h=data(d,HOT),m=data(d,55),ok=h.cap>=h.tons,spare=d.n-h.need,o=[];
  o.push({id:'cap',ok,name:'Cooling capacity',say:`The servers and losses make ${n0(h.heat)} kW of heat. The part that needs chillers is ${n0(h.tons)} tons, and you have ${n0(h.cap)}. ${ok?'':'The hall heats up until servers shut down.'}`.trim(),part:'chiller'});
@@ -159,17 +201,36 @@ function dataTest(d){
  o.push({id:'pue',ok:m.pue<=1.25,name:'Power beyond the servers, at 55°F',say:`Each 1.00 kW of computing takes ${n2(m.pue)} kW from the grid. That ratio is called PUE. ${m.pue<=1.25?'':m.free<.5?'Warmer supply air would let the outdoors do more of the cooling.':'Look at the fans and the mixing.'}`.trim(),part:'ups'});
  return o
 }
+/** "Would you live next to it?" Thresholds and sources are in LIMIT above. */
+function dataNeighbor(d){
+ d=fill(d);const h=data(d,HOT),o=[],ft=SITE[d.site],R=d.reject,pc=v=>n0(v*100);
+ const add=(id,ok,name,say,part)=>o.push({id,ok,name,say:say.trim(),part});
+ add('sound',h.dbaLot<=LIMIT.dbaLot,'Sound at the lot line',`${n0(h.dbaLot)} dBA at the fence. Loudoun County allows ${LIMIT.dbaLot}. ${h.dbaLot<=LIMIT.dbaLot?'':'Add quiet fans, build a wall, or move the site back.'}`,'chiller');
+ add('night',h.dbaHome<=LIMIT.dbaHome,'Sound at the nearest home',`${n0(h.dbaHome)} dBA at a home ${n0(ft)} ft away. Wisconsin’s Eden holds night sound to ${LIMIT.dbaHome}. ${d.quiet?'Quiet fans slow down at night.':'Fans run full speed all night.'} Generator tests make ${n0(h.genDba)} dBA at the home for 2 hours on a test day.`,'chiller');
+ add('hum',!h.hum,'Low hum indoors',!h.hum?(R==='dry'||R==='adia'?'Quiet fans keep the low hum down.':'Nothing here hums at low pitch.'):'Air-cooled fans hum near 63 Hz. The dBA scale discounts that pitch by 26 dB, so a site can pass the sound test and still be heard indoors.','chiller');
+ add('water',h.wue<=LIMIT.wue,'Water',`${n2(h.wue)} L of water for each kWh of computing. The Climate Neutral Data Centre Pact’s base is ${LIMIT.wue} where water is scarce, and this town is treated as scarce.${h.households>=1?` That is the daily use of ${n0(h.households)} households at 300 gal each.`:''}${d.rain&&R==='tower'?` Rain off the roof covers ${pc(h.rainShare)}%. No data center is known to run on harvested rain, so this is arithmetic.`:''} The power plant behind the grid adds ${n2(h.waterSource-h.wue)} L.`,'tower');
+ add('pue',h.pueYear<=LIMIT.pue,'Power beyond the servers, all year',`${n2(h.pueYear)} kW from the grid for each kW of computing, averaged over a year. Germany asks ${LIMIT.pue} for new sites from July 2026.`,'ups');
+ const green=h.hourlyMatch>=LIMIT.hourly||d.grid==='clean';
+ add('clean',green,'Clean power, hour by hour',`${pc(h.hourlyMatch)}% of the hours run on your own solar and battery. The yearly total says ${pc(h.annualMatch)}%. ${h.hourlyMatch>=LIMIT.hourly?'Almost every hour is covered.':d.grid==='clean'?'The rest comes from a clean grid, still '+GRID.clean+' lb of CO2 per MWh.':'The gap is nights and winter, when solar makes little. Bigger batteries close it.'} ${n0(h.tco2)} tons of CO2 a year.`,'ups');
+ add('heat',h.erf>=LIMIT.erf,'Heat sent to a neighbor',`${pc(h.erf)}% of the energy is reused. Germany asks ${pc(LIMIT.erf)}% in 2026 and 20% from 2028. ${d.reuse==='none'?'The heat goes up the stack.':`The heat pump lifts it to 150°F at a COP of ${n2(h.cop)}.`}`,'chiller');
+ add('backup',d.backup!=='diesel2','Backup engines',d.backup==='batt'?`Batteries only. No exhaust, no test noise.`:`${n0(h.noxKg)} kg of NOx and ${n0(h.pmKg)} kg of soot a year from 100 test hours. ${d.backup==='diesel2'?'Tier 2 engines are the dirty kind. Tier 4 cuts NOx by 90%.':'Tier 4 cuts NOx by 90%, and each test day still makes noise.'}`,'ups');
+ add('land',true,'Land for solar',`${n0(h.acres)} acres of solar. The data center sits on 4.3. ${h.acres>4.3?'The field goes somewhere else.':''}`,'ups');
+ if(R==='ground')add('ground',d.reuse!=='none','Ground loop balance',d.reuse!=='none'?'Sending heat away keeps the ground from warming year after year.':'The ground has nowhere to send the heat. It warms every year until the loop stops working.','tower');
+ return o
+}
 const n0=v=>Math.round(v).toLocaleString('en-US'),n2=v=>v.toFixed(2);
 
 const START={
  house:{shell:'code',sys:'furnace',tons:5,fire:100,duct:'small'},
  school:{plant:'water',n:1,size:180,kids:600,oa:5,econ:false,tower:'small',dt:10},
- data:{it:1000,liquid:false,wrap:false,supply:60,n:3,reject:'tower'}};
-const RUN={house,school,data},TEST={house:houseTest,school:schoolTest,data:dataTest};
+ data:{it:1000,liquid:false,wrap:false,supply:60,n:3,reject:'tower',...DEF}};
+const RUN={house,school,data},TEST={house:houseTest,school:schoolTest,data:dataTest},TEST2={data:dataNeighbor};
 /** A whole year: energy, fuel, water and money. School plants run about 50 hours a week. */
 function annual(k,d){
  const on=k==='school'?.3:1,f=RUN[k],g=x=>year(t=>f(d,t)[x]||0)*on;
- return{kwh:g('kw'),therm:g('therm'),water:g('water'),cost:g('cost')}
+ const r={kwh:g('kw'),therm:g('therm'),water:g('water'),cost:g('cost')};
+ if(k==='data'){const e=yearly(fill(d));r.tco2=e.tco2;r.reusedMwh=e.reuseKwh/1000}   // tons of CO2 and MWh of heat sent away, a year
+ return r
 }
 /** Lines for the chart: what the building needs, and what the equipment can do. */
 function curve(k,d){
@@ -178,6 +239,6 @@ function curve(k,d){
  if(k==='school')return{unit:'tons',need:T.map(t=>[t,school(d,t).tons]),steps:Array.from({length:d.n},(_,i)=>(i+1)*d.size)};
  const x=data(d,95);return{unit:'tons',need:T.map(t=>[t,x.tons*(1-data(d,t).free)]),steps:Array.from({length:d.n},(_,i)=>(i+1)*DC.unit),flat:x.tons}
 }
-const api={TON,KW,HOT,COLD,SHELL,TRUNK,TOWER,DC,SCH,START,RUN,TEST,wet,hum,enth,airflow,houseLoad,houseHeat,houseBalance,schoolLoad,oaMin,annual,curve,gas,pumps,EVAP,clamp};
+const api={TON,KW,HOT,COLD,SHELL,TRUNK,TOWER,DC,SCH,START,RUN,TEST,TEST2,DEF,SITE,GRID,SRC,GEN,COC,SUN,ACRE,BATT,BORE,RAINGAL,NOX,HOMES,HOMEMWH,LIMIT,wet,hum,enth,airflow,houseLoad,houseHeat,houseBalance,schoolLoad,oaMin,annual,curve,gas,pumps,EVAP,clamp};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SystemModel=api;
 })(typeof window!=='undefined'?window:globalThis);

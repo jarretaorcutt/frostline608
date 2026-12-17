@@ -4,7 +4,7 @@
 const M=SystemModel,n0=v=>Math.round(v).toLocaleString('en-US'),n1=v=>v.toFixed(1),n2=v=>v.toFixed(2),F=v=>n0(v)+'°F',TONS=v=>v>=10?n0(v):n1(v);
 const LAYERS=[['all','Everything','#edf6fb'],['heat','Heat','#ff8a3a'],['equip','Equipment','#9fb9c7'],['air','Air','#3fc6ff'],['water','Water','#2f7dff'],['refrig','Refrigerant','#ffc759'],['controls','Controls','#d7f36a'],['power','Power','#ffe27a']];
 const learn=(slug,name)=>({href:`course/${slug}.html`,name});
-const rtu=d=>d.plant==='rtu',dry=d=>d.reject==='dry';
+const rtu=d=>d.plant==='rtu',dry=d=>d.reject==='dry'||d.reject==='adia';
 
 const house={
  name:'House',size:'2,000 square feet',
@@ -84,7 +84,16 @@ const data={
   {id:'wrap',label:'Panels that separate hot and cold air',flag:1},
   {id:'supply',label:'Supply air temperature',min:56,max:82,step:2,show:v=>v+'°F'},
   {id:'n',label:'How many 150-ton chillers',min:1,max:10,step:1,show:v=>String(v)},
-  {id:'reject',label:'Send the heat out with',pick:[['tower','Cooling towers'],['dry','Dry air coolers']]}],
+  {id:'reject',label:'Send the heat out with',pick:[['tower','Cooling towers'],['dry','Dry air coolers'],['adia','Dry coolers with spray on hot days'],['ground','Wells in the ground']]},
+  {id:'site',label:'Distance to the nearest home',pick:[['town','150 ft'],['edge','600 ft'],['far','2,000 ft']]},
+  {id:'quiet',label:'Quiet fans that slow down at night',flag:1},
+  {id:'wall',label:'Sound wall around the yard',flag:1},
+  {id:'rain',label:'Catch rain for the towers',flag:1},
+  {id:'grid',label:'How clean the grid is here',pick:[['clean','Clean'],['avg','Average'],['coal','Mostly coal']]},
+  {id:'solar',label:'Solar you build',min:0,max:60,step:2,show:v=>v?v+' MW':'None'},
+  {id:'store',label:'Battery',list:[0,4,8,12],show:v=>v?v+' hours of the load':'None'},
+  {id:'backup',label:'Backup power',pick:[['diesel2','Older diesel'],['diesel4','Cleaner diesel'],['batt','Battery only']]},
+  {id:'reuse',label:'Send the waste heat to',pick:[['none','Nobody'],['school','The school'],['district','Homes on a heating main']]}],
  layers:{
   all:()=>'Chillers on the left, servers in the middle, power on the right. Press a dot to learn what a part does.',
   heat:o=>`Each rack makes ${n0(o.perRack)} kW of heat. ${o.perRack<15?'A hair dryer on high makes about 1.5.':'A home furnace makes about 20.'}`,
@@ -94,7 +103,7 @@ const data={
   refrig:(o,d)=>dry(d)?'Refrigerant stays inside the chillers in the yard.':o.free>=1?'It is cold enough outside to skip the compressors. The refrigerant sits still.':'Refrigerant stays inside the chillers. Nothing with refrigerant goes near the servers.',
   controls:()=>'Sensors at the server inlets run the air handlers. Operators watch inlet temperature before anything else.',
   power:o=>`The grid delivers ${n0(o.kw)} kW. Servers use ${n0(o.it)} of it. Batteries cover the seconds before the generators start.`},
- now:(o,d)=>[['Heat to remove',n0(o.tons+o.liqTons)+' tons'],['Chillers running',`${o.on} of ${d.n}`],['Air at the server inlet',F(o.inlet)],['Air leaving the servers',F(o.hot)],['Outdoors does',n0(o.free*100)+'%'],['Power beyond servers (PUE)',n2(o.pue)]],
+ now:(o,d)=>[['Heat to remove',n0(o.tons+o.liqTons)+' tons'],['Chillers running',`${o.on} of ${d.n}`],['Air at the server inlet',F(o.inlet)],['Outdoors does',n0(o.free*100)+'%'],['Power beyond servers (PUE)',n2(o.pue)],['Sound at the nearest home',n0(o.dbaHome)+' dBA'],['Water for each kWh of computing',n2(o.wue)+' L'],['Clean power, hour by hour',n0(o.hourlyMatch*100)+'%'],['Waste heat reused',n0(o.erf*100)+'%']],
  parts:{
   chiller:{name:(o,d)=>dry(d)?'Air-cooled chiller':'Water-cooled chiller',what:(o,d)=>'One machine here could cool about 50 houses. A good design keeps a spare, because the servers cannot wait for a repair.',read:o=>['Electricity for each ton',o.on?n2(o.kwt)+' kW':'Off'],type:(o,d)=>dry(d)?'Type II':'Type II or III',why:(o,d)=>dry(d)?'This is high-pressure equipment, so it takes Type II or Universal.':'The refrigerant decides. A low-pressure centrifugal machine such as R-123 is Type III. High-pressure R-134a machines are Type II.',link:{href:'simulator.html#calls',name:'Practice recovery on a chiller'}},
   tower:{name:()=>'Cooling tower',what:()=>'Gets rid of heat by evaporating water. It saves electricity and uses a lot of water.',read:o=>['Water evaporated',n0(o.water)+' gal/h'],link:learn('evaporative','Evaporative cooling')},

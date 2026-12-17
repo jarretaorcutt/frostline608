@@ -48,7 +48,7 @@ function drawPins(list){
  for(const [k,b] of pinEls)if(!seen.has(k)){b.remove();pinEls.delete(k)}
 }
 /* The part each choice changes, so the ring of light starts where the work happened. */
-const TOUCH={sys:'furnace',tons:'outdoor',fire:'furnace',duct:'trunk',plant:'chiller',n:'chiller',size:'chiller',tower:'tower',dt:'pumps',oa:'intake',econ:'intake',kids:'class',it:'racks',liquid:'cdu',wrap:'aisle',supply:'crah',reject:'tower'},GOOD='#4dffb0',BAD='#ff6a55';
+const TOUCH={sys:'furnace',tons:'outdoor',fire:'furnace',duct:'trunk',plant:'chiller',n:'chiller',size:'chiller',tower:'tower',dt:'pumps',oa:'intake',econ:'intake',kids:'class',it:'racks',liquid:'cdu',wrap:'aisle',supply:'crah',reject:'tower',site:'chiller',quiet:'chiller',wall:'chiller',rain:'tower',grid:'ups',solar:'ups',store:'ups',backup:'gen',reuse:'cdu'},GOOD='#4dffb0',BAD='#ff6a55';
 let passing='';
 const val=(f,...a)=>typeof f==='function'?f(...a):f;
 let O={};   // the latest results for each building
@@ -121,8 +121,9 @@ function chart(box,k,d,T){
 function tests(){
  const k=S.at,r=M.TEST[k](S.d[k]),ok=r.filter(t=>t.ok).length,all=ok===r.length,score=$('.score');score.textContent=`${ok}/${r.length}`;score.className='score'+(all?' good':'');passing=all?'all':String(ok);
  if(S.tab!=='test')return;const a=M.annual(k,S.d[k]),b=M.annual(k,M.START[k]),box=$('#p-test'),next=KEYS[KEYS.indexOf(k)+1],less=b.cost-a.cost,same=S.d[k].it===M.START[k].it&&S.d[k].kids===M.START[k].kids,had=document.activeElement?.dataset?.part;
+ const li=t=>`<li class="${t.ok?'ok':'no'}"><button type="button" data-part="${t.part}"><b><i aria-hidden="true">${t.ok?'✓':'✕'}</i><span class="sr">${t.ok?'Pass: ':'Fail: '}</span>${esc(t.name)}</b><span>${esc(t.say)}</span></button></li>`,r2=M.TEST2?.[k]?.(S.d[k]),near=r2?`<h2>Would you live next to it?</h2><ol class="checks">${r2.map(li).join('')}</ol>`:'';
  box.innerHTML=`<p class="verdict${all?' good':''}" aria-live="polite">${all?`All ${r.length} checks pass.`:`${ok} of ${r.length} checks pass.`}</p><p class="brief">${all?{house:'This house will be comfortable, quiet and cheaper to run.',school:'This school can keep its doors open on the hottest day with a machine down.',data:'This hall can lose a chiller at 2 a.m. and nobody upstairs will know.'}[k]:changed(k)?'Press a failed check to see the part, then change the design.':'The last designer left you this. Press a failed check to see the part, then fix it.'}</p>
- <ol class="checks">${r.map(t=>`<li class="${t.ok?'ok':'no'}"><button type="button" data-part="${t.part}"><b><i aria-hidden="true">${t.ok?'✓':'✕'}</i><span class="sr">${t.ok?'Pass: ':'Fail: '}</span>${esc(t.name)}</b><span>${esc(t.say)}</span></button></li>`).join('')}</ol>
+ <ol class="checks">${r.map(li).join('')}</ol>${near}
  <h2>One year</h2><dl class="live"><div><dt>Energy cost</dt><dd>$${n0(a.cost)}</dd></div>${same&&Math.abs(less)>=1?`<div><dt>${less<0?'More than':'Less than'} the first design</dt><dd>$${n0(Math.abs(less))}</dd></div>`:''}<div><dt>Electricity</dt><dd>${n0(a.kwh)} kWh</dd></div>${k==='house'?`<div><dt>Gas</dt><dd>${n0(a.therm)} therms</dd></div>`:`<div><dt>Water evaporated</dt><dd>${n0(a.water)} gal</dd></div>`}</dl>
  <div class="foot">${all?(next?`<button type="button" class="button" data-go2="${next}">Step up to the ${X.B[next].name.toLowerCase()}</button>`:'<button type="button" class="button" data-go2="all">See all three</button>'):'<button type="button" class="button" data-act="design">Change the design</button>'}<button type="button" class="button quiet" data-act="link">Copy a link to it</button>${changed(k)?'<button type="button" class="plain" data-act="reset">Start over with the first design</button>':''}<p class="done" aria-live="polite"></p></div><p class="fine">Sample values for learning, with sea-level air and one climate. A real job needs a full load calculation and the equipment’s own data.</p>`;
  if(had)$(`[data-part="${had}"]`,box)?.focus();}
