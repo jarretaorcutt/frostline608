@@ -42,6 +42,7 @@
 .weather output{min-width:44px;font-weight:700;font-variant-numeric:tabular-nums}
 .year{min-height:34px;padding:0 13px!important;border-radius:7px;background:#1b3a4c!important;font-weight:650!important;min-width:98px;text-align:center!important}.year:hover{background:#25506a!important}.year:disabled{opacity:.45}
 .look{position:absolute;right:20px;bottom:22px;display:flex;background:#0b1a26e6;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
+.look [data-look=hold]{display:grid;place-items:center}.look [data-look=hold]:before{content:"";box-sizing:border-box;width:12px;height:13px;border:solid currentColor;border-width:0 4px}.look [data-look=hold][aria-pressed=true]:before{border-width:7px 0 7px 12px;border-color:#0000 #0000 #0000 currentColor;height:14px}
 .look button{min-width:44px;height:44px;text-align:center;font-weight:650}.look button+button{border-left:1px solid var(--edge)}.look button:hover{background:#17344a}
 input[type=range]{accent-color:var(--cyan);height:24px;margin:0}
 
@@ -58,6 +59,7 @@ input[type=range]{accent-color:var(--cyan);height:24px;margin:0}
 .pin:focus-visible{outline:0}.pin:focus-visible i{outline:2px solid var(--amber);border-radius:50%}
 .pin.on i:before,.pin:hover i:before{background:var(--cyan)}
 .pin.bad i:before{background:var(--coral);box-shadow:0 0 0 1.5px var(--coral),0 0 0 8px #ff8f7840}
+.pin.fixed i:before{background:#4dffb0;box-shadow:0 0 0 1.5px #4dffb0,0 0 0 8px #4dffb040}
 .pin.big i{display:none}.pin.big{height:36px;margin:-38px 0 0 -13px}.pin.big span{opacity:1;left:50%;right:auto;top:0;transform:translateX(-50%);font-size:1rem;line-height:32px;padding:2px 15px;background:var(--ice);color:#0a1c28;pointer-events:auto;box-shadow:0 4px 18px #0008}
 .card{position:absolute;left:22px;bottom:82px;width:min(390px,calc(100% - 44px));background:#0b1a26f5;border:1px solid #37596d;border-radius:12px;padding:17px 20px 18px;box-shadow:0 14px 40px #0009;z-index:4}
 .card h2{font-size:1.16rem;letter-spacing:-.015em;line-height:1.2;margin:0 34px 7px 0}
@@ -134,10 +136,11 @@ input[type=range]{accent-color:var(--cyan);height:24px;margin:0}
  .layers{position:relative;left:auto;top:auto;display:flex;overflow-x:auto;gap:2px;padding:7px 12px 4px;scrollbar-width:none}.layers button{flex:none;min-height:40px;padding:0 11px;gap:7px;font-size:.92rem}
  .stage .caption{position:static;width:auto;padding:2px 14px 8px;font-size:.93rem;min-height:4.1em}.reading .caption{visibility:visible}
  .weather{position:static;margin:0 12px 12px;padding:3px 4px 3px 12px}.weather input{flex:1;width:auto;min-width:60px}
- .look{right:10px;bottom:auto;top:8px}.look button{min-width:44px;height:38px}.look button:not([data-look=fit]){display:none}
+ .look{right:10px;bottom:auto;top:8px}.look button{min-width:44px;height:38px}.look button:is([data-look=in],[data-look=out]){display:none}
  .card{position:fixed;left:8px;right:8px;bottom:8px;width:auto;padding:14px 16px;z-index:20;background:#0f2433}
  .pin:not(.big){width:34px;height:34px;margin:-17px 0 0 -17px}.pin.named:not(.on,.bad,:focus-visible) span{opacity:0}.pin.big span{font-size:.9rem;line-height:28px;padding:1px 11px}
  .panel{border:0;border-top:1px solid #1f3748}.pages{overflow:visible;padding:16px 16px 40px}
 }
 @media (max-width:899px) and (max-height:520px){.glass{position:relative;height:70svh}}
 @media (prefers-reduced-motion:reduce){.sys *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.look [data-look=hold]{display:none}}

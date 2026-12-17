@@ -4,15 +4,45 @@
 'use strict';
 const T=THREE,PI=Math.PI,V=(x,y,z)=>new T.Vector3(x,y,z);
 const C={cold:'#3fc6ff',warm:'#ffa04d',back:'#93a7c4',chs:'#2f7dff',chr:'#8fb6ff',cws:'#25b57a',cwr:'#8ff0bd',hot:'#ff6b4f',suck:'#55eafa',liq:'#ffc759',gas:'#ff8f78',sig:'#d7f36a',pow:'#ffd23f',
- wall:'#8197a6',wallIn:'#657c8c',slab:'#22333f',cab:'#54707f',dark:'#1a262e',mid:'#3a505d',wood:'#8d7257',soft:'#4d6472',copper:'#d8834b',green:'#2f8f74',white:'#dfe9ee'};
+ wall:'#93acbd',wallIn:'#748ea0',slab:'#263a48',cab:'#54707f',dark:'#1a262e',mid:'#3a505d',wood:'#8d7257',soft:'#4d6472',copper:'#d8834b',green:'#2f8f74',white:'#dfe9ee'};
+/* One clock, one ring of light and one weather for every surface. scene.js moves them. */
+const U={time:{value:0},o:{value:V(0,0,0)},r:{value:-999},c:{value:new T.Color(0,0,0)},w:{value:6},frost:{value:0},at:{value:V(0,0,0)},reach:{value:200}};
+const MOVE={
+ tree:'float lift=max(0.,transformed.y-3.)/14.;vec3 root=instanceMatrix[3].xyz;transformed.x+=sin(uT*1.1+root.x*.05+root.z*.03)*lift*.55;transformed.z+=cos(uT*.9+root.x*.04)*lift*.4;',
+ folk:'vec3 seat=instanceMatrix[3].xyz;transformed.x+=sin(uT*1.3+seat.x*2.1+seat.z)*max(0.,transformed.y)*.07;transformed.y+=sin(uT*1.9+seat.x+seat.z*3.)*.035;',
+ led:'vI=fract(sin(float(gl_InstanceID)*12.9898)*43758.5453);'};
+/** Give a material the shared ring of light, and a kind of motion if it has one. */
+function live(m,kind=''){
+ const lit=m.isMeshStandardMaterial,snowy=['town','roof','deck','ground'].includes(m.userData.layer)&&lit,line=m.isLineBasicMaterial;
+ m.customProgramCacheKey=()=>['fl',kind,snowy,line,m.userData.layer==='ground'].join();
+ m.onBeforeCompile=s=>{
+  Object.assign(s.uniforms,{uT:U.time,uO:U.o,uR:U.r,uC:U.c,uW:U.w,uF:U.frost,uA:U.at,uN:U.reach});
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;uniform float uT;'+(kind==='led'?'varying float vI;':''))
+   .replace('#include <project_vertex>',(MOVE[kind]||'')+'\nvec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvW=(modelMatrix*wq).xyz;\n#include <project_vertex>');
+  let f=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;uniform float uT,uR,uW,uF,uN;uniform vec3 uO,uC,uA;'+(kind==='led'?'varying float vI;':'')+`
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}`)
+   .replace('#include <opaque_fragment>',`#include <opaque_fragment>
+float wd=distance(vW.xz,uO.xz)-uR,wv=exp(-wd*wd/(uW*uW))+(wd<0.?exp(wd/(uW*4.))*.16:0.);gl_FragColor.rgb+=uC*wv*${line?'2.2':'.5'};`);
+  if(snowy)f=f.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.15,.22,.3),uF*smoothstep(.45,.85,dot(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz))*(.55+.45*n2(vW.xz*.09)));`);
+  if(m.userData.layer==='ground')f=f.replace('#include <color_fragment>',`#include <color_fragment>
+float near=exp(-dot(vW.xz-uA.xz,vW.xz-uA.xz)/(uN*uN));diffuseColor.rgb*=.7+.5*n2(vW.xz*.013)+.25*n2(vW.xz*.11)+near*.9;
+vec2 gq=vW.xz/10.,gl=abs(fract(gq-.5)-.5)/max(fwidth(gq),vec2(1e-4)),g5=gq/5.,gm=abs(fract(g5-.5)-.5)/max(fwidth(g5),vec2(1e-4));
+float tight=smoothstep(500.,120.,uN);diffuseColor.rgb+=vec3(.04,.12,.17)*(1.-uF)*near*(tight*(1.-min(min(gl.x,gl.y),1.))*.3+(1.-min(min(gm.x,gm.y),1.))*(.14+.3*tight));`);
+  if(kind==='led')f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=.3+1.1*step(.32,fract(vI*17.+uT*(.5+vI*1.3)));');
+  if(kind==='floor')f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat fl=n2(vW.xz*.22+vec2(uT*.16,uT*.1))*.6+n2(vW.xz*.5-vec2(uT*.2,uT*.13))*.4;totalEmissiveRadiance*=.62+.8*fl;');
+  s.fragmentShader=f};
+ return m
+}
 const mats=new Map(),byLayer={},geos=new Map();
 
 function mat(layer,color,o={}){
  const k=layer+color+JSON.stringify(o);let m=mats.get(k);
  if(!m){
-  const {line,basic,...p}=o;
+  const {line,basic,move,...p}=o;
   m=line?new T.LineBasicMaterial({color,...p}):basic?new T.MeshBasicMaterial({color,...p}):new T.MeshStandardMaterial({color,roughness:.58,metalness:.15,...p});
-  m.userData={layer,full:p.opacity??1,depth:p.depthWrite??true};if(m.userData.full<1)m.transparent=true;
+  m.userData={layer,full:p.opacity??1,depth:p.depthWrite??true};if(m.userData.full<1)m.transparent=true;live(m,move);
   mats.set(k,m);(byLayer[layer]||(byLayer[layer]=[])).push(m)
  }
  return m
@@ -80,7 +110,7 @@ function shell(b,g,{w,d,h,low=3,win=[]}){
    const k=kit(grp,'shell');
    const along=(a,c,y,hh,m,th,e)=>{
     if(c-a<.02||hh<.02)return;const mid=(a+c)/2;
-    k.box(nx?nx*w/2:mid,y,nz?nz*d/2:mid,nx?th:c-a,hh,nx?c-a:th,m==='glass'?mat('shell','#8fd9f2',{opacity:.28,emissive:'#ffcf8a',emissiveIntensity:.35,roughness:.1,depthWrite:false}):mat('shell',C[m]),e)
+    k.box(nx?nx*w/2:mid,y,nz?nz*d/2:mid,nx?th:c-a,hh,nx?c-a:th,m==='glass'?mat('shell','#8fd9f2',{opacity:.28,emissive:'#ffc67c',emissiveIntensity:1.5,roughness:.1,depthWrite:false}):mat('shell',C[m]),e)
    };
    if(!full)along(-L,L,0,low,'wall',.6,.28);
    else{
@@ -112,7 +142,7 @@ const E={
   for(const [zz,rr] of [[-1.35*s,r],[1.35*s,r*.92]]){k.rod(0,1+rr,zz,rr,L,c);for(const q of [-1,1]){k.rod(q*L/2,1+rr,zz,rr*1.1,.35,'#88a3a0');k.rod(q*(L/2+.5),1+rr,zz,rr*.95,.8,c)}}
   k.rod(0,top,0,.95*s,4.4*s,c);k.rod(-2.9*s,top,0,1.15*s,1.5*s,'#9db4b4');
   k.pipe([[-2.9*s,top,0],[-4.3*s,top,0],[-4.3*s,1+r*1.6,-1.3*s]],.42*s,c);k.pipe([[-2.6*s,top,.4*s],[-2.6*s,1+r*3.2,1.35*s],[-2.6*s,1+r*1.6,1.35*s]],.34*s,c);
-  k.box(3.4*s,1+r*1.9,2*s,2.2*s,2.6*s,.7*s,'#9fb2ba',.4);k.box(3.4*s,1+r*1.9+1.5*s,2.36*s,1.1*s,.7*s,.05,mat('equip',on?'#63f0ff':'#23343d',on?{emissive:'#36dcf4',emissiveIntensity:1.2}:{}))
+  k.box(3.4*s,1+r*1.9,2*s,2.2*s,2.6*s,.7*s,'#9fb2ba',.4);k.box(3.4*s,1+r*1.9+1.5*s,2.36*s,1.1*s,.7*s,.05,mat('equip',on?'#63f0ff':'#23343d',on?{emissive:'#36dcf4',emissiveIntensity:3}:{}))
  },
  tower(b,g,x,z,s,on=true){
   const k=kit(g,'equip'),w=9*s,h=10*s;k.box(x,0,z,w+1,.8,w+1,'#5f6d75');k.box(x,.8,z,w,1.6,w,'#31505a',.4);k.box(x,2.4,z,w*.9,h-3,w*.9,'#22343d');
@@ -135,5 +165,5 @@ const E={
   const k=kit(g,'equip');for(let i=0;i<n;i++){const q=z+i*4.2;k.box(x,0,q,5,.7,2.6,'#5f6d75');k.rod(x+1,2,q,.85,2.6,'#2b79a8');k.rod(x-1.2,2,q,1.15,.9,'#2f8f9a');k.cyl(x-1.2,2,q,.4,2,C.chs)}
  }
 };
-window.SystemKit={C,V,mat,geo,kit,bake,empty,many,tint,shell,E,byLayer,LAYERS:['heat','equip','air','water','refrig','controls','power']};
+window.SystemKit={C,V,mat,geo,kit,bake,empty,many,tint,shell,E,byLayer,U,live,LAYERS:['heat','equip','air','water','refrig','controls','power']};
 })();

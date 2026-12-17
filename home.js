@@ -25,7 +25,7 @@ stage.ready.then(()=>stage.open());
 const add=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.append(s)});
 async function buildings(){
  if(!wide()||calm.matches||navigator.connection?.saveData||host.classList.contains('flat'))return;
- for(const f of ['vendor/three.js','system/model.js','system/kit.js','system/buildings.js','system/scene.js'])await add(f);
+ for(const f of ['vendor/three.js','system/model.js','system/kit.js','system/fx.js','system/buildings.js','system/scene.js'])await add(f);
  const room=document.createElement('div');room.className='showRoom';host.append(room);
  const view=SystemScene(room,{manual:true,pad:()=>wide()?{l:room.clientWidth*.4,r:10,t:70,b:110}:{l:0,r:0,t:10,b:70}});if(!view)return room.remove();
  const show={school:[{plant:'water',n:2,size:60,kids:600,oa:10,econ:true,tower:'mid',dt:14},88],house:[{shell:'code',sys:'cold',tons:3,fire:40,duct:'mid'},88],data:[{it:1250,liquid:false,wrap:true,supply:74,n:4,reject:'tower'},88]},order=Object.keys(show);

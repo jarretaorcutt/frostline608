@@ -27,7 +27,7 @@ const changed=k=>JSON.stringify(S.d[k])!==JSON.stringify(M.START[k]);
 
 /* ---------- 3D ---------- */
 const pinEls=new Map();
-const scene=[typeof THREE,typeof SystemKit,typeof SystemBuildings,typeof SystemScene].includes('undefined')?null:SystemScene(view,{calm:calm.matches,pad,pins:drawPins});
+const scene=[typeof THREE,typeof SystemKit,typeof SystemFX,typeof SystemBuildings,typeof SystemScene].includes('undefined')?null:SystemScene(view,{calm:calm.matches,pad,pins:drawPins});
 if(!scene)stage.classList.add('flat');calm.addEventListener('change',()=>scene?.calm(calm.matches));
 function pad(){const w=view.clientWidth;return w<720?S.at==='all'?{l:44,r:52,t:44,b:6}:{l:8,r:8,t:30,b:6}:S.at==='all'?{l:24,r:24,t:120,b:60}:{l:w>700?136:20,r:20,t:90,b:96}}
 function drawPins(list){
@@ -36,23 +36,28 @@ function drawPins(list){
   const key=S.at+':'+p.id;seen.add(key);let b=pinEls.get(key);
   if(!b){b=document.createElement('button');b.type='button';b.className='pin'+(S.at==='all'?' big':'');b.innerHTML='<i></i><span></span>';b.onclick=()=>S.at==='all'?go(p.id):open(p.id);pinBox.append(b);pinEls.set(key,b)}
   const name=S.at==='all'?X.B[p.id].name:partOf(p.id).name,show=S.layer==='all'||S.at==='all'||p.tags.split(' ').includes(S.layer);if(b.dataset.n!==name){b.dataset.n=name;b.lastChild.textContent=name;b.setAttribute('aria-label',S.at==='all'?`Go to the ${name.toLowerCase()}`:name)}
-  b.hidden=!show||p.x<8||p.y<8||p.x>view.clientWidth-8||p.y>view.clientHeight-8;b.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;b.classList.toggle('on',S.part===p.id);b.classList.toggle('bad',S.mark===p.id);let left=p.x>W-190,named=S.layer!=='all';
+  b.hidden=!show||p.x<8||p.y<8||p.x>view.clientWidth-8||p.y>view.clientHeight-8;b.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;b.classList.toggle('on',S.part===p.id);b.classList.toggle('bad',S.mark===p.id);b.classList.toggle('fixed',S.mark===p.id&&!!S.call);let left=p.x>W-190,named=S.layer!=='all';
   // Name every dot in a layer, on whichever side is free. A crowded one waits for a hover.
   if(S.at!=='all'&&named&&!b.hidden){const w=name.length*7.6+46,at=l=>l?[p.x-w,p.x-14,p.y-14,p.y+14]:[p.x+14,p.x+w,p.y-14,p.y+14];if(hits(at(left))&&p.x>W*.3)left=!left;named=!hits(at(left))&&(left||p.x+w<W);if(named)taken.push(at(left));taken.push([p.x-13,p.x+13,p.y-13,p.y+13])}
   b.classList.toggle('named',named);b.classList.toggle('left',S.at!=='all'&&left)
  }
  for(const [k,b] of pinEls)if(!seen.has(k)){b.remove();pinEls.delete(k)}
 }
+/* The part each choice changes, so the ring of light starts where the work happened. */
+const TOUCH={sys:'furnace',tons:'outdoor',fire:'furnace',duct:'trunk',plant:'chiller',n:'chiller',size:'chiller',tower:'tower',dt:'pumps',oa:'intake',econ:'intake',kids:'class',it:'racks',liquid:'cdu',wrap:'aisle',supply:'crah',reject:'tower'},GOOD='#4dffb0',BAD='#ff6a55';
+let passing='';
 const val=(f,...a)=>typeof f==='function'?f(...a):f;
 let O={};   // the latest results for each building
 function partOf(id){const k=S.at,p=X.B[k].parts[id],o=O[k],d=now().d;return{...p,name:p.name(o,d),what:p.what(o,d),read:p.read(o,d),type:val(p.type,o,d),why:val(p.why,o,d)}}
 function open(id){
  const known=scene?.B[S.at]?.pins.find(p=>p[0]===id);if(known&&!known[1]())id=S.at==='school'?'chiller':'racks';
- S.part=S.part===id?null:id;showPart();scene?.wake()}
+ S.part=S.part===id?null:id;showPart();if(S.part)scene?.focus(id);else if(scene?.S.focus)scene.refit();beam()}
+/** Light up the part that failed a check, or the one you just fixed. */
+function beam(){scene?.beacon(S.mark,S.call?GOOD:BAD)}
 function showPart(){
  card.hidden=!S.part;stage.classList.toggle('reading',!!S.part);if(!S.part)return;const p=partOf(S.part);
  card.innerHTML=`<button type="button" class="x" aria-label="Close">&times;</button><h2>${esc(p.name)}</h2><p>${esc(p.what)}</p>${S.call?'':`<p class="gauge"><span>${esc(p.read[0])}</span><b>${esc(p.read[1])}</b></p>`}${p.type?`<p class="epa"><b>EPA 608 ${esc(p.type)}</b> ${esc(p.why)}</p>`:''}<a href="${p.link.href}">${esc(p.link.name)}</a>`;
- $('.x',card).onclick=()=>{const id=S.part;S.part=null;showPart();pinEls.get(S.at+':'+id)?.focus();scene?.wake()}}
+ $('.x',card).onclick=()=>{const id=S.part;S.part=S.mark=null;showPart();beam();if(scene?.S.focus)scene.refit();pinEls.get(S.at+':'+id)?.focus();scene?.wake()}}
 
 /* ---------- results ---------- */
 /** The design on show: yours, or the sound one behind a service call. */
@@ -83,11 +88,14 @@ function field(k,c,v){
 $('#p-design').addEventListener('input',e=>{
  const k=S.at,d=S.d[k],el=e.target,c=X.B[k].controls(d).find(c=>c.id===el.name);if(!c)return;
  const v=c.flag?el.checked:c.list?c.list[+el.value]:c.pick?c.pick.find(p=>String(p[0])===el.value)[0]:+el.value;d[c.id]=v;S.moved[k]=1;
- if(el.type==='range'){el.parentNode.querySelector('output').textContent=c.show(v);el.setAttribute('aria-valuetext',c.show(v))}
+ touched=c.id;if(el.type==='range'){el.parentNode.querySelector('output').textContent=c.show(v);el.setAttribute('aria-valuetext',c.show(v))}
  fits(k,d);save();later();
  if(['sys','plant'].includes(c.id)){const y=$('.pages').scrollTop;controls();$('.pages').scrollTop=y;$(`#p-design [name="${c.id}"]:checked`)?.focus()}});
 $('#p-design').addEventListener('submit',e=>e.preventDefault());
-let due=0;const later=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;update()})};
+let due=0,touched='';
+const later=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;const k=S.at,was=passing;update();if(!touched)return;
+ // Cyan for a change. Green once everything passes.
+ const won=passing==='all'&&was!=='all';scene?.pulse(won?null:TOUCH[touched]||null,won?GOOD:undefined);touched=''})};
 function live(){
  const k=S.at,o=O[k],d=now().d,box=$('#p-design .live');if(!box||!o)return;
  box.innerHTML=X.B[k].now(o,d).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');chart($('#p-design .chart'),k,S.d[k],S.T)}
@@ -107,7 +115,7 @@ function chart(box,k,d,T){
 
 /* ---------- test tab ---------- */
 function tests(){
- const k=S.at,r=M.TEST[k](S.d[k]),ok=r.filter(t=>t.ok).length,all=ok===r.length,score=$('.score');score.textContent=`${ok}/${r.length}`;score.className='score'+(all?' good':'');
+ const k=S.at,r=M.TEST[k](S.d[k]),ok=r.filter(t=>t.ok).length,all=ok===r.length,score=$('.score');score.textContent=`${ok}/${r.length}`;score.className='score'+(all?' good':'');passing=all?'all':String(ok);
  if(S.tab!=='test')return;const a=M.annual(k,S.d[k]),b=M.annual(k,M.START[k]),box=$('#p-test'),next=KEYS[KEYS.indexOf(k)+1],less=b.cost-a.cost,same=S.d[k].it===M.START[k].it&&S.d[k].kids===M.START[k].kids,had=document.activeElement?.dataset?.part;
  box.innerHTML=`<p class="verdict${all?' good':''}" aria-live="polite">${all?`All ${r.length} checks pass.`:`${ok} of ${r.length} checks pass.`}</p><p class="brief">${all?{house:'This house will be comfortable, quiet and cheaper to run.',school:'This school can keep its doors open on the hottest day with a machine down.',data:'This hall can lose a chiller at 2 a.m. and nobody upstairs will know.'}[k]:changed(k)?'Press a failed check to see the part, then change the design.':'The last designer left you this. Press a failed check to see the part, then fix it.'}</p>
  <ol class="checks">${r.map(t=>`<li class="${t.ok?'ok':'no'}"><button type="button" data-part="${t.part}"><b><i aria-hidden="true">${t.ok?'✓':'✕'}</i><span class="sr">${t.ok?'Pass: ':'Fail: '}</span>${esc(t.name)}</b><span>${esc(t.say)}</span></button></li>`).join('')}</ol>
@@ -124,8 +132,8 @@ function calls(){
  <h2 id="q">${c.id==='trip'?'What do you do first?':'What is wrong?'}</h2><div class="choices" role="group" aria-labelledby="q">${c.pick.map((p,i)=>`<button type="button" data-pick="${i}"${right?' disabled':''} class="${got===i?(right?'ok':'no'):right&&i===c.right?'ok':''}">${esc(p)}</button>`).join('')}</div><div aria-live="polite">${got===undefined?'':right?`<p class="why good">${esc(c.why)}</p>`:'<p class="why">That does not fit all the readings. Look at what stayed normal.</p>'}</div>${right?'<div class="foot"><button type="button" class="button" data-call="">Take another call</button></div>':''}`}
 $('#p-calls').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const k=S.at;
- if('call' in b.dataset){const c=CALLS[k].list.find(c=>c.id===b.dataset.call);S.call=c?{id:c.id}:null;S.mark=S.part=null;showPart();setLayer('all');calls();update();$('.pages').scrollTop=0;($('#p-calls .plain')||$('#p-calls button')).focus({preventScroll:true})}
- else if(b.dataset.pick){const c=CALLS[k].list.find(c=>c.id===S.call.id),i=+b.dataset.pick;S.call.pick=i;if(i===c.right){S.solved[c.id]=true;S.mark=c.part;setLayer(c.layer);save()}calls();$(`#p-calls [data-pick="${i}"]`)?.focus();update()}});
+ if('call' in b.dataset){const c=CALLS[k].list.find(c=>c.id===b.dataset.call);S.call=c?{id:c.id}:null;S.mark=S.part=null;showPart();beam();if(scene?.S.focus)scene.refit();setLayer('all');if(c)scene?.pulse(null,BAD);calls();update();$('.pages').scrollTop=0;($('#p-calls .plain')||$('#p-calls button')).focus({preventScroll:true})}
+ else if(b.dataset.pick){const c=CALLS[k].list.find(c=>c.id===S.call.id),i=+b.dataset.pick;S.call.pick=i;if(i===c.right){S.solved[c.id]=true;S.mark=c.part;setLayer(c.layer);scene?.focus(c.part);scene?.pulse(c.part,GOOD);beam();save()}calls();$(`#p-calls [data-pick="${i}"]`)?.focus();update()}});
 
 /* ---------- all three ---------- */
 function everything(){
@@ -136,7 +144,7 @@ function everything(){
 function setLayer(l){S.layer=l;for(const b of $$('[data-layer]'))b.setAttribute('aria-pressed',b.dataset.layer===l);const on=$(`[data-layer=${l}]`);on.parentNode.scrollLeft=on.offsetLeft-60;scene?.layer(l)}
 function tab(t){
  S.tab=t;if(t!=='calls'&&S.call){S.call=null;S.mark=null}for(const b of $$('[role=tab]')){const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
- for(const n of ['design','test','calls'])$('#p-'+n).hidden=n!==t;S.mark=null;if(t==='calls')calls();if(t==='design')controls();$('.pages').scrollTop=0;update()}
+ for(const n of ['design','test','calls'])$('#p-'+n).hidden=n!==t;S.mark=null;beam();if(scene?.S.focus){S.part=null;showPart();scene.refit()}if(t==='test')scene?.pulse(null,passing==='all'?GOOD:BAD);if(t==='calls')calls();if(t==='design')controls();$('.pages').scrollTop=0;update()}
 function go(k,quiet){
  stopYear();S.at=k;S.part=S.call=S.mark=null;showPart();const all=k==='all';$('.tabs').hidden=all;$('.layers').hidden=all;$('#p-all').hidden=!all;for(const n of ['design','test','calls'])$('#p-'+n).hidden=all||n!==S.tab;view.dataset.still=k;
  setLayer('all');if(all){everything();$('.pages').scrollTop=0;update(true)}else tab(S.tab);if(!quiet)try{history.replaceState(null,'','#'+k)}catch{}
@@ -146,7 +154,7 @@ $('.layers').addEventListener('click',e=>{const b=e.target.closest('[data-layer]
 $('.sites').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab)});
 $('.tabs').addEventListener('keydown',e=>{const list=$$('[role=tab]'),i=list.indexOf(document.activeElement),j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:list.length-1}[e.key];if(i<0||j===undefined)return;const b=list[(j+list.length)%list.length];e.preventDefault();tab(b.dataset.tab);b.focus()});
-$('.look').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.look;if(a==='in')scene?.zoom(.78);if(a==='out')scene?.zoom(1.28);if(a==='fit')scene?.refit()});
+$('.look').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.look;if(a==='in')scene?.zoom(.78);if(a==='out')scene?.zoom(1.28);if(a==='fit')scene?.refit();if(a==='hold'){const b=$('[data-look=hold]'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Play the motion':'Pause the motion');scene?.hold(on)}});
 $('.pages').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const k=S.at,a=b.dataset;
  if(a.go2){S.tab='design';go(a.go2);$(`[data-go="${a.go2}"]`).focus({preventScroll:true})}
