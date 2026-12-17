@@ -39,6 +39,8 @@ Open [Design the System](system.html) on the house. Students press **Test**, rea
 
 For a second session, go to the school or the data center and take a service call as a group. Cover the answer choices first. Have students say which readings stayed normal before they guess.
 
+Seventeen of the 22 course modules end with a task in one of these buildings. The button opens the right part with the task beside it. A student's own saved design stays as it was.
+
 The values are typical samples at sea level. Use a full load calculation and the manufacturer's data for real equipment.
 
 ## The Lab Design Studio

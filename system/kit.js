@@ -49,10 +49,13 @@ function mat(layer,color,o={}){
 }
 const geo=(n,...a)=>{const k=n+a.map(v=>typeof v==='number'?v.toFixed(3):v).join();let g=geos.get(k);if(!g){g=new T[n](...a);geos.set(k,g)}return g};
 
+// The same boxes and cylinders come back on every redraw, so their outlines and loose triangles are worked out once.
+const once=f=>{const seen=new WeakMap();return g=>{let v=seen.get(g);if(!v){v=f(g);seen.set(g,v)}return v}},outline=once(g=>new T.EdgesGeometry(g,30)),loose=once(g=>g.index?g.toNonIndexed():g);
+
 /** Builder for one group and one layer. A box sits on its y. */
 function kit(g,layer){
  const put=(shape,m,x,y,z)=>{const o=new T.Mesh(shape,typeof m==='string'?mat(layer,m):m);o.position.set(x,y,z);g.add(o);return o};
- const edge=(shape,x,y,z,opacity=.3,c='#bfe9f7')=>{const o=new T.LineSegments(new T.EdgesGeometry(shape,30),mat(layer,c,{line:1,opacity,depthWrite:false}));o.position.set(x,y,z);g.add(o);return o};
+ const edge=(shape,x,y,z,opacity=.3,c='#bfe9f7')=>{const o=new T.LineSegments(outline(shape),mat(layer,c,{line:1,opacity,depthWrite:false}));o.position.set(x,y,z);g.add(o);return o};
  return{put,edge,
   box(x,y,z,w,h,d,m,e){const b=geo('BoxGeometry',w,h,d),o=put(b,m,x,y+h/2,z);if(e)edge(b,x,y+h/2,z,e);return o},
   cyl:(x,y,z,r,h,m,r2=r,s=24)=>put(geo('CylinderGeometry',r2,r,h,s),m,x,y+h/2,z),
@@ -79,7 +82,7 @@ function bake(g){
  g.updateMatrixWorld(true);const inv=g.matrixWorld.clone().invert(),lots=new Map(),gone=[];
  (function walk(o){for(const c of o.children){if(c.userData.keep||c.isInstancedMesh)continue;walk(c);if(c.isMesh||c.isLineSegments){const k=c.material.uuid+!!c.isMesh;if(!lots.has(k))lots.set(k,[]);lots.get(k).push(c);gone.push(c)}}})(g);
  for(const list of lots.values()){
-  const mesh=!!list[0].isMesh,m=list[0].material,parts=list.map(c=>(c.geometry.index?c.geometry.toNonIndexed():c.geometry.clone()).applyMatrix4(inv.clone().multiply(c.matrixWorld)));
+  const mesh=!!list[0].isMesh,m=list[0].material,parts=list.map(c=>loose(c.geometry).clone().applyMatrix4(inv.clone().multiply(c.matrixWorld)));
   const n=parts.reduce((s,b)=>s+b.attributes.position.count,0),pos=new Float32Array(n*3),nor=mesh?new Float32Array(n*3):null;let at=0;
   for(const b of parts){pos.set(b.attributes.position.array,at*3);if(nor)nor.set(b.attributes.normal.array,at*3);at+=b.attributes.position.count;b.dispose()}
   const out=new T.BufferGeometry();out.setAttribute('position',new T.BufferAttribute(pos,3));if(nor)out.setAttribute('normal',new T.BufferAttribute(nor,3));

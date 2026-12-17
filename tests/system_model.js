@@ -64,4 +64,21 @@ for (const [k, c] of Object.entries(X.CALLS)) {
 assert(new Set(Object.values(X.CALLS).flatMap(c => c.list.map(q => q.right))).size === 4, 'right answers are spread across all four places');
 for (const [k, b] of Object.entries(X.B)) for (const x of ends[k].slice(0, 40)) for (const T of [10, 60, 95]) { const o = M.RUN[k](x, T); for (const p of Object.values(b.parts)) { const t = [p.name(o, x), p.what(o, x), ...p.read(o, x)].join(' '); assert(!/NaN|undefined/.test(t), t); } for (const l of Object.values(b.layers)) assert(!/NaN|undefined/.test(l(o, x))); }
 assert(!/—/.test(require('fs').readFileSync(require('path').join(__dirname, '../system/content.js'), 'utf8')), 'no em dashes in the copy');
+// Every lesson task opens something real, and what it tells a student to expect is what the model does.
+require('../system/lessons.js'); const L = window.SystemLessons, go = (slug, change = {}, T = L[slug].T) => M.RUN[L[slug].at]({ ...M.START[L[slug].at], ...change }, T);
+for (const [slug, t] of Object.entries(L)) {
+  assert(X.B[t.at] && (t.call ? X.CALLS[t.at].list.some(c => c.id === t.call) : t.layer && t.T !== undefined && (!t.part || X.B[t.at].parts[t.part])), `${slug} opens nothing`);
+  for (const [f, ok] of Object.entries(t.need || {})) assert(ok.includes(M.START[t.at][f]), `${slug} starts without its part`);
+  assert(!/[—–]/.test(t.title + t.say), `dash in ${slug}`);
+}
+{ const o = go('heat', { it: 2000 }), hand = 2000 * 3412 / 12000; assert(hand < o.tons && hand > o.tons * .92, 'kilowatts to tons'); }
+{ const a = go('airflow', { duct: 'small' }), b = go('airflow', { duct: 'big' }); assert(b.air.sp < a.air.sp && b.air.q > a.air.q && b.rooms[5] < a.rooms[5] - 3, 'duct task'); }
+assert(go('moist-air').mode === 'cool' && go('moist-air', {}, 40).mode === 'heat', 'drain task');
+{ const a = go('heating', { sys: 'hp', tons: 3 }), b = go('heating', { sys: 'hp', tons: 3 }, 10); assert(a.strip === 0 && b.strip > 0 && b.cop < a.cop - 1, 'balance point task'); }
+assert(go('loads', { shell: 'old' }).load.total > 3 * go('loads', { shell: 'tight' }).load.total, 'insulation task');
+for (const dt of [10, 16]) { const o = go('chillers', { dt }); near(o.tons * 24 / dt, o.gpm, .5, 'flow task'); }
+for (const plant of ['water', 'air', 'rtu']) assert(go('compressors', { plant }, 105).kwt > go('compressors', { plant }).kwt * 1.1, 'compressor task');
+assert(go('filters', { oa: 10 }).tons > go('filters').tons + 5, 'fresh air task');
+assert(go('boilers').heat > 1e5 && go('boilers', {}, 10).heat > go('boilers').heat, 'boiler task');
+near(M.wet(95), 76, .1, 'wet bulb in the tower task'); assert(go('evaporative', { tower: 'big' }).tower < go('evaporative').tower && go('evaporative', { tower: 'big' }).tower > 76, 'tower task');
 console.log(`System math passed: ${runs.toLocaleString('en-US')} designs and temperatures.`);

@@ -21,8 +21,12 @@ function fits(k,d){
  d.n=M.clamp(d.n,1,max);return d}
 function load(){
  try{const s=JSON.parse(localStorage.getItem(KEEP)||'{}');for(const k of KEYS)S.d[k]=clean(k,s.d?.[k]);if(s.solved&&typeof s.solved==='object')for(const k of KEYS)for(const c of CALLS[k].list)if(s.solved[c.id]===true)S.solved[c.id]=true}catch{}
- const [k,q]=location.hash.slice(1).split('?');if(KEYS.includes(k)||k==='all')S.at=k;if(q&&KEYS.includes(k))S.d[k]=clean(k,Object.fromEntries(new URLSearchParams(q)))}
+ const a=address();if(a.k)S.at=a.k;if(a.d)S.d[a.k]=clean(a.k,a.d)}
 function save(){try{localStorage.setItem(KEEP,JSON.stringify({d:S.d,solved:S.solved}))}catch{}}
+/** Read the address: a building, then a shared design or a lesson. A lesson never touches the saved design. */
+function address(){
+ const [k,q]=location.hash.slice(1).split('?'),p=Object.fromEntries(new URLSearchParams(q||'')),t=window.SystemLessons?.[p.lesson];
+ return{k:KEYS.includes(k)||k==='all'?k:null,d:KEYS.includes(k)&&Object.keys(p).some(f=>f in M.START[k])?p:null,lesson:t?.at===k?p.lesson:null}}
 const changed=k=>JSON.stringify(S.d[k])!==JSON.stringify(M.START[k]);
 
 /* ---------- 3D ---------- */
@@ -36,7 +40,7 @@ function drawPins(list){
   const key=S.at+':'+p.id;seen.add(key);let b=pinEls.get(key);
   if(!b){b=document.createElement('button');b.type='button';b.className='pin'+(S.at==='all'?' big':'');b.innerHTML='<i></i><span></span>';b.onclick=()=>S.at==='all'?go(p.id):open(p.id);pinBox.append(b);pinEls.set(key,b)}
   const name=S.at==='all'?X.B[p.id].name:partOf(p.id).name,show=S.layer==='all'||S.at==='all'||p.tags.split(' ').includes(S.layer);if(b.dataset.n!==name){b.dataset.n=name;b.lastChild.textContent=name;b.setAttribute('aria-label',S.at==='all'?`Go to the ${name.toLowerCase()}`:name)}
-  b.hidden=!show||p.x<8||p.y<8||p.x>view.clientWidth-8||p.y>view.clientHeight-8;b.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;b.classList.toggle('on',S.part===p.id);b.classList.toggle('bad',S.mark===p.id);b.classList.toggle('fixed',S.mark===p.id&&!!S.call);let left=p.x>W-190,named=S.layer!=='all';
+  b.hidden=!show||p.x<8||p.y<8||p.x>view.clientWidth-8||p.y>view.clientHeight-8;b.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;b.classList.toggle('on',S.part===p.id||S.aim===p.id);b.classList.toggle('bad',S.mark===p.id);b.classList.toggle('fixed',S.mark===p.id&&!!S.call);let left=p.x>W-190,named=S.layer!=='all';
   // Name every dot in a layer, on whichever side is free. A crowded one waits for a hover.
   if(S.at!=='all'&&named&&!b.hidden){const w=name.length*7.6+46,at=l=>l?[p.x-w,p.x-14,p.y-14,p.y+14]:[p.x+14,p.x+w,p.y-14,p.y+14];if(hits(at(left))&&p.x>W*.3)left=!left;named=!hits(at(left))&&(left||p.x+w<W);if(named)taken.push(at(left));taken.push([p.x-13,p.x+13,p.y-13,p.y+13])}
   b.classList.toggle('named',named);b.classList.toggle('left',S.at!=='all'&&left)
@@ -93,7 +97,7 @@ $('#p-design').addEventListener('input',e=>{
  if(['sys','plant'].includes(c.id)){const y=$('.pages').scrollTop;controls();$('.pages').scrollTop=y;$(`#p-design [name="${c.id}"]:checked`)?.focus()}});
 $('#p-design').addEventListener('submit',e=>e.preventDefault());
 let due=0,touched='';
-const later=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;const k=S.at,was=passing;update();if(!touched)return;
+const later=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;const k=S.at,was=passing;update();taskNote();if(!touched)return;
  // Cyan for a change. Green once everything passes.
  const won=passing==='all'&&was!=='all';scene?.pulse(won?null:TOUCH[touched]||null,won?GOOD:undefined);touched=''})};
 function live(){
@@ -140,13 +144,30 @@ function everything(){
  const rows=[['house','Sun and leaky walls','Air and refrigerant','Open a window'],['school','Students and the fresh air they need','Water to the roof, then air','Send students home'],['data','The servers','Water, air and sometimes liquid to the chip','Servers shut down in minutes']];
  $('#p-all').innerHTML=`<h2 class="lead">One way of thinking, three sizes</h2><p class="brief">Find the heat. Move it somewhere else. A house, a school and a data center all do it with the same seven layers.</p>${rows.map(([k,a,b,c])=>`<section class="three"><h3><button type="button" data-go2="${k}">${X.B[k].name}<b>${tonsOf(k)}</b></button></h3><dl><div><dt>Heat comes from</dt><dd>${a}</dd></div><div><dt>It travels by</dt><dd>${b}</dd></div><div><dt>If cooling stops</dt><dd>${c}</dd></div></dl></section>`).join('')}<p class="fine">Cooling needed at 95°F outside, with your current designs. A larger design framework for institutions will be released separately.</p>`}
 
+/* ---------- a task from a lesson ---------- */
+const taskBox=$('.task'),missing=t=>t.need&&Object.entries(t.need).some(([f,ok])=>!ok.includes(S.d[t.at][f]));
+/** The note that appears when the design has no such part, and goes away once it does. */
+function taskNote(){const t=S.lesson&&SystemLessons[S.lesson];if(!t)return;const no=missing(t),p=$('.lack',taskBox);if(p.hidden===no){p.hidden=!no;taskBox.classList.toggle('without',no);if(!no)aimAt(t)}}
+function aimAt(t){
+ if(!t.part||missing(t))return;
+ // A phone has no room for the part's card and the task together, so there the camera only points at it.
+ if(matchMedia('(max-width:899px)').matches){S.aim=t.part;scene?.focus(t.part)}else if(S.part!==t.part)open(t.part)}
+function lesson(slug){
+ const t=SystemLessons[slug];S.lesson=slug;
+ if(t.T!==undefined){S.T=t.T;temp.value=t.T}
+ taskBox.innerHTML=`<button type="button" class="x" aria-label="Close the task">&times;</button><h2>${esc(t.title)}</h2><p>${esc(t.say)}</p>${t.part?'<p class="tap">Press the blue dot to read this part.</p>':''}<p class="lack" hidden>This design doesn’t have that part. Pick ${t.need?.plant?.includes('air')?'either kind of chiller':'chillers and towers'} under Design to add it.</p><a href="course/${slug}.html">Back to the lesson</a>`;
+ taskBox.hidden=false;$('.x',taskBox).onclick=()=>{endLesson();$(`#tab-${S.tab}`).focus({preventScroll:true})};
+ if(t.call){tab('calls');$(`#p-calls [data-call="${t.call}"]`).click();document.activeElement?.blur()}else{tab('design');setLayer(t.layer);aimAt(t)}
+ update(true);taskNote()}
+function endLesson(){S.lesson=S.aim=null;taskBox.hidden=true;taskBox.innerHTML=''}
+
 /* ---------- moving around ---------- */
 function setLayer(l){S.layer=l;for(const b of $$('[data-layer]'))b.setAttribute('aria-pressed',b.dataset.layer===l);const on=$(`[data-layer=${l}]`);on.parentNode.scrollLeft=on.offsetLeft-60;scene?.layer(l)}
 function tab(t){
  S.tab=t;if(t!=='calls'&&S.call){S.call=null;S.mark=null}for(const b of $$('[role=tab]')){const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
  for(const n of ['design','test','calls'])$('#p-'+n).hidden=n!==t;S.mark=null;beam();if(scene?.S.focus){S.part=null;showPart();scene.refit()}if(t==='test')scene?.pulse(null,passing==='all'?GOOD:BAD);if(t==='calls')calls();if(t==='design')controls();$('.pages').scrollTop=0;update()}
 function go(k,quiet){
- stopYear();S.at=k;S.part=S.call=S.mark=null;showPart();const all=k==='all';$('.tabs').hidden=all;$('.layers').hidden=all;$('#p-all').hidden=!all;for(const n of ['design','test','calls'])$('#p-'+n).hidden=all||n!==S.tab;view.dataset.still=k;
+ stopYear();endLesson();S.at=k;S.part=S.call=S.mark=null;showPart();const all=k==='all';$('.tabs').hidden=all;$('.layers').hidden=all;$('#p-all').hidden=!all;for(const n of ['design','test','calls'])$('#p-'+n).hidden=all||n!==S.tab;view.dataset.still=k;
  setLayer('all');if(all){everything();$('.pages').scrollTop=0;update(true)}else tab(S.tab);if(!quiet)try{history.replaceState(null,'','#'+k)}catch{}
  scene?.go(k,!!quiet)}
 $('.layers').innerHTML=LAYERS.map(([k,n,c])=>`<button type="button" data-layer="${k}" aria-pressed="${k==='all'}"><i style="background:${c}"></i>${n}</button>`).join('');
@@ -159,11 +180,11 @@ $('.pages').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const k=S.at,a=b.dataset;
  if(a.go2){S.tab='design';go(a.go2);$(`[data-go="${a.go2}"]`).focus({preventScroll:true})}
  if(a.act==='test'||a.act==='design'){tab(a.act);$('#tab-'+a.act).focus({preventScroll:true})}
- if(a.act==='reset'){S.d[k]=copy(M.START[k]);save();tab('design');$('#tab-design').focus({preventScroll:true})}
+ if(a.act==='reset'){S.d[k]=copy(M.START[k]);save();tab('design');later();$('#tab-design').focus({preventScroll:true})}
  if(a.act==='link'){const url=location.href.split('#')[0]+'#'+k+'?'+new URLSearchParams(S.d[k]),say=$('.done');try{await navigator.clipboard.writeText(url);say.textContent='Copied. Anyone who opens it sees this design.'}catch{say.innerHTML=`Copy this: <input readonly aria-label="Link to this design" value="${esc(url)}">`;$('input',say).select()}}
  if(a.part){S.part=null;S.mark=M.TEST[k](S.d[k]).find(t=>t.part===a.part&&!t.ok)?a.part:null;open(a.part)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S.part)$('.x',card)?.click()});
-addEventListener('hashchange',()=>{const [k,q]=location.hash.slice(1).split('?');if(KEYS.includes(k)||k==='all'){if(q&&k!=='all'){S.d[k]=clean(k,Object.fromEntries(new URLSearchParams(q)));save()}go(k)}});
+addEventListener('hashchange',()=>{const a=address();if(!a.k)return;if(a.d){S.d[a.k]=clean(a.k,a.d);save()}go(a.k);if(a.lesson)lesson(a.lesson)});
 
 /* ---------- weather ---------- */
 let yr=0;
@@ -174,6 +195,6 @@ $('.year').addEventListener('click',()=>{
  $('.year').textContent='Stop';const t0=performance.now(),from=S.T;let seen=null;
  (function step(now){const u=(now-t0)/11000;if(u>=1){S.T=from;stopYear();update();return}const t=Math.round(52-42*Math.cos(u*2*Math.PI));if(t!==seen){seen=t;S.T=t;update(S.at==='all')}yr=requestAnimationFrame(step)})(t0)});
 
-load();go(S.at,true);update(true);
+load();go(S.at,true);update(true);{const a=address();if(a.lesson)lesson(a.lesson)}
 window.Frostline={S,scene,go,tab,setLayer,update,open};
 })();

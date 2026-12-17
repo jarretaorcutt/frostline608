@@ -194,6 +194,9 @@ ul.plain,ol.steps{padding-left:1.25em!important}ul.plain li,ol.steps li{margin:.
 .loops svg{width:100%;height:auto;display:block}.loops text{font:600 14px 'Segoe UI',sans-serif;fill:#eaf6fb}.loops .n{font-family:var(--mono);font-size:13px;fill:var(--amber)}
 
 /* quiz and page end */
+.built{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);margin-top:2em;background:#0d1f2d;color:#edf6fb;border-radius:12px;overflow:hidden}
+.built img{width:100%;height:100%;object-fit:cover;min-height:200px}.built>div{padding:1.3em 1.5em 1.5em}.built h2{margin:0;color:#fff;font-size:1.3rem}.built p{margin:.5em 0 1em;color:#d3e3ec}.built .button{color:#04141d}
+@media (max-width:700px){.built{grid-template-columns:1fr}.built img{aspect-ratio:16/9;height:auto;min-height:0}}
 .quiz{border-top:1px solid var(--line);margin-top:2.6em;padding-top:.2em}
 .quiz fieldset{border:0;margin-top:1.6em;min-width:0}
 .quiz legend{font-weight:700;font-size:1.06rem;line-height:1.4;max-width:68ch}
@@ -252,5 +255,6 @@ ul.plain,ol.steps{padding-left:1.25em!important}ul.plain li,ol.steps li{margin:.
 .bar,.siteFoot,.rail,.turns,.do,.skip,.quiz button:disabled:not(.right){display:none!important}
 .read,.hub{background:#fff;color:#111;font-size:11.5pt}.read .frame{display:block;padding:0;max-width:none}.paper{padding:0;border-radius:0}
 .calc{background:#fff;color:#111;border:1px solid #9fb5c0;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.calc h3,.calc .tell,.calc dt,.calc .hint,.calc svg text{color:#111;fill:#111}.calc dd,.calc dd small,.field output{color:#00687a}.calc svg text{stroke:none!important}.calc select,.calc button{background:#fff;color:#111}
+.built{display:block;background:#fff;color:#111;border:1px solid #9fb5c0;break-inside:avoid}.built img,.built .button{display:none}.built h2,.built p{color:#111}
 .worked,.quiz fieldset,.loops{break-inside:avoid}
 }

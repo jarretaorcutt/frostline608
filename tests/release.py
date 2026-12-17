@@ -55,6 +55,8 @@ for name in pages:
     urls.add(url)
 assert len(titles) == len(descriptions) == len(pages), 'Every page needs its own title and description'
 
+TASKS, asked = json.loads(re.search(r'SystemLessons=(\{.*\});', (root / 'system/lessons.js').read_text('utf8'), re.S)[1]), set()
+
 # Every local link lands on a real file, and every fragment on a real id or a known room.
 for name, d in docs.items():
     for ref in d.links + [d.meta.get('og:image') or '', d.meta.get('twitter:image') or '']:
@@ -70,7 +72,13 @@ for name, d in docs.items():
         if loc.fragment:
             target = path.relative_to(root).as_posix()
             known = SIM if target == 'simulator.html' else STUDIO | {'plan'} if target == 'design.html' else {'house', 'school', 'data', 'all'} | docs[target].ids if target == 'system.html' else docs[target].ids
-            assert loc.fragment in known, (name, ref)
+            fragment, _, query = loc.fragment.partition('?')
+            if query:  # A course page opens its own task in the building that task belongs to.
+                slug = query.removeprefix('lesson=')
+                assert target == 'system.html' and name == f'course/{slug}.html' and TASKS[slug]['at'] == fragment, (name, ref)
+                asked.add(slug)
+            assert fragment in known, (name, ref)
+assert asked == set(TASKS), 'Every building task is linked from its lesson'
 
 assert all('noindex' in docs[n].meta['robots'] for n in ('404.html', 'lessons.html'))
 listed = [n.text for n in ET.parse(root / 'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]

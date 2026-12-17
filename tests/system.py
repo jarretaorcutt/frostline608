@@ -112,6 +112,45 @@ with sync_playwright() as p:
         assert clear, f'something covers a button at {w}'
     check(True, 'no button is covered from 900 to 1600 px')
 
+    print('Lessons')
+    w = watch(b.new_context(viewport={'width': 1440, 'height': 900}).new_page())
+    ready(w, '#school')
+    tasks = w.evaluate('SystemLessons')
+    w.get_by_role('radio', name='Rooftop units').check()
+    w.wait_for_timeout(200)
+    mine = w.evaluate("localStorage['frostline-system-1']")
+    for slug, t in tasks.items():
+        ready(w, f'#{t["at"]}?lesson={slug}')
+        assert w.inner_text('.task h2') == t['title'], slug
+        if t.get('call'):
+            assert w.locator('#p-calls .quote').count() == 1, slug
+        elif t.get('need'):
+            assert w.locator('.lack').is_visible() and w.locator('.card').is_hidden(), slug
+        elif t.get('part'):
+            assert w.locator('.card').is_visible() and w.input_value('#temp') == str(t['T']), slug
+        with w.expect_navigation():
+            w.click('.task a')
+        assert w.url.endswith(f'/course/{slug}.html') and w.locator('.built h2').inner_text() == t['title'], slug
+    check(True, f'{len(tasks)} lessons open their building, show the task and lead back')
+    check(w.evaluate("localStorage['frostline-system-1']") == mine, 'a lesson leaves the saved design alone')
+    with w.expect_navigation():
+        w.click('.built a')
+    w.wait_for_function('window.Frostline')
+    check(w.locator('.task').is_visible(), 'the button in a lesson opens its task')
+    ready(w, '#school?lesson=evaporative')
+    w.get_by_role('radio', name='Chillers and towers').check()
+    w.wait_for_function("!document.querySelector('.card').hidden")
+    check(w.locator('.lack').is_hidden() and w.inner_text('.card h2') == 'Cooling tower', 'a missing part opens once you add it')
+    w.focus('.task .x')
+    w.keyboard.press('Enter')
+    check(w.locator('.task').is_hidden() and w.evaluate('document.activeElement.id') == 'tab-design', 'the keyboard can close a task')
+    w.evaluate("location.hash='#house?lesson=motors'")
+    w.wait_for_function("document.querySelector('.task h2')?.textContent.includes('motor')")
+    w.click('.sites [data-go=data]')
+    check(w.locator('.task').is_hidden(), 'another building ends the task')
+    ready(w, '#house?lesson=nonsense')
+    check(w.locator('.task').is_hidden() and w.evaluate('Frostline.S.at') == 'house', 'an unknown lesson is ignored')
+
     print('Motion')
     ready(h, '#house')
     h.wait_for_timeout(3500)
@@ -145,6 +184,9 @@ with sync_playwright() as p:
                 assert m.evaluate('document.documentElement.scrollWidth<=innerWidth'), f'{k} {t} is wider than {w}'
             assert m.evaluate('document.documentElement.scrollWidth<=innerWidth'), f'{k} at {w}'
         check(True, f'nothing runs off the side at {w} px')
+    ready(m, '#school?lesson=evaporative')
+    m.wait_for_timeout(1500)
+    check(m.locator('.card').is_hidden() and m.locator('.task .tap').is_visible() and m.inner_text('.pin.on') == 'Cooling tower' and m.evaluate('document.documentElement.scrollWidth<=innerWidth'), 'on a phone the task points at the part and nothing covers it')
     ready(m, '#house')
     m.evaluate('scrollTo(0,700)')
     m.wait_for_timeout(200)

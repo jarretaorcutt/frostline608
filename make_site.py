@@ -53,6 +53,10 @@ def modules():
 
 
 MODULES = modules()
+# The building tasks are shared with the simulator, which shows the same words.
+TASKS = json.loads(re.search(r'SystemLessons=(\{.*\});', (ROOT / 'system/lessons.js').read_text(encoding='utf-8'), re.S)[1])
+assert set(TASKS) <= {m['slug'] for m in MODULES}, 'Every building task belongs to a module'
+PLACES = {'house': 'Open the house', 'school': 'Open the school', 'data': 'Open the data center'}
 
 
 def graph(kind, url, title, desc, image, extra):
@@ -139,6 +143,15 @@ def source_line(key, text):
     return f'<li><a href="{href}">{escape(s.get("short") or s["title"])}</a>. {escape(text)}.</li>'
 
 
+def built(slug):
+    t = TASKS.get(slug)
+    if not t:
+        return ''
+    where = f'{{up}}system.html#{t["at"]}?lesson={slug}'
+    return (f'<section class="built"><img src="{{up}}assets/system-{t["at"]}.webp" width="1400" height="900" alt="" loading="lazy"><div><h2>{escape(t["title"])}</h2>'
+            f'<p>{escape(t["say"])}</p><a class="button" href="{where}">{PLACES[t["at"]]}</a></div></section>\n')
+
+
 def course_pages():
     n = len(MODULES)
     for i, m in enumerate(MODULES):
@@ -157,7 +170,7 @@ def course_pages():
 <p class="goal"><b>When you finish, you can:</b> {escape(m['goal'][0].lower() + m['goal'][1:])}</p>
 {m['body']}
 <div class="do">{labs}</div>
-<section class="quiz" data-quiz="{m['slug']}"><h2>Check yourself</h2><noscript><p>The answer check needs JavaScript.</p></noscript>{checks}<p class="tally" aria-live="polite"></p></section>
+{built(m['slug'])}<section class="quiz" data-quiz="{m['slug']}"><h2>Check yourself</h2><noscript><p>The answer check needs JavaScript.</p></noscript>{checks}<p class="tally" aria-live="polite"></p></section>
 <section class="more"><h2>Read more</h2><ul>{''.join(source_line(*r) for r in m['read'])}</ul></section>
 <nav class="turns" aria-label="Modules">{turns}</nav>
 </main>
@@ -238,7 +251,7 @@ def build():
                      ['lab.css', 'service.css', 'showcase.css', 'opening.css'], read('simulator.html'), ['WebApplication', 'LearningResource'],
                      {**learn, 'teaches': ['Refrigeration cycle', 'Superheat and subcooling', 'HVAC control circuits', 'EPA Section 608 refrigerant recovery'], 'learningResourceType': 'Interactive simulation', 'browserRequirements': 'JavaScript. WebGL 2 optional for 3D.'}, 'sim'))
     urls.append(page('system.html', 'Design the System | House, school and data center HVAC in 3D | Frostline', 'Open up a house, a school and a data center in 3D. Pick the equipment, ducts, chillers and cooling towers, test your design, and fix what breaks. Free, no account.',
-                     ['site.css', 'system/system.css'], f'<body class="sys">\n{bar("system.html")}\n{read("system.html").rstrip()}\n' + ''.join(f'<script src="{s}"></script>\n' for s in ('vendor/three.js', 'system/model.js', 'system/content.js', 'system/kit.js', 'system/fx.js', 'system/buildings.js', 'system/scene.js', 'system/system.js')) + '</body>', ['WebApplication', 'LearningResource'],
+                     ['site.css', 'system/system.css'], f'<body class="sys">\n{bar("system.html")}\n{read("system.html").rstrip()}\n' + ''.join(f'<script src="{s}"></script>\n' for s in ('vendor/three.js', 'system/model.js', 'system/content.js', 'system/lessons.js', 'system/kit.js', 'system/fx.js', 'system/buildings.js', 'system/scene.js', 'system/system.js')) + '</body>', ['WebApplication', 'LearningResource'],
                      {**learn, 'teaches': ['HVAC system design', 'Heat loads', 'Duct sizing', 'Heat pumps and furnaces', 'Chilled water plants and cooling towers', 'Data center cooling'], 'learningResourceType': 'Interactive simulation', 'browserRequirements': 'JavaScript. WebGL 2 optional for 3D.'}, 'system'))
     urls.append(page('design.html', 'Lab Design Studio | Plan a safe, accessible HVAC lab | Frostline', 'Drag benches, hoods and eyewashes into a real floor plan, check it against 31 OSHA, ADA and lab design rules, then walk through it in 3D. Free, no account.',
                      ['studio/studio.css'], read('design.html'), ['WebApplication', 'LearningResource'],
