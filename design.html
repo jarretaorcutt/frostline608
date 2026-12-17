@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lab Design Studio | Plan a safe, accessible HVAC lab | Frostline</title>
+<meta name="description" content="Drag benches, hoods and eyewashes into a real floor plan, check it against 31 OSHA, ADA and lab design rules, then walk through it in 3D. Free, no account.">
+<meta name="author" content="Jarret A. Orcutt">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#080e14">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Frostline">
+<link rel="canonical" href="https://jarretaorcutt.github.io/frostline608/design.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Frostline">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Lab Design Studio | Plan a safe, accessible HVAC lab | Frostline">
+<meta property="og:description" content="Drag benches, hoods and eyewashes into a real floor plan, check it against 31 OSHA, ADA and lab design rules, then walk through it in 3D. Free, no account.">
+<meta property="og:url" content="https://jarretaorcutt.github.io/frostline608/design.html">
+<meta property="og:image" content="https://jarretaorcutt.github.io/frostline608/icons/share-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A compact HVAC/R training lab drawn in 3D">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab Design Studio | Plan a safe, accessible HVAC lab | Frostline">
+<meta name="twitter:description" content="Drag benches, hoods and eyewashes into a real floor plan, check it against 31 OSHA, ADA and lab design rules, then walk through it in 3D. Free, no account.">
+<meta name="twitter:image" content="https://jarretaorcutt.github.io/frostline608/icons/share-home.jpg">
+<meta name="twitter:image:alt" content="A compact HVAC/R training lab drawn in 3D">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://jarretaorcutt.github.io/frostline608/instructor.html#jarret-orcutt", "@type": "Person", "name": "Jarret A. Orcutt", "alternateName": "Jarret Orcutt", "url": "https://jarretaorcutt.github.io/frostline608/instructor.html", "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "EPA Section 608 Universal Technician Certification", "credentialCategory": "Certification", "recognizedBy": {"@type": "Organization", "name": "ESCO Institute"}}}, {"@type": "WebSite", "@id": "https://jarretaorcutt.github.io/frostline608/#site", "url": "https://jarretaorcutt.github.io/frostline608/", "name": "Frostline", "inLanguage": "en-US", "creator": {"@id": "https://jarretaorcutt.github.io/frostline608/instructor.html#jarret-orcutt"}}, {"@type": ["WebApplication", "LearningResource"], "@id": "https://jarretaorcutt.github.io/frostline608/design.html#page", "url": "https://jarretaorcutt.github.io/frostline608/design.html", "name": "Lab Design Studio | Plan a safe, accessible HVAC lab | Frostline", "description": "Drag benches, hoods and eyewashes into a real floor plan, check it against 31 OSHA, ADA and lab design rules, then walk through it in 3D. Free, no account.", "isPartOf": {"@id": "https://jarretaorcutt.github.io/frostline608/#site"}, "inLanguage": "en-US", "author": {"@id": "https://jarretaorcutt.github.io/frostline608/instructor.html#jarret-orcutt"}, "image": "https://jarretaorcutt.github.io/frostline608/icons/share-home.jpg", "isAccessibleForFree": true, "educationalLevel": "Postsecondary", "applicationCategory": "EducationalApplication", "softwareVersion": "3.0", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "teaches": ["Laboratory design", "OSHA brazing and egress rules", "ADA accessibility", "Instructional facility planning"], "learningResourceType": "Interactive simulation", "browserRequirements": "JavaScript. WebGL 2 optional for 3D."}]}</script>
+<link rel="stylesheet" href="studio/studio.css">
+</head>
+<body>
+<a class="skip" href="#plan">Skip to the floor plan</a>
+<noscript><p style="padding:30px">The Lab Design Studio needs JavaScript. The <a href="course.html">course</a> and the <a href="library.html">library</a> work without it.</p></noscript>
+<div id="app" data-tab="brief">
+ <header class="head">
+  <a class="brand" href="index.html" aria-label="Frostline home"><img src="assets/mark.svg" alt="">FROSTLINE<span>Lab Design Studio</span></a>
+  <button class="pick" id="pick" aria-haspopup="dialog"><span class="sr">Challenge: </span><b id="title">Free design</b></button>
+  <span class="grow"></span>
+  <button class="ghost icon undo" id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
+  <button class="ghost icon undo" id="redo" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 5 4 4-4 4M20 9H10a5.5 5.5 0 0 0 0 11h3"/></svg></button>
+  <button class="go" id="check">Check the lab</button>
+  <div class="menu"><button class="ghost icon" id="menuBtn" aria-label="More" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <div class="menuList" id="menu" hidden>
+    <button data-do="choose">Choose a challenge</button>
+    <button data-do="picture">Save a 3D picture</button>
+    <button data-do="print">Print the report</button>
+    <hr>
+    <button data-do="setup">Teach: make a challenge from this room</button>
+    <button data-do="openfile">Teach: open a student or challenge file</button>
+    <hr>
+    <a href="simulator.html">Frostline 608 simulator</a>
+    <a href="course.html">Course</a>
+    <a href="instructor.html">Instructor guide</a>
+   </div></div>
+ </header>
+ <nav class="add" aria-label="Pieces to add"></nav>
+ <main class="stage">
+  <h1 class="sr">Lab Design Studio floor plan</h1>
+  <svg id="plan" role="group" aria-label="Floor plan. Tab moves between pieces. Arrow keys move the selected piece by 6 inches, or 5 feet with Shift. R turns it and Delete removes it."></svg>
+  <div id="view" hidden></div>
+  <div class="banner" hidden><span></span><button class="ghost" data-do="leave">Done</button></div>
+  <div class="tools top"><div class="seg" role="group" aria-label="View"><button data-mode="plan" aria-pressed="true">Plan</button><button data-mode="3d" aria-pressed="false">3D</button></div>
+   <div class="seg" id="eyes" role="group" aria-label="Look from" hidden><button data-eye="orbit" aria-pressed="true">Overhead</button><button data-eye="stand" aria-pressed="false">Standing</button><button data-eye="sit" aria-pressed="false">Seated</button></div></div>
+  <div class="tools"><div class="seg" role="group" aria-label="Zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
+   <button class="ghost" id="clear" aria-pressed="false">Clearances</button><span class="hint3" hidden></span><span class="where" aria-hidden="true"></span></div>
+ </main>
+ <section class="side" aria-label="Details">
+  <div class="tabs" role="tablist"><button role="tab" class="addTab" id="tab-add" data-tab="add" aria-selected="false" aria-controls="pane">Add</button><button role="tab" id="tab-setup" data-tab="setup" aria-selected="false" aria-controls="pane" hidden>Set up</button><button role="tab" id="tab-review" data-tab="review" aria-selected="false" aria-controls="pane" hidden>Review</button><button role="tab" id="tab-brief" data-tab="brief" aria-selected="true" aria-controls="pane">Brief</button><button role="tab" id="tab-piece" data-tab="piece" aria-selected="false" aria-controls="pane">Piece</button><button role="tab" id="tab-results" data-tab="results" aria-selected="false" aria-controls="pane">Results</button><button role="tab" id="tab-turnin" data-tab="turnin" aria-selected="false" aria-controls="pane">Turn in</button></div>
+  <div class="panes"><div class="pane" id="pane" role="tabpanel" tabindex="-1"></div></div>
+ </section>
+</div>
+<dialog id="choose" aria-labelledby="chooseTitle"><div class="dlg"><header><div><h2 id="chooseTitle">Pick a lab to work on</h2><p>Each one checks your room against 31 OSHA, ADA and lab design rules. Your work saves in this browser.</p></div><button class="ghost" id="closeChoose">Close</button></header><ul class="cards" id="cards"></ul></div></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div id="say" class="sr" aria-live="polite"></div>
+<section id="report" aria-hidden="true"></section>
+<script src="vendor/three.js"></script>
+<script src="studio/engine.js"></script>
+<script src="studio/data.js"></script>
+<script src="studio/plan.js"></script>
+<script src="studio/view3d.js"></script>
+<script src="studio/studio.js"></script>
+</body>
+</html>

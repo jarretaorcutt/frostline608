@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frostline 608 | HVAC Simulator &amp; EPA 608 Practice by Jarret Orcutt</title>
+<meta name="description" content="Practice EPA Section 608 service calls, explore a 3D cooling cycle and diagnose HVAC controls in a free lab by Jarret Orcutt, EPA 608 Universal certified technician.">
+<meta name="author" content="Jarret A. Orcutt">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#080e14">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Frostline">
+<link rel="canonical" href="https://jarretaorcutt.github.io/frostline608/simulator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Frostline">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Frostline 608 | HVAC Simulator &amp; EPA 608 Practice by Jarret Orcutt">
+<meta property="og:description" content="Practice EPA Section 608 service calls, explore a 3D cooling cycle and diagnose HVAC controls in a free lab by Jarret Orcutt, EPA 608 Universal certified technician.">
+<meta property="og:url" content="https://jarretaorcutt.github.io/frostline608/simulator.html">
+<meta property="og:image" content="https://jarretaorcutt.github.io/frostline608/icons/share-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Frostline 608 with an air conditioning condenser in the training bay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Frostline 608 | HVAC Simulator &amp; EPA 608 Practice by Jarret Orcutt">
+<meta name="twitter:description" content="Practice EPA Section 608 service calls, explore a 3D cooling cycle and diagnose HVAC controls in a free lab by Jarret Orcutt, EPA 608 Universal certified technician.">
+<meta name="twitter:image" content="https://jarretaorcutt.github.io/frostline608/icons/share-card.jpg">
+<meta name="twitter:image:alt" content="Frostline 608 with an air conditioning condenser in the training bay">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://jarretaorcutt.github.io/frostline608/instructor.html#jarret-orcutt", "@type": "Person", "name": "Jarret A. Orcutt", "alternateName": "Jarret Orcutt", "url": "https://jarretaorcutt.github.io/frostline608/instructor.html", "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "EPA Section 608 Universal Technician Certification", "credentialCategory": "Certification", "recognizedBy": {"@type": "Organization", "name": "ESCO Institute"}}}, {"@type": "WebSite", "@id": "https://jarretaorcutt.github.io/frostline608/#site", "url": "https://jarretaorcutt.github.io/frostline608/", "name": "Frostline", "inLanguage": "en-US", "creator": {"@id": "https://jarretaorcutt.github.io/frostline608/instructor.html#jarret-orcutt"}}, {"@type": ["WebApplication", "LearningResource"], "@id": "https://jarretaorcutt.github.io/frostline608/simulator.html#page", "url": "https://jarretaorcutt.github.io/frostline608/simulator.html", "name": "Frostline 608 | HVAC Simulator & EPA 608 Practice by Jarret Orcutt", "description": "Practice EPA Section 608 service calls, explore a 3D cooling cycle and diagnose HVAC controls in a free lab by Jarret Orcutt, EPA 608 Universal certified technician.", "isPartOf": {"@id": "https://jarretaorcutt.github.io/frostline608/#site"}, "inLanguage": "en-US", "author": {"@id": "https://jarretaorcutt.github.io/frostline608/instructor.html#jarret-orcutt"}, "image": "https://jarretaorcutt.github.io/frostline608/icons/share-card.jpg", "isAccessibleForFree": true, "educationalLevel": "Postsecondary", "applicationCategory": "EducationalApplication", "softwareVersion": "3.0", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "teaches": ["Refrigeration cycle", "Superheat and subcooling", "HVAC control circuits", "EPA Section 608 refrigerant recovery"], "learningResourceType": "Interactive simulation", "browserRequirements": "JavaScript. WebGL 2 optional for 3D."}]}</script>
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="service.css">
+<link rel="stylesheet" href="showcase.css">
+<link rel="stylesheet" href="opening.css">
+</head>
+<body class="atHome">
+<noscript><style>body{overflow:auto;padding:30px;line-height:1.7}header,main,aside,#opening{display:none!important}</style>
+<h1>Frostline 608 simulator</h1><p>Independent project by Jarret A. Orcutt, EPA Section 608 Universal certified technician. Enable JavaScript for the interactive service calls, 3D cooling cycle, 24 V controls and exam practice.</p><p><a href="index.html">Frostline home</a> · <a href="course.html">Read the course</a> · <a href="instructor.html">Instructor guide</a></p></noscript>
+<aside data-hosted><a class="skip" href="index.html">Frostline home</a><a class="skip" href="course.html">Course</a><a class="skip" href="instructor.html">Jarret A. Orcutt · Instructor guide</a></aside>
+<div id="opening">
+  <div id="splash" role="status" aria-label="Loading Frostline 608">
+    <div class="bootTitle">FROSTLINE <span>608</span></div>
+    <div class="bootLine"><i></i></div>
+    <div id="bootStatus">Drawing the training bay</div>
+    <button type="button" id="skipBoot">Skip intro <i data-icon="arrow"></i></button>
+  </div>
+  <div id="startScreen">
+    <div class="launchBar">
+      <div class="labBrand"><img src="assets/mark.svg" alt=""><b>HVAC<span>/</span>R</b><span class="labLabel">Training simulator</span></div>
+      <div class="launchLinks">
+        <button data-front="sources" class="wideLink"><i data-icon="book"></i><span>Study sources</span></button>
+        <a class="hostLink" href="index.html">Home</a><a class="hostLink" href="design.html">Lab design</a><a class="hostLink" href="course.html">Course</a><a class="hostLink wideLink" href="instructor.html">Instructor</a><button class="standLink" data-front="author">Instructor</button>
+        <button data-front="sound" class="homeSound" aria-label="Toggle sound"><i data-icon="sound"></i></button>
+      </div>
+    </div>
+    <div class="leadScene">
+      <div class="machineView" aria-hidden="true"><div class="show"></div></div>
+      <div class="edgeRule" aria-hidden="true"></div>
+      <div class="leadCopy">
+        <div class="heroKicker"><i></i> EPA Section 608 &nbsp; / &nbsp; Universal prep</div>
+        <h1 id="front-title" tabindex="-1"><span class="sr">Frostline 608</span>
+          <svg class="word608" viewBox="0 0 586 152" aria-hidden="true" fill-rule="evenodd">
+            <defs>
+              <linearGradient id="wordIce" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cedfea"/></linearGradient>
+              <linearGradient id="wordBlue" x2=".13" y2="1"><stop stop-color="#8bfaff"/><stop offset="1" stop-color="#14d4f4"/></linearGradient>
+            </defs>
+            <g transform="translate(23 3) skewX(-9)" fill="url(#wordIce)">
+              <path d="M0 0H60V15H18V26H52V41H18V66H0Z"/>
+              <path transform="translate(65)" d="M0 0H52L62 10V35L53 43L64 66H43L33 45H18V66H0ZM18 15V30H44V15Z"/>
+              <path transform="translate(134)" d="M10 0H56L66 10V56L56 66H10L0 56V10ZM19 15V51H47V15Z"/>
+              <path transform="translate(206)" d="M10 0H63V15H18V25H54L63 34V56L53 66H0V51H45V41H9L0 32V10Z"/>
+              <path transform="translate(274)" d="M0 0H64V16H41V66H22V16H0Z"/>
+              <path transform="translate(343)" d="M0 0H19V50H55V66H0Z"/>
+              <path transform="translate(404)" d="M0 0H19V66H0Z"/>
+              <path transform="translate(431)" d="M0 0H18L46 37V0H64V66H46L18 29V66H0Z"/>
+              <path transform="translate(503)" d="M0 0H60V15H18V25H54V40H18V51H61V66H0Z"/>
+            </g>
+            <g transform="translate(12 79) skewX(-9)" fill="url(#wordBlue)">
+              <path d="M11 0H68V15H19V25H60L70 35V59L60 69H10L0 59V11ZM19 40V54H51V40Z"/>
+              <path transform="translate(77)" d="M11 0H60L71 11V58L60 69H11L0 58V11ZM20 16V53H51V16Z"/>
+              <path transform="translate(155)" d="M10 0H60L70 10V27L63 34L71 42V59L61 69H10L0 59V42L8 34L1 27V10ZM20 14V27H51V14ZM19 41V55H52V41Z"/>
+            </g>
+          </svg>
+        </h1>
+        <p class="tagline">Pick up the tools. Read the gauges. Decide what to do next in a virtual HVAC lab.</p>
+        <div class="frontActions"><button class="launchMain" data-front="start"><span>Start service call</span><i data-icon="arrow"></i></button><button class="launchAlt" data-front="inside"><i data-icon="box"></i> Explore 3D</button></div>
+      </div>
+      <div class="rigChoose" role="group" aria-label="Choose training equipment">
+        <button data-front="prev" aria-label="Previous machine"><i data-icon="arrow"></i></button>
+        <div id="rigLabel"><span id="rigType">Type II</span><b id="rigName">Split system</b></div>
+        <button data-front="next" aria-label="Next machine"><i data-icon="arrow"></i></button>
+        <button data-front="tour" class="tour" aria-label="Pause the tour"><i data-icon="pause"></i></button>
+        <i class="rigTime"></i>
+      </div>
+    </div>
+    <div class="frontExtras">
+      <div class="quickGrid">
+        <button data-front="guided" class="q-guide"><span class="qArt"></span><span><b>Guided labs</b><small>4 missions</small></span><i data-icon="arrow"></i></button>
+        <button data-front="pt" class="q-pt"><span class="qArt"></span><span><b>P–T bench</b><small>Superheat &amp; subcooling</small></span><i data-icon="arrow"></i></button>
+        <button data-front="controls" class="q-wire"><span class="qArt"></span><span><b>24 V controls</b><small>Trace a fault</small></span><i data-icon="arrow"></i></button>
+        <button data-front="exam" class="q-exam"><span class="qArt"></span><span><b>Exam prep</b><small>32 practice questions</small></span><i data-icon="arrow"></i></button>
+      </div>
+      <div class="launchFoot">
+        <button data-front="author" aria-label="About Jarret A. Orcutt">Independent project by <b>Jarret A. Orcutt</b> <span>·</span> EPA Section 608 Universal</button>
+        <div><button data-front="sources" class="phoneLink">Study sources</button><button data-front="ai">Check AI</button><button data-front="help">How to play</button><a class="hostLink phoneLink" href="instructor.html">Instructor</a><span class="buildNo">V3.0</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header>
+  <button class="brand" data-do="home" title="Return to title screen" aria-label="Frostline 608 home">
+    <img src="assets/mark.svg" alt=""><b>FROSTLINE<span>608</span></b>
+  </button>
+  <nav aria-label="Game">
+    <button data-do="field" class="active"><i data-icon="target"></i><span>Service Calls</span></button>
+    <button data-svc="inside"><i data-icon="box"></i><span>Inside 3D</span></button>
+    <button data-do="lab"><i data-icon="target"></i><span>Guided Lab</span></button>
+    <button data-do="missions" class="hidden"><i data-icon="target"></i><span>Missions</span></button>
+    <button data-do="exam"><i data-icon="quiz"></i><span>Exam Prep</span></button>
+    <button data-do="guide"><i data-icon="book"></i><span>Field Guide</span></button>
+  </nav>
+  <div class="perks">
+    <button data-do="progress" id="xp" title="View progress"></button>
+    <button class="square" data-do="sound" id="sound"></button>
+    <button class="square" data-do="prefs" aria-label="Settings" title="Settings"><i data-icon="gear"></i></button>
+  </div>
+</header>
+<main id="service" class="hidden"></main>
+<main id="lab">
+  <div id="backdrop"></div>
+  <div id="stage">
+    <section id="world" aria-label="Interactive equipment">
+      <div id="art"></div>
+      <div id="beam"></div>
+      <div id="installed"></div>
+      <div id="points"></div>
+    </section>
+    <section id="card" aria-label="Mission objectives"></section>
+    <div id="clock"><i data-icon="timer"></i><span id="time">00:00</span><button class="square" data-do="pause" aria-label="Pause lab" title="Pause lab"><i data-icon="pause"></i></button></div>
+    <div id="view"><button class="square" data-do="focus" title="Inspect closer" aria-label="Inspect closer"><i data-icon="zoom"></i></button><button class="square" data-do="full" aria-label="Full screen" title="Full screen"><i data-icon="full"></i></button></div>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </div>
+  <section id="inventory" aria-label="Tool belt">
+    <div id="cue"></div>
+    <div id="belt"></div>
+  </section>
+  <footer><span><i></i> <span id="bay"></span></span><button data-do="controls"><i data-icon="keys"></i> Controls</button></footer>
+</main>
+<dialog id="overlay" aria-labelledby="dialog-title"></dialog>
+<div id="feedback" class="sr" aria-live="polite"></div>
+<script src="training.js"></script>
+<script src="lab.js"></script>
+<script src="vendor/three.js"></script>
+<script src="workshop.js"></script>
+<script src="service.js"></script>
+<script src="references.js"></script>
+<script src="showcase-depth.js"></script>
+<script src="showcase.js"></script>
+<script src="opening.js"></script>
+</body>
+</html>

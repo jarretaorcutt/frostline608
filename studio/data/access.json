@@ -1,0 +1,263 @@
+{
+ "pack": "access",
+ "title": "Access",
+ "version": "0.1.0",
+ "verified": "2026-12-15",
+ "units": "inches unless a key ends in _ft",
+ "notice": "Numbers come from the 2010 ADA Standards for Accessible Design, which apply to new and altered public facilities such as a college lab.",
+ "teaching_frame": "Design for variability first, then accommodate the individual.",
+ "source_main": {
+  "cite": "2010 ADA Standards for Accessible Design",
+  "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+  "url_also": "https://www.access-board.gov/ada/"
+ },
+ "rules": [
+  {
+   "id": "route-width",
+   "kind": "path",
+   "status": "verified",
+   "severity": "fail",
+   "from_tags": [
+    "entry"
+   ],
+   "to_tags": [
+    "station:accessible",
+    "emergency:eyewash",
+    "emergency:extinguisher:A",
+    "control:emergency-shutoff",
+    "exit"
+   ],
+   "min_width_in": 36,
+   "pinch": {
+    "min_width_in": 32,
+    "max_length_in": 24,
+    "separated_by_in": 48
+   },
+   "why": "A wheelchair needs 36 in of clear path. A short doorway-length pinch to 32 in is allowed.",
+   "source": {
+    "cite": "ADA 403.5.1",
+    "quote": "the clear width of walking surfaces shall be 36 inches (915 mm) minimum",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+   },
+   "title": "36 in route to what matters",
+   "original_design": "36-inch-wide pathways."
+  },
+  {
+   "id": "route-turn",
+   "kind": "path",
+   "status": "verified",
+   "severity": "warn",
+   "u_turn_around_element_narrower_than_in": 48,
+   "approach_in": 42,
+   "at_turn_in": 48,
+   "unless_turn_width_in": 60,
+   "why": "A 180-degree turn around the end of a bench needs extra width.",
+   "source": {
+    "cite": "ADA 403.5.2",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+   },
+   "title": "Turning around a bench end"
+  },
+  {
+   "id": "passing-space",
+   "kind": "path",
+   "status": "verified",
+   "severity": "info",
+   "if_route_under_in": 60,
+   "every_ft": 200,
+   "space_in": [
+    60,
+    60
+   ],
+   "why": "On a long narrow route, two people need somewhere to pass.",
+   "source": {
+    "cite": "ADA 403.5.3",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+   },
+   "title": "Room to pass on long routes"
+  },
+  {
+   "id": "turning-space",
+   "kind": "turn",
+   "status": "verified",
+   "severity": "fail",
+   "at_tags": [
+    "station:accessible",
+    "emergency:eyewash"
+   ],
+   "circle_diameter_in": 60,
+   "t_shape": {
+    "square_in": 60,
+    "arm_width_in": 36
+   },
+   "why": "A wheelchair user has to be able to turn around at the station and at the eyewash.",
+   "source": {
+    "cite": "ADA 304.3.1, 304.3.2",
+    "quote": "a space of 60 inches (1525 mm) diameter minimum",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+   },
+   "title": "Room to turn a wheelchair",
+   "original_design": "Sufficient turning clearance for users and equipment movement."
+  },
+  {
+   "id": "clear-floor-space",
+   "kind": "clearance",
+   "status": "verified",
+   "severity": "fail",
+   "item_tags": [
+    "station:accessible",
+    "emergency:eyewash",
+    "control:emergency-shutoff"
+   ],
+   "space_in": [
+    30,
+    48
+   ],
+   "adjoins_route": true,
+   "why": "Each thing a person has to use needs a 30 x 48 in pad in front of it, touching the route.",
+   "source": {
+    "cite": "ADA 305.3, 305.5",
+    "quote": "30 inches (760 mm) minimum by 48 inches (1220 mm) minimum",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+   },
+   "title": "Clear floor in front of controls"
+  },
+  {
+   "id": "door-width",
+   "kind": "clearance",
+   "status": "verified",
+   "severity": "fail",
+   "item_tags": [
+    "door"
+   ],
+   "clear_width_in": 32,
+   "deep_opening_clear_in": 36,
+   "why": "Doors need 32 in clear with the door open 90 degrees.",
+   "source": {
+    "cite": "ADA 404.2.3",
+    "quote": "Door openings shall provide a clear width of 32 inches (815 mm) minimum.",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+   },
+   "title": "Door opening",
+   "original_design": "32-inch doorways."
+  },
+  {
+   "id": "reach-range",
+   "kind": "height",
+   "status": "verified",
+   "severity": "fail",
+   "item_tags": [
+    "control:emergency-shutoff",
+    "control:gas-valve",
+    "emergency:eyewash-activator",
+    "control:thermostat",
+    "control:light-switch"
+   ],
+   "range_in": [
+    15,
+    48
+   ],
+   "why": "Controls a person has to work must be reachable from a seated position.",
+   "source": {
+    "cite": "ADA 308.2.1",
+    "quote": "the high forward reach shall be 48 inches (1220 mm) maximum and the low forward reach shall be 15 inches (380 mm) minimum",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+   },
+   "title": "Controls within reach"
+  },
+  {
+   "id": "work-surface",
+   "kind": "height",
+   "status": "verified",
+   "severity": "fail",
+   "item_tags": [
+    "station:accessible"
+   ],
+   "range_in": [
+    28,
+    34
+   ],
+   "knee": {
+    "height_in": 27,
+    "width_in": 30,
+    "depth_in": [
+     11,
+     25
+    ]
+   },
+   "why": "An accessible bench sits 28-34 in high with knee room underneath. ADA names student laboratory stations as work surfaces.",
+   "source": {
+    "cite": "ADA 902.2, 902.3, 306.3; Advisory 902.1",
+    "quote": "The tops of dining surfaces and work surfaces shall be 28 inches (710 mm) minimum and 34 inches (865 mm) maximum",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+   },
+   "title": "Accessible bench height",
+   "original_design": "Appropriate workstation heights."
+  },
+  {
+   "id": "accessible-share",
+   "kind": "count",
+   "status": "verified",
+   "severity": "fail",
+   "count_tags": [
+    "station:accessible"
+   ],
+   "of_tags": [
+    "station:modular"
+   ],
+   "min_percent": 5,
+   "min": 1,
+   "dispersed": true,
+   "why": "At least 5% of student work surfaces (1 of 8 here) must be accessible, and spread through the room, not all in one corner.",
+   "source": {
+    "cite": "ADA 226.1, 226.2",
+    "quote": "where work surfaces are provided for use by other than employees, at least 5 percent shall comply with 902",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+   },
+   "title": "Enough accessible stations"
+  },
+  {
+   "id": "alarms-visible",
+   "kind": "count",
+   "status": "verified",
+   "severity": "warn",
+   "count_tags": [
+    "alarm:visible"
+   ],
+   "min": 1,
+   "why": "A Deaf student will not hear the fire alarm or the gas-leak alarm. Alarms need a strobe as well as a horn.",
+   "source": {
+    "cite": "ADA 702.1",
+    "url": "https://www.access-board.gov/ada/chapter/ch07/",
+    "quote": "Fire alarm systems shall have permanently installed audible and visible alarms"
+   },
+   "title": "Alarms you can see",
+   "original_design": "Networked gas monitoring with automatic alarms."
+  },
+  {
+   "id": "accessible-eyewash",
+   "kind": "policy",
+   "status": "guidance",
+   "severity": "warn",
+   "why": "Where disabled students use the lab, install an ADA-compliant eyewash/shower model, with a clear floor space and turning room in front of it.",
+   "source": {
+    "cite": "MIT EHS-0096 Emergency Eyewash and Shower SOP, §4.2.3",
+    "url": "https://ehs.mit.edu/wp-content/uploads/EHS-0096.pdf",
+    "summary": "In an area accessible to disabled students or personnel, accessible ADA-compliant eyewash and shower models should be provided."
+   },
+   "title": "Accessible eyewash"
+  },
+  {
+   "id": "staff-work-areas",
+   "kind": "policy",
+   "status": "verified",
+   "severity": "info",
+   "why": "Staff-only areas such as the tool crib only need to let a person approach, enter and leave. Staff with disabilities are owed reasonable accommodation, such as adjustable benches or fume hoods, as needed.",
+   "source": {
+    "cite": "ADA 203.9; 403.5 Exception; Advisory 226.1",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+   },
+   "title": "Staff-only areas"
+  }
+ ]
+}

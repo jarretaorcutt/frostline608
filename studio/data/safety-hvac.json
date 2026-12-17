@@ -1,0 +1,415 @@
+{
+ "pack": "safety-hvac",
+ "title": "Safety",
+ "version": "0.1.0",
+ "verified": "2026-12-15",
+ "units": "feet unless a key ends in _in",
+ "notice": "A teaching aid, not a code-compliance review. Real labs are reviewed by the fire marshal, facilities and the college safety officer.",
+ "status_key": {
+  "verified": "Number and wording confirmed in the primary source on the date above.",
+  "design": "Jarret Orcutt's own lab design rule. Good practice, not a code requirement.",
+  "guidance": "From a recognized guide. Not a binding regulation."
+ },
+ "rules": [
+  {
+   "id": "eyewash-travel",
+   "kind": "travel",
+   "status": "verified",
+   "severity": "fail",
+   "from_tags": [
+    "hazard:chemical",
+    "hazard:refrigerant"
+   ],
+   "to_tags": [
+    "emergency:eyewash"
+   ],
+   "max_ft": 55,
+   "same_level": true,
+   "door_is_obstruction": true,
+   "why": "Someone with a chemical in their eyes may not be able to see. The eyewash has to be about ten seconds away on a clear path.",
+   "source": {
+    "cite": "OSHA 29 CFR 1910.151(c); ANSI/ISEA Z358.1-2014 §5.4.2 and Appendix B5",
+    "url": "https://www.dli.mn.gov/sites/default/files/emergency_eyewashes_showers.pdf",
+    "url_also": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.151",
+    "summary": "OSHA requires quick-drench facilities within the work area. Z358.1 sets 10 seconds of travel, same level, unobstructed. Its appendix puts 10 seconds at about 55 ft of normal walking, and treats a door as an obstruction."
+   },
+   "title": "Eyewash within ten seconds",
+   "original_design": "Eyewash station in the Safety and Control Area, 15-minute flush in the exposure plan."
+  },
+  {
+   "id": "eyewash-clearance",
+   "kind": "clearance",
+   "status": "verified",
+   "severity": "warn",
+   "item_tags": [
+    "emergency:eyewash"
+   ],
+   "side_clear_in": 6,
+   "flow_height_in": [
+    33,
+    53
+   ],
+   "why": "The eyewash has to be usable at a normal standing height, without hitting a wall or cabinet.",
+   "source": {
+    "cite": "ANSI/ISEA Z358.1-2014 §5.4.4",
+    "url": "https://www.dli.mn.gov/sites/default/files/emergency_eyewashes_showers.pdf",
+    "summary": "Flushing fluid between 33 and 53 in above the standing surface, at least 6 in from the wall or nearest obstruction.",
+    "note": "The linked Minnesota OSHA checklist gives the 33 to 53 in height. The 6 in side clearance is in the standard itself, sold by ISEA."
+   },
+   "title": "Eyewash height and elbow room"
+  },
+  {
+   "id": "extinguisher-class-a",
+   "kind": "travel",
+   "status": "verified",
+   "severity": "fail",
+   "from_tags": [
+    "*"
+   ],
+   "to_tags": [
+    "emergency:extinguisher:A"
+   ],
+   "max_ft": 75,
+   "why": "Ordinary combustibles are everywhere. No one should be more than 75 ft from an extinguisher.",
+   "source": {
+    "cite": "OSHA 29 CFR 1910.157(d)(2)",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.157",
+    "quote": "travel distance for employees to any extinguisher is 75 feet (22.9 m) or less"
+   },
+   "title": "Extinguisher for ordinary fires",
+   "original_design": "Extinguishers at strategic points; Class C and Class D on hand."
+  },
+  {
+   "id": "extinguisher-class-b",
+   "kind": "travel",
+   "status": "verified",
+   "severity": "fail",
+   "from_tags": [
+    "hazard:flammable",
+    "hazard:fuel-gas"
+   ],
+   "to_tags": [
+    "emergency:extinguisher:B"
+   ],
+   "max_ft": 50,
+   "why": "Flammable liquids and fuel gas burn fast. The extinguisher has to be closer.",
+   "source": {
+    "cite": "OSHA 29 CFR 1910.157(d)(4)",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.157",
+    "quote": "travel distance from the Class B hazard area to any extinguisher is 50 feet (15.2 m) or less"
+   },
+   "title": "Extinguisher for fuel and solvents"
+  },
+  {
+   "id": "extinguisher-class-c",
+   "kind": "travel",
+   "status": "verified",
+   "severity": "warn",
+   "from_tags": [
+    "needs:circuit"
+   ],
+   "to_tags": [
+    "emergency:extinguisher:C"
+   ],
+   "max_ft": 75,
+   "why": "Energized equipment needs a non-conductive agent. OSHA spaces Class C units on the Class A or B pattern, so 75 ft is used here.",
+   "source": {
+    "cite": "OSHA 29 CFR 1910.157(d)(5)",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.157",
+    "quote": "on the basis of the appropriate pattern for the existing Class A or Class B hazards"
+   },
+   "title": "Extinguisher for live equipment"
+  },
+  {
+   "id": "extinguisher-count",
+   "kind": "count",
+   "status": "guidance",
+   "severity": "warn",
+   "count_tags": [
+    "emergency:extinguisher:A"
+   ],
+   "per_sq_ft": 3000,
+   "min": 1,
+   "why": "A rule of thumb for how many extinguishers a room this size needs.",
+   "source": {
+    "cite": "NFPA 10 (2010) Table 6.2.1.1, as summarised in OSHA's evacuation eTool",
+    "url": "https://www.osha.gov/etools/evacuation-plans-procedures/emergency-standards/portable-extinguishers/placement",
+    "summary": "NFPA recommends one 2-A extinguisher per 3,000 sq ft in light-hazard (Class A) spaces such as classrooms."
+   },
+   "title": "Enough extinguishers"
+  },
+  {
+   "id": "electrical-working-space",
+   "kind": "clearance",
+   "status": "verified",
+   "severity": "fail",
+   "item_tags": [
+    "electrical:panel"
+   ],
+   "front_depth_ft": 3,
+   "front_depth_ft_by_voltage": {
+    "0-150": 3,
+    "151-600": [
+     3,
+     3.5,
+     4
+    ]
+   },
+   "min_width_in": 30,
+   "headroom_ft": 6.5,
+   "no_storage": true,
+   "why": "Anyone working on a live panel needs room to step back. That space can never hold carts or storage.",
+   "source": {
+    "cite": "OSHA 29 CFR 1910.303(g)(1), Table S-1",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.303/",
+    "summary": "Depth 3 ft at 0-150 V to ground (3 to 4 ft at 151-600 V depending on condition). Width is the equipment width or 30 in, whichever is greater, and doors must open 90 degrees. Not used for storage. Headroom 6.5 ft for installations after Aug 13, 2007."
+   },
+   "title": "Working space at the panel"
+  },
+  {
+   "id": "exit-count",
+   "kind": "count",
+   "status": "verified",
+   "severity": "fail",
+   "count_tags": [
+    "exit"
+   ],
+   "min": 2,
+   "far_apart": true,
+   "why": "If fire or smoke blocks one way out, there has to be another, as far from the first as practical.",
+   "source": {
+    "cite": "OSHA 29 CFR 1910.36(b)(1)",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.36",
+    "quote": "At least two exit routes must be available in a workplace"
+   },
+   "title": "Two exits, far apart"
+  },
+  {
+   "id": "exit-access-width",
+   "kind": "path",
+   "status": "verified",
+   "severity": "fail",
+   "from_tags": [
+    "*"
+   ],
+   "to_tags": [
+    "exit"
+   ],
+   "min_width_in": 28,
+   "why": "Everyone needs a clear way to an exit. The access-pack route rule (36 in) is stricter and also applies.",
+   "source": {
+    "cite": "OSHA 29 CFR 1910.36(g)(2), (g)(4)",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.36",
+    "quote": "An exit access must be at least 28 inches (71.1 cm) wide at all points."
+   },
+   "title": "A clear way out for everyone",
+   "original_design": "Proper spacing for safe evacuation; clear equipment paths."
+  },
+  {
+   "id": "aisles-clear",
+   "kind": "path",
+   "status": "verified",
+   "severity": "warn",
+   "applies_when": "carts or material-handling equipment move through the lab",
+   "min_width_in": 36,
+   "why": "Recovery machines and cylinder carts roll through the lab. Aisles must stay clear and be marked.",
+   "source": {
+    "cite": "OSHA 29 CFR 1910.176(a); 1910.22(a)(1)",
+    "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-N/section-1910.176",
+    "quote": "Aisles and passageways shall be kept clear and in good repair",
+    "note": "OSHA sets no aisle width here ('sufficient safe clearances'). The 36 in comes from the access pack and the original lab design."
+   },
+   "title": "Aisles wide enough for carts"
+  },
+  {
+   "id": "flammable-cabinet",
+   "kind": "count",
+   "status": "verified",
+   "severity": "fail",
+   "item_tags": [
+    "storage:flammable-cabinet"
+   ],
+   "max_gal_cat_1_3": 60,
+   "max_gal_cat_4": 120,
+   "label": "Flammable - Keep Fire Away",
+   "why": "Solvents and cleaners live in a rated cabinet with a gallon limit.",
+   "source": {
+    "cite": "OSHA 29 CFR 1910.106(d)(3)(i)-(ii)",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.106/",
+    "quote": "Not more than 60 gallons of Category 1, 2, or 3 flammable liquids, nor more than 120 gallons of Category 4"
+   },
+   "title": "Flammable cabinet limit",
+   "original_design": "OSHA-compliant, fire-resistant, ventilated cabinets; flammables in a separate labelled area."
+  },
+  {
+   "id": "flammable-cabinets-per-area",
+   "kind": "count",
+   "status": "guidance",
+   "severity": "warn",
+   "count_tags": [
+    "storage:flammable-cabinet"
+   ],
+   "max_per_area": 3,
+   "why": "More than three cabinets in one area means the room should be a rated storage room instead.",
+   "source": {
+    "cite": "OSHA 29 CFR 1926.152(b)(3) (construction standard)",
+    "url": "https://www.ecfr.gov/current/title-29/section-1926.152",
+    "quote": "Not more than three such cabinets may be located in a single storage area.",
+    "note": "This limit is in OSHA's construction standard, not general industry 1910.106, so it is used as guidance. NFPA 30 has its own limit, not checked (paywalled)."
+   },
+   "title": "Number of flammable cabinets"
+  },
+  {
+   "id": "oxygen-fuel-separation",
+   "kind": "adjacency",
+   "status": "verified",
+   "severity": "fail",
+   "a_tags": [
+    "cylinder:oxygen:stored"
+   ],
+   "b_tags": [
+    "cylinder:fuel-gas:stored",
+    "hazard:oil-grease"
+   ],
+   "min_ft": 20,
+   "or_barrier": {
+    "height_ft": 5,
+    "fire_rating_hr": 0.5
+   },
+   "why": "Brazing uses oxygen and acetylene or another fuel gas. In storage they stay 20 ft apart, or a fire-rated wall separates them.",
+   "source": {
+    "cite": "OSHA 29 CFR 1910.253(b)(4)(iii)",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.253",
+    "quote": "a minimum distance of 20 feet (6.1 m) or by a noncombustible barrier at least 5 feet (1.5 m) high"
+   },
+   "title": "Oxygen away from fuel gas"
+  },
+  {
+   "id": "brazing-combustibles",
+   "kind": "adjacency",
+   "status": "verified",
+   "severity": "warn",
+   "a_tags": [
+    "hot-work:brazing"
+   ],
+   "b_tags": [
+    "combustible"
+   ],
+   "min_ft": 35,
+   "or": "flameproof covers or metal shields; fire watch for 30 min after",
+   "why": "Sparks travel. Keep combustibles 35 ft from brazing or shield them, and post a fire watch.",
+   "source": {
+    "cite": "OSHA 29 CFR 1910.252(a)(2)(iii), (a)(2)(vii)",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.252",
+    "quote": "Where practicable, all combustibles shall be relocated at least 35 feet (10.7 m) from the work site."
+   },
+   "title": "Combustibles away from brazing"
+  },
+  {
+   "id": "brazing-ventilation",
+   "kind": "volume",
+   "status": "verified",
+   "severity": "fail",
+   "count_tags": [
+    "hot-work:brazing"
+   ],
+   "min_cu_ft_per_station": 10000,
+   "min_ceiling_ft": 16,
+   "else": "mechanical ventilation at 2,000 cfm per station, or local exhaust hoods",
+   "why": "Brazing fumes need air. A small room or a low ceiling means mechanical ventilation or a hood at every station.",
+   "source": {
+    "cite": "OSHA 29 CFR 1910.252(c)(2)(i)-(ii)",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.252",
+    "summary": "Mechanical ventilation is required in a space of less than 10,000 cu ft per welder or a ceiling under 16 ft, at 2,000 cfm per welder, unless local exhaust hoods are provided."
+   },
+   "title": "Air for brazing",
+   "original_design": "A fume hood at every modular workstation, tied to furnace outgassing exhaust."
+  },
+  {
+   "id": "refrigerant-recovery",
+   "kind": "adjacency",
+   "status": "verified",
+   "severity": "fail",
+   "a_tags": [
+    "hazard:refrigerant"
+   ],
+   "b_tags": [
+    "equipment:recovery-machine"
+   ],
+   "max_ft": 25,
+   "why": "Venting refrigerant is illegal. Every charging station needs a certified recovery machine within hose reach. (25 ft is a layout assumption, not a code number.)",
+   "source": {
+    "cite": "40 CFR 82.154(a)(1), 82.154(b)(2), 82.158",
+    "url": "https://www.ecfr.gov/current/title-40/section-82.154",
+    "summary": "No knowing venting of refrigerant. Servicing requires recovery/recycling equipment certified under 82.158."
+   },
+   "title": "Recovery machine within reach",
+   "original_design": "Recovery machine and tank, scale, vacuum pump, manifold; record amounts charged and recovered."
+  },
+  {
+   "id": "student-supervision",
+   "kind": "policy",
+   "status": "verified",
+   "severity": "info",
+   "why": "Students who are not yet Section 608 certified may open a refrigerant circuit only while a certified technician closely and continually supervises them. The instructor station should see every refrigerant station.",
+   "source": {
+    "cite": "40 CFR 82.161(a)(2)",
+    "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F",
+    "quote": "the apprentice is closely and continually supervised by a certified technician"
+   },
+   "title": "Instructor can see the work",
+   "original_design": "EPA 608 Universal required to handle refrigerants; training documented before lab work."
+  },
+  {
+   "id": "station-shutoffs",
+   "kind": "adjacency",
+   "status": "design",
+   "severity": "warn",
+   "a_tags": [
+    "station:modular"
+   ],
+   "b_tags": [
+    "control:emergency-shutoff"
+   ],
+   "max_ft": 6,
+   "why": "Each station can kill its own gas and power in one move.",
+   "source": {
+    "cite": "Jarret Orcutt, HVAC/R Lab Safety Manual (2024)"
+   },
+   "title": "Shut-off at every station"
+  },
+  {
+   "id": "occupancy",
+   "kind": "count",
+   "status": "design",
+   "severity": "info",
+   "count_tags": [
+    "station:modular"
+   ],
+   "students_per_station": 4,
+   "max_students": 32,
+   "why": "The lab is sized for teams of four.",
+   "source": {
+    "cite": "Jarret Orcutt, HVAC/R Lab Safety Manual (2024)"
+   },
+   "title": "Students the room holds"
+  }
+ ],
+ "not_confirmed": [
+  {
+   "topic": "Refrigerant machinery rooms, detectors and ventilation",
+   "source": "ASHRAE 15 and 62.1",
+   "reason": "paywalled; not checked. A teaching lab with small charges may not be a machinery room."
+  },
+  {
+   "topic": "Cabinet and storage limits beyond OSHA",
+   "source": "NFPA 30",
+   "reason": "paywalled; not checked"
+  },
+  {
+   "topic": "Class D extinguishers",
+   "source": "OSHA 1910.157(d)(6)",
+   "reason": "verified, but only required where combustible metal fines are made at least every two weeks; usually not an HVAC lab, so left out of the default pack"
+  }
+ ]
+}

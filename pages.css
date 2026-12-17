@@ -1,0 +1,79 @@
+*{box-sizing:border-box}
+:root{--navy:#081725;--teal:#00687a;--ink:#132e42;--dim:#435968;--line:#c7d7de;--water:#e5f6f9;color:var(--ink);font:16px/1.5 'Segoe UI',system-ui,sans-serif;background:#09131e}
+body,h1,h2,h3,p,ul,section{margin:0}
+a{color:var(--teal);font-weight:650;text-underline-offset:.22em}
+@media print{td a{color:inherit;text-decoration:none}}
+a:focus-visible{outline:3px solid #ec8a20}
+.page-nav,main{width:min(950px,100%);margin:0 auto}
+.page-nav{display:flex;align-items:center;gap:24px;padding:22px 10px}
+.page-nav a{color:#ccecf3;font-size:.94rem}
+.page-nav .logo{margin-right:auto;text-decoration:none;font-weight:900;font-size:1.2rem;font-style:italic;color:white}
+.logo img{width:30px;vertical-align:middle;margin-right:10px}
+.logo span{color:#59e9ff}
+.sheet{background:#fff;margin-bottom:20px;padding:5% 6%;border-radius:14px;overflow:hidden}
+.hero{position:relative;color:white;background:linear-gradient(90deg,#071621 24%,#071621f5 45%,#07162112 83%),url(assets/garage.webp) 135% 47% / 69% auto no-repeat,#071621;margin:-6% -7% 4%;padding:6% 7%}
+.hero-text{max-width:70%}
+.eyeline,.by,.foot,.example span,.example small,.timeline section>b{font:700 .74rem/1.45 Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+.eyeline{color:#6befff;margin-bottom:.8em}
+.hero p:not(.eyeline){font-size:.9rem;color:#c9dbe7}
+.hero p.strap{font-size:1.08rem;font-weight:700;color:white;margin:.5em 0 .2em}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.06;letter-spacing:-.045em}
+.by{display:flex;align-items:center;gap:10px;color:var(--teal);margin-bottom:1.1em}
+.by b{background:var(--teal);padding:.25em .56em;border-radius:3px;color:white}
+.by span{margin-left:auto;color:#486775;text-align:right}
+.lede{font-size:1.34rem;line-height:1.27;font-weight:700;letter-spacing:-.021em;margin-bottom:.6em}
+.lesson .lede{margin-top:.85em}
+h2{font-size:1.34rem;letter-spacing:-.03em;margin:1.05em 0 .4em;line-height:1.2}
+h3{font-size:1rem;line-height:1.3;color:var(--teal);margin-bottom:.3em}
+.two,.training{display:grid;grid-template-columns:1fr 1fr;gap:.55em 2em}
+.two,.detail,.training,.timeline,.marking,.references{font-size:.93rem}
+.training{list-style:none;padding:0;color:var(--dim);gap:.36em 1em}
+.training b{color:var(--teal);white-space:nowrap}
+table{font-size:.9rem;width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:.52em .65em;border-bottom:1px solid var(--line)}
+th{background:var(--navy);color:white}
+td:nth-child(2){white-space:nowrap;text-align:center}
+.detail,.foot{margin-top:1em;color:var(--dim)}
+.foot{border-top:1px solid var(--line);padding-top:.85em;font:normal .8rem/1.4 'Segoe UI',sans-serif;letter-spacing:0;text-transform:none}
+.example{background:var(--navy);color:white;padding:1.14em 1.5em;border-radius:10px;margin-top:1.2em}
+.example span,.example b:last-child{color:#76e9f6}
+.example div{display:grid;grid-template-columns:repeat(4,1fr);margin-top:.45em}
+.example b{font-size:1.65rem}
+.example small{display:block;letter-spacing:0;color:#bad1e0}
+.timeline{margin-top:1.2em}
+.timeline section{display:grid;grid-template-columns:5em 1fr;border-top:1px solid var(--line);padding:.85em 0;gap:1.25em}
+.timeline section>b{color:var(--teal);font-size:1em;letter-spacing:-.4px}
+.marking{border-left:4px solid var(--teal);padding:1em 1.4em;background:var(--water);margin-top:.45em}
+.launch{display:inline-block;text-decoration:none;color:var(--navy);background:#61e8f6;border-radius:7px;padding:.6em 1em;margin:.9em 0}
+.lessons section{padding:1em 0;border-top:1px solid var(--line)}
+.lessons section h2{margin-top:0}
+.lessons details{margin:1em 0;background:var(--water);padding:.8em 1em}
+.lessons summary{font-weight:700;cursor:pointer}
+.lessons details p{margin-top:.65em}
+.references{padding-left:1em}
+@media screen and (max-width:650px){
+.page-nav{gap:12px;flex-wrap:wrap}.page-nav a{font-size:.8rem}.page-nav .logo{font-size:1rem}
+.hero{background-position:0,145% 50%;background-size:auto,80% auto}
+.hero-text{max-width:90%}
+.two,.training{grid-template-columns:1fr}
+.example div{grid-template-columns:1fr 1fr}
+table{font-size:.78rem}
+td,th{padding:.4em}
+.timeline section{grid-template-columns:3.7em 1fr;gap:.6em}
+.by{font-size:.66rem}
+}
+@page{size:letter;margin:0}
+@media print{
+:root{font:14px/1.37 'Segoe UI',sans-serif;background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page-nav,.launch{display:none}
+.sheet{padding:38px 47px 30px;margin:0;border-radius:0;break-before:page}
+.sheet:first-child{break-before:auto}
+.hero{margin:-38px -47px 24px;padding:38px 47px}
+h1{font-size:44px}
+.foot{font-size:12px}
+.lesson h1{font-size:40px}
+.timeline section{padding:8px 0}.lesson .lede{margin-top:.6em}.lesson .timeline{margin-top:10px}.lesson .marking{padding:10px 15px}.lesson .example{margin-top:12px}.lesson .foot{margin-top:10px}.lesson .by{margin-bottom:12px}
+.training{gap:.5em 1em}
+.lesson .example{padding:16px 22px}
+.lesson .detail{margin-top:16px}
+}

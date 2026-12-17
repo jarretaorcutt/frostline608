@@ -1,0 +1,71 @@
+{
+ "rubric":{
+  "levels":[{"v":4,"label":"Exemplary"},{"v":3,"label":"Proficient"},{"v":2,"label":"Developing"},{"v":1,"label":"Needs improvement"}],
+  "criteria":[
+   {"id":"analysis","label":"Analysis","weight":40,"ask":"Names the hazard or barrier behind each choice, not just the rule number."},
+   {"id":"process","label":"Process","weight":40,"ask":"Shows what was tried, what the check said, and what changed because of it."},
+   {"id":"accuracy","label":"Accuracy","weight":20,"ask":"The final layout passes the packs and meets every goal."}]},
+ "layouts":{
+  "hero":{"room":{"w":54,"d":40,"h":14,"cfm":0},"items":[
+   ["brazing",5,1.5,0],["brazing",12,1.5,0],["brazing",19,1.5,0],["door",37,0,0,{"leaf":"72","use":"exit"}],
+   ["eyewash",27,0,0,{"model":"ada"}],["extinguisher",24,0,0],["alarm",31,0,0,{"signal":"both"}],["panel",54,21,90],
+   ["refrigerant",53,28,90],["shelf",53,35,90],["extinguisher",54,16.5,90],["firstaid",54,12,90],
+   ["flammable",53.2,6,90],["station",12,13,0,{"bench":"accessible","shutoff":"40"}],["station",26,13,0],["station",12,25,0],
+   ["station",26,25,0],["rooftop",41,12,0],["condenser",41,20,0],["furnace",45.5,24,0],
+   ["recovery",19,19,0],["recovery",33,19,0],["instructor",40,31,0],["table",12,34.5,0],
+   ["table",23,34.5,0],["door",33,40,180,{"leaf":"72","use":"main"}],["oxygen",1,15,270],["fuelgas",1,39,270],
+   ["extinguisher",0,23,270],["sink",0,28,270],["monitor",54,24.5,90]]},
+  "model":{"room":{"w":100,"d":100,"h":14,"cfm":0},"items":[
+   ["door",22,100,180,{"leaf":"72","use":"main"}],["door",92,0,0,{"leaf":"36","use":"exit"}],
+   ["panel",70,0,0],["panel",75,0,0],
+   ["station",16,42,0,{"bench":"accessible"}],["station",38,42,0],["station",62,42,0],["station",84,42,0],
+   ["station",16,62,0],["station",38,62,0],["station",62,62,0,{"bench":"accessible"}],["station",84,62,0],
+   ["condenser",27.5,42.5,0],["condenser",73.5,42.5,0],["rooftop",50.5,42,0],["furnace",50.25,62.25,0],
+   ["instructor",50,30,0],
+   ["table",12,80,0],["table",24,80,0],["table",36,80,0],["table",48,80,0],
+   ["recovery",27,52.5,0],["recovery",73,52.5,0],
+   ["eyewash",0,34,270,{"model":"ada"}],["eyewash",100,52,90,{"model":"ada"}],
+   ["extinguisher",28,100,180],["extinguisher",97,0,0],["extinguisher",100,62,90],["extinguisher",0,24,270],["extinguisher",54,100,180],
+   ["alarm",58,0,0],["alarm",44,100,180],["monitor",61,0,0],["monitor",0,70,270],["shutoff",86,0,0],["firstaid",65,0,0],
+   ["shelf",6,1,0],["flammable",14.25,1,0],["refrigerant",21,1,0],["shelf",30,1,0,{"holds":"cardboard"}],["crib",42,3,0],["shelf",53,2,0,{"holds":"oil"}],
+   ["sink",0,48,270],
+   ["brazing",98.75,72,90,{"shield":"yes"}],["brazing",98.75,81,90,{"shield":"yes"}],["brazing",98.75,90,90,{"shield":"yes"}],
+   ["oxygen",88,99,180],["fuelgas",64,99,180]]},
+  "empty":{"room":{"w":100,"d":100,"h":14,"cfm":0},"items":[
+   ["door",22,100,180,{"leaf":"72","use":"main"},1],["door",92,0,0,{"leaf":"36","use":"exit"},1],["panel",70,0,0,{},1]]},
+  "section2":{"room":{"w":80,"d":70,"h":12,"cfm":0},"items":[
+   ["door",10,70,180,{"leaf":"72","use":"main"},1],["door",73,0,0,{"leaf":"36","use":"exit"},1],["panel",46,0,0,{},1],
+   ["wall",5,57,0],["wall",15,57,0],["wall",25,57,0],["wall",33.75,57,0,{"len":"2.5"}],["wall",37.5,57,0,{"len":"5"}],["wall",45,57,0],["wall",55,57,0],["wall",65,57,0],["wall",75,57,0],
+   ["table",20,64,0],["table",32,64,0],["table",44,64,0],
+   ["station",18,26,0,{"shutoff":"54"}],["station",40,26,0,{"shutoff":"54"}],["station",62,26,0,{"shutoff":"54"}],
+   ["station",18,44,0,{"shutoff":"54"}],["station",40,44,0,{"shutoff":"54"}],["station",62,44,0,{"shutoff":"54"}],
+   ["condenser",29.5,26.5,0],["furnace",51.25,26.25,0],
+   ["instructor",40,14.5,0],
+   ["recovery",51,35.5,0],["recovery",6,35.5,0],
+   ["eyewash",0,35.5,270],["eyewash",80,30,90],
+   ["extinguisher",17,70,180],["extinguisher",78,0,0],["extinguisher",0,22,270],["extinguisher",80,50,90],
+   ["alarm",50,0,0,{"signal":"horn"}],["alarm",54,70,180,{"signal":"horn"}],["monitor",53,0,0],
+   ["shelf",6,1,0],["flammable",14.25,1,0],["refrigerant",21,1,0],["shelf",30,1,0],["firstaid",38,0,0],["sink",0,46,270]]},
+  "budget":{"room":{"w":60,"d":80,"h":12,"cfm":0},"items":[
+   ["door",8,80,180,{"leaf":"72","use":"main"},1],["door",54,0,0,{"leaf":"36","use":"exit"},1],["panel",30,0,0,{},1]]},
+  "broken":{"room":{"w":80,"d":70,"h":12,"cfm":0},"items":[
+   ["door",10,70,180,{"leaf":"72","use":"main"},1],["door",73,0,0,{"leaf":"36","use":"exit"},1],["panel",46,0,0,{},1],
+   ["station",18,26,0,{"bench":"accessible"}],["station",40,26,0],["station",62,26,0],
+   ["station",18,44,0],["station",40,44,0,{"bench":"accessible"}],["station",62,44,0],
+   ["condenser",29.5,26.5,0],["condenser",51.5,44.5,0],["furnace",51.25,26.25,0],
+   ["instructor",34,14.5,0],
+   ["recovery",29,36.5,0],["recovery",51,35.5,0],
+   ["eyewash",0,35,270,{"model":"ada"}],
+   ["extinguisher",17,70,180],["extinguisher",78,0,0],["extinguisher",0,22,270],["extinguisher",80,44,90],
+   ["alarm",50,0,0],["alarm",40,70,180],["monitor",53,0,0],["firstaid",56,0,0],
+   ["shelf",6,1,0],["flammable",14.25,1,0,{"size":"90"}],["refrigerant",21,1,0],["shelf",30,1,0],["shelf",47,3,0],
+   ["table",24,62,0],["table",36,62,0],["sink",0,46,270],
+   ["brazing",78.75,54,90],["brazing",78.75,63,90,{"exhaust":"none"}],
+   ["oxygen",68,69,180],["fuelgas",57,69,180]]}},
+ "challenges":[
+  {"id": "inspect", "title": "Find the five violations", "level": "Inspection", "time": "15 minutes", "layout": "broken", "packs": ["safety-hvac", "access"], "find": 5, "brief": "You are walking this lab before the fire marshal does. Five things are wrong. Select a piece to inspect it, flag what you would write up, then run the check to compare.", "objective": "Given a finished lab, identify at least four of five violations before running the check, and name the rule behind each.", "goals": [{"t": "station", "min": 6, "label": "Team workstations kept"}], "hints": ["Walk from the far stations to the nearest eyewash.", "Read the labels on storage. Capacity matters.", "Look at what is parked in front of things you may need in a hurry."], "prompts": {"analysis": "For each problem you flagged, what could happen to a person?", "process": "Which violation did you miss, and what would have helped you see it?"}},
+  {"id": "accommodate", "title": "A new student in section 2", "level": "Retrofit", "time": "30 minutes", "layout": "section2", "packs": ["safety-hvac", "access"], "brief": "This lab has run for years. Next week a student who uses a wheelchair joins section 2, and a second student is Deaf. Adapt the room without losing a station.", "objective": "Given an existing lab, find the barriers two students would meet and remove them while keeping all six stations.", "goals": [{"t": "station", "min": 6, "label": "Team workstations kept"}, {"t": "table", "min": 3, "label": "Team tables kept"}], "hints": ["Follow the route from the main entrance. OSHA accepts a gap that the ADA does not.", "Change one bench, then check again. New rules wake up once a station is accessible.", "What would a Deaf student notice when the gas alarm goes off?"], "prompts": {"analysis": "Which barriers were in the room before the students arrived, and who else did they affect?", "process": "Which fix uncovered another problem? What did you do about it?"}},
+  {"id": "budget", "title": "Budget cut", "level": "Trade-offs", "time": "45 minutes", "layout": "budget", "packs": ["safety-hvac", "access"], "brief": "The new building lost half its floor. You now have 60 × 80 ft under a 12 ft ceiling, and 24 students still need to learn to braze. What do you trade, and which rules will not move?", "objective": "Given a smaller room, prioritize equipment for 24 students, defend what you cut and keep every safety and access rule.", "goals": [{"t": "station", "min": 6, "label": "Team workstations"}, {"t": "brazing", "min": 2, "label": "Brazing benches"}, {"t": "instructor", "min": 1, "label": "Instructor station"}, {"t": "oxygen", "min": 1, "label": "Oxygen rack"}, {"t": "fuelgas", "min": 1, "label": "Fuel-gas rack"}, {"t": "flammable", "min": 1, "label": "Flammable cabinet"}], "hints": ["A barrier can stand in for 20 ft of distance.", "Do the brazing air math with this room's volume.", "Two columns of three stations leave one wide aisle down the middle."], "prompts": {"analysis": "What did you give up, and why was it safe to give up?", "process": "Which rule cost you the most floor? How did you test that?"}},
+  {"id": "build", "title": "Build the lab", "level": "Full project", "time": "60 to 90 minutes", "layout": "empty", "packs": ["safety-hvac", "access"], "brief": "You have an empty 100 × 100 ft room, two exits and one electrical panel. Design an HVAC/R lab for 32 students in teams of four. It needs brazing, storage and a place to teach.", "objective": "Given an empty room, design a 32-student HVAC/R lab that passes every safety and access rule, and explain the hazard behind five of your choices.", "goals": [{"t": "station", "min": 8, "label": "Team workstations"}, {"t": "brazing", "min": 2, "label": "Brazing benches"}, {"t": "instructor", "min": 1, "label": "Instructor station"}, {"t": "table", "min": 4, "label": "Team tables"}, {"t": "flammable", "min": 1, "label": "Flammable cabinet"}, {"t": "oxygen", "min": 1, "label": "Oxygen rack"}, {"t": "fuelgas", "min": 1, "label": "Fuel-gas rack"}, {"t": "crib", "min": 1, "label": "Tool crib"}], "hints": ["Place the stations first. Everything else has to reach them.", "One eyewash cannot cover a 100 ft room. Count the walk, not the straight line.", "The ceiling is 14 ft. Read the brazing air rule before you pick a bench."], "prompts": {"analysis": "Pick five choices. What hazard or barrier does each one control?", "process": "Which rule failed first, and what did you move to fix it?"}},
+  {"id": "sandbox", "title": "Free design", "level": "Open", "time": "Take your time", "layout": "model", "packs": ["safety-hvac", "access"], "brief": "Start from the original 100 × 100 ft lab and change anything. Move a bench, then run the check and see which rules still hold.", "objective": "Explore how one change in a lab ripples through safety and access.", "goals": [], "hints": ["Drag an eyewash to the far wall and check again.", "Turn on clearances to see the space each piece needs."], "prompts": {"analysis": "What did you change, and what hazard or barrier did it create or remove?", "process": "What did the check tell you that you had not noticed?"}}]
+}

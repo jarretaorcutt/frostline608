@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>3D stage for renders</title>
+<style>body{margin:0;background:#08131d}#h{position:fixed;inset:0}canvas{width:100%;height:100%;display:block}</style></head><body><div id="h"></div>
+<script src="../vendor/three.js"></script><script src="../studio/engine.js"></script><script src="../studio/data.js"></script><script src="../studio/view3d.js"></script>
+<script>
+/* Renders one layout without the studio around it. Used to make the pictures on the home page.
+   ?l=model&z=2&x=0&y=0 for the overhead view, or ?eye=instructor&h=5.3 for a person's view. */
+StudioEngine.setCatalog(STUDIO_DATA.catalog);
+const q=new URLSearchParams(location.search),l=STUDIO_DATA.layouts[q.get('l')||'model'];
+const L={room:l.room,items:l.items.map(([t,x,y,r,o],i)=>StudioEngine.settle({id:'i'+i,t,x,y,r,o:o||{}},l.room))};
+const v=StudioView3D(document.getElementById('h'),{layout:()=>L,state:()=>({sel:null,marks:[],bad:[]}),select(){}});
+window.view=v;v.show(true);
+if(q.get('eye'))v.stand(L.items.find(i=>i.t===q.get('eye')),+q.get('h')||5.3);
+for(const [k,p] of [['zoom','z'],['x','x'],['z','y'],['yaw','yaw'],['tilt','tilt']])if(q.get(p))v.cam[k]=+q.get(p);
+v.render();
+</script></body></html>
