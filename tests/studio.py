@@ -130,6 +130,7 @@ with sync_playwright() as p:
     teacher = fresh()
     teacher.goto(BASE + 'design.html#sandbox')
     teacher.locator('#file').set_input_files(str(work))
+    teacher.locator('#pane').get_by_text('Test Student').first.wait_for()
     assert 'Test Student' in teacher.locator('#pane').inner_text() and '<b>Chain it.</b>' in teacher.locator('#pane').inner_text()
     for part, level in (('analysis', 4), ('process', 3), ('accuracy', 2)):
         teacher.locator(f'[data-score={part}][value="{level}"]').check()

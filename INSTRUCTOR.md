@@ -33,6 +33,14 @@ For feedback, open the service XP panel. The technical checklist records the lat
 - The meter assumes an ideal source, intact common, intact coil, one call contact and one permissive. A measured drop identifies a section to investigate. The source of an open safety requires independent verification. The circuit is for virtual exercises only.
 - All four AI statements are authored examples. Grade the learner's correction and the evidence behind it. No live model generates the answer or scores a student.
 
+## Whole systems
+
+Open [Design the System](system.html) on the house. Students press **Test**, read the failed checks and change one choice at a time until all six pass. Then they press **Copy a link to it** and turn the link in. Ask them to explain one change: what failed, what they changed, and which reading proved it worked.
+
+For a second session, go to the school or the data center and take a service call as a group. Cover the answer choices first. Have students say which readings stayed normal before they guess.
+
+The values are typical samples at sea level. Use a full load calculation and the manufacturer's data for real equipment.
+
 ## The Lab Design Studio
 
 Open [the studio](design.html) and start with **A new student in section 2**. Students predict the barriers, press **Check the lab** and fix one thing at a time. A change can break a different rule, so they check again after every move.

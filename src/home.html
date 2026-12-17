@@ -1,16 +1,28 @@
 <section class="front">
  <div class="show"><noscript><img src="assets/garage.webp" alt=""></noscript></div>
  <div class="lead">
-  <h1>Run the service call. Then design the lab.</h1>
-  <p class="say">Frostline is free HVAC training you can use in a browser. Practice refrigerant work in a simulator, learn why each step matters, then plan a real shop against OSHA and ADA rules.</p>
-  <div class="acts"><a class="button" href="simulator.html#calls">Start a service call</a><a class="button quiet" href="design.html">Design a lab</a></div>
+  <h1>Run the service call. Then design the system.</h1>
+  <p class="say">Frostline is free HVAC training you can use in a browser. Practice refrigerant work in a simulator and learn why each step matters. Then take the roof off a house, a school and a data center, and design what keeps them running.</p>
+  <div class="acts"><a class="button" href="simulator.html#calls">Start a service call</a><a class="button quiet" href="system.html">Design a system</a></div>
  </div>
  <div class="stagePick" role="group" aria-label="Choose what the stage shows">
   <button type="button" data-stage aria-pressed="true"><b>Split system</b><span>Type II</span></button>
+  <button type="button" data-stage aria-pressed="false"><b>Whole buildings</b><span>Design the System</span></button>
   <button type="button" data-stage aria-pressed="false"><b>Window A/C</b><span>Type I</span></button>
   <button type="button" data-stage aria-pressed="false"><b>Centrifugal chiller</b><span>Type III</span></button>
-  <button type="button" data-stage aria-pressed="false"><b>Training lab</b><span>Lab Design Studio</span></button>
   <button type="button" class="stagePause"><i></i></button>
+ </div>
+</section>
+<section class="studio" aria-labelledby="system">
+ <div class="split">
+  <a href="system.html#data" aria-label="Open the data center in Design the System"><img src="assets/system-data.webp" width="1400" height="900" loading="lazy" alt="A data center with its roof off, showing chillers, cooling towers, server rows, batteries and generators"></a>
+  <div><h2 id="system">From one house to a data center</h2><p class="say">A two-ton house and a 300-ton data center do the same job. They find heat and move it somewhere else. Follow the air, water, refrigerant, controls and power through each one, then fix the design somebody left you.</p><div class="acts"><a class="button" href="system.html">Design the System</a></div></div>
+ </div>
+ <div class="rows">
+  <a href="system.html#house"><b>House</b><span>Furnaces, heat pumps and ducts</span></a>
+  <a href="system.html#school"><b>School</b><span>Chillers, towers and fresh air</span></a>
+  <a href="system.html#data"><b>Data center</b><span>Cooling that cannot stop</span></a>
+  <a href="system.html#all"><b>All three</b><span>Same street, real size</span></a>
  </div>
 </section>
 <section class="bench" aria-labelledby="sim">

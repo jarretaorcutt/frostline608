@@ -17,7 +17,7 @@
 .skip:focus{top:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .bar a:focus-visible,.siteFoot a:focus-visible,.hub :focus-visible,.read :focus-visible{outline:3px solid #ec8a20;outline-offset:3px}
-@media (max-width:720px){.bar{padding:14px 18px 8px}.bar .logo{width:100%}.bar nav{width:100%;justify-content:space-between;gap:0}.bar nav a{font-size:.85rem}.siteFoot{padding:26px 18px 40px}}
+@media (max-width:720px){.bar{padding:14px 18px 8px}.bar .logo{width:100%}.bar nav{width:100%;justify-content:space-between;gap:0}.bar nav span{display:none}.bar nav a{font-size:.85rem}.siteFoot{padding:26px 18px 40px}}
 
 /* shared by home and reading pages */
 .hub,.read{margin:0;font:16px/1.6 'Segoe UI',system-ui,sans-serif;-webkit-text-size-adjust:100%}

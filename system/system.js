@@ -1,0 +1,168 @@
+/* Design the System: choices, results, tests and service calls. The math is in model.js, the words in content.js, the 3D in scene.js. */
+(function(){
+'use strict';
+const M=SystemModel,X=SystemContent,{LAYERS,CALLS,SIZES,n0,F}=X,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEYS=['house','school','data'],KEEP='frostline-system-1',copy=o=>JSON.parse(JSON.stringify(o)),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),view=$('#view'),stage=$('.stage'),pinBox=$('#pins'),card=$('.card'),temp=$('#temp');
+const S={at:'house',tab:'design',layer:'all',T:95,part:null,call:null,mark:null,d:copy(M.START),solved:{},moved:{}};
+
+/* ---------- saved work and links ---------- */
+/** Accept only choices the page itself offers. */
+function clean(k,raw){
+ const d=copy(M.START[k]);if(!raw||typeof raw!=='object')return d;
+ for(let pass=0;pass<2;pass++)for(const c of X.B[k].controls(d)){   // twice, because some choices decide which others exist
+  let v=raw[c.id];if(v===undefined)continue;if(typeof M.START[k][c.id]==='boolean')v=v===true||v==='true';else if(typeof M.START[k][c.id]==='number')v=+v;
+  if(c.flag)d[c.id]=v;else if(c.pick){if(c.pick.some(p=>p[0]===v))d[c.id]=v}else if(c.list){if(c.list.includes(v))d[c.id]=v}else if(v>=c.min&&v<=c.max)d[c.id]=Math.round((v-c.min)/c.step)*c.step+c.min}
+ return fits(k,d)}
+/** When the plant type changes, keep about the same total tons in sizes that exist. */
+function fits(k,d){
+ if(k!=='school')return d;const list=SIZES[d.plant],max=d.plant==='rtu'?12:6;
+ if(!list.includes(d.size)){const total=d.n*d.size;d.size=list.reduce((a,b)=>Math.abs(b-d.size)<Math.abs(a-d.size)?b:a);d.n=Math.round(total/d.size)}
+ d.n=M.clamp(d.n,1,max);return d}
+function load(){
+ try{const s=JSON.parse(localStorage.getItem(KEEP)||'{}');for(const k of KEYS)S.d[k]=clean(k,s.d?.[k]);if(s.solved&&typeof s.solved==='object')for(const k of KEYS)for(const c of CALLS[k].list)if(s.solved[c.id]===true)S.solved[c.id]=true}catch{}
+ const [k,q]=location.hash.slice(1).split('?');if(KEYS.includes(k)||k==='all')S.at=k;if(q&&KEYS.includes(k))S.d[k]=clean(k,Object.fromEntries(new URLSearchParams(q)))}
+function save(){try{localStorage.setItem(KEEP,JSON.stringify({d:S.d,solved:S.solved}))}catch{}}
+const changed=k=>JSON.stringify(S.d[k])!==JSON.stringify(M.START[k]);
+
+/* ---------- 3D ---------- */
+const pinEls=new Map();
+const scene=[typeof THREE,typeof SystemKit,typeof SystemBuildings,typeof SystemScene].includes('undefined')?null:SystemScene(view,{calm:calm.matches,pad,pins:drawPins});
+if(!scene)stage.classList.add('flat');calm.addEventListener('change',()=>scene?.calm(calm.matches));
+function pad(){const w=view.clientWidth;return w<720?S.at==='all'?{l:44,r:52,t:44,b:6}:{l:8,r:8,t:30,b:6}:S.at==='all'?{l:24,r:24,t:120,b:60}:{l:w>700?136:20,r:20,t:90,b:96}}
+function drawPins(list){
+ const seen=new Set();
+ for(const p of list){
+  const key=S.at+':'+p.id;seen.add(key);let b=pinEls.get(key);
+  if(!b){b=document.createElement('button');b.type='button';b.className='pin'+(S.at==='all'?' big':'');b.innerHTML='<i></i><span></span>';b.onclick=()=>S.at==='all'?go(p.id):open(p.id);pinBox.append(b);pinEls.set(key,b)}
+  const name=S.at==='all'?X.B[p.id].name:partOf(p.id).name,show=S.layer==='all'||S.at==='all'||p.tags.split(' ').includes(S.layer);if(b.dataset.n!==name){b.dataset.n=name;b.lastChild.textContent=name;b.setAttribute('aria-label',S.at==='all'?`Go to the ${name.toLowerCase()}`:name)}
+  b.hidden=!show||p.x<8||p.y<8||p.x>view.clientWidth-8||p.y>view.clientHeight-8;b.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;b.classList.toggle('on',S.part===p.id);b.classList.toggle('bad',S.mark===p.id);b.classList.toggle('named',S.layer!=='all');b.classList.toggle('left',S.at!=='all'&&p.x>view.clientWidth-190)
+ }
+ for(const [k,b] of pinEls)if(!seen.has(k)){b.remove();pinEls.delete(k)}
+}
+const val=(f,...a)=>typeof f==='function'?f(...a):f;
+let O={};   // the latest results for each building
+function partOf(id){const k=S.at,p=X.B[k].parts[id],o=O[k],d=now().d;return{...p,name:p.name(o,d),what:p.what(o,d),read:p.read(o,d),type:val(p.type,o,d),why:val(p.why,o,d)}}
+function open(id){
+ const known=scene?.B[S.at]?.pins.find(p=>p[0]===id);if(known&&!known[1]())id=S.at==='school'?'chiller':'racks';
+ S.part=S.part===id?null:id;showPart();scene?.wake()}
+function showPart(){
+ card.hidden=!S.part;stage.classList.toggle('reading',!!S.part);if(!S.part)return;const p=partOf(S.part);
+ card.innerHTML=`<button type="button" class="x" aria-label="Close">&times;</button><h2>${esc(p.name)}</h2><p>${esc(p.what)}</p>${S.call?'':`<p class="gauge"><span>${esc(p.read[0])}</span><b>${esc(p.read[1])}</b></p>`}${p.type?`<p class="epa"><b>EPA 608 ${esc(p.type)}</b> ${esc(p.why)}</p>`:''}<a href="${p.link.href}">${esc(p.link.name)}</a>`;
+ $('.x',card).onclick=()=>{const id=S.part;S.part=null;showPart();pinEls.get(S.at+':'+id)?.focus();scene?.wake()}}
+
+/* ---------- results ---------- */
+/** The design on show: yours, or the sound one behind a service call. */
+function now(){if(S.call){const c=CALLS[S.at].list.find(c=>c.id===S.call.id);return{d:CALLS[S.at].design,T:c.T,c}}return{d:S.d[S.at],T:S.T}}
+function run(k){
+ const n=k===S.at?now():{d:S.d[k],T:S.T};let o=M.RUN[k](n.d,n.T);if(n.c&&!S.call.fixed)o={...o,...n.c.fx(o)};O[k]=o;scene?.set(k,n.d,o);return o}
+function update(all){
+ for(const k of KEYS)if(all||k===S.at||!O[k])run(k);
+ const k=S.at,inside=k!=='all';
+ for(const b of $$('[data-go]')){const g=b.dataset.go;b.setAttribute('aria-pressed',g===k);if(g!=='all')b.lastChild.textContent=tonsOf(g)}
+ $('.caption').textContent=S.call?'':inside?X.B[k].layers[S.layer](O[k],now().d).replace(scene?'':/, or press a dot[^.]*| Press a dot[^.]*\./,''):'Real size, same street. Pick a building to take its roof off.';
+ temp.value=S.call?now().T:S.T;temp.disabled=!!S.call;$('.year').disabled=!!S.call;$('.weather output').textContent=F(+temp.value);temp.setAttribute('aria-valuetext',F(+temp.value));
+ if(inside){live();tests();if(S.part)showPart()}}
+function tonsOf(k){const o=M.RUN[k](S.d[k],M.HOT),t=k==='house'?o.load.total/M.TON:k==='school'?o.tons:o.tons+o.liqTons;return`${t<10?t.toFixed(1):n0(t)} tons`}
+
+/* ---------- design tab ---------- */
+function controls(){
+ const k=S.at,d=S.d[k],B=X.B[k],box=$('#p-design');
+ box.innerHTML=`<p class="brief">${esc(B.brief)}</p><form class="picks">${B.controls(d).map(c=>field(k,c,d[c.id])).join('')}</form><h2>Right now</h2><dl class="live"></dl><h2 id="ct">What it needs and what it can make</h2><div class="chart"></div><div class="foot"><button type="button" class="button" data-act="test">Test this design</button></div>`;
+ live()}
+const small=s=>s.replace(/ × /,'×');
+function field(k,c,v){
+ const id=`${k}-${c.id}`;
+ if(c.flag)return`<label class="flag"><input type="checkbox" name="${c.id}"${v?' checked':''}><i></i><span>${esc(c.label)}</span></label>`;
+ if(c.pick)return`<fieldset class="pick n${c.pick.length}"><legend>${esc(c.label)}</legend>${c.pick.map(([a,b])=>`<label><input type="radio" name="${c.id}" value="${a}"${a===v?' checked':''}><span>${esc(small(b))}</span></label>`).join('')}</fieldset>`;
+ const at=c.list?c.list.indexOf(v):v,max=c.list?c.list.length-1:c.max;
+ return`<div class="slide"><label for="${id}">${esc(c.label)}</label><output for="${id}">${esc(c.show(v))}</output><input id="${id}" type="range" name="${c.id}" min="${c.list?0:c.min}" max="${max}" step="${c.list?1:c.step}" value="${at}" aria-valuetext="${esc(c.show(v))}"></div>`}
+$('#p-design').addEventListener('input',e=>{
+ const k=S.at,d=S.d[k],el=e.target,c=X.B[k].controls(d).find(c=>c.id===el.name);if(!c)return;
+ const v=c.flag?el.checked:c.list?c.list[+el.value]:c.pick?c.pick.find(p=>String(p[0])===el.value)[0]:+el.value;d[c.id]=v;S.moved[k]=1;
+ if(el.type==='range'){el.parentNode.querySelector('output').textContent=c.show(v);el.setAttribute('aria-valuetext',c.show(v))}
+ fits(k,d);save();later();
+ if(['sys','plant'].includes(c.id)){const y=$('.pages').scrollTop;controls();$('.pages').scrollTop=y;$(`#p-design [name="${c.id}"]:checked`)?.focus()}});
+$('#p-design').addEventListener('submit',e=>e.preventDefault());
+let due=0;const later=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;update()})};
+function live(){
+ const k=S.at,o=O[k],d=now().d,box=$('#p-design .live');if(!box||!o)return;
+ box.innerHTML=X.B[k].now(o,d).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');chart($('#p-design .chart'),k,S.d[k],S.T)}
+
+/* ---------- chart: load against capacity ---------- */
+function chart(box,k,d,T){
+ const c=M.curve(k,d),W=330,H=170,L=34,R=8,TP=12,BT=24,scale=k==='house'?1000:1,vals=[...c.need,...(c.give||[])].map(p=>p[1]||0).concat(c.steps||[]),step=[5,10,20,25,50,100,200,250,500].find(s=>s*4>=Math.max(...vals)/scale)||500,top=step*4*scale;
+ const x=t=>L+(W-L-R)*t/105,y=v=>TP+(H-TP-BT)*(1-Math.min(v,top)/top),path=pts=>{let s='',on=false;for(const [t,v] of pts){if(v===null){on=false;continue}s+=(on?'L':'M')+x(t).toFixed(1)+' '+y(v).toFixed(1);on=true}return s};
+ const at=(pts,t)=>{const i=Math.min(pts.length-2,Math.floor(t/2.5)),[a,v]=pts[i],[,w]=pts[i+1];return v===null||w===null?null:v+(w-v)*(t-a)/2.5},unit=k==='house'?'k Btu/h':' tons',say=v=>v===null?'none':n0(v/scale)+unit;
+ const stepName=k==='school'&&d.plant==='rtu'?'unit':'chiller',tell=t=>{const v=at(c.need,t),g=c.give?at(c.give,t):c.steps.at(-1);return`${F(t)}: needs ${say(v)}, can make ${say(g)}`};
+ box.innerHTML=`<p class="key"><span><i class="a"></i>Needs</span><span><i class="b"></i>${c.give?'Can make':`Each line is one more ${stepName}`}</span><span class="u">${k==='house'?'Thousand Btu/h':'Tons'}</span></p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Load and capacity from 0 to 105 degrees outside. At 10 degrees, ${tell(10).slice(6)}. At 95 degrees, ${tell(95).slice(6)}.`)}">`+
+ [0,1,2,3,4].map(i=>`<line class="g" x1="${L}" x2="${W-R}" y1="${y(i*step*scale)}" y2="${y(i*step*scale)}"/><text x="${L-5}" y="${y(i*step*scale)+3.5}" text-anchor="end">${n0(i*step)}</text>`).join('')+[0,25,50,75,100].map(t=>`<text x="${x(t)}" y="${H-7}" text-anchor="middle">${t}°</text>`).join('')+
+ (c.steps||[]).map(v=>`<line class="b" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/>`).join('')+(c.give?`<path class="b" d="${path(c.give)}"/>`:'')+`<path class="a" d="${path(c.need)}"/>`+
+ `<line class="t" x1="${x(T)}" x2="${x(T)}" y1="${TP}" y2="${H-BT}"/>${at(c.need,T)===null?'':`<circle class="a" cx="${x(T)}" cy="${y(at(c.need,T))}" r="4.5"/>`}<line class="h" y1="${TP}" y2="${H-BT}" visibility="hidden"/></svg><p class="tip">${esc(tell(T))}</p>`;
+ const svg=$('svg',box),tip=$('.tip',box),h=$('.h',box),move=e=>{const r=svg.getBoundingClientRect(),t=M.clamp(((e.clientX-r.left)/r.width*W-L)/(W-L-R)*105,0,105);h.setAttribute('x1',x(t));h.setAttribute('x2',x(t));h.setAttribute('visibility','visible');tip.textContent=tell(t)};
+ svg.onpointermove=move;svg.onpointerdown=move;svg.onpointerleave=()=>{h.setAttribute('visibility','hidden');tip.textContent=tell(T)}}
+
+/* ---------- test tab ---------- */
+function tests(){
+ const k=S.at,r=M.TEST[k](S.d[k]),ok=r.filter(t=>t.ok).length,all=ok===r.length,score=$('.score');score.textContent=`${ok}/${r.length}`;score.className='score'+(all?' good':'');
+ if(S.tab!=='test')return;const a=M.annual(k,S.d[k]),b=M.annual(k,M.START[k]),box=$('#p-test'),next=KEYS[KEYS.indexOf(k)+1],less=b.cost-a.cost,same=S.d[k].it===M.START[k].it&&S.d[k].kids===M.START[k].kids,had=document.activeElement?.dataset?.part;
+ box.innerHTML=`<p class="verdict${all?' good':''}" aria-live="polite">${all?`All ${r.length} checks pass.`:`${ok} of ${r.length} checks pass.`}</p><p class="brief">${all?{house:'This house will be comfortable, quiet and cheaper to run.',school:'This school can keep its doors open on the hottest day with a machine down.',data:'This hall can lose a chiller at 2 a.m. and nobody upstairs will know.'}[k]:changed(k)?'Press a failed check to see the part, then change the design.':'The last designer left you this. Press a failed check to see the part, then fix it.'}</p>
+ <ol class="checks">${r.map(t=>`<li class="${t.ok?'ok':'no'}"><button type="button" data-part="${t.part}"><b><i aria-hidden="true">${t.ok?'✓':'✕'}</i><span class="sr">${t.ok?'Pass: ':'Fail: '}</span>${esc(t.name)}</b><span>${esc(t.say)}</span></button></li>`).join('')}</ol>
+ <h2>One year</h2><dl class="live"><div><dt>Energy cost</dt><dd>$${n0(a.cost)}</dd></div>${same&&Math.abs(less)>=1?`<div><dt>${less<0?'More than':'Less than'} the first design</dt><dd>$${n0(Math.abs(less))}</dd></div>`:''}<div><dt>Electricity</dt><dd>${n0(a.kwh)} kWh</dd></div>${k==='house'?`<div><dt>Gas</dt><dd>${n0(a.therm)} therms</dd></div>`:`<div><dt>Water evaporated</dt><dd>${n0(a.water)} gal</dd></div>`}</dl>
+ <div class="foot">${all?(next?`<button type="button" class="button" data-go2="${next}">Step up to the ${X.B[next].name.toLowerCase()}</button>`:'<button type="button" class="button" data-go2="all">See all three</button>'):'<button type="button" class="button" data-act="design">Change the design</button>'}<button type="button" class="button quiet" data-act="link">Copy a link to it</button>${changed(k)?'<button type="button" class="plain" data-act="reset">Start over with the first design</button>':''}<p class="done" aria-live="polite"></p></div><p class="fine">Sample values for learning, with sea-level air and one climate. A real job needs a full load calculation and the equipment’s own data.</p>`;
+ if(had)$(`[data-part="${had}"]`,box)?.focus();}
+
+/* ---------- service calls ---------- */
+function calls(){
+ const k=S.at,box=$('#p-calls'),list=CALLS[k].list,c=S.call&&list.find(c=>c.id===S.call.id);
+ if(!c){box.innerHTML=`<p class="brief">Someone built this ${X.B[k].name.toLowerCase()} right, and now it has a problem. Read what changed, then name the cause.</p><ul class="jobs">${list.map(c=>`<li><button type="button" data-call="${c.id}"><span>${c.say}</span><b>${S.solved[c.id]?'Solved':'Take the call'}</b></button></li>`).join('')}</ul>`;return}
+ const got=S.call.pick,right=got===c.right;
+ box.innerHTML=`<button type="button" class="plain" data-call="">Back to the calls</button><p class="quote">${c.say}</p><table><caption class="sr">Readings</caption><thead><tr><td></td><th scope="col">Normal</th><th scope="col">Now</th></tr></thead><tbody>${c.rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td${r[1]===r[2]?'':' class="off"'}>${esc(r[2])}</td></tr>`).join('')}</tbody></table>
+ <h2 id="q">${c.id==='trip'?'What do you do first?':'What is wrong?'}</h2><div class="choices" role="group" aria-labelledby="q">${c.pick.map((p,i)=>`<button type="button" data-pick="${i}"${right?' disabled':''} class="${got===i?(right?'ok':'no'):right&&i===c.right?'ok':''}">${esc(p)}</button>`).join('')}</div><div aria-live="polite">${got===undefined?'':right?`<p class="why good">${esc(c.why)}</p>`:'<p class="why">That does not fit all the readings. Look at what stayed normal.</p>'}</div>${right?'<div class="foot"><button type="button" class="button" data-call="">Take another call</button></div>':''}`}
+$('#p-calls').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const k=S.at;
+ if('call' in b.dataset){const c=CALLS[k].list.find(c=>c.id===b.dataset.call);S.call=c?{id:c.id}:null;S.mark=S.part=null;showPart();setLayer('all');calls();update();$('.pages').scrollTop=0;($('#p-calls .plain')||$('#p-calls button')).focus({preventScroll:true})}
+ else if(b.dataset.pick){const c=CALLS[k].list.find(c=>c.id===S.call.id),i=+b.dataset.pick;S.call.pick=i;if(i===c.right){S.solved[c.id]=true;S.mark=c.part;setLayer(c.layer);save()}calls();$(`#p-calls [data-pick="${i}"]`)?.focus();update()}});
+
+/* ---------- all three ---------- */
+function everything(){
+ const rows=[['house','Sun and leaky walls','Air and refrigerant','Open a window'],['school','Students and the fresh air they need','Water to the roof, then air','Send students home'],['data','The servers','Water, air and sometimes liquid to the chip','Servers shut down in minutes']];
+ $('#p-all').innerHTML=`<h2 class="lead">One way of thinking, three sizes</h2><p class="brief">Find the heat. Move it somewhere else. A house, a school and a data center all do it with the same seven layers.</p>${rows.map(([k,a,b,c])=>`<section class="three"><h3><button type="button" data-go2="${k}">${X.B[k].name}<b>${tonsOf(k)}</b></button></h3><dl><div><dt>Heat comes from</dt><dd>${a}</dd></div><div><dt>It travels by</dt><dd>${b}</dd></div><div><dt>If cooling stops</dt><dd>${c}</dd></div></dl></section>`).join('')}<p class="fine">Cooling needed at 95°F outside, with your current designs. A larger design framework for institutions will be released separately.</p>`}
+
+/* ---------- moving around ---------- */
+function setLayer(l){S.layer=l;for(const b of $$('[data-layer]'))b.setAttribute('aria-pressed',b.dataset.layer===l);const on=$(`[data-layer=${l}]`);on.parentNode.scrollLeft=on.offsetLeft-60;scene?.layer(l)}
+function tab(t){
+ S.tab=t;if(t!=='calls'&&S.call){S.call=null;S.mark=null}for(const b of $$('[role=tab]')){const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
+ for(const n of ['design','test','calls'])$('#p-'+n).hidden=n!==t;S.mark=null;if(t==='calls')calls();if(t==='design')controls();$('.pages').scrollTop=0;update()}
+function go(k,quiet){
+ stopYear();S.at=k;S.part=S.call=S.mark=null;showPart();const all=k==='all';$('.tabs').hidden=all;$('.layers').hidden=all;$('#p-all').hidden=!all;for(const n of ['design','test','calls'])$('#p-'+n).hidden=all||n!==S.tab;view.dataset.still=k;
+ setLayer('all');if(all){everything();$('.pages').scrollTop=0;update(true)}else tab(S.tab);if(!quiet)try{history.replaceState(null,'','#'+k)}catch{}
+ scene?.go(k,!!quiet)}
+$('.layers').innerHTML=LAYERS.map(([k,n,c])=>`<button type="button" data-layer="${k}" aria-pressed="${k==='all'}"><i style="background:${c}"></i>${n}</button>`).join('');
+$('.layers').addEventListener('click',e=>{const b=e.target.closest('[data-layer]');if(b){setLayer(b.dataset.layer);update()}});
+$('.sites').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+$('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab)});
+$('.tabs').addEventListener('keydown',e=>{const list=$$('[role=tab]'),i=list.indexOf(document.activeElement),j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:list.length-1}[e.key];if(i<0||j===undefined)return;const b=list[(j+list.length)%list.length];e.preventDefault();tab(b.dataset.tab);b.focus()});
+$('.look').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.look;if(a==='in')scene?.zoom(.78);if(a==='out')scene?.zoom(1.28);if(a==='fit')scene?.refit()});
+$('.pages').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const k=S.at,a=b.dataset;
+ if(a.go2){S.tab='design';go(a.go2);$(`[data-go="${a.go2}"]`).focus({preventScroll:true})}
+ if(a.act==='test'||a.act==='design'){tab(a.act);$('#tab-'+a.act).focus({preventScroll:true})}
+ if(a.act==='reset'){S.d[k]=copy(M.START[k]);save();tab('design');$('#tab-design').focus({preventScroll:true})}
+ if(a.act==='link'){const url=location.href.split('#')[0]+'#'+k+'?'+new URLSearchParams(S.d[k]),say=$('.done');try{await navigator.clipboard.writeText(url);say.textContent='Copied. Anyone who opens it sees this design.'}catch{say.innerHTML=`Copy this: <input readonly aria-label="Link to this design" value="${esc(url)}">`;$('input',say).select()}}
+ if(a.part){S.part=null;S.mark=M.TEST[k](S.d[k]).find(t=>t.part===a.part&&!t.ok)?a.part:null;open(a.part)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.part)$('.x',card)?.click()});
+addEventListener('hashchange',()=>{const [k,q]=location.hash.slice(1).split('?');if(KEYS.includes(k)||k==='all'){if(q&&k!=='all'){S.d[k]=clean(k,Object.fromEntries(new URLSearchParams(q)));save()}go(k)}});
+
+/* ---------- weather ---------- */
+let yr=0;
+function stopYear(){if(yr)cancelAnimationFrame(yr);yr=0;$('.year').textContent='Run a year'}
+temp.addEventListener('input',()=>{stopYear();S.T=+temp.value;later();if(S.at==='all')for(const k of KEYS)run(k)});
+$('.year').addEventListener('click',()=>{
+ if(yr)return stopYear();if(calm.matches){S.T=S.T>50?10:95;update(S.at==='all');return}
+ $('.year').textContent='Stop';const t0=performance.now(),from=S.T;let seen=null;
+ (function step(now){const u=(now-t0)/11000;if(u>=1){S.T=from;stopYear();update();return}const t=Math.round(52-42*Math.cos(u*2*Math.PI));if(t!==seen){seen=t;S.T=t;update(S.at==='all')}yr=requestAnimationFrame(step)})(t0)});
+
+load();go(S.at,true);update(true);
+window.Frostline={S,scene,go,tab,setLayer,update,open};
+})();

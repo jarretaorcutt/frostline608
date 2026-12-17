@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Design the System | House, school and data center HVAC in 3D | Frostline</title>
+<meta name="description" content="Open up a house, a school and a data center in 3D. Pick the equipment, ducts, chillers and cooling towers, test your design, and fix what breaks. Free, no account.">
+<meta name="author" content="Jarret A. Orcutt">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#080e14">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Frostline">
+<link rel="canonical" href="https://jarretaorcutt.github.io/frostline608/system.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Frostline">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Design the System | House, school and data center HVAC in 3D | Frostline">
+<meta property="og:description" content="Open up a house, a school and a data center in 3D. Pick the equipment, ducts, chillers and cooling towers, test your design, and fix what breaks. Free, no account.">
+<meta property="og:url" content="https://jarretaorcutt.github.io/frostline608/system.html">
+<meta property="og:image" content="https://jarretaorcutt.github.io/frostline608/icons/share-system.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A school opened up to show its classrooms, ducts, pipes, chillers and cooling towers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Design the System | House, school and data center HVAC in 3D | Frostline">
+<meta name="twitter:description" content="Open up a house, a school and a data center in 3D. Pick the equipment, ducts, chillers and cooling towers, test your design, and fix what breaks. Free, no account.">
+<meta name="twitter:image" content="https://jarretaorcutt.github.io/frostline608/icons/share-system.jpg">
+<meta name="twitter:image:alt" content="A school opened up to show its classrooms, ducts, pipes, chillers and cooling towers">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://jarretaorcutt.github.io/frostline608/instructor.html#jarret-orcutt", "@type": "Person", "name": "Jarret A. Orcutt", "alternateName": "Jarret Orcutt", "url": "https://jarretaorcutt.github.io/frostline608/instructor.html", "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "EPA Section 608 Universal Technician Certification", "credentialCategory": "Certification", "recognizedBy": {"@type": "Organization", "name": "ESCO Institute"}}}, {"@type": "WebSite", "@id": "https://jarretaorcutt.github.io/frostline608/#site", "url": "https://jarretaorcutt.github.io/frostline608/", "name": "Frostline", "inLanguage": "en-US", "creator": {"@id": "https://jarretaorcutt.github.io/frostline608/instructor.html#jarret-orcutt"}}, {"@type": ["WebApplication", "LearningResource"], "@id": "https://jarretaorcutt.github.io/frostline608/system.html#page", "url": "https://jarretaorcutt.github.io/frostline608/system.html", "name": "Design the System | House, school and data center HVAC in 3D | Frostline", "description": "Open up a house, a school and a data center in 3D. Pick the equipment, ducts, chillers and cooling towers, test your design, and fix what breaks. Free, no account.", "isPartOf": {"@id": "https://jarretaorcutt.github.io/frostline608/#site"}, "inLanguage": "en-US", "author": {"@id": "https://jarretaorcutt.github.io/frostline608/instructor.html#jarret-orcutt"}, "image": "https://jarretaorcutt.github.io/frostline608/icons/share-system.jpg", "isAccessibleForFree": true, "educationalLevel": "Postsecondary", "applicationCategory": "EducationalApplication", "softwareVersion": "3.1", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "teaches": ["HVAC system design", "Heat loads", "Duct sizing", "Heat pumps and furnaces", "Chilled water plants and cooling towers", "Data center cooling"], "learningResourceType": "Interactive simulation", "browserRequirements": "JavaScript. WebGL 2 optional for 3D."}]}</script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="system/system.css">
+</head>
+<body class="sys">
+<a class="skip" href="#main">Skip to the page</a><header class="bar"><a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="30" height="30">FROSTLINE</a><nav aria-label="Frostline"><a href="simulator.html">Simulator</a><a href="system.html" aria-current=page>System<span> design</span></a><a href="design.html">Lab<span> design</span></a><a href="course.html">Course</a><a href="library.html">Library</a><a href="instructor.html">Instructor</a></nav></header>
+<main id="main" class="app">
+<section class="stage" aria-labelledby="title">
+ <div class="glass"><div id="view" data-still="all"></div><div id="pins"></div>
+  <div class="look" role="group" aria-label="Camera"><button type="button" data-look="in" aria-label="Zoom in">+</button><button type="button" data-look="out" aria-label="Zoom out">&minus;</button><button type="button" data-look="fit" aria-label="Show the whole building">Fit</button></div>
+ </div>
+ <div class="top">
+  <h1 id="title">Design the System</h1>
+  <div class="sites" role="group" aria-label="Building">
+   <button type="button" data-go="house"><b>House</b><span></span></button>
+   <button type="button" data-go="school"><b>School</b><span></span></button>
+   <button type="button" data-go="data"><b>Data center</b><span></span></button>
+   <button type="button" data-go="all"><b>All three</b><span>Zoom out</span></button>
+  </div>
+ </div>
+ <div class="layers" role="group" aria-label="Show one layer"></div>
+ <p class="caption" aria-live="polite"></p>
+ <div class="card" role="region" aria-label="Part" hidden></div>
+ <div class="weather">
+  <label for="temp">Outside</label><input id="temp" type="range" min="0" max="105" step="1" value="95"><output for="temp">95°F</output>
+  <button type="button" class="year">Run a year</button>
+ </div>
+</section>
+<section class="panel" aria-label="Your design">
+ <div class="tabs" role="tablist" aria-label="Work on this building">
+  <button type="button" role="tab" id="tab-design" aria-controls="p-design" data-tab="design">Design</button>
+  <button type="button" role="tab" id="tab-test" aria-controls="p-test" data-tab="test">Test<i class="score"></i></button>
+  <button type="button" role="tab" id="tab-calls" aria-controls="p-calls" data-tab="calls">Service calls</button>
+ </div>
+ <div class="pages">
+  <div id="p-all" hidden></div>
+  <div id="p-design" role="tabpanel" aria-labelledby="tab-design"></div>
+  <div id="p-test" role="tabpanel" aria-labelledby="tab-test" hidden></div>
+  <div id="p-calls" role="tabpanel" aria-labelledby="tab-calls" hidden></div>
+ </div>
+ <noscript><p style="padding:20px">Design the System needs JavaScript. The <a href="course.html">course</a> works without it.</p></noscript>
+</section>
+</main>
+<script src="vendor/three.js"></script>
+<script src="system/model.js"></script>
+<script src="system/content.js"></script>
+<script src="system/kit.js"></script>
+<script src="system/buildings.js"></script>
+<script src="system/scene.js"></script>
+<script src="system/system.js"></script>
+</body>
+</html>

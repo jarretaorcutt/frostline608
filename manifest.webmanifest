@@ -43,6 +43,11 @@
       "url": "./simulator.html#exam"
     },
     {
+      "name": "Design the System",
+      "url": "./system.html",
+      "short_name": "System design"
+    },
+    {
       "name": "Lab Design Studio",
       "url": "./design.html"
     },

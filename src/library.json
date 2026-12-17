@@ -21,6 +21,13 @@
   {"group": "Vehicle air conditioning", "items": [
    {"id": "epa609", "title": "EPA requirements for servicing vehicle systems", "href": "https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing", "use": "Equipment, certification and records for a shop."},
    {"id": "epaoverlap", "title": "Where Section 608 and Section 609 overlap", "href": "https://www.epa.gov/section608/section-608-and-section-609-overlap", "use": "Cabs, off-road equipment, buses and cargo units."}]},
+  {"group": "System design", "items": [
+   {"id": "manuals", "title": "ACCA Manual S, residential equipment selection", "href": "https://www.acca.org/standards/technical-manuals/manual-s", "use": "How far above or below the load a furnace, air conditioner or heat pump can be."},
+   {"id": "pnnlmanuals", "title": "Manual S summary, Building America Solution Center", "href": "https://basc.pnnl.gov/library/acca-manual-s-residential-equipment-selection-2nd-edition-ansiacca-3-2014", "use": "A free overview from a national laboratory."},
+   {"id": "schoolair", "title": "Ventilation in schools, ACHR News", "href": "https://www.achrnews.com/articles/157405-ventilation-to-improve-iaq-in-schools", "use": "Where the 10 cfm for each student in Design the System comes from."},
+   {"id": "coldhp", "title": "Heat pump criteria, ENERGY STAR", "href": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria", "use": "What a heat pump has to do at 5°F to count as a cold-climate model."},
+   {"id": "towerwater", "title": "Cooling tower management, U.S. Department of Energy", "href": "https://www.energy.gov/cmei/femp/best-management-practice-10-cooling-tower-management", "use": "Where tower water goes and how to use less of it."},
+   {"id": "dctemp", "title": "Raise the temperature, ENERGY STAR data centers", "href": "https://www.energystar.gov/products/data_center_equipment/5-simple-ways-avoid-energy-waste-your-data-center/raise-temperature", "use": "The ASHRAE range for air entering a server, and what warmer air saves."}]},
   {"group": "Shop safety and lab design", "items": [
    {"id": "osha252", "title": "Welding, cutting and brazing, 29 CFR 1910.252", "href": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.252", "use": "Fire watch, the 35 ft rule and ventilation."},
    {"id": "osha253", "title": "Oxygen and fuel gas, 29 CFR 1910.253", "href": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.253", "use": "How far apart cylinders have to be, and what barrier can stand in."},

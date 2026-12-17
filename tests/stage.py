@@ -28,7 +28,7 @@ with sync_playwright() as p:
 
     home = visit(BASE)
     seen = []
-    for _ in range(40):
+    for _ in range(46):
         run(home, 1000)
         if not seen or seen[-1] != shown(home):
             seen.append(shown(home))
@@ -48,7 +48,7 @@ with sync_playwright() as p:
     # A folder copy cannot use WebGL pictures. It must still show and change them.
     folder = visit((ROOT / 'index.html').as_uri())
     run(folder, 12000)
-    assert folder.locator('.show.flat .showPic.on').count() == 1 and shown(folder) == 1
+    assert folder.locator('.show.flat :is(.showPic,.showLive).on').count() == 1 and shown(folder) == 1
 
     sim = visit(BASE + 'simulator.html')
     run(sim, 3000)

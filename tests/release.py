@@ -37,7 +37,7 @@ class Inspect(HTMLParser):
         self.links += [a[k] for k in ('href', 'src') if a.get(k)]
 
 
-pages = ['index.html', 'simulator.html', 'design.html', 'course.html'] + sorted('course/' + p.name for p in (root / 'course').glob('*.html')) + ['library.html', 'instructor.html']
+pages = ['index.html', 'simulator.html', 'system.html', 'design.html', 'course.html'] + sorted('course/' + p.name for p in (root / 'course').glob('*.html')) + ['library.html', 'instructor.html']
 docs = {name: Inspect((root / name).read_text('utf8')) for name in pages + ['lessons.html', '404.html']}
 titles, descriptions, urls = set(), set(), set()
 for name in pages:
@@ -69,7 +69,7 @@ for name, d in docs.items():
         assert path.is_file(), (name, ref)
         if loc.fragment:
             target = path.relative_to(root).as_posix()
-            known = SIM if target == 'simulator.html' else STUDIO | {'plan'} if target == 'design.html' else docs[target].ids
+            known = SIM if target == 'simulator.html' else STUDIO | {'plan'} if target == 'design.html' else {'house', 'school', 'data', 'all'} | docs[target].ids if target == 'system.html' else docs[target].ids
             assert loc.fragment in known, (name, ref)
 
 assert all('noindex' in docs[n].meta['robots'] for n in ('404.html', 'lessons.html'))

@@ -12,7 +12,7 @@ def inline(path):
     return f'data:{media};base64,' + b64encode(path.read_bytes()).decode('ascii')
 
 def build(target):
-    assets = {p.stem: inline(p) for p in sorted((root/'assets').glob('*.webp')) if not p.name.startswith('lab-')}
+    assets = {p.stem: inline(p) for p in sorted((root/'assets').glob('*.webp')) if not p.name.startswith(('lab-', 'system-'))}
     page = (root/'simulator.html').read_text(encoding='utf-8')
     # A standalone file cannot reach the home-screen icons or manifest beside it.
     page = re.sub(r'^<link [^>]*href="(?:icons/|manifest\.webmanifest)[^>]*>\n', '', page, flags=re.M)
@@ -20,7 +20,7 @@ def build(target):
     page = page.replace('<link rel="stylesheet" href="showcase.css">', '<style>'+(root/'showcase.css').read_text(encoding='utf-8')+'</style>')
     page = page.replace('<link rel="stylesheet" href="opening.css">', '<style>'+(root/'opening.css').read_text(encoding='utf-8')+'</style>')
     page = page.replace('<body class="atHome">','<body class="atHome bundle">')
-    page = re.sub(r'<a class="hostLink"[^>]*>[^<]*</a>', '',page)
+    page = re.sub(r'<a class="hostLink[^>]*>[^<]*</a>', '',page)
     styles = (root/'lab.css').read_text(encoding='utf-8')
     page = page.replace('<link rel="stylesheet" href="lab.css">','<style>'+styles+'</style>')
     for filename in ['training.js','lab.js','vendor/three.js','workshop.js','service.js','references.js','showcase-depth.js','showcase.js','opening.js']:

@@ -21,7 +21,7 @@ with sync_playwright() as p:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-    page.on('requestfailed', lambda r: errors.append('failed ' + r.url))
+    page.on('requestfailed', lambda r: 'ABORTED' in (r.failure or '') or errors.append('failed ' + r.url))   # A redirect drops the rest of the old page.
     outside = []
     page.on('request', lambda r: outside.append(r.url) if not r.url.startswith((BASE, 'data:')) else None)
 
@@ -37,7 +37,7 @@ with sync_playwright() as p:
             assert not page.evaluate("[...document.images].filter(i=>i.loading!=='lazy'&&!i.naturalWidth).length"), name
 
     # The simulator's start screen and the lab design page keep every link and button on the screen.
-    for name, part in (('simulator.html', '#startScreen'), ('design.html', 'body')):
+    for name, part in (('simulator.html', '#startScreen'), ('design.html', 'body'), ('system.html', 'body')):
         for width in (1440, 1024, 768, 390, 360, 320):
             page.set_viewport_size({'width': width, 'height': 800})
             page.goto(BASE + name)

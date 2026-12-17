@@ -132,7 +132,7 @@ function Showcase(host,o){
   draw(t);
   if(last&&gl&&mode!=='idle'){const ms=real-last;slow=slow*.95+ms*.05;if(slow>30&&scale>.55&&t-t0>1500){scale*=.75;slow=16;layout()}}
   last=real;
-  const span=(mode==='intro'?INTRO:0)+(was<0?INTRO:SWAP)+HOLD-(mode==='intro'?INTRO:0),part=clamp((t-t0)/span,0,1);
+  const span=(mode==='intro'?INTRO:0)+(was<0?INTRO:SWAP)+HOLD+(scenes[now].hold||0)-(mode==='intro'?INTRO:0),part=clamp((t-t0)/span,0,1);
   if(o.tick)o.tick(now,playing&&!still()?part:0);
   if(playing&&!held&&!still()&&mode==='hold'&&part>=1){const n=(now+1)%scenes.length;if(gl?tex[n]||scenes[n].live:pics[n].complete)go(n)}
   if(!still()||mode!=='hold')raf=requestAnimationFrame(loop)

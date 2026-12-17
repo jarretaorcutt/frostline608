@@ -13,7 +13,8 @@ BASE = 'https://jarretaorcutt.github.io/frostline608/'
 PERSON = BASE + 'instructor.html#jarret-orcutt'
 VERSION = '3.1'
 
-NAV = [('simulator.html', 'Simulator'), ('design.html', 'Lab design'), ('course.html', 'Course'), ('library.html', 'Library'), ('instructor.html', 'Instructor')]
+NAV = [('simulator.html', 'Simulator'), ('system.html', 'System design'), ('design.html', 'Lab design'), ('course.html', 'Course'), ('library.html', 'Library'), ('instructor.html', 'Instructor')]
+SHORT, LONG = ' design', '<span> design</span>'   # Phones show only the first word.
 GROUPS = [
     ('The cycle', ['heat', 'cycle', 'superheat', 'compressors'], '#ff8f78', '#ffaa69'),
     ('Refrigerant work', ['refrigerants', 'recovery', 'charging', 'vehicles'], '#ffaa69', '#ffc759'),
@@ -65,7 +66,7 @@ def graph(kind, url, title, desc, image, extra):
         {'@type': 'WebSite', '@id': BASE + '#site', 'url': BASE, 'name': 'Frostline', 'inLanguage': 'en-US', 'creator': {'@id': PERSON}}, page]}
 
 
-CARDS = {'home': ('icons/share-home.jpg', 'A compact HVAC/R training lab drawn in 3D'), 'sim': ('icons/share-card.jpg', 'Frostline 608 with an air conditioning condenser in the training bay')}
+CARDS = {'home': ('icons/share-home.jpg', 'A compact HVAC/R training lab drawn in 3D'), 'system': ('icons/share-system.jpg', 'A school opened up to show its classrooms, ducts, pipes, chillers and cooling towers'), 'sim': ('icons/share-card.jpg', 'Frostline 608 with an air conditioning condenser in the training bay')}
 
 
 def page(path, title, desc, css, body, kind='WebPage', extra=None, card='home', tail='', index=True, head=''):
@@ -118,7 +119,7 @@ def page(path, title, desc, css, body, kind='WebPage', extra=None, card='home', 
 
 
 def bar(current):
-    items = ''.join(f'<a href="{{up}}{h}"{" aria-current=page" if h == current else ""}>{n}</a>' for h, n in NAV)
+    items = ''.join(f'<a href="{{up}}{h}"{" aria-current=page" if h == current else ""}>{n.replace(SHORT, LONG)}</a>' for h, n in NAV)
     return f'<a class="skip" href="#main">Skip to the page</a><header class="bar"><a class="logo" href="{{up}}index.html"><img src="{{up}}assets/mark.svg" alt="" width="30" height="30">FROSTLINE</a><nav aria-label="Frostline">{items}</nav></header>'
 
 
@@ -230,12 +231,15 @@ def build():
     run = ''.join(f'<section><h3>{name}</h3><ol>' + ''.join(f'<li><a href="course/{s}.html" data-m="{s}">{escape(by[s]["title"])}</a></li>' for s in slugs) + '</ol></section>' for name, slugs, *_ in GROUPS)
     # Links to the old one-page site (index.html#calls and others) go on to the simulator.
     hop = "<script>/^#(calls|inside|pt|controls|ai|guided|exam|author|sources)$/.test(location.hash)&&location.replace('simulator.html'+location.hash)</script>\n"
-    urls.append(page('index.html', 'Frostline | Free HVAC simulator, course and lab design studio', f'Practice EPA 608 service calls in a free HVAC simulator, learn the trade in {len(MODULES)} short modules, and design a safe, accessible training lab.',
+    urls.append(page('index.html', 'Frostline | Free HVAC simulator, system design and course', f'Practice EPA 608 service calls in a free HVAC simulator, design the systems in a house, a school and a data center in 3D, and learn the trade in {len(MODULES)} short modules.',
                      ['site.css', 'showcase.css'], f'<body class="hub">\n{bar("index.html")}\n<main id="main">\n{read("home.html").replace("<!--RUN-->", run).replace("<!--COUNT-->", str(len(MODULES))).rstrip()}\n</main>\n{FOOT}\n<script src="course/course.js"></script>\n<script src="showcase-depth.js"></script>\n<script src="showcase.js"></script>\n<script src="home.js"></script>\n</body>', head=hop))
     learn = {'educationalLevel': 'Postsecondary', 'applicationCategory': 'EducationalApplication', 'softwareVersion': VERSION, 'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}
     urls.append(page('simulator.html', 'Frostline 608 | HVAC Simulator & EPA 608 Practice by Jarret Orcutt', 'Practice EPA Section 608 service calls, explore a 3D cooling cycle and diagnose HVAC controls in a free lab by Jarret Orcutt, EPA 608 Universal certified technician.',
                      ['lab.css', 'service.css', 'showcase.css', 'opening.css'], read('simulator.html'), ['WebApplication', 'LearningResource'],
                      {**learn, 'teaches': ['Refrigeration cycle', 'Superheat and subcooling', 'HVAC control circuits', 'EPA Section 608 refrigerant recovery'], 'learningResourceType': 'Interactive simulation', 'browserRequirements': 'JavaScript. WebGL 2 optional for 3D.'}, 'sim'))
+    urls.append(page('system.html', 'Design the System | House, school and data center HVAC in 3D | Frostline', 'Open up a house, a school and a data center in 3D. Pick the equipment, ducts, chillers and cooling towers, test your design, and fix what breaks. Free, no account.',
+                     ['site.css', 'system/system.css'], f'<body class="sys">\n{bar("system.html")}\n{read("system.html").rstrip()}\n' + ''.join(f'<script src="{s}"></script>\n' for s in ('vendor/three.js', 'system/model.js', 'system/content.js', 'system/kit.js', 'system/buildings.js', 'system/scene.js', 'system/system.js')) + '</body>', ['WebApplication', 'LearningResource'],
+                     {**learn, 'teaches': ['HVAC system design', 'Heat loads', 'Duct sizing', 'Heat pumps and furnaces', 'Chilled water plants and cooling towers', 'Data center cooling'], 'learningResourceType': 'Interactive simulation', 'browserRequirements': 'JavaScript. WebGL 2 optional for 3D.'}, 'system'))
     urls.append(page('design.html', 'Lab Design Studio | Plan a safe, accessible HVAC lab | Frostline', 'Drag benches, hoods and eyewashes into a real floor plan, check it against 31 OSHA, ADA and lab design rules, then walk through it in 3D. Free, no account.',
                      ['studio/studio.css'], read('design.html'), ['WebApplication', 'LearningResource'],
                      {**learn, 'teaches': ['Laboratory design', 'OSHA brazing and egress rules', 'ADA accessibility', 'Instructional facility planning'], 'learningResourceType': 'Interactive simulation', 'browserRequirements': 'JavaScript. WebGL 2 optional for 3D.'}))
@@ -249,7 +253,7 @@ def build():
     page('lessons.html', 'The lessons moved | Frostline', f'The Frostline lessons are now a {len(MODULES)}-module course.', ['site.css'],
          f'<body class="read">\n{bar("course.html")}\n<div class="frame solo"><main class="paper" id="main"><h1>The lessons moved</h1><p class="lede">They are now a {len(MODULES)}-module course.</p><div class="do"><a class="button" href="course.html">Open the course</a></div></main></div>\n{FOOT}\n</body>', index=False,
          head=f'<link rel="canonical" href="{BASE}course.html">\n<meta http-equiv="refresh" content="2;url=course.html">\n')
-    page('404.html', 'Page not found | Frostline', 'That page is not here.', [], f'''<body><style>body{{font:18px/1.55 'Segoe UI',system-ui,sans-serif;background:#08131d;color:#edf6fb;margin:12vh 8vw}}h1{{font-size:2.6rem;letter-spacing:-.04em;line-height:1.05;margin:0 0 .4em}}a{{color:#55eafa}}</style><h1>That page is not here.</h1><p>Try the <a href="{BASE}">home page</a>, the <a href="{BASE}simulator.html">simulator</a>, the <a href="{BASE}design.html">Lab Design Studio</a> or the <a href="{BASE}course.html">course</a>.</p></body>''', index=False)
+    page('404.html', 'Page not found | Frostline', 'That page is not here.', [], f'''<body><style>body{{font:18px/1.55 'Segoe UI',system-ui,sans-serif;background:#08131d;color:#edf6fb;margin:12vh 8vw}}h1{{font-size:2.6rem;letter-spacing:-.04em;line-height:1.05;margin:0 0 .4em}}a{{color:#55eafa}}</style><h1>That page is not here.</h1><p>Try the <a href="{BASE}">home page</a>, the <a href="{BASE}simulator.html">simulator</a>, <a href="{BASE}system.html">Design the System</a>, the <a href="{BASE}design.html">Lab Design Studio</a> or the <a href="{BASE}course.html">course</a>.</p></body>''', index=False)
     missing = ROOT / '404.html'   # GitHub Pages serves this from any depth, so its own links must be absolute.
     missing.write_text(re.sub(r'href="(assets|icons|manifest)', rf'href="{BASE}\1', missing.read_text(encoding='utf-8')), encoding='utf-8', newline='\n')
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')

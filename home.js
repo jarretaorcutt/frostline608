@@ -1,4 +1,4 @@
-/* The home page stage: three machines, then the training lab in live 3D. */
+/* The home page stage: three machines, and the buildings they belong to in live 3D. */
 (function(){
 'use strict';
 const host=document.querySelector('.front .show'),pick=document.querySelector('.stagePick');if(!host||!pick)return;
@@ -8,9 +8,9 @@ const stage=Showcase(host,{
  bg:'#08131d',auto:!calm.matches,
  scenes:[
   {id:'garage',src:'assets/garage.webp',pins:[['Data plate',68.2,33.5,64,-46],['Compressor',68.4,57,-92,40],['Service valves',75.6,68,58,42]]},
+  {id:'system',src:'assets/system-school.webp',live:true,hold:5200},
   {id:'window',src:'assets/window.webp',pins:[['Data plate',64.5,39,-96,-62],['Compressor',68.5,58,-104,66],['Condenser coil',78,42,62,-44]]},
-  {id:'chiller',src:'assets/chiller.webp',zoom:.95,center:.515,pins:[['Compressor',53,24,-110,-40],['Control panel',77.4,26.5,58,-44],['Service fitting',71.8,62,66,58]]},
-  {id:'lab',src:'assets/lab-hero.webp',live:true}],
+  {id:'chiller',src:'assets/chiller.webp',zoom:.95,center:.515,pins:[['Compressor',53,24,-110,-40],['Control panel',77.4,26.5,58,-44],['Service fitting',71.8,62,66,58]]}],
  frame:(w,h)=>wide()?{x:.7,y:.485,zoom:Math.min(.92,w*.61/h),side:.26}:{x:.5,y:.5,zoom:1.04,side:.02},
  pick(i){tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))},
  tick(i,p){tabs.forEach((b,j)=>b.style.setProperty('--p',i===j?p.toFixed(3):0))}
@@ -21,21 +21,23 @@ const label=()=>{const on=stage.playing();pause.setAttribute('aria-label',pause.
 pause.onclick=()=>{stage.play(!stage.playing());label()};label();if(calm.matches)pause.hidden=true;
 stage.ready.then(()=>stage.open());
 
-// The live lab needs Three.js, so it loads after everything else and only where it pays off.
+// The live buildings need Three.js, so they load after everything else and only where it pays off.
 const add=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.append(s)});
-async function lab(){
+async function buildings(){
  if(!wide()||calm.matches||navigator.connection?.saveData||host.classList.contains('flat'))return;
- for(const f of ['vendor/three.js','studio/engine.js','studio/data.js','studio/view3d.js'])await add(f);
- StudioEngine.setCatalog(STUDIO_DATA.catalog);
- const l=STUDIO_DATA.layouts.hero||STUDIO_DATA.layouts.model,L={room:l.room,items:l.items.map(([t,x,y,r,o],i)=>StudioEngine.settle({id:'i'+i,t,x,y,r,o:o||{}},l.room))};
+ for(const f of ['vendor/three.js','system/model.js','system/kit.js','system/buildings.js','system/scene.js'])await add(f);
  const room=document.createElement('div');room.className='showRoom';host.append(room);
- const view=StudioView3D(room,{layout:()=>L,state:()=>({sel:null,marks:[],bad:[]}),select(){},pad:()=>wide()?{l:room.clientWidth*.4,r:-room.clientWidth*.01,t:10,b:70}:{l:0,r:0,t:0,b:60}});
- if(!view)return room.remove();
- view.canvas.tabIndex=-1;view.canvas.setAttribute('aria-hidden','true');view.show(true);
- stage.live({frame(s,lean){
-  const a=Math.min(1,s/7.7),e=1-(1-a)**3;
-  view.cam.yaw=-1.5+e*.95+s*.02+lean[0]*.1;view.cam.tilt=1.02-e*.42+lean[1]*.06;view.cam.zoom=.82+e*.2;view.render()
+ const view=SystemScene(room,{manual:true,pad:()=>wide()?{l:room.clientWidth*.4,r:10,t:70,b:110}:{l:0,r:0,t:10,b:70}});if(!view)return room.remove();
+ const show={school:[{plant:'water',n:2,size:60,kids:600,oa:10,econ:true,tower:'mid',dt:14},88],house:[{shell:'code',sys:'cold',tons:3,fire:40,duct:'mid'},88],data:[{it:1250,liquid:false,wrap:true,supply:74,n:4,reject:'tower'},88]},order=Object.keys(show);
+ for(const k of order)view.set(k,show[k][0],SystemModel.RUN[k](...show[k]));
+ view.canvas.tabIndex=-1;view.canvas.setAttribute('aria-hidden','true');view.go('all',true);view.step(.016);
+ // Each visit starts above the town and goes down into the next building.
+ let last=1e9,turn=-1,down=false;
+ stage.live({frame(s){
+  if(s<last){turn=(turn+1)%order.length;down=false;view.go('all',true);last=s}
+  if(!down&&s>1.5){down=true;view.go(order[turn])}
+  const dt=Math.min(.1,s-last);last=s;if(!view.S.fly)view.S.cam.yaw+=dt*.016;view.step(Math.max(.001,dt))
  }})
 }
-stage.ready.then(()=>setTimeout(()=>lab().catch(()=>{}),3400))     // after the opening has finished drawing
+stage.ready.then(()=>setTimeout(()=>buildings().catch(()=>{}),3400))     // after the opening has finished drawing
 })();

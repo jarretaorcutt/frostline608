@@ -3,9 +3,9 @@
 **Independent project by Jarret A. Orcutt**  
 EPA Section 608 Universal certified technician · BAS in Career and Technical Education Leadership
 
-![An HVAC training lab drawn in the Lab Design Studio](assets/lab-hero.webp)
+![A school opened up in Design the System, with its ducts, pipes, chillers and cooling towers](assets/system-school.webp)
 
-One website with four parts. Run service calls in a simulator, design a real training lab against OSHA and ADA rules, work through a 22-module course, and look up the book or regulation behind each idea.
+One website with five parts. Run service calls in a simulator, design the systems in a house, a school and a data center, plan a real training lab against OSHA and ADA rules, work through a 22-module course, and look up the book or regulation behind each idea.
 
 ## Start here
 
@@ -15,6 +15,7 @@ Open `index.html` in a current browser. Nothing to install, no login, no API key
 | --- | --- |
 | `index.html` | Home |
 | `simulator.html` | Frostline 608: service calls, 3D cutaway, P–T bench, 24 V controls, guided labs, exam prep and Check AI |
+| `system.html` | Design the System: a house, a school and a data center in 3D |
 | `design.html` | Lab Design Studio |
 | `course.html`, `course/` | 22 modules with calculators, worked examples and questions |
 | `library.html` | The books, public sources and coursework behind the site |
@@ -67,6 +68,16 @@ The lab contains 20 objectives and six draggable tools. Guided mode suggests the
 
 A new objective earns 50 XP and a first correct answer earns 10 XP. The guided missions and bank together yield up to 1,320 XP. Service calls can add more. A clean run gives three stars. One or two corrections give two stars. Finishing gives at least one star. Hints and tool exploration are free. The timer has no scoring effect. Sound and shorter cycles are optional.
 
+## Design the System
+
+Three buildings stand on one street at real size: a two-ton house, a 90-ton school and a 300-ton data center. Pick one and its roof comes off. Seven layers show the heat, equipment, air, water, refrigerant, controls and power, one at a time or together.
+
+Each building opens with a flawed design. Change the house, the furnace or heat pump, the ducts, the chillers, the cooling tower or the airflow, and watch the rooms, readings and yearly cost respond. **Test** checks the design against common sizing and ventilation limits and says what went wrong. **Service calls** breaks a sound design in nine ways and asks for the cause. Each refrigerant machine shows which EPA 608 certification type it needs.
+
+**Copy a link to it** puts the whole design in a web address, so a student can turn it in. Nothing is uploaded. The choices, tests and service calls also work without 3D.
+
+Loads, airflow and water flow use standard formulas with sea-level air. Building and equipment values are typical samples. They are for learning, not for sizing a real job.
+
 ## The Lab Design Studio
 
 Place benches, brazing stations, doors, eyewashes and equipment on a floor plan, then press **Check the lab**. The studio tests 31 rules from OSHA, the 2010 ADA Standards and good lab practice. It measures 29 of them from the plan. A person has to judge the other two. Each result names the rule, the piece that broke it and who it would hurt.
@@ -96,6 +107,7 @@ The pages are built from `src/`. Edit there, then run `python make_site.py`. Do 
 | `src/` | Page text, the course modules and `library.json` |
 | `make_site.py` | Builds every page, the menus, search tags and `sitemap.xml` |
 | `site.css`, `pages.css`, `course/course.js` | Look of the site, instructor print layout, course calculators and quizzes |
+| `system/` | Design the System: the math (`model.js`), the words (`content.js`), the 3D shapes, buildings and camera (`kit.js`, `buildings.js`, `scene.js`) and the page (`system.js`) |
 | `studio/` | Room checker (`engine.js`), floor plan, 3D view and data. After editing `studio/data/`, run `python studio/bundle_data.py` |
 | `showcase.js`, `showcase.css`, `home.js` | The moving stage on the home page and the simulator title screen |
 | `showcase-depth.js` | Depth maps for the stage, made by `src/depth.py` |
@@ -109,26 +121,28 @@ Development used AI assistance. The simulator's illustrated work bays are scener
 
 ### Tests
 
-Python 3.9+ builds the site. The browser tests also need Playwright for Python and Google Chrome. Node runs the two math tests.
+Python 3.9+ builds the site. The browser tests also need Playwright for Python and Google Chrome. Node runs the three math tests.
 
 ```sh
 python make_site.py
 python build.py
 node tests/studio_rules.js
 node tests/course_math.js
+node tests/system_model.js
 python tests/release.py dist/Frostline608.html
 python tests/playthrough.py
 python tests/service_calls.py
 python tests/workshop.py
 ```
 
-Three tests need the site running at a local address:
+Four tests need the site running at a local address:
 
 ```sh
 python -m http.server 8111 --bind 127.0.0.1
 python tests/site.py http://127.0.0.1:8111/
 python tests/stage.py http://127.0.0.1:8111/
 python tests/studio.py http://127.0.0.1:8111/
+python tests/system.py http://127.0.0.1:8111/
 ```
 
 To test the single-file simulator, add `dist/Frostline608.html` to the `playthrough`, `service_calls` or `workshop` command.
