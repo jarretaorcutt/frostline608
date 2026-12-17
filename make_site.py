@@ -127,7 +127,7 @@ def bar(current):
     return f'<a class="skip" href="#main">Skip to the page</a><header class="bar"><a class="logo" href="{{up}}index.html"><img src="{{up}}assets/mark.svg" alt="" width="30" height="30">FROSTLINE</a><nav aria-label="Frostline">{items}</nav></header>'
 
 
-FOOT = '''<footer class="siteFoot"><p>Frostline is an independent teaching project by <a href="{up}instructor.html">Jarret A. Orcutt</a>, EPA Section 608 Universal certified technician. It was built with AI-assisted development.</p>
+FOOT = '''<footer class="siteFoot"><p>Frostline is an independent teaching project by <a href="{up}instructor.html">Jarret A. Orcutt</a>, EPA Section 608 Universal certified technician. It was built with AI-assisted development. The code is free to use, change and share under the <a href="https://github.com/jarretaorcutt/frostline608/blob/main/LICENSE">MIT License</a>.</p>
 <p>It does not issue credentials, and no agency, college or publisher endorses it. Simulated readings are for practice. On a real job, follow the equipment’s own documents, your instructor and your local code.</p></footer>'''
 
 

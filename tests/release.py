@@ -90,6 +90,13 @@ for icon in manifest['icons']:
 for short in manifest['shortcuts']:
     assert (root / urlsplit(short['url']).path).is_file(), short
 
+# The license is the standard text, and every page with a footer names it.
+terms = (root / 'LICENSE').read_text('utf8')
+assert terms.startswith('MIT License\n\nCopyright (c) 2026 Jarret A. Orcutt\n')
+for page in root.rglob('*.html'):
+    if 'class="siteFoot"' in page.read_text('utf8'):
+        assert 'frostline608/blob/main/LICENSE">MIT License</a>' in page.read_text('utf8'), page
+
 # Nothing private, nothing that looks like a school page, no certificate numbers, no broken characters.
 code = [p for p in root.rglob('*') if p.suffix in {'.html', '.js', '.json', '.css', '.md', '.py', '.webmanifest'} and not {'vendor', 'dist', '.git'} & set(p.relative_to(root).parts) and p.name != 'release.py']
 for path in code:
@@ -101,5 +108,6 @@ if len(sys.argv) > 1:
     bundle = Path(sys.argv[1]).read_text('utf8')
     assert '<script src=' not in bundle and '<link rel="stylesheet"' not in bundle
     assert 'instructor.html">Teaching portfolio' not in bundle and 'data-hosted>' not in bundle and 'class="hostLink"' not in bundle
+    assert (root / 'LICENSE').read_text('utf8').strip() in bundle
     assert 'The MIT License' in bundle and 'data:image/webp;base64,' in bundle
 print(f'{len(pages)} pages passed: metadata, structured data, links, fragments, sitemap, manifest and privacy patterns.')

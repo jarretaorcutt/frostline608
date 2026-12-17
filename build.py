@@ -33,6 +33,9 @@ def build(target):
     page = re.sub(r'<noscript>.*?</noscript>', '', page, flags=re.S)
     page = re.sub(r'<aside data-hosted>.*?</aside>', '', page, flags=re.S)
     page = page.replace('assets/mark.svg', inline(root/'assets/mark.svg'))
+    # The MIT License asks that its notice travel with every copy, and this file is often passed around alone.
+    page, changed = re.subn(r'^<!doctype html>\n', lambda m: m[0]+'<!--\n'+(root/'LICENSE').read_text(encoding='utf-8').strip()+'\n-->\n', page, count=1, flags=re.I)
+    assert changed == 1, 'Doctype line changed. Update the bundler.'
     assert 'assets/' not in page and 'href="icons/' not in page and 'manifest.webmanifest' not in page and '<script src=' not in page and len(assets)==9
     target.parent.mkdir(exist_ok=True, parents=True)
     target.write_text(page,encoding='utf-8')

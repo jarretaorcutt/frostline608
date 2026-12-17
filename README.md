@@ -119,6 +119,12 @@ The pages are built from `src/`. Edit there, then run `python make_site.py`. Do 
 
 Development used AI assistance. The simulator's illustrated work bays are scenery. Diagrams, readings, component geometry, circuit logic, the room checker and assessments are code. The cutaway shows the refrigeration path in a generic split system, not a particular manufacturer's assembly. Transfer curves, time, costs, sensor data and controls are classroom approximations.
 
+### License
+
+Frostline is released under the [MIT License](LICENSE). You can use it, change it, share it and build on it, including in paid work. Keep the copyright and license notice with your copy. It comes with no warranty.
+
+Three.js, in `vendor/`, has its own MIT license and copyright. The books and standards that the course cites belong to their publishers and are not part of this release.
+
 ### Tests
 
 Python 3.9+ builds the site. The browser tests also need Playwright for Python and Google Chrome. Node runs the three math tests.
