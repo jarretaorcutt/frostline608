@@ -104,6 +104,14 @@ with sync_playwright() as p:
     ms = h.evaluate('''()=>{const t=performance.now();for(let n=1;n<=6;n++){Frostline.S.d.school.n=n;Frostline.update()}return(performance.now()-t)/6}''')
     check(ms < 120, f'redrawing the school takes {ms:.0f} ms')
 
+    # The zoom buttons stay clear of everything else at every width.
+    for w in [1600, 1181, 1180, 1000, 900]:
+        h.set_viewport_size({'width': w, 'height': 800})
+        h.wait_for_timeout(150)
+        clear = h.evaluate('''()=>[...document.querySelectorAll('.look button,.year,.sites button')].every(b=>{const r=b.getBoundingClientRect();return[.1,.5,.9].every(x=>b.contains(document.elementFromPoint(r.x+r.width*x,r.y+r.height/2)))})''')
+        assert clear, f'something covers a button at {w}'
+    check(True, 'no button is covered from 900 to 1600 px')
+
     print('Phone')
     c = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, has_touch=True, is_mobile=True)
     m = watch(c.new_page())

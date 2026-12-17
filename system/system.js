@@ -31,12 +31,15 @@ const scene=[typeof THREE,typeof SystemKit,typeof SystemBuildings,typeof SystemS
 if(!scene)stage.classList.add('flat');calm.addEventListener('change',()=>scene?.calm(calm.matches));
 function pad(){const w=view.clientWidth;return w<720?S.at==='all'?{l:44,r:52,t:44,b:6}:{l:8,r:8,t:30,b:6}:S.at==='all'?{l:24,r:24,t:120,b:60}:{l:w>700?136:20,r:20,t:90,b:96}}
 function drawPins(list){
- const seen=new Set();
+ const seen=new Set(),taken=[],W=view.clientWidth,hits=a=>taken.some(b=>a[0]<b[1]&&b[0]<a[1]&&a[2]<b[3]&&b[2]<a[3]);
  for(const p of list){
   const key=S.at+':'+p.id;seen.add(key);let b=pinEls.get(key);
   if(!b){b=document.createElement('button');b.type='button';b.className='pin'+(S.at==='all'?' big':'');b.innerHTML='<i></i><span></span>';b.onclick=()=>S.at==='all'?go(p.id):open(p.id);pinBox.append(b);pinEls.set(key,b)}
   const name=S.at==='all'?X.B[p.id].name:partOf(p.id).name,show=S.layer==='all'||S.at==='all'||p.tags.split(' ').includes(S.layer);if(b.dataset.n!==name){b.dataset.n=name;b.lastChild.textContent=name;b.setAttribute('aria-label',S.at==='all'?`Go to the ${name.toLowerCase()}`:name)}
-  b.hidden=!show||p.x<8||p.y<8||p.x>view.clientWidth-8||p.y>view.clientHeight-8;b.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;b.classList.toggle('on',S.part===p.id);b.classList.toggle('bad',S.mark===p.id);b.classList.toggle('named',S.layer!=='all');b.classList.toggle('left',S.at!=='all'&&p.x>view.clientWidth-190)
+  b.hidden=!show||p.x<8||p.y<8||p.x>view.clientWidth-8||p.y>view.clientHeight-8;b.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;b.classList.toggle('on',S.part===p.id);b.classList.toggle('bad',S.mark===p.id);let left=p.x>W-190,named=S.layer!=='all';
+  // Name every dot in a layer, on whichever side is free. A crowded one waits for a hover.
+  if(S.at!=='all'&&named&&!b.hidden){const w=name.length*7.6+46,at=l=>l?[p.x-w,p.x-14,p.y-14,p.y+14]:[p.x+14,p.x+w,p.y-14,p.y+14];if(hits(at(left))&&p.x>W*.3)left=!left;named=!hits(at(left))&&(left||p.x+w<W);if(named)taken.push(at(left));taken.push([p.x-13,p.x+13,p.y-13,p.y+13])}
+  b.classList.toggle('named',named);b.classList.toggle('left',S.at!=='all'&&left)
  }
  for(const [k,b] of pinEls)if(!seen.has(k)){b.remove();pinEls.delete(k)}
 }
