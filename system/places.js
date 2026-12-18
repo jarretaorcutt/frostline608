@@ -1,6 +1,5 @@
 /* Places and power sources for Design the System.
-   Generated from the climate and power-source research. To refresh: re-run the small script that turns that research
-   into this file. It keeps a metro only when elevation, hot and cold design temperatures, solar yield, rain and the
+   Values were gathered from the public sources in URLS and checked by hand. The list keeps a metro only when elevation, hot and cold design temperatures, solar yield, rain and the
    grid's CO2 rate are all known.
    Every number has a source: a place's or source's `src` maps a field to an index into URLS.
    Metro fields: elevFt; hotDb = 0.4% dry bulb, hotMcwb = mean coincident wet bulb, coldDb = 99.6% dry bulb (all F);
