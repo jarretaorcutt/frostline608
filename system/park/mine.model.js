@@ -1,5 +1,5 @@
 /* Design the System: a Nevada gold mine and mill. An underground mine near the Carlin trend, and the mill on the surface.
-   The numbers come from research/safe-data-center/mining.md. Where a limit or a size is ours, the comment says ASSUMPTION.
+   The numbers come from the public sources in the library group "The industrial park". Where a limit or a size is ours, the comment says ASSUMPTION.
    The place is Reno: hot summer days over a mine whose rock is hot all year. The mine runs every hour, so it is on all 8,760 hours. */
 (function(root){
 'use strict';

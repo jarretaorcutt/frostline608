@@ -1,5 +1,5 @@
 /* Design the System: a restaurant kitchen. A 3,000 ft2 restaurant with a 16 ft hood over a fryer, range, griddle and charbroiler.
-   The numbers come from research/safe-data-center/kitchen.md. Where a limit is ours, the comment says ASSUMPTION.
+   The numbers come from the public sources in the library group "The industrial park". Where a limit is ours, the comment says ASSUMPTION.
    Where the International Mechanical Code (IMC) and California's code differ, this file uses the IMC. */
 (function(root){
 'use strict';

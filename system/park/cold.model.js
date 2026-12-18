@@ -1,6 +1,6 @@
 /* Design the System: cold storage and grocery. A 9,000 ft2 grocery store sits in front of a 8,800 ft2 cold storage warehouse:
    a 35°F cooler, a -10°F freezer, and a loading dock. One machine room serves all of it.
-   The numbers come from research/safe-data-center/cold.md. Where a limit or a size is ours, the comment says ASSUMPTION.
+   The numbers come from the public sources in the library group "The industrial park". Where a limit or a size is ours, the comment says ASSUMPTION.
    The default place is Reno, where the summers are hot and that matters for CO2. */
 (function(root){
 'use strict';

@@ -1,5 +1,5 @@
 /* Design the System: a fabrication shop. A 20,000 ft² steel shop with a 24 ft ceiling, six welding stations, two dock doors and a forklift.
-   The numbers come from research/safe-data-center/shop.md. Where a limit or a size is ours, the comment says ASSUMPTION.
+   The numbers come from the public sources in the library group "The industrial park". Where a limit or a size is ours, the comment says ASSUMPTION.
    The default place is Reno: the winters are cold at night, and a tall room is the hardest kind to keep warm at the floor. */
 (function(root){
 'use strict';

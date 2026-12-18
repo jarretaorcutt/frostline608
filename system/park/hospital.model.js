@@ -1,6 +1,6 @@
 /* Design the System: a hospital wing. 40,000 ft2 on two floors: 2 operating rooms (OR), 2 airborne isolation rooms (AII),
    1 protective environment room (PE), 24 patient rooms and the halls and support rooms around them.
-   The numbers come from research/safe-data-center/hospital.md. Where a limit is ours, the comment says ASSUMPTION.
+   The numbers come from the public sources in the library group "The industrial park". Where a limit is ours, the comment says ASSUMPTION.
    The rooms follow ANSI/ASHRAE/ASHE Standard 170-2021 Table 7-1 (a third-party copy; check the purchased edition before you rely on it). */
 (function(root){
 'use strict';
