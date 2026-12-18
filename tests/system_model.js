@@ -111,6 +111,83 @@ for (const [k, list] of Object.entries(ends)) for (const x of list) {
 for (const x of all({ it: [100, 5000], liquid: [true, false], n: [1, 10], reject: ['tower', 'dry', 'adia', 'ground'], site: ['town', 'far'], quiet: [true, false], wall: [true, false], grid: ['clean', 'coal'], solar: [0, 60], store: [0, 12], backup: ['diesel2', 'batt'], reuse: ['none', 'school', 'district'], rain: [true, false] }).map(y => ({ ...dc, ...y }))) {
   finite(M.RUN.data(x, 70), 'neighbor ends'); finite(M.annual('data', x), 'neighbor annual'); for (const t of M.TEST2.data(x)) assert(t.id && t.name && t.part && t.say && !/NaN|undefined|Infinity|null/.test(t.say), t.say);
 }
+
+// ---------- Three sizes of data center: hall, block, garage ----------
+const SC = M.SCALE, gar = { scale: 'garage', it: 1, reject: 'split', quiet: true, solar: 12, store: 12, circuit: '120-15', reuse: 'house', backup: 'batt' };
+const gd = (x, T = 95) => M.RUN.data(x, T), gflags = x => M.TEST2.data(x).filter(t => !t.ok).map(t => t.id);
+// The SCALE table: every scale has every field, and its default sits inside its own slider.
+for (const [k, S] of Object.entries(SC)) { assert(S.label && S.it.min < S.it.max && S.it.def >= S.it.min && S.it.def <= S.it.max && S.reject.length && S.reuse.length && S.backup.length && S.site.length && S.solar.max > 0 && S.store.length && Array.isArray(S.hide) && S.lim.it && S.lim.solar, `scale table ${k}`); for (const s of S.site) assert(S.siteFt[s] > 0, `${k} site ${s}`); }
+assert.deepStrictEqual([SC.hall.it.def, SC.block.it.def, SC.garage.it.def], [1000, 150, 3], 'default computing load at each scale');
+// fill() clamps. An old link has no scale and is a hall; a stale value cannot leave the scale's range; values that belong to another scale fall back.
+assert.strictEqual(M.fill(dc).scale, 'hall'); assert.strictEqual(M.fill({ scale: 'garage', it: 50 }).it, 10); assert.strictEqual(M.fill({ scale: 'garage', it: .2 }).it, 1); assert.strictEqual(M.fill({ scale: 'block', it: 700 }).it, 500); assert.strictEqual(M.fill({ scale: 'block', it: 5 }).it, 50);
+assert.strictEqual(M.fill({ scale: 'garage' }).it, 3); assert.strictEqual(M.fill({ scale: 'block' }).it, 150); assert.strictEqual(M.fill({ scale: 'nonsense', it: 800 }).scale, 'hall');
+assert.strictEqual(M.fill({ scale: 'garage', reject: 'tower', reuse: 'district', backup: 'diesel2', site: 'far', solar: 60 }).reject, 'split'); assert.strictEqual(M.fill({ scale: 'garage', site: 'far', solar: 60 }).solar, 20); assert.strictEqual(M.fill({ scale: 'block', reject: 'ground' }).reject, 'dry'); assert.strictEqual(M.fill({ ...dc, reject: 'split' }).reject, 'tower');
+// Circuit: 80% of volts x amps (NEC 210.20). 0.8 x 120 x 15 = 1,440; 0.8 x 240 x 20 = 3,840; x 30 = 5,760; x 50 = 9,600.
+for (const [c, w] of [['120-15', 1440], ['240-20', 3840], ['240-30', 5760], ['240-50', 9600]]) near(gd({ ...gar, circuit: c }).circuitW, w, 1e-9, `circuit ${c}`);
+// Garage plant: COP 3.5 at 95°F, 6 at 60°F and below, a straight line between: 77.5°F is 4.75. One kW at 95°F: cooling .2857, losses .02, PUE (1 + .2857 + .02) / 1 = 1.3057.
+near(M.garageCop(95), 3.5, 1e-9, 'COP at 95'); near(M.garageCop(77.5), 4.75, 1e-9, 'COP at 77.5'); near(M.garageCop(60), 6, 1e-9, 'COP at 60'); near(M.garageCop(30), 6, 1e-9, 'COP stays 6 below 60');
+{ const o = gd({ ...gar, reuse: 'none' }); near(o.kwCool, 1 / 3.5, 1e-9, 'split cooling kW'); near(o.pue, (1 + 1 / 3.5 + .02) / 1, 1e-9, 'garage PUE'); near(o.kw, 1 + 1 / 3.5 + .02, 1e-9, 'garage kW'); assert.strictEqual(o.water, 0, 'a mini-split uses no water');
+  near(o.heat, 1, 1e-9, 'all power becomes heat'); near(o.tons, 1 * 3412 / 12000, 1e-9, 'garage tons'); }
+// Evaporative cooler: fan and pump are 5% of the heat; water is 1.61 L per kWh of heat, only at 70°F and up. 3 kW at 95°F: 4.83 L/h = 1.276 gal/h.
+{ const ev = { ...gar, it: 3, reject: 'evap', reuse: 'none' }, o = gd(ev), c = gd(ev, 65); near(o.kwCool, .15, 1e-9, 'evap cooling kW'); near(o.water, 3 * 1.61 / 3.785, 1e-9, 'evap water gal/h'); assert.strictEqual(c.water, 0, 'no evaporation below 70°F'); near(gd(ev, 70).water, o.water, 1e-9, 'evaporation starts at 70°F'); near(o.pue, 1 + .05 + .02, 1e-9, 'evap PUE'); }
+// Sound: 6 dB per doubling, so 30 ft is 20 dB under 3 ft. Quiet split 41 -> 21 dBA; full split 47 -> 27; evaporative 50 (assumption) -> 30. A rack at 1 kW is idle, 35 - 20 (wall) = 15 dBA; at 10 kW it is 72 - 20 = 52. Levels add as 10 log (10^(a/10) + 10^(b/10)).
+{ const add = (a, b) => 10 * Math.log10(10 ** (a / 10) + 10 ** (b / 10)); near(gd(gar).neighborDba, add(21, 15), 1e-9, 'quiet split plus 1 kW of servers'); near(gd({ ...gar, quiet: false }).neighborDba, add(27, 15), 1e-9, 'split at full speed');
+  near(gd({ ...gar, reject: 'evap' }).neighborDba, add(30, 15), 1e-9, 'evaporative cooler'); near(gd({ ...gar, it: 10 }).neighborDba, add(21, 52), 1e-9, '10 kW of servers behind a garage wall'); near(gd({ ...gar, it: 5.5 }).neighborDba, add(21, 35 + 37 * (.55 - .1) / .9 - 20), 1e-9, 'servers scale between 1 and 10 kW');
+  near(gd(gar).dbaHome, gd(gar).neighborDba, 1e-12, 'dbaHome is the neighbor window'); assert(gd(gar).dbaLot > gd(gar).dbaHome, 'closer to the unit is louder'); }
+// Roof: 6.25 m2 per kW x 10.764 ft2 per m2 = 67.275 ft2 per kW. 4 kW is 269.1 ft2; 13 kW is 874.6 and fits on 900; 13.5 kW is 908.2 and does not.
+near(gd({ ...gar, solar: 4 }).roofFt2, 4 * 6.25 * 10.764, 1e-9, 'roof area of 4 kW'); near(gd({ ...gar, solar: 4 }).roofFt2, 269.1, .01, 'roof area by hand');
+assert.strictEqual(gd({ ...gar, solar: 13 }).roofFits, true); assert.strictEqual(gd({ ...gar, solar: 13.5 }).roofFits, false); assert.strictEqual(gd({ ...gar, solar: 0 }).roofFt2, 0);
+near(gd({ ...gar, solar: 4 }).solarKwh, 4 * 1308, 1e-9, 'garage solar kWh');
+// Rain: 2,000 ft2 x 37.86 in x 0.623 gal x 0.9 = 42,456 gal a year. The barrel covers min(1, rain / evaporated water); a split has no water to cover.
+{ const ev = { ...gar, it: 3, reject: 'evap', rain: true }, o = gd(ev); near(M.RAINGAR, 42456.2, .5, 'rain off a garage roof'); near(o.rainShare, Math.min(1, M.RAINGAR / M.annual('data', { ...ev, rain: false }).water), 1e-9, 'rain share'); assert.strictEqual(o.rainShare, 1, 'rain covers a small cooler');
+  assert.strictEqual(gd({ ...ev, rain: false }).rainShare, 0); assert.strictEqual(gd({ ...gar, rain: true }).rainShare, 0, 'a split needs no rain'); assert.strictEqual(gd({ ...ev, it: 10 }).rainShare, 1);
+  assert(gd({ ...ev, rain: false }).wue > 0 && gd(ev).wue === 0, 'rain takes the tap water to zero'); }
+// Heat to the house: the rack covers min(rack kW, house loss) whenever the house is heating. At 10°F the code house loses (117+140+53+60+194.4) x 60 = 33,864 Btu/h = 9.925 kW, so 3 kW covers 3 / 9.925 = 30.2%.
+{ const x = { ...gar, it: 3 }, cold = (117 + 140 + 53 + 60 + 194.4) * 60 / 3412; near(gd(x).houseShareCold, 3 / cold, 1e-9, 'house share at 10°F'); near(gd(x).houseShareCold, .3022, .0005, 'house share at 10°F, by hand');
+  const wt = []; for (let t = 10; t <= 95; t += 5) wt.push([t, Math.exp(-((t - 57) ** 2) / (2 * 19 ** 2))]); const tot = wt.reduce((q, w) => q + w[1], 0); let re = 0, need = 0;   // hours near each temperature, as the model weighs them
+  for (const [t, w] of wt) { const L = M.houseLoad('code', t); if (L.mode === 'heat') { need += L.total / 3412 * w / tot * 8760; re += Math.min(3, L.total / 3412) * w / tot * 8760; } }
+  near(gd(x).houseShare, re / need, 1e-9, 'yearly house share by hand'); near(gd(x).reuseKwh, re, 1e-6, 'kWh of heat into the house');
+  assert(gd(x).houseShare > 0 && gd(x).houseShare < 1 && gd(x).reuseKwh > 0, 'a year of house heat'); assert(gd({ ...x, it: 6 }).houseShare > gd(x).houseShare, 'a bigger rack covers more'); assert(gd({ ...x, houseShell: 'tight' }).houseShare > gd({ ...x, houseShell: 'old' }).houseShare, 'a tight house needs less, so the rack covers more');
+  assert.strictEqual(gd({ ...x, reuse: 'none' }).houseShare, 0); assert.strictEqual(gd(x, 95).reuse, 0, 'summer heat goes out through the plant'); near(gd(x, 10).reuse, 3, 1e-9, 'winter heat goes into the house'); assert(gd(x, 20).kwCool < gd({ ...x, reuse: 'none' }, 20).kwCool, 'less to reject when the house takes it'); }
+// Output names the hall already uses are all there at garage and block.
+for (const x of [gar, { ...dc, scale: 'block', it: 150 }]) for (const k of ['pue', 'dbaHome', 'dbaLot', 'wue', 'hourlyMatch', 'annualMatch', 'erf', 'tco2', 'water', 'kw', 'cost', 'tons', 'cap', 'kwhYear', 'pueYear', 'battCost', 'reuseKwh', 'households', 'waterSource']) assert(Number.isFinite(gd(x)[k]), `${x.scale} output ${k}`);
+// Block: the hall's formulas with sound sources scaled to one module. One dry cooler per 150 kW: 150 kW is 1 unit, 300 is 2 (+3.01 dB), 500 is 4 (+6.02 dB). 58 dBA adiabatic cooler at 10 m, quiet 50; 300 ft is 20 log (300/32.8) = 19.2 dB less.
+{ const b = { ...dc, scale: 'block', it: 150, reject: 'adia', quiet: true, site: 'far' }; near(gd(b).dbaHome, 50 - 20 * Math.log10(300 / 32.8), 1e-9, 'block sound at 300 ft'); near(gd({ ...b, it: 300 }).dbaHome, gd(b).dbaHome + 10 * Math.log10(2), 1e-9, 'two modules');
+  near(gd({ ...b, it: 500 }).dbaHome, gd(b).dbaHome + 10 * Math.log10(4), 1e-9, 'four modules'); near(gd({ ...b, site: 'town' }).dbaHome, 50 - 20 * Math.log10(50 / 32.8), 1e-9, 'block sound at 50 ft'); near(gd({ ...b, site: 'edge' }).dbaHome, 50 - 20 * Math.log10(150 / 32.8), 1e-9, 'block sound at 150 ft');
+  assert.strictEqual(M.fill(b).n, 2, 'one module and a spare'); assert.strictEqual(M.fill({ ...b, it: 500 }).n, 5);
+  assert.deepStrictEqual(M.TEST2.data(b).map(t => t.id), M.TEST2.data({ ...b, scale: 'hall', site: 'far' }).map(t => t.id), 'a block gets the hall list'); }
+// Tests per scale: the hall list is today's; the garage list has six lines with a number and a limit in each.
+assert.deepStrictEqual(M.TEST2.data(dc).map(t => t.id), ['sound', 'night', 'hum', 'water', 'pue', 'clean', 'heat', 'backup', 'land'], 'hall list'); assert.deepStrictEqual(M.TEST2.data({ ...dc, scale: 'hall' }), M.TEST2.data(dc), 'hall list is unchanged by the scale field');
+assert.deepStrictEqual(M.TEST2.data(gar).map(t => t.id), ['circuit', 'sound', 'roof', 'clean', 'water', 'heat']);
+for (const t of M.TEST2.data(gar)) assert(t.name && t.part && /\d/.test(t.say) && !/NaN|undefined|Infinity|null/.test(t.say), t.id);
+// Circuit test: 1 kW + cooling .2857 + .02 = 1,306 W <= 1,440; 3 kW evap is 3,210 W, over 1,440 and under 3,840.
+assert(!gflags(gar).includes('circuit') && gflags({ ...gar, reject: 'evap', it: 3 }).includes('circuit') && !gflags({ ...gar, reject: 'evap', it: 3, circuit: '240-20' }).includes('circuit'), 'circuit test'); near(gd({ ...gar, it: 3, reject: 'evap' }).loadW, 3210, 1e-6, 'evap 3 kW circuit load');
+assert(gflags({ ...gar, it: 10, circuit: '240-50' }).includes('sound') && !gflags(gar).includes('sound'), 'sound test'); assert(gflags({ ...gar, solar: 14 }).includes('roof') && !gflags({ ...gar, solar: 13 }).includes('roof'), 'roof test');
+assert(gflags({ ...gar, solar: 0 }).includes('clean') && !gflags({ ...gar, solar: 0, grid: 'clean' }).includes('clean'), 'clean test'); assert(gflags({ ...gar, reject: 'evap', rain: false }).includes('water') && !gflags({ ...gar, reject: 'evap', rain: true }).includes('water') && !gflags({ ...gar, rain: false }).includes('water'), 'water test');
+assert(gflags({ ...gar, reuse: 'none' }).includes('heat') && gflags({ ...gar, it: 1, houseShell: 'old' }).includes('heat') && !gflags(gar).includes('heat'), 'heat test');
+// The three designs the spec requires.
+// One: 1 kW, quiet split, 12 kW of roof solar (the spec's 4 kW cannot reach 90% of the hours: 4 kW makes 5,232 kWh and the rack uses about 11,400), 12 h battery, 120 V 15 A, heat to the house.
+assert.deepStrictEqual(gflags(gar), [], 'design one passes'); assert.deepStrictEqual(gflags({ ...gar, solar: 4 }), ['clean'], 'with 4 kW of roof the hours do not match'); assert.deepStrictEqual(gflags({ ...gar, solar: 4, grid: 'clean' }), [], 'the spec’s 4 kW passes on a clean grid');
+// Two: 3 kW evaporative, rain, 20 kW of roof, 12 h, 240 V 20 A. The circuit, sound, water and heat pass. 20 kW of panels is 1,346 ft2 and the roof has 900, and the hours fall short. That is the lesson.
+const g2 = { scale: 'garage', it: 3, reject: 'evap', rain: true, solar: 20, store: 12, circuit: '240-20', reuse: 'house', backup: 'batt' };
+assert.deepStrictEqual(gflags(g2), ['roof', 'clean'], 'design two fails on the roof'); assert(gd(g2).roofFt2 > 1300);
+// Largest rack that fits: with 13 kW (874.6 ft2, the most that fits in .5 kW steps) and a 12 h battery the largest rack that passes everything is 1 kW; 1.5 kW falls to 80% of the hours.
+{ const ok = []; for (let it = 1; it <= 10; it += .5) if (!gflags({ ...g2, it, solar: 13, circuit: '240-50' }).length) ok.push(it); assert.deepStrictEqual(ok, [1], 'largest garage rack that passes on 900 ft2 of roof'); assert.deepStrictEqual(gflags({ ...g2, it: 1.5, solar: 13, circuit: '240-50' }), ['clean']); near(gd({ ...g2, it: 1.5, solar: 13 }).hourlyMatch, .797, .001, 'a 1.5 kW rack on 13 kW of roof'); }
+// Three: 150 kW module, spray cooler, quiet, wall, 300 ft, heat to the school, 2 MW, 12 h, batteries (liquid cooled, so the school gets 70% of the heat on offer).
+const blk = { ...dc, scale: 'block', it: 150, liquid: true, reject: 'adia', quiet: true, wall: true, site: 'far', reuse: 'school', solar: 2, store: 12, backup: 'batt' };
+assert.deepStrictEqual(flags(blk), [], 'design three passes'); assert.deepStrictEqual(flags({ ...blk, reuse: 'none' }), ['heat']);
+// Every scale x reject x reuse x circuit x temperature gives finite numbers and clean words (bad picks fall back, so all combinations are safe).
+{ let n = 0; const T = [0, 10, 32, 59, 60, 69.9, 70, 95, 105];
+  for (const scale of ['hall', 'block', 'garage']) for (const x of all({ reject: ['tower', 'dry', 'adia', 'ground', 'split', 'evap'], reuse: ['none', 'school', 'district', 'house'], circuit: ['120-15', '240-20', '240-30', '240-50'], it: [0, 1, 3, 10, 150, 500, 5000], quiet: [true, false], rain: [true, false] })) {
+    const y = { ...dc, scale, ...x, solar: 7, store: 12, backup: 'batt' };
+    for (const t of T) { const o = M.RUN.data(y, t); finite(o, `${scale} ${JSON.stringify(x)} ${t}`); assert(o.pue > 1 && o.kw > 0 && o.cost >= 0, `${scale} ${t}`); n++; }
+    finite(M.annual('data', y), 'scale annual'); finite(M.curve('data', y), 'scale curve');
+    for (const t of M.TEST2.data(y)) assert(t.id && t.name && t.part && t.say && !/NaN|undefined|Infinity|null/.test(t.say), t.say);
+    if (scale !== 'hall' || x.it > 0) for (const t of M.TEST.data(y)) assert(t.say && !/NaN|undefined|Infinity|null/.test(t.say), t.say); }
+  assert(n > 5000); }
+// annual() runs at every scale: kWh from the hourly model, tons of CO2 and heat sent away.
+{ const a = M.annual('data', gar), e = gd(gar); near(a.kwh, e.kwhYear, e.kwhYear * 1e-9, 'garage annual kWh'); near(a.tco2, e.tco2, 1e-9, 'garage annual tons'); near(a.reusedMwh, e.reuseKwh / 1000, 1e-9, 'garage annual heat to the house'); assert(a.kwh > 8760 && a.cost > 0);
+  const b = M.annual('data', blk); near(b.kwh, gd(blk).kwhYear, b.kwh * 1e-9, 'block annual kWh'); assert(b.reusedMwh > 0); }
 // The service calls start from designs that pass.
 global.window = {}; global.SystemModel = M; require('../system/content.js');
 const X = window.SystemContent;
