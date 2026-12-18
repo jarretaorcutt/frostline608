@@ -315,17 +315,21 @@ function garage(b,d,o){
  const P=glass(),R=RIM();
  sh.box(-9,0,-15,26,9,.3,P,.4);sh.box(-22,0,0,.3,9,30,P,.4);sh.box(-22,8.7,0,.5,.4,30.4,R);sh.box(-9,8.7,-15,26.4,.4,.5,R);
  for(const x of [-21.4,3.4])sh.box(x,0,15,1.4,9,1,'#6f8fa3',.3);sh.box(-9,7.2,15,24,1.8,1,'#6f8fa3',.3);sh.box(-9,6.7,14.2,22.4,.45,1.6,'#9fb2ba',.4);
- many(v,home(),mat('shell','#7fd0e8',{opacity:.17,emissive:'#2c7391',emissiveIntensity:.7,roughness:.2,depthWrite:false,side:T.DoubleSide}),[[-9,8,0,0,29,8,34]]).castShadow=false;
+ many(v,home(),mat('shell','#7fd0e8',{opacity:.06,emissive:'#2c7391',emissiveIntensity:.35,roughness:.2,depthWrite:false,side:T.DoubleSide}),[[-9,8,0,0,29,8,34]]).castShadow=false;
  for(const z of [-17,17])sh.box(-9,7.8,z,29,.3,.4,R);sh.box(-9,15.8,0,29,.3,.4,R);
  // Inside: the racks, 1 to 3 as the load grows, with blinking lights; the panel, a bench and shelves.
- const nr=Math.min(3,Math.ceil(d.it/3.4)),racks=[],lamps=[];
- for(let i=0;i<nr;i++){const x=-16+i*3.4;racks.push([x,3.5,-11]);for(let j=0;j<9;j++)lamps.push([x,.6+j*.72,-11+1.83])}
- many(v,geo('BoxGeometry',2.45,7,3.6),mat('racks','#2c3c47',{roughness:.35,metalness:.4}),racks);many(v,geo('BoxGeometry',2.2,.14,3.2),mat('racks','#7f98a6'),racks.map(q=>[q[0],7.05,q[2]]));
- many(v,geo('BoxGeometry',2,.12,.06),mat('racks','#63f0ff',{emissive:'#2fd8f4',emissiveIntensity:3.2,move:'led'}),lamps).castShadow=false;
+ // Standing just inside the open door, facing it: each rack has a front door of glowing server faces, a cable tray on top and warm air behind.
+ const nr=Math.min(3,Math.ceil(d.it/3.4)),RZ=5,racks=[],cells=[],doors=[],trim=[],spill=[];
+ for(let i=0;i<nr;i++){const x=-16+i*3.4;racks.push([x,3.5,RZ]);doors.push([x,3.45,RZ+1.83,0,2.2,6.5,.08]);for(let j=0;j<15;j++)for(const c of [-.5,.5])cells.push([x+c,.55+j*.4,RZ+1.9,0,.82,.26,.05]);trim.push([x,7.35,RZ,0,2.2,.3,.9]);spill.push([x,.04,RZ+3.4,0,2.8,.05,4.6])}
+ many(v,BOX1(),mat('racks','#46606f',{roughness:.35,metalness:.4}),racks.map(q=>[q[0],q[1],q[2],0,2.45,7,3.6]));many(v,BOX1(),mat('racks','#0d161c',{roughness:.5,metalness:.3}),doors);
+ many(v,BOX1(),mat('racks','#63f0ff',{emissive:'#2fd8f4',emissiveIntensity:5,move:'led'}),cells).castShadow=false;
+ many(v,BOX1(),mat('racks','#63f0ff',{opacity:.28,emissive:'#2fd8f4',emissiveIntensity:1.4,depthWrite:false}),spill).castShadow=false;
+ const tw0=-16-1.4,tw1=-16+(nr-1)*3.4+1.4,tl=tw1-tw0;many(v,BOX1(),mat('racks','#9aa9b3',{roughness:.5,metalness:.6}),[[(tw0+tw1)/2,7.55,RZ,0,tl,.14,1.1],[(tw0+tw1)/2,7.8,RZ-.5,0,tl,.4,.1],[(tw0+tw1)/2,7.8,RZ+.5,0,tl,.4,.1]]);
+ many(v,BOX1(),mat('racks','#ffb066',{opacity:.3,emissive:'#ff8a3a',emissiveIntensity:1.6,depthWrite:false,roughness:.4}),[[(tw0+tw1)/2,3.5,RZ-2.2,0,tl+1,6.8,.3]]).castShadow=false;
  eq.box(-4,0,-13.6,7,3,2.2,'#6d5a50',.3);eq.box(-4,3,-13.6,7.4,.3,2.6,'#8d7257');eq.box(-19.5,0,-9,2,5,.9,'#6d5a50',.2);eq.box(-19.5,2.5,-9,2,.2,.9,'#8d7257');eq.box(-19.5,0,-3,2,5,.9,'#6d5a50',.2);
  const wire=mat('power','#ffd23f',{emissive:'#ffd23f',emissiveIntensity:.6});
  p.box(1.6,2.6,-14.5,3.2,4.4,.6,'#aeb9c0',.4);p.box(1.6,4.5,-14.15,2.2,2.2,.08,'#7e949f');for(let i=0;i<6;i++)p.box(.6+(i%2)*2,2.9+Math.floor(i/2)*.55,-14.12,.7,.3,.06,i===5&&d.circuit==='120-15'&&o.kw*1000>o.circuitW?glow('power','#ff8a6a','#ff4a2a',2.4):glow('power','#9dffc4','#3dff9a',2));
- const feed=[[1.6,2.4,-14],[1.6,.5,-13.9],[-7.6,.5,-13.9],[-7.6,.5,-12.95]];p.pipe(feed,.16,wire,.8);
+ const feed=[[1.6,2.4,-14],[1.6,.5,-13.9],[-7.6,.5,-13.9],[-7.6,.5,RZ-1.9]];p.pipe(feed,.16,wire,.8);
  // The battery on the wall: one unit for each 4 hours.
  for(let i=0;i<Math.ceil(d.store/4);i++){const x=-4.2-i*2.9;p.box(x,2,-14.55,2.5,4.2,.7,'#e7eef1',.4);p.box(x,2.5,-14.18,2.5,.3,.08,glow('power','#9dffc4','#3dff9a',2.4));p.box(x,3.5,-14.18,.5,.5,.08,glow('power','#9dffc4','#3dff9a',2.4))}
  // Roof solar on the sunny half: 2.5 panels for each kW, but never more than the roof holds.
@@ -337,7 +341,7 @@ function garage(b,d,o){
   const ac=[[6.5,1.8,15.1],[2.4,.45,13.6],[-2.6,.45,13.6],[-2.6,.45,-13.2],[1.6,.5,-13.9]];p.pipe(ac,.14,wire,.9);b.flow('power',[...dc,[6.5,1.8,15.1],[2.4,.45,13.6],[-2.6,.45,13.6],[-2.6,.45,-13.2],[1.6,.5,-13.9]],{c:PALE,n:12,pipe:.14,bend:.8,v:()=>9})
  }
  if(want)label(tags,'power',n<want?`Roof full: ${n0(n/2.5)} of ${d.solar} kW fit`:`Roof solar · ${d.solar} kW`,31,21,4,.78,n<want?'#ffb27a':'#e9f4fa');
- b.flow('power',[[-3.6,.5,-13.9],[-3.6,.5,-13.2],[-7.6,.5,-13.2],[-7.6,.5,-12.95]],{c:PALE,n:3,pipe:.14,bend:.5,v:()=>7});
+ b.flow('power',[[-3.6,.5,-13.9],[-3.6,.5,-13.2],[-7.6,.5,-13.2],[-7.6,.5,RZ-1.9]],{c:PALE,n:3,pipe:.14,bend:.5,v:()=>7});
  // Cooling outside the wall: a mini-split outdoor unit, or an evaporative cooler with a rain tank.
  const lamp=glow('equip','#63f0ff','#36dcf4',1.2);
  if(!evap){
@@ -360,12 +364,12 @@ function garage(b,d,o){
  // The warm duct into the house when the rack heats it: through the shared wall, with a glowing room window.
  if(d.reuse==='house'){
   const dk=mat('air','#ff9a55',{opacity:.6,emissive:'#ff7a30',emissiveIntensity:.9,depthWrite:false,roughness:.3});
-  a.duct([[-8,7.7,-11],[-8,7.7,-6],[7,7.7,-6]],1.5,1.2,dk,.6);
+  a.duct([[-8,8.3,RZ],[-8,8.3,-6],[7,8.3,-6]],1.5,1.2,dk,.6);
   const warmWin=pane('#ffb066',2.3);many(v,geo('BoxGeometry',1,1,.2),warmWin,[[12,4,15.2,0,5.2,3.8,1],[12,4,-15.2,0,5.2,3.8,1]]).castShadow=false;
-  if(o.reuse>0)b.flow('air',[[-8,7.7,-11],[-8,7.7,-6],[7,7.7,-6],[12,7,-6]],{c:'#ff8a3a',n:12,size:.45,wide:.6,v:()=>9});
+  if(o.reuse>0)b.flow('air',[[-8,8.3,RZ],[-8,8.3,-6],[7,8.3,-6],[12,7,-6]],{c:'#ff8a3a',n:12,size:.45,wide:.6,v:()=>9});
   label(tags,'heat','Heat to the house',20,13,-26,.78,'#ffb27a')
  }
- b.flow('air',[[-12.6,7.4,-11],[-12.6,13,-9]],{c:HEATED,n:12,size:.45,spread:[1.2,.3,1],v:()=>7});
+ b.flow('air',[[-12.6,8.4,RZ-1],[-12.6,13,RZ-2]],{c:HEATED,n:12,size:.45,spread:[1.2,.3,1],v:()=>7});
  // The neighbor's window, 30 ft from the outdoor unit, and the sound rings around the unit.
  const [wx,wz]=GAR.win,dash=[];for(let x=ux-5;x>wx+3;x-=7)dash.push([x,-.7,wz,0,4,1,1]);
  many(v,geo('BoxGeometry',1,.12,.5),mat('town',warm,{basic:1}),dash).castShadow=false;
@@ -430,7 +434,7 @@ function data(b){
  b.level=open=>{b.roof.position.y=open*70;b.roof.visible=b.hall!==false&&open<.98};
  /* What the camera frames: the building, plus the nearest home, the heat main and the sound wall when the design has them. */
  b.view=()=>{const d=b.d,[x0,x1,y0,y1,z0,z1]=b.box;if(!d)return[x0,x1,y0,y1,z0,z1];
-  if(d.scale==='garage')return[-62,58,y0,19,-17,26];
+  if(d.scale==='garage')return[-60,4,y0,11,-13,19];
   if(d.scale==='block'){const ft=M.siteFt(d),east=d.solar>0?-150+(clamp(Math.round(d.solar/2*10),1,10)-1)*4.6+8:-124;return[-296,Math.max(-124,east),y0,24,-100,ft<=50?2:ft<=150?46:30]}
   return[Math.min(x0,d.reuse==='school'?-262:-208),x1,y0,y1,Math.min(z0,d.reuse==='school'?-76:z0),Math.max(z1,d.site==='town'?168:150,d.reuse==='district'?112:0)]};
 
@@ -488,7 +492,7 @@ function data(b){
  // Each size has its own parts. A pin that returns null is not in this design.
  const at=k=>()=>b.d&&(b.d.scale||'hall')===k,gate=(k,f)=>()=>at(k)()?f():null,solarRows=()=>clamp(Math.round(b.d.solar/2*10),1,10);
  b.pins=[...hallPins.filter(q=>!['solar','battery','wall','heatmain'].includes(q[0])).map(([id,f,t])=>[id,gate('hall',f),t]),
-  ['rack',gate('garage',()=>[-12.6,9,-9]),'equip heat'],['outdoor',gate('garage',()=>[-26,b.d.reject==='evap'?7.4:4.6,5]),'equip refrig heat'],['tank',gate('garage',()=>b.d.reject==='evap'?[-26,8.8,18.5]:null),'water'],
+  ['rack',gate('garage',()=>[-12.6,8.2,5]),'equip heat'],['outdoor',gate('garage',()=>[-26,b.d.reject==='evap'?7.4:4.6,5]),'equip refrig heat'],['tank',gate('garage',()=>b.d.reject==='evap'?[-26,8.8,18.5]:null),'water'],
   ['solar',()=>{const k=b.d&&b.d.scale||'hall';return b.d.solar>0?k==='garage'?[30,15,8]:k==='block'?[-150+(solarRows()-1)*2.3,7,-72]:hallPins[11][1]():null},'power equip'],
   ['power',gate('garage',()=>[1.6,5.8,-14.2]),'power controls'],['pipe',gate('garage',()=>b.d.reuse==='house'?[12,7.4,15.6]:null),'air heat'],
   ['battery',()=>{const k=b.d&&b.d.scale||'hall';return k==='garage'?b.d.store>0?[-5.5,5.2,-14.2]:null:k==='block'?b.d.store>0?[-135,5,-22]:null:hallPins[12][1]()},'power equip'],
