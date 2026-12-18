@@ -118,7 +118,7 @@ function seek(q){
   .filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]||a[1].name.localeCompare(b[1].name)).slice(0,8).map(x=>x[1])}
 function placeCard(C){
  const f=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
- return`<p class="air">Air here is ${n0(C.dens*100)}% as dense as at sea level.</p><dl class="pfacts">${f('Elevation',n0(C.elevFt)+' ft')}${f('Rain',(C.rainIn<10?C.rainIn.toFixed(1):n0(C.rainIn))+' in a year')}${f('Hot design day',F(C.hot))}${f('Cold design day',F(C.cold))}${f('Solar yield',n0(C.pv)+' kWh per kW a year')}${f('Local grid',n0(C.egridLb)+' lb CO2 per MWh')}</dl>`}
+ return`<p class="air">Air here is ${n0(C.dens*100)}% as dense as at sea level.</p><dl class="pfacts">${f('Elevation',n0(C.elevFt)+' ft')}${f('Rain',(C.rainIn<10?C.rainIn.toFixed(1):n0(C.rainIn))+' in a year')}${f('Hot design day',F(C.hot))}${f('Cold design day',F(C.cold))}${f('Solar yield',n0(C.pv)+' kWh per kW a year')}${f('Local grid',n0(C.egridLb)+' lb CO2 per MWh')}</dl>${C.pvNear?`<p class="fine">Solar yield is the figure for ${esc(C.pvNear)}, the nearest city with published data.</p>`:''}`}
 function placeHTML(d){
  const C=M.climate(d.climate);
  return`<div class="place"><label for="pl-q" class="lab">Where it is</label><div class="combo"><input id="pl-q" type="text" role="combobox" aria-expanded="false" aria-controls="pl-list" aria-autocomplete="list" aria-activedescendant="" autocomplete="off" spellcheck="false" placeholder="Search a city" value="${esc(placeName(C))}"><ul id="pl-list" role="listbox" aria-label="Places" hidden></ul></div>
