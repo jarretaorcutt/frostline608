@@ -166,21 +166,73 @@ function school(b){
 
 
 /* ---------- the neighbor choices: solar, batteries, sound wall and rings, heat main, well field ---------- */
-const labels=new Map(),panel=(()=>{let g;return()=>g||(g=new T.BoxGeometry(3.6,.15,14).rotateZ(.5).translate(0,2.4,0))})(),well=(()=>{let g;return()=>g||(g=new T.CylinderGeometry(.9,1,1.4,10).translate(0,.7,0))})();
+const labels=new Map(),frame=(()=>{let g;return()=>g||(g=new T.BoxGeometry(3.9,.1,14.3).rotateZ(.5).translate(0,2.3,0))})(),panel=(()=>{let g;return()=>g||(g=new T.BoxGeometry(3.6,.15,14).rotateZ(.5).translate(0,2.4,0))})(),well=(()=>{let g;return()=>g||(g=new T.CylinderGeometry(.9,1,1.4,10).translate(0,.7,0))})();
 /** A few words floating over the ground. One material per text, so a redraw reuses it. */
-function label(g,layer,text,x,y,z,s=1){
- let m=labels.get(layer+text);
- if(!m){const c=document.createElement('canvas');c.width=512;c.height=96;const q=c.getContext('2d');q.font='600 42px system-ui,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillStyle='rgba(12,24,32,.7)';q.fillRect(0,8,512,80);q.fillStyle='#e9f4fa';q.fillText(text,256,50);
-  m=new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false});m.userData={layer,full:1};labels.set(layer+text,m);(byLayer[layer]||(byLayer[layer]=[])).push(m)}
- const o=new T.Sprite(m);o.scale.set(40*s,7.5*s,1);o.position.set(x,y,z);g.add(o)
+function label(g,layer,text,x,y,z,s=1,col='#e9f4fa'){
+ const key=layer+text+col;let m=labels.get(key);
+ if(!m){const c=document.createElement('canvas');c.width=512;c.height=96;const q=c.getContext('2d');let f=42;q.font=`600 ${f}px system-ui,sans-serif`;while(q.measureText(text).width>460&&f>20){f-=2;q.font=`600 ${f}px system-ui,sans-serif`}
+  const w=Math.min(504,q.measureText(text).width+56);q.textAlign='center';q.textBaseline='middle';q.fillStyle='rgba(10,22,30,.78)';q.fillRect(256-w/2,10,w,76);q.fillStyle=col;q.fillRect(256-w/2,10,6,76);q.fillStyle='#f4fafc';q.fillText(text,256+3,50);
+  m=new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,depthTest:false});m.userData={layer,full:.999};labels.set(key,m);(byLayer[layer]||(byLayer[layer]=[])).push(m)}
+ const o=new T.Sprite(m);o.renderOrder=8;o.scale.set(40*s,7.5*s,1);o.position.set(x,y,z);g.add(o)
 }
-/** A battery container: a white box with a green stripe. */
-const cont=(k,x,z,l=10,w=3.4)=>{k.box(x,0,z,l,3.4,w,'#d9e3e8',.4);k.box(x,3.4,z,l,.25,w,'#5f7380');k.box(x,.9,z+w/2+.03,l*.7,1.8,.06,'#33a87c')};
+/** A flat disc of light with a soft inside and a thin bright rim that stays a couple of pixels wide at any distance. One material per kind; each mesh sets its own radius. */
+const discs=new Map();
+function disc(layer,key,c,g){
+ const id=layer+key;let m=discs.get(id);
+ if(!m){
+  m=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{uT:SystemKit.U.time,r:{value:50},s:{value:100},k:{value:1},c:{value:new T.Color(c).multiplyScalar(1.7)},g:{value:new T.Color(g)}},
+   vertexShader:'uniform float s;varying vec2 q;void main(){q=position.xy*s;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader:`uniform float uT,r,k;uniform vec3 c,g;varying vec2 q;
+void main(){float d=length(q),w=max(fwidth(d)*1.4,r*.003),edge=1.-smoothstep(0.,w,abs(d-r)),a=atan(q.y,q.x),sh=.78+.22*sin(a*clamp(r/26.,5.,90.)-uT*.7);
+ float into=clamp((r-d)/(r*.18+5.),0.,1.),soft=d<r?pow(1.-into,2.2)*.5+.04:exp(-(d-r)/(r*.025+2.))*.22;
+ gl_FragColor=vec4((c*edge*sh+g*soft)*k,1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`});
+  m.userData={layer,full:.99,depth:false};(byLayer[layer]||(byLayer[layer]=[])).push(m);discs.set(id,m)
+ }
+ return(grp,r,x,z,y=-.9)=>{const half=r*1.25+24,o=new T.Mesh(geo('PlaneGeometry',1,1),m);o.scale.set(half*2,half*2,1);o.rotation.x=-PI/2;o.position.set(x,y,z);o.renderOrder=1;o.frustumCulled=false;o.userData={keep:true};
+  o.onBeforeRender=(a,b,c2,d,mm)=>{mm.uniforms.r.value=r;mm.uniforms.s.value=half*2;mm.uniforms.k.value=mm.opacity;mm.uniformsNeedUpdate=true};grp.add(o);return o}
+}
+const ringMat={55:disc('air','55','#ffb52e','#ff9a1f'),45:disc('air','45','#46e58c','#2fcf78'),home:disc('town','home','#ffd9a0','#ffb866')};
+/** A battery container: a white box with a door, a green stripe and a row of status lights. */
+const cont=(k,x,z,l=10,w=3.4)=>{
+ k.box(x,0,z,l,3.4,w,'#d9e3e8',.4);k.box(x,3.4,z,l,.25,w,'#5f7380');k.box(x,.9,z+w/2+.03,l*.7,1.8,.06,'#33a87c');
+ const f=z+w/2+.05,dx=x+l*.36;k.box(dx,.2,f,3.4,3,.08,'#aebcc4',.35);k.box(dx,.2,f+.01,.08,3,.08,'#5f7380');k.box(dx-1,1.4,f+.06,.14,.9,.1,'#5f7380');k.box(dx+1,1.4,f+.06,.14,.9,.1,'#5f7380');
+ const on=glow('power','#9dffc4','#3dff9a',2.4),warn=glow('power','#ffe38a','#ffc233',2.2);for(let i=0;i<6;i++)k.box(x-l*.4+i*l*.13,3.05,f+.03,l*.07,.16,.06,i===5?warn:on)
+};
+const home=(()=>{let g;return()=>g||(g=(()=>{const sh=new T.Shape();sh.moveTo(-.5,0);sh.lineTo(0,1);sh.lineTo(.5,0);const r=new T.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false});r.rotateY(PI/2);r.translate(-.5,0,0);return r})())})();
+/** From the yard toward the nearest home: southwest, over open ground, in the camera's view. */
+const YARD=[-110,0],DIR=[-.25,.968],spot=(t,s=0)=>[YARD[0]+DIR[0]*t+DIR[1]*s,YARD[1]+DIR[1]*t-DIR[0]*s];
+/** The nearest home, 150 ft away if that is the choice, or a dashed line and arrow pointing the way if it is farther. */
+function neighbor(v,d,tags){
+ const ft=M.SITE[d.site],near=d.site==='town',k=kit(v,'town'),[ux,uz]=DIR,name=`Nearest home · ${ft.toLocaleString('en-US')} ft`,warm='#ffd9a0',dashes=[],ry=Math.atan2(-uz,ux);
+ for(let t=58;t<(near?124:110);t+=9){const [x,z]=spot(t+2);dashes.push([x,-.7,z,ry])}
+ many(v,geo('BoxGeometry',5,.12,.5),mat('town',warm,{basic:1}),dashes).castShadow=false;
+ if(near){
+  const [x,z]=spot(ft),P=mat('town','#ffe0a8',{basic:1});if(!P.userData.hot){P.color.multiplyScalar(1.9);P.userData.hot=1}
+  many(v,geo('BoxGeometry',1,1,1),mat('town','#58788e'),[[x,3.5,z,0,40,9,28]]);many(v,home(),mat('town','#2f4a5e'),[[x,8,z,0,43,9,32]]);
+  const win=[];for(let i=0;i<4;i++){win.push([x-14+i*9.2,4,z+14.1,0,4,3.4,1]);if(i<3)win.push([x+20.1,4,z-9+i*9,PI/2,4,3.4,1])}many(v,geo('BoxGeometry',1,1,.2),P,win).castShadow=false;
+  ringMat.home(v,30,x,z,-.85);k.cyl(x,15,z,.18,10,warm);k.put(geo('ConeGeometry',2.6,6,12),mat('town',warm,{emissive:'#ffb866',emissiveIntensity:2.4}),x,28,z).rotation.x=PI;
+  label(tags,'town',name,x,37,z,2.6,'#ffd9a0')
+ }else{
+  const [x,z]=spot(124),a=k.put(geo('ConeGeometry',4.2,12,16),mat('town',warm,{emissive:'#ffb866',emissiveIntensity:1.5}),x,1.8,z);a.quaternion.setFromUnitVectors(V3(0,1,0),V3(ux,0,uz));
+  const [bx,bz]=spot(111);k.put(geo('CylinderGeometry',1.1,1.1,9,10),mat('town',warm,{emissive:'#ffb866',emissiveIntensity:2}),bx,1.8,bz).quaternion.copy(a.quaternion);
+  label(tags,'town',name,x,24,z,2.6,'#ffd9a0')
+ }
+}
+const V3=(x,y,z)=>new T.Vector3(x,y,z);
 function extras(b,d,o,{v,w,p,dry,gnd}){
- const eq=kit(v,'equip'),H=dry?7:gnd?4:15,hot='#ff8a3a',wv=()=>o.tons>1?12+o.gpm/90:0;
- if(d.wall){   // 1.5 times as tall as what it hides
-  const h=H*1.5,m='#7d95a3';eq.box(-126,0,0,.8,h,98,m,.3);for(const z of [-49,49])eq.box(-112,0,z,28,h,.8,m,.3);
-  if(d.liquid){const hh=7*.9*1.5;eq.box(5,0,78,92,hh,.8,m,.3);for(const x of [-41,51])eq.box(x,0,67,.8,hh,22,m,.3)}
+ const eq=kit(v,'equip'),tags=b.tags=new T.Group(),H=dry?7:gnd?4:15,hot='#ff8a3a',wv=()=>o.tons>1?12+o.gpm/90:0;v.add(tags);
+ if(d.wall){   // 1.5 times as tall as what it hides: dark acoustic panels between posts, so the yard still shows through
+  const h=H*1.5,hh=7*.9*1.5,P=mat('equip','#1b3342',{opacity:.3,emissive:'#2c7391',emissiveIntensity:.8,roughness:.15,metalness:.4,depthWrite:false}),rail=mat('equip','#9cc4d6',{emissive:'#5fb7d9',emissiveIntensity:.9}),posts=[];
+  const run=(x0,z0,x1,z1,hi)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/12)),along=x0===x1;
+   for(let i=0;i<=n;i++)posts.push([x0+(x1-x0)*i/n,hi/2,z0+(z1-z0)*i/n,0,1,hi,1]);
+   const mx=(x0+x1)/2,mz=(z0+z1)/2;eq.box(mx,0,mz,along?.4:L,hi,along?L:.4,P);
+   for(const y of [hi-.35,hi*.5])eq.box(mx,y,mz,along?.55:L,y>hi/2?.35:.18,along?L:.55,rail)};
+  run(-126,-49,-126,49,h);run(-126,-49,-98,-49,h);run(-126,49,-98,49,h);
+  if(d.liquid){run(-41,78,51,78,hh);run(-41,56,-41,78,hh);run(51,56,51,78,hh)}
+  many(v,geo('BoxGeometry',.9,1,.9),mat('equip','#6d8796',{metalness:.5}),posts)
  }
  if(gnd){   // well heads in the yard, a pump skid, and two mains
   E.pumps(v,-110,41,2);const heads=[],runs=[];for(let r=0;r<9;r++){runs.push([-113,.3,-36+r*8,0,16,1,1]);for(let c=0;c<3;c++)heads.push([-121+c*8,0,-36+r*8])}
@@ -188,25 +240,47 @@ function extras(b,d,o,{v,w,p,dry,gnd}){
   const up=[[-91,15,20],[-100,15,20],[-100,.9,20],[-100,.9,41],[-109,.9,41],[-109,.9,-38]],dn=[[-107,.9,-38],[-107,.9,45],[-98.5,.9,45],[-98.5,15,22],[-91,15,22]];
   w.pipe(up,.4,C.cws,3);w.pipe(dn,.4,C.cwr,3);b.flow('water',up,{c:'#54eaa6',n:16,pipe:.4,v:wv});b.flow('water',dn,{c:C.cwr,n:16,pipe:.4,v:wv})
  }
- if(d.solar>0){   // rows of panels east of the generators. The drawing stops at 14 rows; the label gives the real size.
-  const rows=Math.max(1,Math.round(d.solar/60*14)),list=[],cx=160+(rows-1)*2.3;for(let i=0;i<rows;i++)for(let j=0;j<7;j++)list.push([160+i*4.6,0,-48+j*16]);
-  eq.box(cx,-1,0,rows*4.6+6,.3,116,'#1d2c28');many(v,panel(),mat('power','#1d3f6e',{roughness:.3,metalness:.5,emissive:'#12315c',emissiveIntensity:.35}),list);
-  label(v,'power',`Real field: ${Math.round(o.acres)} acres`,cx,16,0,1.8)
+ if(d.solar>0){   // rows of panels east of the generators, each with a frame, posts and a rail. The drawing stops at 14 rows; the label gives the real size.
+  const rows=Math.max(1,Math.round(d.solar/60*14)),list=[],posts=[],rails=[],cx=160+(rows-1)*2.3;
+  for(let i=0;i<rows;i++){const x=160+i*4.6;rails.push([x,1.2,0]);for(let j=0;j<7;j++){const z=-48+j*16;list.push([x,0,z]);for(const q of [-5.2,5.2])posts.push([x,.8,z+q])}}
+  eq.box(cx,-1,0,rows*4.6+6,.3,116,'#1d2c28');
+  many(v,panel(),mat('power','#1b3f73',{roughness:.16,metalness:.75,emissive:'#0f3a78',emissiveIntensity:.5,move:'glint'}),list);
+  many(v,frame(),mat('power','#9fb2ba',{roughness:.4,metalness:.7}),list);
+  many(v,geo('BoxGeometry',.3,.3,115),mat('power','#52646f'),rails);many(v,geo('BoxGeometry',.35,1.6,.35),mat('power','#52646f'),posts);
+  // The inverter pad at the front edge of the field, with a cable on to the yard.
+  const pz=66,px=cx;eq.box(px,-.7,pz,22,.7,10,'#3a4d59',.3);
+  for(let i=0;i<3;i++){eq.box(px-6+i*6,0,pz,4,5,2.4,'#c9d6de',.4);eq.box(px-6+i*6,3.2,pz+1.25,2.4,.35,.06,glow('power','#9dffc4','#3dff9a',2.4))}eq.box(px+8.5,0,pz,3.2,4,3.6,'#7e949f',.4);
+  p.pipe([[px-11,.2,pz],[146,.2,pz],[146,.2,44]],.25,'#ffd23f',2);
+  label(tags,'power',`Real field: ${Math.round(o.acres)} acres`,cx-24,12,pz+12,2.3)
  }
  if(d.store>0)for(let i=0;i<d.store;i++)cont(p,106+(i%4)*11,26+Math.floor(i/4)*6);
+ if(d.backup==='batt')for(const z of [-32,-10,12]){   // a faint flow from the battery containers up and over to the switchgear
+  const path=[[116,3.7,z],[116,10.8,z],[96,10.8,z],[96,10.8,-20],[90.5,10.8,-20],[90.5,7.2,-20]];
+  p.pipe(path,.11,mat('power','#ffd23f',{opacity:.35,emissive:'#ffd23f',emissiveIntensity:.5,depthWrite:false}),2);b.flow('power',path,{c:'#ffe27a',n:7,pipe:.11,bend:2,v:()=>16})
+ }
  if(d.reuse!=='none'){   // a heat pump skid in the yard, then a main buried at street level
   eq.box(-108,0,-45,12,6,5,'#b5651d',.4);eq.cyl(-108,6,-45,1.6,.6,'#9fb2ba');w.pipe([[-91,15,-40],[-91,15,-45],[-104,15,-45],[-104,6,-45]],.45,hot);
-  const to=d.reuse==='school'?[[-112,-.3,-45],[-131,-.3,-45],[-131,-.3,-20],[-215,-.3,-20]]:[[-112,-.3,-45],[-133,-.3,-45],[-133,-.3,190],[-200,-.3,190]];
-  w.pipe(to,.55,hot,4);if(o.reuse>1)b.flow('water',to,{c:'#ffc58a',n:16,pipe:.55,v:()=>10});
-  label(v,'water',d.reuse==='school'?'Heat main to the school':'Heat main to 500 homes',d.reuse==='school'?-150:-160,5,d.reuse==='school'?-20:190,1.3)
+  const sch=d.reuse==='school',to=sch?[[-112,-.3,-45],[-131,-.3,-45],[-131,-.3,-64],[-240,-.3,-64],[-240,3,-64],[-243,3,-64]]:[[-112,-.3,-45],[-133,-.3,-45],[-133,-.3,70],[-156,-.3,70]];
+  w.pipe(to,.55,hot,4);const flow=pts=>{if(o.reuse>1)b.flow('water',pts,{c:'#ffc58a',n:Math.round(clamp(pts.reduce((s,q,i)=>s+(i?Math.hypot(q[0]-pts[i-1][0],q[2]-pts[i-1][2]):0),0)/9,16,36)),pipe:.55,v:()=>10})};
+  if(sch){   // on to the school's boiler, through a glowing heat exchanger
+   const X=-248,Z=-64,out=[[X,6,Z],[X,17.5,Z],[-303,17.5,Z],[-303,17.5,-51],[-303,7.1,-51]],HOT=glow('water','#ffb27a','#ff7a30',2.3),COOL=glow('water','#a8e8ff','#36b8f0',1.8);
+   eq.box(X,-.7,Z,16,.7,9,'#2a3d48',.3);eq.box(X,0,Z,12,5.2,5.2,'#8ea5b1',.5);for(let i=0;i<7;i++)eq.box(X-4.8+i*1.6,.4,Z+2.65,.5,4.2,.08,i<4?HOT:COOL);eq.box(X+3,5.2,Z,5,.5,5.6,'#5f7380');
+   eq.box(X+6.5,0,Z,1.4,6.2,1.4,HOT);w.pipe(out,.5,hot,3);flow(to.concat([[X,3,Z]]));flow(out);
+   label(tags,'water','Heat exchanger → school boiler',X,15,Z-8,2.4,'#ffb27a')
+  }else{   // the end of the main: a valve pit and a capped stub "to 500 homes"
+   const [x,z]=[-148,70];eq.box(x,-.9,z,9,1,9,'#26343d',.4);eq.box(x,.1,z,7,.35,7,'#3d5461');eq.rod(x,1.3,z,.9,.5,'#ff6b4f','y').rotation.set(0,0,0);eq.ring(x,1.6,z,1.5,.2,'#ff6b4f');eq.rod(x,.9,z,.15,2.2,'#9fb2ba','y').rotation.set(0,0,0);
+   eq.rod(-156,.3,70,1.05,.6,'#b9cad4','x');flow(to);
+   label(tags,'water','To 500 homes →',-182,9,70,2.4,'#ffb27a')
+  }
+  if(sch)label(tags,'water','Heat main to the school',-190,5,-64+10,2.2)
  }
- // Rings on the ground where the yard's sound falls to 55 and 45 dBA. Six dB less each time the distance doubles.
- const home=M.SITE[d.site],ring=kit(v,'air');
- for(const [L,c] of [[55,'#ffd23f'],[45,'#3fc6ff']]){
-  const r=clamp(home*Math.pow(10,(o.dbaHome-L)/20),12,2500),t=1+r*.006;
-  ring.put(new T.RingGeometry(r,r+t,128).rotateX(-PI/2),mat('air',c,{basic:1,opacity:.3,depthWrite:false,side:T.DoubleSide}),-110,-.9,0);
-  label(v,'air',`${L} dBA`,-110,3,-r-t,Math.max(1,r/260))
- }
+ // Rings on the ground where the yard's sound falls to 55 and 45 dBA, soft inside with a thin edge. Six dB less each time the distance doubles.
+ const near=M.SITE[d.site];
+ [[55,'#ffb52e',0],[45,'#46e58c',1]].forEach(([L,c,i])=>{
+  const r=clamp(near*Math.pow(10,(o.dbaHome-L)/20),12,2500),x=-110-clamp(r,50,74),z=i?22:-22;
+  ringMat[L](v,r,-110,0);label(tags,'air',`${L} dBA`,x,9,z,2.6,c)
+ });
+ neighbor(v,d,tags)
 }
 
 /* ---------- data center ---------- */
@@ -221,6 +295,8 @@ function data(b){
  many(b.low,geo('BoxGeometry',2.45,7,3.6),mat('racks','#2c3c47',{roughness:.35,metalness:.4}),racks);many(b.low,geo('BoxGeometry',2.2,.14,3.2),mat('racks','#7f98a6'),racks.map(p=>[p[0],8.7,p[2]]));b.leds=many(b.low,geo('BoxGeometry',2,.12,.06),mat('racks','#63f0ff',{emissive:'#2fd8f4',emissiveIntensity:3.2,move:'led'}),lamps);b.leds.castShadow=false;
  for(const z of cold)floorPlate(b,b.low,0,1.68,z,47,4.3,0);for(const z of [-24.4,-8,8,24.4])floorPlate(b,b.low,0,1.68,z,47,4.3,1);
  b.level=open=>{b.roof.position.y=open*70;b.roof.visible=open<.98};
+ /* What the camera frames: the building, plus the nearest home, the heat main and the sound wall when the design has them. */
+ b.view=()=>{const d=b.d,[x0,x1,y0,y1,z0,z1]=b.box;if(!d)return[x0,x1,y0,y1,z0,z1];return[Math.min(x0,d.reuse==='school'?-262:-208),x1,y0,y1,Math.min(z0,d.reuse==='school'?-76:z0),Math.max(z1,d.site==='town'?168:150,d.reuse==='district'?112:0)]};
 
  b.make=(d,o)=>{
   const puffs=[],v=b.vars,e=kit(v,'equip'),a=kit(v,'air'),w=kit(v,'water'),c=kit(v,'controls'),p=kit(v,'power'),sh=kit(v,'shell'),dry=d.reject==='dry'||d.reject==='adia',gnd=d.reject==='ground',hot=tint(clamp(o.hot-4,84,98)),crah=[];

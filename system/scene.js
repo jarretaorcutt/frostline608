@@ -62,7 +62,7 @@ window.SystemScene=function(host,app){
   }
   return{x:c.x,y:c.y,z:c.z,dist:far*1.02,yaw,tilt}
  }
- function aim(k){if(k==='all')return fit([-40,915,-1,28,-110,80],.4,.46);const b=B[k],[x,z]=b.at,q=b.box;return fit([q[0]+x,q[1]+x,q[2],q[3],q[4]+z,q[5]+z],b.yaw,b.tilt)}
+ function aim(k){if(k==='all')return fit([-40,915,-1,28,-110,80],.4,.46);const b=B[k],[x,z]=b.at,q=b.view?b.view():b.box;return fit([q[0]+x,q[1]+x,q[2],q[3],q[4]+z,q[5]+z],b.yaw,b.tilt)}
  function light(){
   const b=B[S.at],c=b?V(b.at[0]+(b.box[0]+b.box[1])/2,0,b.at[1]):V(440,0,-20),r=b?Math.hypot(b.box[1]-b.box[0],b.box[5]-b.box[4])/2*1.12+(b.key==='school'?30:4):620,q=sun.shadow.camera;
   for(const l of [sun,rim]){l.target.position.copy(c);l.target.updateMatrixWorld()}sun.position.copy(c).add(V(-.55,1.25,.62).multiplyScalar(r*1.8));rim.position.copy(c).add(V(r,r*.6,-r));
@@ -102,6 +102,7 @@ window.SystemScene=function(host,app){
  /** Show a design and its results. Shapes are redrawn only when something you can see has changed. */
  function set(k,d,o){
   const b=B[k],key=JSON.stringify([d,o.mode,o.on,o.fire>0,o.strip>0,o.main>0,Math.round(o.T/8),Math.round((o.hot||0)/3)]);b.d=d;b.o=o;S.T=o.T;b.live.run=k==='house'?(o.run<2?0:.35+.65*o.run/60):1;b.live.air=o.air?o.air.q:o.cfm;
+  if(b.view){const vk=b.view().join();if(vk!==b.vk){const first=b.vk===undefined;b.vk=vk;if(!first&&S.at===k&&S.W&&!S.own&&!S.focus&&!S.fly){const to=aim(k);if(S.calm)Object.assign(S.cam,to);else S.fly={from:{...S.cam},to,t:0,sec:.7,hop:0}}}}
   if(b.drawn!==key){b.drawn=key;b.spin.length=b.flows.length=0;empty(b.vars);empty(b.heat);b.make(d,o);dotsFor(b);settle(b);layer(S.layer);burn()}
   b.rooms.forEach((r,i)=>{
    const hot=r.userData.hot;r.userData.goal=k==='house'?tint(o.rooms[i]):k==='school'?tint(o.inside+(o.short?(i>=12?3:-1):0)):hot?tint(Math.max(84,o.hot-6)):o.inlet<=80.6?new T.Color('#1f8fd0'):tint(o.inlet)});
@@ -165,7 +166,7 @@ window.SystemScene=function(host,app){
    for(const s of b.sides){const near=b.open>.5&&s.nx*d.x+s.nz*d.z>.04;if(s.short.visible!==near){s.tall.visible=!near;s.short.visible=near;shade=true}}
    if(b.open>0)for(const r of b.rooms)if(r.userData.goal){r.material.color.lerp(r.userData.goal,S.calm?1:.12);r.material.emissive.copy(r.material.color);r.material.emissiveIntensity=S.layer==='heat'?.75:.28}
    if(b.open>.5&&!quiet())for(const s of b.spin)s.o.rotation[s.axis||'y']-=s.rate*dt*(b.key==='house'?b.live.run:1);
-   dots(b,dt);b.heat.visible=b.open>.9&&S.layer==='heat';
+   if(b.tags)b.tags.visible=b.open>.9;dots(b,dt);b.heat.visible=b.open>.9&&S.layer==='heat';
    if(b.heat.visible)for(const a of b.heat.children){const u=a.userData,w=S.calm?0:Math.sin(U.time.value*2.2+u.x*.1)*.12*u.s;a.position.set(u.x,u.y(),u.z).addScaledVector(u.n,(u.out?w:-w)+u.s*.6)}
   }
   fade();place();if(shade){renderer.shadowMap.needsUpdate=true;shade=false}fx&&fx.level?fx.render(scene,cam,S.cam.dist*.011):(renderer.setRenderTarget(null),renderer.render(scene,cam));pins();

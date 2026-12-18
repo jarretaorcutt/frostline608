@@ -31,6 +31,7 @@ float near=exp(-dot(vW.xz-uA.xz,vW.xz-uA.xz)/(uN*uN));diffuseColor.rgb*=.7+.5*n2
 vec2 gq=vW.xz/10.,gl=abs(fract(gq-.5)-.5)/max(fwidth(gq),vec2(1e-4)),g5=gq/5.,gm=abs(fract(g5-.5)-.5)/max(fwidth(g5),vec2(1e-4));
 float tight=smoothstep(500.,120.,uN);diffuseColor.rgb+=vec3(.04,.12,.17)*(1.-uF)*near*(tight*(1.-min(min(gl.x,gl.y),1.))*.3+(1.-min(min(gm.x,gm.y),1.))*(.14+.3*tight));`);
   if(kind==='led')f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=.3+1.1*step(.32,fract(vI*17.+uT*(.5+vI*1.3)));');
+  if(kind==='glint')f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nvec2 pc=floor(vW.xz/vec2(4.6,16.));float gl2=pow(max(0.,sin(vW.x*.55+vW.z*.21-uT*.8+h2(pc)*6.28)),28.)*(.35+.65*h2(pc+3.1));totalEmissiveRadiance+=vec3(.55,.8,1.)*gl2*2.4*(1.-uF*.7);');
   if(kind==='floor')f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat fl=n2(vW.xz*.22+vec2(uT*.16,uT*.1))*.6+n2(vW.xz*.5-vec2(uT*.2,uT*.13))*.4;totalEmissiveRadiance*=.62+.8*fl;');
   s.fragmentShader=f};
  return m
