@@ -215,4 +215,68 @@ for (const plant of ['water', 'air', 'rtu']) assert(go('compressors', { plant },
 assert(go('filters', { oa: 10 }).tons > go('filters').tons + 5, 'fresh air task');
 assert(go('boilers').heat > 1e5 && go('boilers', {}, 10).heat > go('boilers').heat, 'boiler task');
 near(M.wet(95), 76, .1, 'wet bulb in the tower task'); assert(go('evaporative', { tower: 'big' }).tower < go('evaporative').tower && go('evaporative', { tower: 'big' }).tower > 76, 'tower task');
+
+// ---------- Phase 4: climate, elevation, power from somewhere else, a river ----------
+{
+  const P = require('../system/places.js'), CL = M.CLIM, hotD = (x, c) => M.RUN.data({ ...x, climate: c }, CL[c].hot), fl = x => M.TEST2.data(x).filter(t => !t.ok).map(t => t.id);
+  // Places: every metro kept has all six numbers; a missing wet bulb is marked assumed and falls back to the model's own rule.
+  assert(P.PLACES.length >= 25 && P.PLACES.every(m => ['elevFt', 'hotDb', 'coldDb', 'pvKwhPerKw', 'rainIn', 'egridLb'].every(k => Number.isFinite(m[k]) && m.src[k] !== undefined)), 'places are complete');
+  assert(P.PLACES.every(m => m.hotMcwb !== null || m.mcwbAssumed) && P.SOURCES.length === 8 && P.SOURCES.every(x => x.g > 0 && x.src.lifecycleG !== undefined), 'sources');
+  assert.strictEqual(M.DEFAULT_CLIMATE, 'reno'); assert.strictEqual(M.fill({}).climate, 'chicago', 'an old link is Chicago'); assert.strictEqual(M.fill({ climate: 'nowhere' }).climate, 'reno'); assert.strictEqual(M.fill(M.START.data).climate, 'reno');
+  assert.strictEqual(M.fill({}).grid, 'coal', 'an old link keeps its coal grid'); assert.strictEqual(M.fill({ climate: 'reno' }).grid, 'local'); assert.strictEqual(M.fill({ grid: 'avg' }).grid, 'avg');
+  // Chicago's year is today's: bins 10..95, centre 57, spread 19, 8,760 hours. Other years run from the cold design day to the hot one and sum to 8,760.
+  { const b = []; for (let t = 10; t <= 95; t += 5) b.push([t, Math.exp(-((t - 57) ** 2) / (2 * 19 ** 2))]); const q = b.reduce((x, y) => x + y[1], 0);
+    assert.deepStrictEqual(CL.chicago.YEAR, b.map(([t, w]) => [t, w / q * 8760]), 'Chicago year is the original');
+    for (const c of M.CLIMATES) { const Y = c.YEAR; near(Y.reduce((x, y) => x + y[1], 0), 8760, 1e-6, `year of ${c.id}`); assert.strictEqual(Y[0][0], c.coldDb); near(Y[Y.length - 1][0], c.hotDb, 1e-9, `hot end of ${c.id}`); } }
+  // Wet bulb is today's rule scaled to the place's coincident wet bulb on its hot day: Phoenix 70 at 108, Denver 59 at 90 (hand: 42 + 63 x .68 = 84.84, x 70/84.84).
+  near(CL.phoenix.wet(108), 70, 1e-9, 'Phoenix wet bulb'); near(CL.denver.wet(90), 59, 1e-9, 'Denver wet bulb'); near(CL.chicago.wet(95), M.wet(95), 1e-12, 'Chicago wet bulb is today’s'); assert(CL['miami'].wet(90) > CL.phoenix.wet(90), 'Miami is more humid');
+  const assumed = P.PLACES.find(m => m.mcwbAssumed); if (assumed) near(CL[assumed.id].wet(assumed.hotDb), M.wet(assumed.hotDb), 1e-9, 'an assumed wet bulb follows the model’s rule');
+  // Elevation: density 1 - .033 x 5.286 = .8256 and cooler capacity 1 - .031 x 5.286 = .8361 at Denver (5,286 ft). Fans move 1 / .8256 as much air.
+  near(CL.denver.dens, 1 - .033 * 5.286, 1e-12, 'density at Denver'); near(CL.denver.derate, 1 - .031 * 5.286, 1e-12, 'cooler derate at Denver'); assert.strictEqual(CL.chicago.dens, 1);
+  { const x = { it: 1000, liquid: false, wrap: true, supply: 74, n: 4, reject: 'dry' }, a = M.RUN.data({ ...x, climate: 'chicago' }, 70), b = M.RUN.data({ ...x, climate: 'denver' }, 70);
+    near(b.cfm / a.cfm, 1 / CL.denver.dens, 1e-9, 'cfm for the same heat'); near(b.kwFan / a.kwFan, 1 / CL.denver.dens, 1e-9, 'fan power follows cfm'); near(b.cap / a.cap, CL.denver.derate, 1e-9, 'dry cooler capacity');
+    assert.strictEqual(M.RUN.data({ ...x, climate: 'denver', reject: 'tower' }, 70).cap, 600, 'a tower is not derated');
+    // 1,700 kW: 512 tons. Four 150-ton coolers are 600 tons at sea level and 502 at Denver.
+    const y = { ...x, it: 1700 }; assert(!M.TEST.data({ ...y, climate: 'chicago' }).some(t => t.id === 'cap' && !t.ok) && M.TEST.data({ ...y, climate: 'denver' }).some(t => t.id === 'cap' && !t.ok), 'Denver fails the dry-cooler capacity that Chicago passes'); }
+  // Local grid, rain and solar yield come from the place. Reno: 631.7 lb per MWh; rain 8.09 in on the hall roof; 1,665.1 kWh per kW.
+  { const r = { ...dc, climate: 'reno', grid: 'local' }, o = M.RUN.data(r, 92); near(o.tco2, o.kwhYear * 631.735 * .4536 / 1e6, 1e-6, 'tons on Reno’s grid'); near(M.CLIM.reno.rainGal, 196 * 96 * 8.09 * .623 * .9, 1e-6, 'Reno roof rain');
+    near(M.RUN.data({ ...r, solar: 2 }, 92).solarKwh, 2000 * 1665.1, 1e-6, 'Reno solar'); near(M.RUN.data({ ...r, grid: 'avg' }, 92).tco2, o.kwhYear * 767 * .4536 / 1e6, 1e-6, 'a grid override still works'); }
+  // Garage: climate sets the roof. 1 kW of rack uses about 10,700 kWh a year; panels needed = kWh / yield, at 67.275 ft2 per kW.
+  { const g = c => M.RUN.data({ scale: 'garage', climate: c, it: 1, reject: 'split', reuse: 'none' }, 90); near(g('phoenix').roofNeedFt2, g('phoenix').kwhYear / 1787 * 67.275, 1e-6, 'roof needed, Phoenix'); assert(g('phoenix').roofNeedFt2 < g('seattle').roofNeedFt2, 'Phoenix needs less roof than Seattle'); }
+  // Reno default is a valid design.
+  { const o = M.RUN.data(M.START.data, 92); finite(o, 'reno start'); assert(o.pueYear > 1 && o.hourlyMatch === 0 && o.tco2 > 0); for (const t of M.TEST2.data(M.START.data)) assert(t.say && !/NaN|undefined|Infinity|null/.test(t.say), t.say); }
+  // Power from elsewhere. Delivered = MW x 8,760 x capacity factor x .95. Geothermal at .659: 10 MW = 54,842 MWh. Land 6 acres per MW; water 270 gal per MWh; price mid-range $87.50.
+  const hall = { climate: 'reno', it: 5000, liquid: true, wrap: true, supply: 74, n: 10, reject: 'dry', backup: 'batt', reuse: 'none', solar: 0, store: 0 }, H = M.CLIM.reno.hot, run = x => M.RUN.data({ ...hall, ...x }, H);
+  { const a = run({ offsite: { geo: 10 } }); near(a.supplyMwh.geo, 10 * 8760 * .659 * .95, 1e-6, 'geothermal MWh'); near(a.supplyMwh.geo, 54842, 1, 'geothermal MWh by hand'); near(a.offsiteAcres, 60, 1e-9, 'geothermal acres'); near(a.offsiteWaterGal, a.supplyMwh.geo * 270, 1e-3, 'geothermal water');
+    near(a.supplyCost, a.supplyMwh.geo * 87.5, 1e-6, 'geothermal cost'); assert.strictEqual(a.supplyCostMissing.length, 0);
+    near(a.firmShare, 1, 1e-12, 'firm share is capped at the whole load'); near(a.gridShare, 0, 1e-12); near(a.tco2, a.kwhYear * 40 / 1e6, 1e-6, 'lifecycle carbon of geothermal: 40 g per kWh');
+    assert(run({ offsite: { hydro: 5 } }).supplyCostMissing.includes('hydro') && Number.isFinite(run({ offsite: { hydro: 5 } }).supplyCost), 'a source with no price is left out, not NaN');
+    near(run({ offsite: { gas: 5 } }).supplyMwh.gas, 5 * 8760 * .587 * .95, 1e-6, 'gas MWh'); }
+  // Firm power lesson: nine MW of geothermal covers 99% of the hours with no battery and no solar on site. Eight does not reach 90%.
+  { const geo = mw => run({ offsite: { geo: mw } }); assert(geo(9).hourlyMatch >= .9 && geo(8).hourlyMatch < .9 && geo(9).hourlyMatch === geo(9).annualMatch, 'geothermal MW for the hourly goal'); assert(!fl({ ...hall, offsite: { geo: 9 } }).includes('clean') && fl(hall).includes('clean'), 'clean test with firm power');
+    // Gas fills the gaps but is not clean, and the same MW of nuclear is firm too.
+    assert.strictEqual(run({ offsite: { gas: 20 } }).hourlyMatch, 0, 'gas is never clean'); near(run({ offsite: { gas: 20 } }).firmShare, 1, 1e-12); near(run({ offsite: { gas: 20 } }).tco2, run().kwhYear * 500 / 1e6, 1e-6, 'gas carbon at 500 g per kWh');
+    assert(run({ offsite: { nuclear: 7 } }).hourlyMatch > .9); assert(run({ offsite: { geo: 4, nuclear: 3 } }).firmShare > run({ offsite: { geo: 4 } }).firmShare);
+    // The same energy from far solar (25 MW x .24 x .95 x 8,760) is the yearly total, but the hours are not covered without a battery.
+    const sol = (mw, store = 0) => run({ offsite: { solar_far: mw }, store }), E = run().kwhYear / 1000 / (8760 * .24 * .95);
+    near(sol(E).annualMatch, 1, 1e-9, 'same energy, yearly match'); assert(sol(E, 0).hourlyMatch < .35 && sol(E, 12).hourlyMatch > .6 && sol(E, 12).hourlyMatch < .9, 'far solar with a 12 h battery gets close, not there');
+    near(sol(E, 12).hourlyMatch, .3 + .425, 1e-9, 'solar share 1: .3 by day plus 12 h x .85 / 24');
+    // Spec 6: far solar and 12 h of battery, no field on site, reaches the goal and passes the land test.
+    const f = { ...hall, offsite: { solar_far: 50 }, store: 12 }; assert(M.RUN.data(f, H).hourlyMatch >= .9 && !fl(f).includes('clean') && !fl(f).includes('land')); near(M.RUN.data(f, H).offsiteAcres, 50 * 7, 1e-9, 'far solar acres'); assert(/350 acres/.test(M.TEST2.data(f).find(t => t.id === 'land').say), 'land text names the far acres');
+    assert(sol(E, 12).tco2 > 0 && sol(E, 12).tco2 < sol(E, 0).tco2, 'a battery cuts the grid hours'); // wind covers part of the hours by itself
+    assert(run({ offsite: { wind: 30 } }).hourlyMatch > 0 && run({ offsite: { wind: 30 } }).hourlyMatch <= run({ offsite: { wind: 30 } }).annualMatch); }
+  // fill() keeps offsite inside the scale's limits, drops junk, and the garage has none.
+  assert.deepStrictEqual(M.fill({ offsite: { geo: 500, wind: -3, bogus: 4, nuclear: 'x' } }).offsite, { geo: 60 }); assert.deepStrictEqual(M.fill({ scale: 'garage', offsite: { geo: 5 } }).offsite, {}); assert.deepStrictEqual(M.fill({ scale: 'block', offsite: { wind: 9 } }).offsite, { wind: 2 });
+  // River: 60°F in mild weather, 80°F from 95°F, a straight line between. Flow = Btu/h / (500 x rise). Nothing evaporates. Discharge <= min(river + 5, 90).
+  { const rv = { ...hall, reject: 'river', climate: 'chicago', supply: 74, rise: 5 }, at = (x, T) => M.RUN.data({ ...rv, ...x }, T);
+    near(M.CLIM.reno.river(65), 60, 1e-9); near(M.CLIM.reno.river(80), 70, 1e-9, 'river at 80°F air'); near(M.CLIM.reno.river(100), 80, 1e-9);
+    const m = at({}, 55), w = at({}, 95); near(m.riverT, 60, 1e-9); near(m.discharge, 65, 1e-9, 'warms 5°F'); assert.strictEqual(m.water, 0, 'no tower water'); assert(m.free > 0 && w.free < m.free, 'free cooling in mild weather, chillers in summer');
+    near(m.riverGpm, (m.did * 12000 + m.kwChill * 3412) / (500 * 5), 1e-6, 'river flow'); near(at({ rise: 10 }, 55).riverGpm, m.riverGpm / 2, 1e-6, 'twice the rise, half the water');
+    assert(!fl(rv).includes('river') && fl({ ...rv, rise: 10 }).includes('river'), 'warming the river 10°F fails'); assert(M.TEST2.data(rv).some(t => t.id === 'river') && !M.TEST2.data(hall).some(t => t.id === 'river'), 'the river test only shows for river cooling');
+    assert(M.fill({ ...rv, scale: 'block', it: 150 }).reject === 'river' && M.fill({ scale: 'garage', reject: 'river' }).reject === 'split'); }
+  // Sweep: every place x every way to reject heat x every scale, hot day and mild, is finite.
+  for (const c of M.CLIMATES) for (const [sc, rj] of [['hall', ['tower', 'dry', 'adia', 'ground', 'river']], ['block', ['dry', 'adia', 'river']], ['garage', ['split', 'evap']]]) for (const reject of rj) {
+    const x = { ...dc, scale: sc, climate: c.id, reject, it: M.SCALE[sc].it.def, solar: sc === 'garage' ? 5 : 4, store: 4, offsite: sc === 'garage' ? {} : { solar_far: 1, geo: 1, wind: 1 }, reuse: 'none', rain: true, backup: sc === 'garage' ? 'batt' : 'diesel2' };
+    for (const T of [c.cold, 55, c.hot]) finite(M.RUN.data(x, T), `${c.id} ${sc} ${reject} ${T}`); finite(M.annual('data', x), 'annual'); for (const t of M.TEST2.data(x)) assert(t.say && !/NaN|undefined|Infinity|null/.test(t.say), `${c.id} ${sc} ${reject}: ${t.say}`); for (const t of M.TEST.data(x)) assert(!/NaN|undefined|Infinity|null/.test(t.say)); }
+}
 console.log(`System math passed: ${runs.toLocaleString('en-US')} designs and temperatures.`);
