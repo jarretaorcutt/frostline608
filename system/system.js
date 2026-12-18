@@ -119,7 +119,7 @@ function chart(box,k,d,T){
 
 /* ---------- test tab ---------- */
 function tests(){
- const k=S.at,r=M.TEST[k](S.d[k]),ok=r.filter(t=>t.ok).length,all=ok===r.length,score=$('.score');score.textContent=`${ok}/${r.length}`;score.className='score'+(all?' good':'');passing=all?'all':String(ok);
+ const k=S.at,r=M.TEST[k](S.d[k]),both=[...r,...(M.TEST2?.[k]?.(S.d[k])||[])],ok=r.filter(t=>t.ok).length,all=ok===r.length,score=$('.score');score.textContent=`${both.filter(t=>t.ok).length}/${both.length}`;score.className='score'+(all?' good':'');passing=all?'all':String(ok);
  if(S.tab!=='test')return;const a=M.annual(k,S.d[k]),b=M.annual(k,M.START[k]),box=$('#p-test'),next=KEYS[KEYS.indexOf(k)+1],less=b.cost-a.cost,same=S.d[k].it===M.START[k].it&&S.d[k].kids===M.START[k].kids,had=document.activeElement?.dataset?.part;
  const li=t=>`<li class="${t.ok?'ok':'no'}"><button type="button" data-part="${t.part}"><b><i aria-hidden="true">${t.ok?'✓':'✕'}</i><span class="sr">${t.ok?'Pass: ':'Fail: '}</span>${esc(t.name)}</b><span>${esc(t.say)}</span></button></li>`,r2=M.TEST2?.[k]?.(S.d[k]),near=r2?`<h2>Would you live next to it?</h2><ol class="checks">${r2.map(li).join('')}</ol>`:'';
  box.innerHTML=`<p class="verdict${all?' good':''}" aria-live="polite">${all?`All ${r.length} checks pass.`:`${ok} of ${r.length} checks pass.`}</p><p class="brief">${all?{house:'This house will be comfortable, quiet and cheaper to run.',school:'This school can keep its doors open on the hottest day with a machine down.',data:'This hall can lose a chiller at 2 a.m. and nobody upstairs will know.'}[k]:changed(k)?'Press a failed check to see the part, then change the design.':'The last designer left you this. Press a failed check to see the part, then fix it.'}</p>

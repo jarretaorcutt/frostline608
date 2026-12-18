@@ -212,10 +212,10 @@ function dataNeighbor(d){
  add('pue',h.pueYear<=LIMIT.pue,'Power beyond the servers, all year',`${n2(h.pueYear)} kW from the grid for each kW of computing, averaged over a year. Germany asks ${LIMIT.pue} for new sites from July 2026.`,'ups');
  const green=h.hourlyMatch>=LIMIT.hourly||d.grid==='clean';
  add('clean',green,'Clean power, hour by hour',`${pc(h.hourlyMatch)}% of the hours run on your own solar and battery. The yearly total says ${pc(h.annualMatch)}%. ${h.hourlyMatch>=LIMIT.hourly?'Almost every hour is covered.':d.grid==='clean'?'The rest comes from a clean grid, still '+GRID.clean+' lb of CO2 per MWh.':'The gap is nights and winter, when solar makes little. Bigger batteries close it.'} ${n0(h.tco2)} tons of CO2 a year.`,'ups');
- add('heat',h.erf>=LIMIT.erf,'Heat sent to a neighbor',`${pc(h.erf)}% of the energy is reused. Germany asks ${pc(LIMIT.erf)}% in 2026 and 20% from 2028. ${d.reuse==='none'?'The heat goes up the stack.':`The heat pump lifts it to 150°F at a COP of ${n2(h.cop)}.`}`,'chiller');
+ add('heat',h.erf>=LIMIT.erf,'Heat sent to a neighbor',`${pc(h.erf)}% of the energy is reused. Germany asks ${pc(LIMIT.erf)}% in 2026 and 20% from 2028. ${d.reuse==='none'?'The heat goes up the stack.':`The heat pump lifts it to 150°F at a COP of ${n2(h.cop)}.`}`,d.reuse!=='none'?'heatmain':'chiller');
  add('backup',d.backup!=='diesel2','Backup engines',d.backup==='batt'?`Batteries only. No exhaust, no test noise.`:`${n0(h.noxKg)} kg of NOx and ${n0(h.pmKg)} kg of soot a year from 100 test hours. ${d.backup==='diesel2'?'Tier 2 engines are the dirty kind. Tier 4 cuts NOx by 90%.':'Tier 4 cuts NOx by 90%, and each test day still makes noise.'}`,'ups');
- add('land',true,'Land for solar',`${n0(h.acres)} acres of solar. The data center sits on 4.3. ${h.acres>4.3?'The field goes somewhere else.':''}`,'ups');
- if(R==='ground')add('ground',d.reuse!=='none','Ground loop balance',d.reuse!=='none'?'Sending heat away keeps the ground from warming year after year.':'The ground has nowhere to send the heat. It warms every year until the loop stops working.','tower');
+ add('land',true,'Land for solar',`${n0(h.acres)} acres of solar. The data center sits on 4.3. ${h.acres>4.3?'The field goes somewhere else.':''}`,'solar');
+ if(R==='ground')add('ground',d.reuse!=='none','Ground loop balance',d.reuse!=='none'?'Sending heat away keeps the ground from warming year after year.':'The ground has nowhere to send the heat. It warms every year until the loop stops working.','wells');
  return o
 }
 const n0=v=>Math.round(v).toLocaleString('en-US'),n2=v=>v.toFixed(2);

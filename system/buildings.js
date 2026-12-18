@@ -2,7 +2,7 @@
    Each one has fixed walls, a make() that redraws the equipment for the current design, moving dots for every flow, and labels. */
 (function(){
 'use strict';
-const T=THREE,PI=Math.PI,{C,mat,geo,kit,bake,empty,many,tint,shell,E,live}=SystemKit,{vapor}=SystemFX,M=SystemModel,clamp=M.clamp;
+const T=THREE,PI=Math.PI,{C,mat,geo,kit,bake,empty,many,tint,shell,E,live,byLayer}=SystemKit,{vapor}=SystemFX,M=SystemModel,clamp=M.clamp;
 const SUP=()=>mat('air','#a9d8ee',{opacity:.46,roughness:.35,metalness:.3,depthWrite:false}),RET=()=>mat('air','#8593a8',{opacity:.42,roughness:.4,metalness:.3,depthWrite:false});
 const glow=(layer,c,e,i)=>mat(layer,c,{emissive:e,emissiveIntensity:i}),SIG=()=>glow('controls','#eaffb0',C.sig,.8),GRILLE='#dbeaf1',PALE='#ffdc62',HEATED='#ff8550';
 function floorPlate(b,into,x,y,z,w,d,hot){
@@ -164,6 +164,51 @@ function school(b){
  b.pins=[['chiller',()=>rt()?[first(),Y[2]()+8,18]:b.d.plant==='water'?[152,8,-12]:[180,8,-19],'equip refrig'],['tower',()=>b.d.plant==='water'?[194,14,-14]:null,'equip water'],['ahu',()=>rt()?null:[-50,Y[2]()+9,3],'equip air'],['intake',()=>rt()?[first()+12,Y[2]()+5,18]:[-70,Y[2]()+5,-2],'air heat'],['vav',()=>[-51,Y[1]()+12.8,14],'air controls'],['pumps',()=>rt()?null:[141,4,b.d.plant==='water'?28:19],'water'],['boiler',()=>rt()?null:[165,7,-27],'equip water'],['main',()=>[72,Y[1]()+12.8,-3],'air'],['sensor',()=>[57,Y[0]()+6,10.6],'controls'],['class',()=>[-17,Y[0]()+3,34],'heat'],['panel',()=>rt()?[-70,Y[1]()+7,-9]:[130,7,-34],'power']]
 }
 
+
+/* ---------- the neighbor choices: solar, batteries, sound wall and rings, heat main, well field ---------- */
+const labels=new Map(),panel=(()=>{let g;return()=>g||(g=new T.BoxGeometry(3.6,.15,14).rotateZ(.5).translate(0,2.4,0))})(),well=(()=>{let g;return()=>g||(g=new T.CylinderGeometry(.9,1,1.4,10).translate(0,.7,0))})();
+/** A few words floating over the ground. One material per text, so a redraw reuses it. */
+function label(g,layer,text,x,y,z,s=1){
+ let m=labels.get(layer+text);
+ if(!m){const c=document.createElement('canvas');c.width=512;c.height=96;const q=c.getContext('2d');q.font='600 42px system-ui,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillStyle='rgba(12,24,32,.7)';q.fillRect(0,8,512,80);q.fillStyle='#e9f4fa';q.fillText(text,256,50);
+  m=new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false});m.userData={layer,full:1};labels.set(layer+text,m);(byLayer[layer]||(byLayer[layer]=[])).push(m)}
+ const o=new T.Sprite(m);o.scale.set(40*s,7.5*s,1);o.position.set(x,y,z);g.add(o)
+}
+/** A battery container: a white box with a green stripe. */
+const cont=(k,x,z,l=10,w=3.4)=>{k.box(x,0,z,l,3.4,w,'#d9e3e8',.4);k.box(x,3.4,z,l,.25,w,'#5f7380');k.box(x,.9,z+w/2+.03,l*.7,1.8,.06,'#33a87c')};
+function extras(b,d,o,{v,w,p,dry,gnd}){
+ const eq=kit(v,'equip'),H=dry?7:gnd?4:15,hot='#ff8a3a',wv=()=>o.tons>1?12+o.gpm/90:0;
+ if(d.wall){   // 1.5 times as tall as what it hides
+  const h=H*1.5,m='#7d95a3';eq.box(-126,0,0,.8,h,98,m,.3);for(const z of [-49,49])eq.box(-112,0,z,28,h,.8,m,.3);
+  if(d.liquid){const hh=7*.9*1.5;eq.box(5,0,78,92,hh,.8,m,.3);for(const x of [-41,51])eq.box(x,0,67,.8,hh,22,m,.3)}
+ }
+ if(gnd){   // well heads in the yard, a pump skid, and two mains
+  E.pumps(v,-110,41,2);const heads=[],runs=[];for(let r=0;r<9;r++){runs.push([-113,.3,-36+r*8,0,16,1,1]);for(let c=0;c<3;c++)heads.push([-121+c*8,0,-36+r*8])}
+  many(v,well(),mat('equip','#6e8794'),heads);many(v,geo('BoxGeometry',1,.4,.4),mat('water',C.cws),runs);
+  const up=[[-91,15,20],[-100,15,20],[-100,.9,20],[-100,.9,41],[-109,.9,41],[-109,.9,-38]],dn=[[-107,.9,-38],[-107,.9,45],[-98.5,.9,45],[-98.5,15,22],[-91,15,22]];
+  w.pipe(up,.4,C.cws,3);w.pipe(dn,.4,C.cwr,3);b.flow('water',up,{c:'#54eaa6',n:16,pipe:.4,v:wv});b.flow('water',dn,{c:C.cwr,n:16,pipe:.4,v:wv})
+ }
+ if(d.solar>0){   // rows of panels east of the generators. The drawing stops at 14 rows; the label gives the real size.
+  const rows=Math.max(1,Math.round(d.solar/60*14)),list=[],cx=160+(rows-1)*2.3;for(let i=0;i<rows;i++)for(let j=0;j<7;j++)list.push([160+i*4.6,0,-48+j*16]);
+  eq.box(cx,-1,0,rows*4.6+6,.3,116,'#1d2c28');many(v,panel(),mat('power','#1d3f6e',{roughness:.3,metalness:.5,emissive:'#12315c',emissiveIntensity:.35}),list);
+  label(v,'power',`Real field: ${Math.round(o.acres)} acres`,cx,16,0,1.8)
+ }
+ if(d.store>0)for(let i=0;i<d.store;i++)cont(p,106+(i%4)*11,26+Math.floor(i/4)*6);
+ if(d.reuse!=='none'){   // a heat pump skid in the yard, then a main buried at street level
+  eq.box(-108,0,-45,12,6,5,'#b5651d',.4);eq.cyl(-108,6,-45,1.6,.6,'#9fb2ba');w.pipe([[-91,15,-40],[-91,15,-45],[-104,15,-45],[-104,6,-45]],.45,hot);
+  const to=d.reuse==='school'?[[-112,-.3,-45],[-131,-.3,-45],[-131,-.3,-20],[-215,-.3,-20]]:[[-112,-.3,-45],[-133,-.3,-45],[-133,-.3,190],[-200,-.3,190]];
+  w.pipe(to,.55,hot,4);if(o.reuse>1)b.flow('water',to,{c:'#ffc58a',n:16,pipe:.55,v:()=>10});
+  label(v,'water',d.reuse==='school'?'Heat main to the school':'Heat main to 500 homes',d.reuse==='school'?-150:-160,5,d.reuse==='school'?-20:190,1.3)
+ }
+ // Rings on the ground where the yard's sound falls to 55 and 45 dBA. Six dB less each time the distance doubles.
+ const home=M.SITE[d.site],ring=kit(v,'air');
+ for(const [L,c] of [[55,'#ffd23f'],[45,'#3fc6ff']]){
+  const r=clamp(home*Math.pow(10,(o.dbaHome-L)/20),12,2500),t=1+r*.006;
+  ring.put(new T.RingGeometry(r,r+t,128).rotateX(-PI/2),mat('air',c,{basic:1,opacity:.3,depthWrite:false,side:T.DoubleSide}),-110,-.9,0);
+  label(v,'air',`${L} dBA`,-110,3,-r-t,Math.max(1,r/260))
+ }
+}
+
 /* ---------- data center ---------- */
 function data(b){
  const W=196,D=96,H=20,q=kit(b.fixed,'shell'),rows=[-20,-12,-4,4,12,20],cold=[-16,0,16];
@@ -178,7 +223,7 @@ function data(b){
  b.level=open=>{b.roof.position.y=open*70;b.roof.visible=open<.98};
 
  b.make=(d,o)=>{
-  const puffs=[],v=b.vars,e=kit(v,'equip'),a=kit(v,'air'),w=kit(v,'water'),c=kit(v,'controls'),p=kit(v,'power'),sh=kit(v,'shell'),dry=d.reject==='dry',hot=tint(clamp(o.hot-4,84,98)),crah=[];
+  const puffs=[],v=b.vars,e=kit(v,'equip'),a=kit(v,'air'),w=kit(v,'water'),c=kit(v,'controls'),p=kit(v,'power'),sh=kit(v,'shell'),dry=d.reject==='dry'||d.reject==='adia',gnd=d.reject==='ground',hot=tint(clamp(o.hot-4,84,98)),crah=[];
   // Air handlers along both ends push cold air under the floor.
   for(const s of [-1,1])for(let i=0;i<6;i++){const z=-24+i*9.6;crah.push([s,z]);e.box(s*42,1.6,z,3.6,7.4,7.4,'#8ea5b1',.5);e.box(s*40.15,5.6,z,.1,2.6,6.2,C.mid);e.box(s*40.1,3,z+2,.1,1,1.6,glow('equip','#63f0ff','#36dcf4',1))}
   const tile=mat('air',C.cold,{emissive:C.cold,emissiveIntensity:.5,opacity:.75});for(const z of cold)for(let i=0;i<17;i++)a.box((i-8)*2.7,1.66,z,2.2,.06,3.4,tile);
@@ -187,12 +232,12 @@ function data(b){
   // The plant: chillers inside with towers, or air-cooled machines in the yard.
   const n=d.n,two=n>5,per=two?Math.ceil(n/2):n,r=.9,cs=clamp(1.06-per*.055,.74,.95),pos=i=>[!two?-70:i<per?-59.5:-82,-42+(i%per+.5)*84/Math.max(per,3)],CH=dry?-92:two?-73:-61,CR=dry?-88:CH+1.8,TW=two?-91:-79,need=Math.ceil(o.tons/M.DC.unit-1e-6);
   if(dry){
-   for(let i=0;i<n;i++){const x=i<per?-112:-121,z=-42+(i%per+.5)*84/Math.max(per,4),s=Math.min(.8,84/Math.max(per,4)/23);E.aircooled(b,v,x,z,s,i<Math.max(o.on,0));if(i<o.on)b.flow('air',[[x,7,z],[x,24,z]],{c:HEATED,n:20,size:.9,spread:[2.4,.4,7*s],v:()=>13});w.pipe([[x,2,z],[-92,2,z],[-92,12,z]],.45,C.chs)}
+   for(let i=0;i<n;i++){const x=i<per?-112:-121,z=-42+(i%per+.5)*84/Math.max(per,4),s=Math.min(.8,84/Math.max(per,4)/23);E.aircooled(b,v,x,z,s,i<Math.max(o.on,0));if(i<o.on)b.flow('air',[[x,7,z],[x,24,z]],{c:HEATED,n:20,size:.9,spread:[2.4,.4,7*s],v:()=>13});w.pipe([[x,2,z],[-92,2,z],[-92,12,z]],.45,C.chs);if(d.reject==='adia'&&o.T>=80&&i<o.on)puffs.push([x,6.6*s,z,5,11,6,.4])}
    w.pipe([[-92,12,-40],[-92,12,40]],r,C.chs);w.pipe([[-88,15,-40],[-88,15,40]],r,C.chr);w.pipe([[-92,12,-28],[-50,12,-28]],r,C.chs);w.pipe([[-88,15,-26],[-50,15,-26]],r,C.chr);E.pumps(v,-66,-8,4)
   }else{
    for(let i=0;i<n;i++){const [x,z]=pos(i);E.chiller(b,v,x,z,cs,i<o.on);w.pipe([[x+6*cs,3,z],[x+9,3,z],[x+9,12,z]],.45,C.chs);w.pipe([[x-6*cs,3,z],[x-9,3,z],[x-9,15,z]],.45,C.cws)}
    for(const x of two?[-50.5,-73]:[-61]){w.pipe([[x,12,-40],[x,12,40]],r,C.chs);w.pipe([[x+1.8,15,-40],[x+1.8,15,40]],r,C.chr)}for(const x of two?[-68.5,-91]:[-79])w.pipe([[x,15,-40],[x,15,40]],r,C.cws);w.pipe([[CH,12,-28],[-48,12,-28]],r,C.chs);w.pipe([[CH+1.8,15,-26],[-48,15,-26]],r,C.chr);if(!two)w.pipe([[-79,15,-30],[-91,15,-30]],r,C.cws);w.pipe([[-91,15,-40],[-91,15,40]],r,C.cws);
-   const m=Math.max(n,3),ts=Math.min(.95,84/m/10.5);for(let i=0;i<n;i++){const z=-42+(i+.5)*84/m;E.tower(b,v,-113,z,ts,i<need);w.pipe([[-91,15,z],[-104,15,z],[-104,9*ts,z],[-110,9*ts,z]],.5,C.cws);if(i<need){puffs.push([-113,12.2*ts,z,9*ts,46*ts,9,WET(o)]);for(const [a,q,sx,sz] of [[0,1,4*ts,.15],[1,0,.15,4*ts]])b.flow('water',[[-113+a*4.75*ts,8.6*ts,z+q*4.75*ts],[-113+a*4.75*ts,1.4,z+q*4.75*ts]],{c:'#8fe6ff',n:18,size:.5,spread:[sx,0,sz],v:()=>15})}
+   const m=Math.max(n,3),ts=Math.min(.95,84/m/10.5);for(let i=0;i<n;i++){const z=-42+(i+.5)*84/m;if(!gnd){E.tower(b,v,-113,z,ts,i<need);w.pipe([[-91,15,z],[-104,15,z],[-104,9*ts,z],[-110,9*ts,z]],.5,C.cws);if(i<need){puffs.push([-113,12.2*ts,z,9*ts,46*ts,9,WET(o)]);for(const [a,q,sx,sz] of [[0,1,4*ts,.15],[1,0,.15,4*ts]])b.flow('water',[[-113+a*4.75*ts,8.6*ts,z+q*4.75*ts],[-113+a*4.75*ts,1.4,z+q*4.75*ts]],{c:'#8fe6ff',n:18,size:.5,spread:[sx,0,sz],v:()=>15})}}
     const [x,zc]=pos(i),k=cs;if(i<o.on)b.flow('refrig',[[x-5*k,5*k,zc-1.3*k],[x-3*k,5.4*k,zc],[x-2*k,5.4*k,zc+1.3*k],[x+4*k,3.4*k,zc+1.3*k],[x+4*k,3*k,zc-1.3*k],[x-5*k,3*k,zc-1.3*k]],{c:C.suck,n:14,size:.95,v:()=>9})}
   }
   w.pipe([[-50,12,-28],[42,12,-28]],r,C.chs);w.pipe([[-50,15,-26],[44,15,-26]],r,C.chr);for(const s of [-1,1]){w.pipe([[s*42,12,-28],[s*42,12,25]],r*.85,C.chs);w.pipe([[s*44,15,-26],[s*44,15,25]],r*.85,C.chr)}
@@ -203,7 +248,8 @@ function data(b){
   }
   // Power: transformers, switchgear, batteries, and generators waiting outside.
   for(let i=0;i<5;i++){const x=54+i*8.5;p.box(x,0,-38,6.4,8,4,'#9aa9b2',.5);p.box(x,5.6,-35.95,2,1,.1,glow('power',C.pow,C.pow,1.1));p.box(x,0,-20,6.4,7,4,'#6e8794',.5)}for(let i=0;i<4;i++)for(const z of [8,18,28,38])p.box(56+i*10,0,z,8,6.4,3,'#3f5a68',.4);
-  for(let i=0;i<3;i++){const z=-32+i*22;p.box(116,0,z,22,9,10,'#b89a45',.5);p.box(116,9,z,16,1.4,7,'#6b6148');p.cyl(124,9,z,.8,5,'#9fb2ba');p.box(138,0,z,8,7,7,'#7e949f',.5);for(const j of [-2,0,2])p.cyl(138,7,z+j,.4,2.4,'#c9a890')}
+  for(let i=0;i<3;i++){const z=-32+i*22;if(d.backup==='batt'){for(const q of [-3.4,3.4])cont(p,116,z+q,14,3.4);continue}p.box(116,0,z,22,9,10,'#b89a45',.5);p.box(116,9,z,16,1.4,7,'#6b6148');p.cyl(124,9,z,.8,5,'#9fb2ba');p.box(138,0,z,8,7,7,'#7e949f',.5);for(const j of [-2,0,2])p.cyl(138,7,z+j,.4,2.4,'#c9a890')}
+  extras(b,d,o,{v,w,p,dry,gnd});
   const grid=[[190,44,-72],[160,34,-50],[138,10,-32]];p.pipe(grid,.22,C.pow,10);p.pipe([[138,9,-32],[138,15,-38],[54,15,-38]],.4,C.pow,2);p.pipe([[54,15,-38],[50,16,-38],[50,16,22]],.4,C.pow);for(const z of rows)p.pipe([[50,16,z],[-22,16,z],[-22,9,z]],.26,C.pow);
   for(const z of cold){for(const x of [-18,0,18])c.box(x,5,z>0?z+1.9:z-1.9,.5,.5,.2,SIG());c.pipe([[-18,5.4,z],[-18,17.4,z],[40,17.4,z]],.14,C.sig)}c.pipe([[40,17.4,-24],[40,17.4,24]],.14,C.sig);for(const [s,z] of crah)if(s>0)c.pipe([[40,17.4,z],[40.4,9,z]],.12,C.sig);c.pipe([[40,17.4,-24],[-70,17.4,-30],[-70,9,-28]],.16,C.sig,3);
   bake(v);if(puffs.length)v.add(vapor('water',puffs));
@@ -214,13 +260,15 @@ function data(b){
    const x=s*(8+Math.abs(z)*.4);if(!d.wrap)b.flow('air',[[x,6,row+g*7.6],[x,10.4,row+g*5],[x,10,row],[x,5,row]],{c:hot,n:10,size:.55,wide:1,v:()=>9})
   }
   const wv=()=>o.tons>1?12+o.gpm/90:0;for(const s of [-1,1]){b.flow('water',[[CH,12,0],[CH,12,-28],[s*42,12,-28],[s*42,12,25]],{c:'#74b2ff',n:22,pipe:.88,bend:2.6,v:wv});b.flow('water',[[s*44,15,25],[s*44,15,-26],[CR,15,-26],[CR,15,10]],{c:C.chr,n:22,pipe:.88,bend:2.6,v:wv})}
-  if(!dry)b.flow('water',[[-110,9,20],[-104,15,20],[-91,15,20],[-91,15,-30],[TW,15,-30],[TW,15,30]],{c:'#54eaa6',n:20,pipe:.9,bend:2.6,v:wv});
+  if(!dry&&!gnd)b.flow('water',[[-110,9,20],[-104,15,20],[-91,15,20],[-91,15,-30],[TW,15,-30],[TW,15,30]],{c:'#54eaa6',n:20,pipe:.9,bend:2.6,v:wv});
   if(d.liquid){for(const z of rows)b.flow('water',[[27,9.8,z],[-23,9.8,z],[-23,10.6,z+.8],[28.5,10.6,z+.8]],{c:C.cwr,c2:C.hot,at:.5,n:16,pipe:.34,v:()=>16});b.flow('water',[[28.5,10.6,0],[28.5,17,22],[28.5,17,56],[28.5,8,62]],{c:C.hot,n:10,pipe:.72,v:()=>16})}
   for(const z of rows)b.flow('power',[[50,16,-38],[50,16,z],[-22,16,z],[-22,9,z]],{c:PALE,n:12,pipe:.3,v:()=>30});b.flow('power',grid,{c:PALE,n:7,pipe:.3,bend:10,v:()=>34});b.flow('power',[[138,9,-32],[138,15,-38],[54,15,-38]],{c:PALE,n:10,pipe:.44,bend:2,v:()=>34});
   for(const z of cold)b.flow('controls',[[-18,5.4,z],[-18,17.4,z],[40,17.4,z],[40,17.4,z*1.5],[40.4,9,z*1.5]],{c:C.sig,n:5,pipe:.2,v:()=>26});b.flow('controls',[[40,17.4,-24],[-70,17.4,-30],[-70,9,-28]],{c:C.sig,n:4,pipe:.22,bend:3,v:()=>30});
   for(const z of rows)for(const x of [-15,0,15])b.arrow([x,10,z],[0,1,0],clamp(3+o.perRack*.32,4,15),true,'#ff6b3d')
  };
- b.pins=[['chiller',()=>b.d.reject==='dry'?[-112,7,-30]:[b.d.n>5?-59.5:-70,7,b.d.n>3?-32:-28],'equip refrig'],['tower',()=>b.d.reject==='dry'?null:[-113,14,-10],'equip water'],['crah',()=>[42,9.4,14],'equip air'],['racks',()=>[3,9,20],'equip heat'],['aisle',()=>[-12,5,16],'air heat'],['floor',()=>[20,2,0],'air'],['headers',()=>[10,13,-28],'water'],['cdu',()=>b.d.liquid?[33,9,15]:null,'equip water'],['probe',()=>[18,6,17.6],'controls'],['ups',()=>[62,7.4,-18],'power'],['gen',()=>[116,10,12],'power']]
+ const sRows=()=>Math.max(1,Math.round(b.d.solar/60*14)),airy=()=>b.d.reject==='dry'||b.d.reject==='adia';
+ b.pins=[['chiller',()=>airy()?[-112,7,-30]:[b.d.n>5?-59.5:-70,7,b.d.n>3?-32:-28],'equip refrig'],['tower',()=>airy()||b.d.reject==='ground'?null:[-113,14,-10],'equip water'],['crah',()=>[42,9.4,14],'equip air'],['racks',()=>[3,9,20],'equip heat'],['aisle',()=>[-12,5,16],'air heat'],['floor',()=>[20,2,0],'air'],['headers',()=>[10,13,-28],'water'],['cdu',()=>b.d.liquid?[33,9,15]:null,'equip water'],['probe',()=>[18,6,17.6],'controls'],['ups',()=>[62,7.4,-18],'power'],['gen',()=>[116,10,12],'power'],
+  ['solar',()=>b.d.solar>0?[160+(sRows()-1)*2.3,7,0]:null,'power equip'],['battery',()=>b.d.store>0?[120,7,32]:b.d.backup==='batt'?[116,6,-10]:null,'power equip'],['wall',()=>b.d.wall?[-126,b.d.reject==='ground'?7:b.d.reject==='tower'?17:12,-20]:null,'equip air'],['heatmain',()=>b.d.reuse!=='none'?[-108,8,-45]:null,'water heat'],['wells',()=>b.d.reject==='ground'?[-113,4,0]:null,'equip water']]
 }
 
 /* ---------- the town around them ---------- */
@@ -255,5 +303,5 @@ function town(){
 window.SystemBuildings={town,list:[
  {key:'house',build:house,at:[0,0],box:[-34,34,-1,13,-21,29],yaw:.62,tilt:.74},
  {key:'school',build:school,at:[300,-60],box:[-106,212,-1,100,-54,56],yaw:.5,tilt:.5},
- {key:'data',build:data,at:[765,-40],box:[-122,146,-1,20,-52,60],yaw:.5,tilt:.72}]};
+ {key:'data',build:data,at:[765,-40],box:[-122,205,-1,20,-52,60],yaw:.5,tilt:.72}]};
 })();
