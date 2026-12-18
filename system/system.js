@@ -12,7 +12,9 @@ function clean(k,raw){
  const d=copy(M.START[k]);if(!raw||typeof raw!=='object')return d;
  for(let pass=0;pass<2;pass++)for(const c of X.B[k].controls(d)){   // twice, because some choices decide which others exist
   let v=raw[c.id];if(v===undefined)continue;if(typeof M.START[k][c.id]==='boolean')v=v===true||v==='true';else if(typeof M.START[k][c.id]==='number')v=+v;
-  if(c.flag)d[c.id]=v;else if(c.pick){if(c.pick.some(p=>p[0]===v))d[c.id]=v}else if(c.list){if(c.list.includes(v))d[c.id]=v}else if(v>=c.min&&v<=c.max)d[c.id]=+(Math.round((v-c.min)/c.step)*c.step+c.min).toFixed(3)}
+  if(c.place){if(M.CLIM[v])d[c.id]=v}else if(c.power){const o=typeof v==='string'?Object.fromEntries(v.split(',').map(p=>p.split(':'))):v;d.offsite={};for(const id of M.OFFSITE)if(o&&+o[id]>0)d.offsite[id]=+o[id]}
+  else if(c.flag)d[c.id]=v;else if(c.pick){if(c.pick.some(p=>p[0]===v))d[c.id]=v}else if(c.list){if(c.list.includes(v))d[c.id]=v}else if(v>=c.min&&v<=c.max)d[c.id]=+(Math.round((v-c.min)/c.step)*c.step+c.min).toFixed(3)}
+ if(k==='data'&&raw.climate===undefined){d.climate='chicago';if(raw.grid===undefined)d.grid='coal'}   // an older link or save has no place: it keeps the numbers it had
  return fits(k,d)}
 /** When the plant type changes, keep about the same total tons in sizes that exist. */
 function fits(k,d){
@@ -89,30 +91,99 @@ function controls(){
 const small=s=>s.replace(/ × /,'×');
 function field(k,c,v){
  const id=`${k}-${c.id}`;
+ if(c.place)return placeHTML(S.d[k]);if(c.power)return powerHTML(S.d[k]);
  if(c.flag)return`<label class="flag"><input type="checkbox" name="${c.id}"${v?' checked':''}><i></i><span>${esc(c.label)}</span></label>`;
  if(c.pick)return`<fieldset class="pick n${c.pick.length}"><legend>${esc(c.label)}</legend>${c.pick.map(([a,b])=>`<label><input type="radio" name="${c.id}" value="${a}"${a===v?' checked':''}><span>${esc(small(b))}</span></label>`).join('')}</fieldset>`;
  const at=c.list?c.list.indexOf(v):v,max=c.list?c.list.length-1:c.max;
  return`<div class="slide"><label for="${id}">${esc(c.label)}</label><output for="${id}">${esc(c.show(v))}</output><input id="${id}" type="range" name="${c.id}" min="${c.list?0:c.min}" max="${max}" step="${c.list?1:c.step}" value="${at}" aria-valuetext="${esc(c.show(v))}"></div>`}
 $('#p-design').addEventListener('input',e=>{
- const k=S.at,d=S.d[k],el=e.target,c=X.B[k].controls(d).find(c=>c.id===el.name);if(!c)return;
+ const k=S.at,d=S.d[k],el=e.target;
+ if(el.name?.startsWith('os.')){const id=el.name.slice(3),v=+el.value,t=mw(v);if(v>0)d.offsite[id]=v;else delete d.offsite[id];S.moved[k]=1;touched='grid';el.parentNode.querySelector('output').textContent=t;el.setAttribute('aria-valuetext',t);fits(k,d);save();later();return}
+ const c=X.B[k].controls(d).find(c=>c.id===el.name);if(!c)return;
  const v=c.flag?el.checked:c.list?c.list[+el.value]:c.pick?c.pick.find(p=>String(p[0])===el.value)[0]:+el.value;d[c.id]=v;S.moved[k]=1;
  touched=c.id;if(el.type==='range'){el.parentNode.querySelector('output').textContent=c.show(v);el.setAttribute('aria-valuetext',c.show(v))}
  if(c.id==='scale'){const to=M.SCALE[v];d.it=to.it.def;d.solar=0}   // a new size starts from its own default load, and solar changes unit
  fits(k,d);save();later();
  if(c.id==='scale'){const y=$('.pages').scrollTop;controls();$('.pages').scrollTop=y;$(`#p-design [name="scale"]:checked`)?.focus();S.part=null;showPart();scene?.refit()}
- if(['sys','plant'].includes(c.id)){const y=$('.pages').scrollTop;controls();$('.pages').scrollTop=y;$(`#p-design [name="${c.id}"]:checked`)?.focus()}});
+ if(['sys','plant','reject'].includes(c.id)){const y=$('.pages').scrollTop;controls();$('.pages').scrollTop=y;$(`#p-design [name="${c.id}"]:checked`)?.focus()}});
 $('#p-design').addEventListener('submit',e=>e.preventDefault());
+
+/* ---------- where it is: a place to search for, and what the place is like ---------- */
+const CHIPS=['reno-nv','phoenix-az','chicago-il','seattle-wa','denver-co','miami-fl'],place=id=>M.PLACES.find(p=>p.id===id),placeName=C=>C.legacy?'Chicago, IL':`${C.name}, ${C.state}`;
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+/** Places that match what was typed: names that start with it first, then words inside, then the state. */
+function seek(q){
+ q=norm(q);if(!q)return CHIPS.map(place);
+ return M.PLACES.map(p=>{const n=norm(p.name),f=norm(p.name+' '+p.state);return[n.startsWith(q)?0:f.startsWith(q)?1:n.split(' ').some(w=>w.startsWith(q))?2:norm(p.state)===q?3:f.includes(q)?4:-1,p]})
+  .filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]||a[1].name.localeCompare(b[1].name)).slice(0,8).map(x=>x[1])}
+function placeCard(C){
+ const f=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
+ return`<p class="air">Air here is ${n0(C.dens*100)}% as dense as at sea level.</p><dl class="pfacts">${f('Elevation',n0(C.elevFt)+' ft')}${f('Rain',(C.rainIn<10?C.rainIn.toFixed(1):n0(C.rainIn))+' in a year')}${f('Hot design day',F(C.hot))}${f('Cold design day',F(C.cold))}${f('Solar yield',n0(C.pv)+' kWh per kW a year')}${f('Local grid',n0(C.egridLb)+' lb CO2 per MWh')}</dl>`}
+function placeHTML(d){
+ const C=M.climate(d.climate);
+ return`<div class="place"><label for="pl-q" class="lab">Where it is</label><div class="combo"><input id="pl-q" type="text" role="combobox" aria-expanded="false" aria-controls="pl-list" aria-autocomplete="list" aria-activedescendant="" autocomplete="off" spellcheck="false" placeholder="Search a city" value="${esc(placeName(C))}"><ul id="pl-list" role="listbox" aria-label="Places" hidden></ul></div>
+ <div class="chips" role="group" aria-label="Quick picks">${CHIPS.map(id=>`<button type="button" data-place="${id}" aria-pressed="${C.id===id}">${place(id).name}</button>`).join('')}</div>
+ <div class="pcard" aria-label="About this place">${placeCard(C)}</div><p class="sr" id="pl-say" aria-live="polite"></p></div>`}
+const pl={at:-1,list:[]};
+function plShow(list,open=true){
+ const box=$('#pl-list'),q=$('#pl-q');if(!box)return;pl.list=list;pl.at=-1;
+ box.innerHTML=list.map((p,i)=>`<li role="option" id="pl-o${i}" data-id="${p.id}" aria-selected="false">${esc(p.name)}, ${p.state}<span>${n0(p.elevFt)} ft</span></li>`).join('')||'<li class="none" role="presentation">No match. Try a larger city nearby.</li>';
+ box.hidden=!open;q.setAttribute('aria-expanded',open);q.setAttribute('aria-activedescendant','')}
+function plAt(i){
+ const n=pl.list.length,box=$('#pl-list');if(!n)return;pl.at=(i+n)%n;
+ for(const [j,li] of [...box.children].entries()){li.setAttribute('aria-selected',j===pl.at);if(j===pl.at)li.scrollIntoView({block:'nearest'})}
+ $('#pl-q').setAttribute('aria-activedescendant','pl-o'+pl.at)}
+function plShut(restore=true){const box=$('#pl-list'),q=$('#pl-q');if(!box)return;box.hidden=true;q.setAttribute('aria-expanded','false');q.setAttribute('aria-activedescendant','');pl.at=-1;if(restore)q.value=placeName(M.climate(S.d.data.climate))}
+/** Choose a place. Outside jumps to its hottest design day, which is the day the tests use. */
+function pickPlace(id){
+ const d=S.d.data,C=M.CLIM[id];if(!C)return;d.climate=id;S.moved.data=1;S.T=Math.min(+temp.max,Math.round(C.hot));stopYear();temp.value=S.T;fits('data',d);save();
+ const q=$('#pl-q');if(q)q.value=placeName(C);plShut(false);$('.pcard').innerHTML=placeCard(C);
+ for(const b of $$('.chips button'))b.setAttribute('aria-pressed',b.dataset.place===C.id);
+ $('#pl-say').textContent=`${placeName(C)}. Outside is now ${F(S.T)}, its hottest design day.`;
+ touched='grid';later();gridLabel()}
+/** The local grid choice names the place's own rate. */
+function gridLabel(){const C=M.climate(S.d.data.climate),b=$('#p-design input[name=grid][value=local]');if(b)b.nextElementSibling.textContent=`Local grid (${n0(C.egridLb)} lb CO2/MWh)`}
+$('#p-design').addEventListener('input',e=>{if(e.target.id==='pl-q')plShow(seek(e.target.value))});
+$('#p-design').addEventListener('focusin',e=>{if(e.target.id==='pl-q')e.target.select()});
+$('#p-design').addEventListener('focusout',e=>{if(e.target.id==='pl-q'&&!e.relatedTarget?.closest?.('.combo'))setTimeout(()=>plShut(),120)});
+$('#p-design').addEventListener('keydown',e=>{
+ if(e.target.id!=='pl-q')return;const open=!$('#pl-list').hidden;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!open)plShow(seek(''));plAt(e.key==='ArrowDown'?pl.at+1:pl.at-1)}
+ else if(e.key==='Enter'){if(open&&pl.list.length){e.preventDefault();pickPlace(pl.list[Math.max(0,pl.at)].id)}}
+ else if(e.key==='Escape'&&open){e.preventDefault();e.stopPropagation();plShut()}});
+$('#p-design').addEventListener('mousedown',e=>{if(e.target.closest('#pl-list'))e.preventDefault()});
+$('#p-design').addEventListener('click',e=>{const li=e.target.closest('#pl-list [data-id]'),b=e.target.closest('[data-place]');if(li)pickPlace(li.dataset.id);else if(b)pickPlace(b.dataset.place)});
+
+/* ---------- where the power comes from: a slider and a card for each source, and a bar for the year ---------- */
+const mw=v=>v?(v<10&&v%1?v.toFixed(2).replace(/0$/,''):n0(v))+' MW':'None',frac=v=>v<1?v.toFixed(2):v<10?v.toFixed(1):n0(v);
+function powerHTML(d){
+ const Z=M.SCALE[d.scale]||M.SCALE.hall;
+ return`<section class="power" aria-labelledby="pw-h"><h2 id="pw-h">Where the power comes from</h2><p class="fine">Plants far away sell their power over the grid, and 5% is lost on the way. Firm sources run all night. Solar and wind need a battery to cover the night. CO2 counts a plant’s whole life. Small reactor numbers borrow the large reactor’s until real plants run.</p>
+ <div class="srcs">${M.OFFSITE.map(id=>{
+  const x=M.SOURCES.find(q=>q.id===id),i=X.SRC[id],max=Z.offsite[id],step=max<=2?.25:5,v=d.offsite[id]||0,firm=X.FIRM.includes(id),sid='os-'+id;
+  return`<div class="src" data-src="${id}"><div class="slide"><label for="${sid}">${i.name} <span class="tag ${firm?'firm':'var'}">${firm?'runs all night':'needs a battery for night'}</span></label><output for="${sid}">${mw(v)}</output><input id="${sid}" type="range" name="os.${id}" min="0" max="${max}" step="${step}" value="${v}" aria-valuetext="${mw(v)}"></div>
+  <p class="facts"><span>${n0(x.g)} g CO2/kWh</span><span>${n0(x.gal)} gal water/MWh</span><span>${frac(x.acres)} acres/MW</span><span>${esc(X.price(x))}</span></p><p class="deal">${esc(i.deal)}</p></div>`}).join('')}</div>
+ <div class="mix" aria-live="off"></div><p class="cost"></p></section>`}
+/** The bar: the share of a year's hours each source covers. They add to 100%. */
+function mixBar(o,d){
+ const box=$('#p-design .mix');if(!box||!o.hours)return;const H=o.hours,parts=[];
+ for(const id of ['geo','nuclear','smr','hydro'])parts.push([X.SRC[id].name,X.SRC[id].color,H.firm[id]]);
+ parts.push(['Solar',X.SRC.solar_far.color,H.solar],['Wind',X.SRC.wind.color,H.wind],['Battery','#4dffb0',H.battery],['Gas',X.SRC.gas.color,H.gas],['Grid','#6f8294',H.grid]);
+ const on=parts.filter(p=>p[2]>.0005),pc=v=>(v*100<1&&v>0?'<1':n0(v*100))+'%',say=on.map(p=>`${p[0]} ${pc(p[2])}`).join(', ');
+ const bought=o.supplyCost>0?`Bought power costs about $${o.supplyCost>=1e6?(o.supplyCost/1e6).toFixed(1)+' million':n0(o.supplyCost)} a year, about $${n0(o.supplyCostPerMwh)} per MWh${o.supplyCostMissing.length?`, not counting ${o.supplyCostMissing.map(i=>X.SRC[i].name.toLowerCase()).join(' or ')}, which have no public price`:''}.${o.offsiteAcres>0?` Far-away land: ${n0(o.offsiteAcres)} acres.`:''}`:'';
+ $('#p-design .cost').textContent=bought;
+ box.innerHTML=`<p class="bigpc"><b>${n0(o.hourlyMatch*100)}%</b><span>of the year’s hours run on clean power. The yearly total says ${n0(o.annualMatch*100)}%.</span></p><div class="hrs" role="img" aria-label="Share of the year’s hours covered by: ${esc(say)}">${on.map(p=>`<i style="flex:${p[2]};background:${p[1]}"></i>`).join('')}</div><ul class="hkey">${on.map(p=>`<li><i style="background:${p[1]}"></i>${esc(p[0])}<b>${pc(p[2])}</b></li>`).join('')}</ul>`}
 let due=0,touched='';
 const later=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;const k=S.at,was=passing;update();taskNote();if(!touched)return;
  // Cyan for a change. Green once everything passes.
  const won=passing==='all'&&was!=='all';scene?.pulse(won?null:TOUCH[touched]||null,won?GOOD:undefined);touched=''})};
 function live(){
- const k=S.at,o=O[k],d=now().d,box=$('#p-design .live');if(!box||!o)return;
+ const k=S.at,o=O[k],d=now().d,box=$('#p-design .live');if(!box||!o)return;mixBar(o,d);
  box.innerHTML=X.B[k].now(o,d).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');chart($('#p-design .chart'),k,S.d[k],S.T)}
 
 /* ---------- chart: load against capacity ---------- */
 function chart(box,k,d,T){
- const c=M.curve(k,d),W=330,H=170,L=34,R=8,TP=12,BT=24,scale=k==='house'?1000:1,vals=[...c.need,...(c.give||[])].map(p=>p[1]||0).concat(c.steps||[]),step=[5,10,20,25,50,100,200,250,500].find(s=>s*4>=Math.max(...vals)/scale)||500,top=step*4*scale;
+ T=Math.min(T,105);const c=M.curve(k,d),W=330,H=170,L=34,R=8,TP=12,BT=24,scale=k==='house'?1000:1,vals=[...c.need,...(c.give||[])].map(p=>p[1]||0).concat(c.steps||[]),step=[5,10,20,25,50,100,200,250,500].find(s=>s*4>=Math.max(...vals)/scale)||500,top=step*4*scale;
  const x=t=>L+(W-L-R)*t/105,y=v=>TP+(H-TP-BT)*(1-Math.min(v,top)/top),path=pts=>{let s='',on=false;for(const [t,v] of pts){if(v===null){on=false;continue}s+=(on?'L':'M')+x(t).toFixed(1)+' '+y(v).toFixed(1);on=true}return s};
  const at=(pts,t)=>{const i=Math.min(pts.length-2,Math.floor(t/2.5)),[a,v]=pts[i],[,w]=pts[i+1];return v===null||w===null?null:v+(w-v)*(t-a)/2.5},unit=k==='house'?'k Btu/h':' tons',say=v=>v===null?'none':n0(v/scale)+unit;
  const stepName=k==='school'&&d.plant==='rtu'?'unit':'chiller',tell=t=>{const v=at(c.need,t),g=c.give?at(c.give,t):c.steps.at(-1);return`${F(t)}: needs ${say(v)}, can make ${say(g)}`};
@@ -122,6 +193,9 @@ function chart(box,k,d,T){
  `<line class="t" x1="${x(T)}" x2="${x(T)}" y1="${TP}" y2="${H-BT}"/>${at(c.need,T)===null?'':`<circle class="a" cx="${x(T)}" cy="${y(at(c.need,T))}" r="4.5"/>`}<line class="h" y1="${TP}" y2="${H-BT}" visibility="hidden"/></svg><p class="tip">${esc(tell(T))}</p>`;
  const svg=$('svg',box),tip=$('.tip',box),h=$('.h',box),move=e=>{const r=svg.getBoundingClientRect(),t=M.clamp(((e.clientX-r.left)/r.width*W-L)/(W-L-R)*105,0,105);h.setAttribute('x1',x(t));h.setAttribute('x2',x(t));h.setAttribute('visibility','visible');tip.textContent=tell(t)};
  svg.onpointermove=move;svg.onpointerdown=move;svg.onpointerleave=()=>{h.setAttribute('visibility','hidden');tip.textContent=tell(T)}}
+
+/** A design as link parts. The far-away power becomes one piece: geo:9,wind:20. */
+function linkOf(k){const d={...S.d[k]};if(d.offsite)d.offsite=Object.entries(d.offsite).map(([i,v])=>i+':'+v).join(',');if(!d.offsite)delete d.offsite;return d}
 
 /* ---------- test tab ---------- */
 /** The checks for a building: a main list and, for a data center, the neighbor list. A rack in a garage has only its own list. */
@@ -133,7 +207,7 @@ function tests(){
  box.innerHTML=`<p class="verdict${all?' good':''}" aria-live="polite">${all?`All ${r.length} checks pass.`:`${ok} of ${r.length} checks pass.`}</p><p class="brief">${all?{house:'This house will be comfortable, quiet and cheaper to run.',school:'This school can keep its doors open on the hottest day with a machine down.',data:{garage:'This rack runs on its own roof, keeps the house warm and does not wake the neighbor.',block:'This module can lose a cooler at 2 a.m. and the school will not know.'}[S.d.data.scale]||'This hall can lose a chiller at 2 a.m. and nobody upstairs will know.'}[k]:changed(k)?'Press a failed check to see the part, then change the design.':'The last designer left you this. Press a failed check to see the part, then fix it.'}</p>
  ${S.d[k].scale==='garage'?'<h2>Would your neighbor notice?</h2>':''}<ol class="checks">${r.map(li).join('')}</ol>${near}
  <h2>One year</h2><dl class="live"><div><dt>Energy cost</dt><dd>$${n0(a.cost)}</dd></div>${same&&Math.abs(less)>=1?`<div><dt>${less<0?'More than':'Less than'} the first design</dt><dd>$${n0(Math.abs(less))}</dd></div>`:''}<div><dt>Electricity</dt><dd>${n0(a.kwh)} kWh</dd></div>${k==='house'?`<div><dt>Gas</dt><dd>${n0(a.therm)} therms</dd></div>`:`<div><dt>Water evaporated</dt><dd>${n0(a.water)} gal</dd></div>`}</dl>
- <div class="foot">${all?(next?`<button type="button" class="button" data-go2="${next}">Step up to the ${X.B[next].name.toLowerCase()}</button>`:'<button type="button" class="button" data-go2="all">See all three</button>'):'<button type="button" class="button" data-act="design">Change the design</button>'}<button type="button" class="button quiet" data-act="link">Copy a link to it</button>${changed(k)?'<button type="button" class="plain" data-act="reset">Start over with the first design</button>':''}<p class="done" aria-live="polite"></p></div><p class="fine">Sample values for learning, with sea-level air and one climate. A real job needs a full load calculation and the equipment’s own data.</p>`;
+ <div class="foot">${all?(next?`<button type="button" class="button" data-go2="${next}">Step up to the ${X.B[next].name.toLowerCase()}</button>`:'<button type="button" class="button" data-go2="all">See all three</button>'):'<button type="button" class="button" data-act="design">Change the design</button>'}<button type="button" class="button quiet" data-act="link">Copy a link to it</button>${changed(k)?'<button type="button" class="plain" data-act="reset">Start over with the first design</button>':''}<p class="done" aria-live="polite"></p></div><p class="fine">${k==='data'?'Sample values for learning. The weather, elevation, sun and grid come from the place you picked.':'Sample values for learning, with sea-level air and one climate.'} A real job needs a full load calculation and the equipment’s own data.</p>`;
  if(had)$(`[data-part="${had}"]`,box)?.focus();}
 
 /* ---------- service calls ---------- */
@@ -190,7 +264,7 @@ $('.pages').addEventListener('click',async e=>{
  if(a.go2){S.tab='design';go(a.go2);$(`[data-go="${a.go2}"]`).focus({preventScroll:true})}
  if(a.act==='test'||a.act==='design'){tab(a.act);$('#tab-'+a.act).focus({preventScroll:true})}
  if(a.act==='reset'){S.d[k]=copy(M.START[k]);save();tab('design');later();$('#tab-design').focus({preventScroll:true})}
- if(a.act==='link'){const url=location.href.split('#')[0]+'#'+k+'?'+new URLSearchParams(S.d[k]),say=$('.done');try{await navigator.clipboard.writeText(url);say.textContent='Copied. Anyone who opens it sees this design.'}catch{say.innerHTML=`Copy this: <input readonly aria-label="Link to this design" value="${esc(url)}">`;$('input',say).select()}}
+ if(a.act==='link'){const url=location.href.split('#')[0]+'#'+k+'?'+new URLSearchParams(linkOf(k)),say=$('.done');try{await navigator.clipboard.writeText(url);say.textContent='Copied. Anyone who opens it sees this design.'}catch{say.innerHTML=`Copy this: <input readonly aria-label="Link to this design" value="${esc(url)}">`;$('input',say).select()}}
  if(a.part){S.part=null;const {r,r2}=lists(k),id=real(a.part);S.mark=[...r,...(r2||[])].find(t=>real(t.part)===id&&!t.ok)?id:null;open(a.part)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S.part)$('.x',card)?.click()});
 addEventListener('hashchange',()=>{const a=address();if(!a.k)return;if(a.d){S.d[a.k]=clean(a.k,a.d);save()}go(a.k);if(a.lesson)lesson(a.lesson)});

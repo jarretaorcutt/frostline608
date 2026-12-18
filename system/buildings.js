@@ -283,6 +283,236 @@ function extras(b,d,o,{v,w,p,dry,gnd}){
  neighbor(v,d,tags)
 }
 
+/* ---------- power from far away, and the river ----------
+   Each source in d.offsite is drawn once, far to the north of the data center, with a power line to the tie-in tower. They live in b.far, which is redrawn only when the far-away
+   choices change, so moving other sliders stays quick. Rotors and the dots on the lines move from b.turn and b.tick, which the scene runs on the shared clock. */
+const SPEC={wind:{sc:1,th:0,w:d=>(Math.ceil(clamp(Math.ceil(d.offsite.wind/5),1,10)/2)-1)*56+100},hydro:{sc:.9,th:0,w:()=>290},solar_far:{sc:1.05,th:PI/2,w:()=>260},nuclear:{sc:1,th:0,w:()=>240},smr:{sc:1.15,th:0,w:()=>160},geo:{sc:1.1,th:0,w:()=>180},gas:{sc:1.1,th:0,w:()=>190}};
+const TALL={wind:125,nuclear:170,gas:125,hydro:70,geo:70,solar_far:40,smr:70},BAND=-385,GAP=26;
+const tieOf=d=>d.scale==='block'?[-170,-92]:[190,-72],mwOf=(d,id)=>d.offsite[id]||0;
+const farIds=d=>(d.scale==='garage'?[]:M.OFFSITE.filter(id=>mwOf(d,id)>0));
+/** Where each plant stands: side by side in a row north of the town's last houses, packed together so the picture stays close. They only move when a source is switched on or off. */
+function farLayout(d){
+ const ids=farIds(d),out={},tot=ids.reduce((n,id)=>n+SPEC[id].w(d)+GAP,-GAP);let x=60-tot/2;
+ for(const id of ids){const w=SPEC[id].w(d);out[id]={...SPEC[id],x:x+w/2,z:BAND,w};x+=w+GAP}
+ return out}
+/** The ground the plants cover, for framing: x0, x1, tallest, z0, z1 around the data center's origin. */
+function farBox(d){
+ const ids=farIds(d);if(!ids.length)return null;const L=farLayout(d),[tx,tz]=tieOf(d);let x0=tx,x1=tx;
+ for(const id of ids){x0=Math.min(x0,L[id].x-L[id].w/2);x1=Math.max(x1,L[id].x+L[id].w/2)}
+ return[x0,x1,Math.max(...ids.map(i=>TALL[i]*SPEC[i].sc)),BAND-75,tz]}
+const mw1=v=>v<10&&v%1?v.toFixed(1):n0(v);
+/** Water that moves along its length on the shared clock. One material for each kind, so the page keeps a few. */
+const streams=new Map();
+function stream(layer,kind){
+ const key=layer+kind;let m=streams.get(key);if(m)return m;const SPEED={lake:.12,tail:.8,spill:2.6,river:1};
+ m=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{uT:SystemKit.U.time,opacity:{value:1},cool:{value:new T.Color('#1d73ad')},lite:{value:new T.Color('#9fe0ff')},warm:{value:new T.Color('#ffa24f')},speed:{value:SPEED[kind]??1},heat:{value:0},x0:{value:0}},
+  vertexShader:'varying vec2 q;varying float vx;void main(){q=uv;vx=position.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`uniform float uT,opacity,speed,heat,x0;uniform vec3 cool,lite,warm;varying vec2 q;varying float vx;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
+void main(){vec2 p=vec2(q.x-uT*speed,q.y*6.);float s=n(p*vec2(.9,1.))*.6+n(p*vec2(2.4,3.2)+7.)*.4,r=smoothstep(.55,.8,s);
+ vec3 c=mix(cool,lite,r*.5+s*.18);float e=smoothstep(0.,.1,q.y)*smoothstep(1.,.9,q.y);
+ float hot=heat*step(x0,vx)*exp(-(vx-x0)/120.)*(1.-q.y*.6)*smoothstep(0.,10.,vx-x0);hot=smoothstep(.12,.55,hot);c=mix(c,warm*(.75+.5*r),clamp(hot,0.,.95));c+=lite*r*.22;
+ gl_FragColor=vec4(c*1.15,(.8+.18*r)*e*opacity);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`});
+ m.onBeforeRender=()=>{m.uniforms.opacity.value=m.opacity;m.uniformsNeedUpdate=true};
+ m.userData={layer,full:.92,depth:false};(byLayer[layer]||(byLayer[layer]=[])).push(m);streams.set(key,m);return m}
+/** A flat strip of water through points [x, z], with width w and the length along it in the texture. */
+function ribbon(g,pts,w,y,m,order=2){
+ const pos=[],uv=[],idx=[];let acc=0;
+ pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],c=pts[Math.min(pts.length-1,i+1)],dx=c[0]-a[0],dz=c[1]-a[1],L=Math.hypot(dx,dz)||1,nx=-dz/L,nz=dx/L,hw=(Array.isArray(w)?w[i]:w)/2;
+  if(i)acc+=Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]);pos.push(p[0]+nx*hw,y,p[1]+nz*hw,p[0]-nx*hw,y,p[1]-nz*hw);uv.push(acc/60,0,acc/60,1);
+  if(i){const k=(i-1)*2;idx.push(k,k+2,k+1,k+1,k+2,k+3)}});
+ const r=new T.BufferGeometry();r.setAttribute('position',new T.Float32BufferAttribute(pos,3));r.setAttribute('uv',new T.Float32BufferAttribute(uv,2));r.setIndex(idx);
+ const o=new T.Mesh(r,m);o.renderOrder=order;o.frustumCulled=false;o.userData={keep:true,own:true};g.add(o);return o}
+/** A sheet of water for a lake or a spillway, w long and d wide, sloping down toward +x by an angle. */
+function sheet(g,x,y,z,w,d,m,slope=0,order=2){
+ const h=new T.Group(),p=new T.PlaneGeometry(1,1),u=p.attributes.uv;for(let i=0;i<u.count;i++)u.setX(i,u.getX(i)*w/60);
+ const o=new T.Mesh(p,m);o.scale.set(w,d,1);o.rotation.x=-PI/2;o.renderOrder=order;o.frustumCulled=false;o.userData.own=true;h.add(o);h.position.set(x,y,z);h.rotation.z=-slope;h.userData.keep=true;g.add(h);return h}
+
+/** One shared way to bring power in: poles, a glowing line with a little sag, and dots that run toward the tie-in tower. Call it with the data center's b, a group, and two points [x, y, z]. */
+function powerLine(b,g,a,c,{n:dots=0}={}){
+ const L=Math.hypot(c[0]-a[0],c[2]-a[2]),spans=Math.max(2,Math.round(L/80)),poles=[],arms=[],pts=[],H=30;
+ for(let i=0;i<=spans;i++){
+  const t=i/spans,x=a[0]+(c[0]-a[0])*t,z=a[2]+(c[2]-a[2])*t,top=i===0?a[1]:i===spans?c[1]:H;
+  if(i&&i<spans){poles.push([x,-1+(top+1)/2,z,0,1,top+1,1]);arms.push([x,top-1.2,z,Math.atan2(c[0]-a[0],c[2]-a[2]),1,1,1])}
+  pts.push(V3(x,top,z));
+  if(i<spans){const t2=(i+1)/spans,x2=a[0]+(c[0]-a[0])*t2,z2=a[2]+(c[2]-a[2])*t2,top2=i+1===spans?c[1]:H;for(let j=1;j<=5;j++){const u=j/6;pts.push(V3(x+(x2-x)*u,top+(top2-top)*u-3.2*4*u*(1-u),z+(z2-z)*u))}}
+ }
+ many(g,geo('CylinderGeometry',.5,.85,1,6),mat('power','#4a5f6b',{roughness:.7}),poles);
+ many(g,geo('BoxGeometry',9,.7,.7),mat('power','#4a5f6b',{roughness:.7}),arms);
+ const curve=new T.CatmullRomCurve3(pts,false,'catmullrom',.1),tube=new T.Mesh(new T.TubeGeometry(curve,pts.length*2,.55,5,false),mat('power','#ffd23f',{emissive:'#ffcf3a',emissiveIntensity:1.5,roughness:.4}));g.add(tube);
+ // Dots: each one rides the line toward the tie-in tower.
+ const N=dots||Math.round(clamp(L/22,10,40)),dm=new T.InstancedMesh(geo('SphereGeometry',.5,6,6),mat('power','#ffffff',{basic:1,toneMapped:false}),N),pp=curve.getSpacedPoints(120),M4=new T.Matrix4(),col=new T.Color('#ffe27a').multiplyScalar(3.4);
+ dm.frustumCulled=false;dm.renderOrder=3;dm.userData={keep:true,own:true};for(let i=0;i<N;i++)dm.setColorAt(i,col);g.add(dm);
+ b.tick.push(t=>{for(let i=0;i<N;i++){const u=(i/N+t*38/L)%1,k=u*(pp.length-1),j=Math.floor(k),p=pp[j],q=pp[Math.min(j+1,pp.length-1)],f=k-j,e=clamp(Math.min(u,1-u)*10,0,1)*3.2;M4.makeScale(e,e,e).setPosition(p.x+(q.x-p.x)*f,p.y+(q.y-p.y)*f+.2,p.z+(q.z-p.z)*f);dm.setMatrixAt(i,M4)}dm.instanceMatrix.needsUpdate=true})
+}
+/** The tie-in tower at the data center: a gantry, a transformer and a fence, where every line ends. */
+function tieIn(g,[x,z]){
+ const k=kit(g,'power'),M2=mat('power','#8aa0ab',{roughness:.5,metalness:.5});
+ k.box(x,-1,z,34,.5,24,'#26363f',.3);
+ for(const q of [-13,13]){k.box(x+q,0,z,1.6,46,1.6,'#6f8793',.4);k.box(x+q,10,z,2.6,.5,2.6,'#6f8793');k.box(x+q,24,z,2.6,.5,2.6,'#6f8793')}
+ k.box(x,40,z,32,1.2,1.6,'#6f8793',.4);for(const q of [-9,0,9])k.rod(x+q,36.5,z,.5,6,'#c9d6de','y').rotation.set(0,0,0);
+ for(const q of [-8,8]){k.box(x+q,0,z+6,6,7,4,'#9aa9b2',.5);k.box(x+q,7,z+6,5,.8,3,'#5f7380')}
+ for(const [a,w,d] of [[z-12,34,.3],[z+12,34,.3]])k.box(x,0,a,w,3,d,'#8fa5b1',.2)
+ for(const [a,w,d] of [[x-17,.3,24],[x+17,.3,24]])k.box(a,0,z,w,3,d,'#8fa5b1',.2)
+}
+/** A cylinder-shaped dome: a short drum and a half sphere. */
+const dome=(k,x,z,r,h,m)=>{k.cyl(x,0,z,r,h,m,r,28);const o=k.put(geo('SphereGeometry',r,28,12,0,PI*2,0,PI/2),m,x,h,z);return o};
+const BLADE=(()=>{let g;return()=>g||(g=(()=>{const sh=new T.Shape();sh.moveTo(-1.9,0);sh.lineTo(1.7,0);sh.lineTo(.5,43);sh.lineTo(-.2,43);sh.closePath();return new T.ExtrudeGeometry(sh,{depth:.7,bevelEnabled:false}).translate(0,0,-.35)})())})();
+const WIN=()=>glow('power','#ffe2a8','#ffc67a',2.6),RED=()=>glow('power','#ff8a7a','#ff3a2a',3.2);
+/** A row of lit windows along a wall facing +z, and a red light for anything tall. */
+const windows=(k,x0,x1,y,z,h=3,step=7)=>{for(let x=x0;x<=x1;x+=step)k.box(x,y,z+.05,3.6,h,.12,WIN())};
+const beacon=(k,x,y,z)=>k.box(x,y,z,1.5,1.5,1.5,RED());
+/** One plant, drawn around its own origin. Returns where the line leaves it and how high to float the label. */
+const PLANT={
+ solar_far(b,g,d,m){
+  const rows=clamp(Math.round(m/120*16),2,16),cols=10,list=[],posts=[],k=kit(g,'power'),sx=2.1;
+  for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const x=-rows*5+i*10,z=-cols*18+j*34;list.push([x,0,z,0,sx*.9,sx,sx*.9]);posts.push([x,1,z+14,0,1,2,1],[x,1,z-14,0,1,2,1])}
+  k.box(0,-1.2,0,rows*10+16,.3,cols*34+16,'#1d2c28');
+  many(g,panel(),mat('power','#1b3f73',{roughness:.16,metalness:.75,emissive:'#0f3a78',emissiveIntensity:.5,move:'glint'}),list);many(g,frame(),mat('power','#9fb2ba',{roughness:.4,metalness:.7}),list);
+  many(g,geo('BoxGeometry',.5,2.4,.5),mat('power','#52646f'),posts);
+  const px=rows*5+16;k.box(px,-.6,0,22,.7,34,'#3a4d59',.3);for(let i=-1;i<=1;i++){k.box(px,0,i*10,5,6,3.4,'#c9d6de',.4);k.box(px,4,i*10+1.8,3,.5,.06,glow('power','#9dffc4','#3dff9a',2.4))}
+  k.box(px+9,0,0,4,7,4,'#7e949f',.4);
+  return{port:[px+9,14,0],top:46}},
+ wind(b,g,d,m){
+  const n=clamp(Math.ceil(m/5),1,10),per=Math.ceil(n/2),tw=[],nac=[],sp=56,H=94,bm=mat('power','#eef3f6',{roughness:.4}),W=(per-1)*sp+100;
+  kit(g,'town').put(geo('IcosahedronGeometry',1,2),mat('town','#1c3b35',{roughness:1,flatShading:true}),0,-1,0).scale.set(W*.62,16,86);
+  for(let i=0;i<n;i++){
+   const r=i%2,c=Math.floor(i/2),x=-(per-1)*sp/2+c*sp+r*sp*.3,z=(r?26:-22)+Math.sin(c*1.7)*6;tw.push([x,0,z]);nac.push([x,H,z,.5]);
+   const yaw=new T.Group(),rot=new T.Group();yaw.position.set(x,H,z);yaw.rotation.y=.5;rot.position.set(0,0,10);rot.userData.keep=true;yaw.userData.keep=true;
+   for(let j=0;j<3;j++){const f=new T.Group(),bl=new T.Mesh(BLADE(),bm);bl.position.y=3;f.add(bl);f.rotation.z=j*2*PI/3;rot.add(f)}
+   const hub=new T.Mesh(geo('SphereGeometry',3.4,10,8),bm);rot.add(hub);rot.rotation.z=i*1.1;yaw.add(rot);g.add(yaw);b.turn.push({o:rot,rate:.8+(i%3)*.1,axis:'z'})}
+  many(g,new T.CylinderGeometry(1.6,2.7,H,10).translate(0,H/2,0),mat('power','#e6edf1',{roughness:.5}),tw);
+  many(g,geo('BoxGeometry',6,6,17),mat('power','#d3dde3',{roughness:.5}),nac);many(g,geo('BoxGeometry',1.4,1.4,1.4),RED(),nac.map(q=>[q[0],H+4.4,q[2]-5]));
+  const k=kit(g,'power');k.box(W/2+24,0,0,22,.5,26,'#26363f',.3);k.box(W/2+24,0,0,5,8,4,'#9aa9b2',.5);k.pipe([[-W/2+18,.5,4],[W/2+20,.5,4]],.3,'#ffd23f',2);
+  return{port:[W/2+24,16,0],top:H+44}},
+ geo(b,g,d,m){
+  const k=kit(g,'power'),p=kit(g,'water'),n=clamp(Math.ceil(m/20),1,4),puffs=[];
+  k.box(0,-1,0,150,.4,104,'#1d2c28');k.box(-18,0,6,58,18,26,'#9eb1ba',.4);k.box(-18,18,6,60,2.2,28,'#4d6676',.4);k.box(-4,18,6,1,1,1,'#9eb1ba');
+  for(let i=0;i<n;i++){const x=22+i*17;k.cyl(x,0,-26,6.4,24,'#cfd9de',5.2);k.cyl(x,24,-26,5.2,2,'#7e949f',5.6);k.box(x,0,-42,12,5,4,'#7e949f',.4);puffs.push([x,26,-26,15,66,8,.85])}
+  for(const q of [-1,1])k.box(-18+q*17,18.5,6,14,4.4,10,'#7e949f',.4);
+  // The pipe field: wellheads on the hill, silver insulated lines to the plant.
+  const heads=[[-62,-34],[-86,14],[-60,44],[-100,-22],[-92,40]];
+  for(const [x,z] of heads){k.cyl(x,0,z,1.8,3.2,'#d8e0e5',1.2);k.box(x,3,z,2.4,1.2,2.4,'#ff8a3a');p.pipe([[x,2.2,z],[-52,2.2,z],[-52,2.2,6],[-47,2.2,6]],.85,mat('water','#d4dde2',{metalness:.7,roughness:.35}),4);puffs.push([x,3.4,z,5,16,6,.55])}
+  g.add(vapor('power',puffs,22));
+  k.box(30,0,26,24,8,14,'#9aa9b2',.4);k.box(46,0,26,5,7,5,'#c9d6de',.4);
+  windows(k,-40,2,10,19);beacon(k,22,27,-26);
+  return{port:[44,16,38],top:72,turb:0}},
+ nuclear(b,g,d,m){
+  const k=kit(g,'power'),C0=mat('power','#c8d2d8',{roughness:.7}),puffs=[],tw=m>=30?2:1;
+  k.box(0,-1,0,230,.4,130,'#1d2c28');
+  // The cooling towers: a hyperbola turned about its axis.
+  const prof=[];for(let i=0;i<=16;i++){const y=i/16*130,r=Math.sqrt(27.5**2+.0935*(y-95)**2);prof.push(new T.Vector2(r,y))}
+  const lathe=new T.LatheGeometry(prof,40);
+  for(let i=0;i<tw;i++){const x=-70-i*58,z=i?-34:0;const o=new T.Mesh(lathe,mat('power','#d6dde1',{roughness:.8,side:T.DoubleSide}));o.position.set(x,0,z);g.add(o);k.ring(x,130,z,29.5,.7,'#8da2ad');puffs.push([x,128,z,52,130,7.5,1])}
+  // Containment and the turbine hall.
+  dome(k,20,-8,19,40,C0);k.cyl(20,0,-8,19.8,3,'#8da2ad');k.box(42,0,-8,24,20,30,'#9eb1ba',.4);k.box(-4,0,34,80,24,28,'#a9b9c2',.4);k.box(-4,24,34,82,2,30,'#4d6676',.4);k.cyl(-24,24,34,2.6,16,'#7e949f');
+  for(const q of [-1,1])k.cyl(60,0,q*20,3.4,28,'#d6dde1');
+  k.box(86,0,22,30,.5,34,'#26363f',.3);for(let i=0;i<3;i++){k.box(80+i*8,0,14,5,8,4,'#9aa9b2',.5);k.box(80+i*8,0,30,5,8,4,'#9aa9b2',.5)}
+  g.add(vapor('power',puffs,40));
+  windows(k,-36,28,12,48);beacon(k,-70,131,0);
+  return{port:[92,18,22],top:150}},
+ smr(b,g,d,m){
+  const k=kit(g,'power'),C0=mat('power','#cfd8dd',{roughness:.7}),n=clamp(Math.ceil(m/12),1,5),puffs=[];
+  k.box(0,-1,0,130,.4,80,'#1d2c28');
+  for(let i=0;i<n;i++){const x=-44+i*20;dome(k,x,-6,7.6,22,C0);k.cyl(x,0,-6,8.1,2,'#8da2ad')}
+  k.box(0,0,22,100,14,22,'#a9b9c2',.4);k.box(0,14,22,102,1.6,24,'#4d6676',.4);
+  const prof=[];for(let i=0;i<=12;i++){const y=i/12*52,r=Math.sqrt(11**2+.0935*(y-38)**2*.62);prof.push(new T.Vector2(r,y))}
+  const o=new T.Mesh(new T.LatheGeometry(prof,28),mat('power','#d6dde1',{roughness:.8,side:T.DoubleSide}));o.position.set(-66,0,22);g.add(o);puffs.push([-66,50,22,22,52,6,.9]);g.add(vapor('power',puffs,30));
+  k.box(62,0,22,24,.5,28,'#26363f',.3);k.box(62,0,22,5,7,4,'#9aa9b2',.5);
+  windows(k,-40,40,7,33,2.4,8);beacon(k,-66,53,22);
+  return{port:[66,16,22],top:70}},
+ hydro(b,g,d,m){
+  const k=kit(g,'power'),K=kit(g,'town'),H=mat('town','#1e4038',{roughness:1,flatShading:true}),s=clamp(.8+m/150,.8,1.15),dam=mat('power','#c8d2d8',{roughness:.8}),tailW=stream('water','tail'),lake=stream('water','lake');
+  // The valley: two hills, a lake behind the wall, and a river below it.
+  for(const q of [-1,1])K.put(geo('IcosahedronGeometry',1,2),H,-20,-4,q*128).scale.set(140,64,58);
+  K.put(geo('IcosahedronGeometry',1,2),H,-150,-8,0).scale.set(50,26,150);
+  sheet(g,-85,39*s,0,140,200,lake);
+  // A curved wall of concrete across the valley, with three gates and the white water that spills through them.
+  const seg=11,Lw=170;for(let i=0;i<seg;i++){const z=-Lw/2+(i+.5)*Lw/seg,o=new T.Mesh(geo('BoxGeometry',14,44*s,Lw/seg+.8),dam);o.position.set(-14*(1-(z/(Lw/2))**2),22*s,z);o.rotation.y=Math.atan(28*z/(Lw/2)**2);g.add(o)}
+  k.box(-14,44*s,0,3,1.2,Lw-8,'#6f8793',.3);
+  for(const z of [-18,0,18])k.box(-6.4,28*s,z,1.6,10*s,9,'#33495a',.4);
+  sheet(g,10,17*s,0,2*Math.hypot(30,34*s)/2,36,stream('water','spill'),Math.atan2(34*s,30),3);
+  const pow=kit(g,'power');pow.box(34,0,-34,38,16,22,'#a9b9c2',.4);pow.box(34,16,-34,40,1.6,24,'#4d6676',.4);
+  for(const z of [-40,-34,-28])k.pipe([[-8,36*s,z],[10,32*s,z],[22,10,z],[30,8,z]],1.8,mat('power','#7e949f',{metalness:.6}),4);
+  ribbon(g,[[14,0],[50,0],[90,8],[130,-2]],[22,34,30,28],-.9,tailW);
+  pow.box(76,0,-52,26,.5,30,'#26363f',.3);pow.box(76,0,-52,5,8,4,'#9aa9b2',.5);
+  windows(k,22,46,8,-22.9,3,8);for(let z=-76;z<=76;z+=19)beacon(k,-14-14*(1-(z/85)**2),44.8*s,z);
+  return{port:[76,16,-52],top:80}},
+ gas(b,g,d,m){
+  const k=kit(g,'power'),puffs=[];
+  k.box(0,-1,0,170,.4,100,'#1d2c28');
+  k.box(-20,0,0,70,22,26,'#a9b9c2',.4);k.box(-20,22,0,72,2,28,'#4d6676',.4);for(const x of [-40,-20,0])k.cyl(x,24,-4,3.6,9,'#7e949f');
+  k.box(26,0,0,28,36,16,'#8aa0ab',.4);k.cyl(48,0,0,4.6,112,'#c4cfd6',3.2);k.ring(48,112,0,3.4,.5,'#ff6b4f');puffs.push([48,114,0,10,60,8,.26]);g.add(vapor('power',puffs,22));
+  for(const z of [-34,-12])k.cyl(-60,0,z,13,20,'#cfd9de',13);k.pipe([[-90,.6,-34],[-72,.6,-34],[-72,.6,-12],[-60,.6,-12]],1,mat('power','#ffb04a',{metalness:.4}),4);
+  k.box(66,0,26,28,.5,34,'#26363f',.3);k.box(66,0,26,5,8,4,'#9aa9b2',.5);
+  windows(k,-52,10,11,13);beacon(k,48,115,0);
+  return{port:[70,16,26],top:120}}};
+/** Draw the far-away sources for this design. Redrawn only when they change. */
+function farWorld(b,d){
+ const key=JSON.stringify([d.scale,d.offsite]);if(b.farKey===key)return;b.farKey=key;
+ if(b.far){b.root.remove(b.far);b.far.traverse(o=>{if(o.userData.own)o.geometry.dispose()})}
+ b.turn=[];b.tick=[];b.far=null;b.farPins={};
+ const ids=farIds(d);if(!ids.length)return;const L=farLayout(d);
+ const far=b.far=new T.Group(),tie=tieOf(d),blk=d.scale==='block',top=[tie[0],blk?40:44,tie[1]],tg=new T.Group(),lines=new T.Group();b.root.add(far);far.add(tg,lines);tieIn(tg,tie);bake(tg);
+ if(blk){const p=kit(tg,'power');p.pipe([[tie[0],3,tie[1]+6],[tie[0],3,-71]],.3,'#ffd23f',2)}
+ ids.forEach((id,i)=>{
+  const {x,z,sc,th}=L[id],pg=new T.Group();pg.position.set(x,0,z);pg.scale.setScalar(sc);pg.rotation.y=th;far.add(pg);const m=mwOf(d,id),r=PLANT[id](b,pg,d,m),acres=m*M.SOURCES.find(q=>q.id===id).acres;bake(pg);
+  label(pg,'power',`${X_NAME[id]} · ${mw1(m)} MW · ${acres<10?acres.toFixed(1):n0(acres)} acres`,0,r.top+14,0,5/sc);b.farPins[id]=[x,r.top*sc*.5,z];
+  const [px,py,pz]=r.port,c=Math.cos(th),s=Math.sin(th);
+  powerLine(b,lines,[x+sc*(px*c+pz*s),py*sc,z+sc*(-px*s+pz*c)],[top[0]+(i-ids.length/2)*2.4,top[1]-1,top[2]+7])
+ });
+ bake(lines)
+}
+const X_NAME={solar_far:'Solar farm',wind:'Wind farm',geo:'Geothermal plant',nuclear:'Nuclear plant',smr:'Small reactors',hydro:'Hydro dam',gas:'Gas plant'};
+
+/* ---------- the river: a channel along the site, an intake, a pump house and an outfall ---------- */
+/** The bank walls and a portal where the water goes under the road. */
+function portal(k,x,z,turn){
+ const a=turn?[0,1]:[1,0];   // which way the water runs: along x or along z
+ k.box(x,-1,z,turn?26:7,6.4,turn?7:26,'#9aa9b2',.4);k.box(x,-.6,z,turn?18:7.2,4.2,turn?7.2:18,'#05090c')
+}
+function riverWorld(b,d){
+ const on=d.reject==='river'&&d.scale!=='garage',key=JSON.stringify([on,d.scale,d.rise]);if(b.rivKey===key)return;b.rivKey=key;
+ if(b.riv){b.root.remove(b.riv);b.riv.traverse(o=>{if(o.userData.own)o.geometry.dispose()})}b.riv=null;b.riverAt=null;b.riverPath=null;if(!on)return;
+ const g=b.riv=new T.Group(),k=kit(g,'town'),eq=kit(g,'equip'),w=kit(g,'water'),m=stream('water','river'),blk=d.scale==='block';b.root.add(g);
+ m.uniforms.heat.value=clamp(d.rise/10,.25,1);
+ // Along the south edge of the hall's block, in front of its parking, or down the east side of the module's lot. It passes under the roads at both ends.
+ const WID=22,BK=WID/2+2.4,A=blk?[-92,-94]:[-118,156],Z=blk?[-92,104]:[230,156],N=26,pts=[],lenx=Z[0]-A[0],lenz=Z[1]-A[1],cx=(A[0]+Z[0])/2,cz=(A[1]+Z[1])/2;
+ for(let i=0;i<=N;i++){const t=i/N,s=Math.sin(t*PI*3)*2.4;pts.push(blk?[A[0]+s,A[1]+lenz*t]:[A[0]+lenx*t,A[1]+s])}
+ const xo=blk?0:-34;m.uniforms.x0.value=blk?-9999:xo;
+ k.box(blk?cx:cx,-1.34,blk?cz:cz,blk?WID+16:lenx+4,.2,blk?lenz+4:WID+16,mat('town','#17362f',{roughness:1}));
+ ribbon(g,pts,WID,-.95,m);
+ for(const q of [-1,1]){const x=blk?cx+q*BK:cx,z=blk?cz:cz+q*BK;k.box(x,-1,z,blk?1.6:lenx,2.4,blk?lenz:1.6,'#8fa5b1',.25)}
+ if(blk){portal(k,-92,A[1]-1,true);portal(k,-92,Z[1]+1,true)}else{portal(k,A[0]-2,A[1],false);portal(k,Z[0]+2,Z[1],false)}
+ // The pump house, with a stack and lit windows on the side that faces you.
+ const [px,pz]=blk?[-108,-4]:[-104,126];
+ eq.box(px,-1,pz,26,.5,16,'#2a3d48',.3);eq.box(px,0,pz,20,10,11,'#8ea5b1',.5);eq.box(px,10,pz,21,1.4,12,'#4d6676',.4);for(const q of [-6,0,6])eq.box(px+q,3,pz+5.55,3.4,3.6,.1,glow('equip','#63f0ff','#36dcf4',1.2));
+ for(const q of [-5,5])eq.rod(px+q,12,pz,1.4,4,'#9db4bb','y');
+ // The intake on the bank upstream of the outfall.
+ const ix=blk?-92:-110,iz=blk?-60:A[1]-BK+1,ox=blk?-92:xo,oz=blk?20:A[1]-BK+1,pt=blk?1:-1;
+ for(const [x,z] of [[ix,iz],[ox,oz]]){eq.box(x,-1,z,blk?5:8,3.4,blk?8:5,'#b9cad4',.35)}
+ for(let i=0;i<5;i++)eq.box(blk?ix-pt*3:ix-3+i*1.5,.6,blk?iz-3+i*1.5:iz-pt*2.8,blk?.15:.2,2.6,blk?.2:.15,'#2c3c47');
+ eq.rod(blk?ox-3:ox,1.2,blk?oz:oz-2.8,1,.8,'#d6a46e',blk?'x':'z');
+ // Pipes: river in, warm water out. The header's ends at the hall are the same in every design.
+ const cws='#25b57a',cwr='#ff9d5c';
+ const sup=blk?[[ix,.2,iz],[ix,.2,pz-4],[px+10.6,.2,pz-4],[px+10.6,4,pz-4]]:[[ix,.2,iz],[ix,.2,pz+9],[px-6,4,pz+9],[px-6,4,pz+5.6],[px-8,8,pz-5.6],[px-8,12,pz-12],[-91,15,pz-14],[-91,15,40]];
+ const back=blk?[[px+10.6,3,pz+4],[px+14,.2,pz+4],[ox,.2,pz+4],[ox,.2,oz]]:[[-79,15,40],[-79,15,pz-18],[-60,6,pz-16],[ox,.2,pz+8],[ox,.2,oz]];
+ w.pipe(sup,.7,cws,2);w.pipe(back,.7,cwr,2);
+ if(blk){w.pipe([[px-9,.2,pz+2],[-186,.2,pz+2],[-186,.2,-56],[-186,3,-60]],.8,cws,3);w.pipe([[px-9,.2,pz+6],[-183,.2,pz+6],[-183,.2,-56],[-183,3,-60]],.8,cwr,3)}
+ b.riverAt={pump:[px,12,pz],blk};b.riverPath={sup,back};
+ label(g,'water','Pump house',px+(blk?-4:36),blk?26:14,pz+(blk?0:-2),1.8,'#9fe0ff');label(g,'water',`Outfall · ${d.rise}°F warmer`,ox+(blk?0:42),14,oz-(blk?0:8),1.8,'#ffb27a');
+ bake(g)
+}
+/** The dots in the river pipes move with the design, so they are made again with each redraw of the hall. */
+function riverFlows(b,d,o){
+ if(!b.riverPath)return;const v=()=>o.tons>1?8+o.riverGpm/2600:0,P=b.riverPath;
+ b.flow('water',P.sup,{c:'#54eaa6',n:Math.round(clamp(P.sup.length*5,12,26)),pipe:.7,bend:2,v});b.flow('water',P.back,{c:'#ffc58a',n:14,pipe:.7,bend:2,v})
+}
+const joinFar=(v,f)=>[Math.min(v[0],f[0]),Math.max(v[1],f[1]),v[2],Math.max(v[3],Math.min(f[2],110)),Math.min(v[4],f[3]),Math.max(v[5],f[4])];
 /* ---------- a rack in a garage, and a module next to the school ----------
    Both replace the hall: the hall's building is hidden and the lot is drawn again at the size of a house or a shipping container. */
 const BLK=[-190,-66],n0=v=>Math.round(v).toLocaleString('en-US'),GAR={unit:[-26,5],tank:[-26,18.5],win:[-56,5],roof:[8,17]},TILT=Math.atan2(8,17);
@@ -392,8 +622,9 @@ function block(b,d,o){
  eq.box(-169.9,.5,mz,.2,7.4,6.6,'#9fb2ba',.4);eq.box(-169.7,.5,mz-.3,.12,7.4,.14,'#33a87c');
  // Dry coolers on the roof, one for each 150 kW and a spare, with warm air rising off the running ones.
  const s=Math.min(.85,36/n/20);
- for(let i=0;i<n;i++){const cx=mx-20+(i+.5)*40/n,g=new T.Group(),run=i<n-1;g.position.set(cx,8.6,mz);g.rotation.y=PI/2;v.add(g);E.aircooled(b,g,0,0,s,run,'#5b93a6');
+ for(let i=0;i<(d.reject==='river'?0:n);i++){const cx=mx-20+(i+.5)*40/n,g=new T.Group(),run=i<n-1;g.position.set(cx,8.6,mz);g.rotation.y=PI/2;v.add(g);E.aircooled(b,g,0,0,s,run,'#5b93a6');
   if(run){b.flow('air',[[cx,8.6+5.6*s,mz],[cx,8.6+5.6*s+15,mz]],{c:HEATED,n:16,size:.8,spread:[2.2,.4,2.2],v:()=>13});if(d.reject==='adia'&&o.T>=80)puffs.push([cx,8.6+5.4*s,mz,5,11,6,.4])}}
+ if(d.reject==='river')riverFlows(b,d,o);
  // Heat for the school: a heat pump skid, a buried main and a heat exchanger at the school's wall (the hall's polish).
  if(d.reuse==='school'){
   const hotc='#ff8a3a',X=-248,Z=mz,HOT=glow('water','#ffb27a','#ff7a30',2.3),COOL=glow('water','#a8e8ff','#36b8f0',1.8);
@@ -435,15 +666,19 @@ function data(b){
  /* What the camera frames: the building, plus the nearest home, the heat main and the sound wall when the design has them. */
  b.view=()=>{const d=b.d,[x0,x1,y0,y1,z0,z1]=b.box;if(!d)return[x0,x1,y0,y1,z0,z1];
   if(d.scale==='garage')return[-60,4,y0,11,-13,19];
-  if(d.scale==='block'){const ft=M.siteFt(d),east=d.solar>0?-150+(clamp(Math.round(d.solar/2*10),1,10)-1)*4.6+8:-124;return[-296,Math.max(-124,east),y0,24,-100,ft<=50?2:ft<=150?46:30]}
-  return[Math.min(x0,d.reuse==='school'?-262:-208),x1,y0,y1,Math.min(z0,d.reuse==='school'?-76:z0),Math.max(z1,d.site==='town'?168:150,d.reuse==='district'?112:0)]};
+  const far=farBox(M.fill(d));
+  if(d.scale==='block'){const ft=M.siteFt(d),east=d.solar>0?-150+(clamp(Math.round(d.solar/2*10),1,10)-1)*4.6+8:-124,v=[-296,Math.max(-124,d.reject==='river'?-80:east),y0,24,-100,ft<=50?2:ft<=150?46:30];return far?joinFar(v,far):v}
+  const v=[Math.min(x0,d.reuse==='school'?-262:-208),x1,y0,y1,Math.min(z0,d.reuse==='school'?-76:z0),Math.max(z1,d.site==='town'?168:150,d.reuse==='district'?112:0)];return far?joinFar(v,far):v};
+ /** What the camera frames when plants are on: the site, and each plant's near edge, so the whole town does not shrink to a dot. */
+ b.farBox=()=>{const f=b.d&&farBox(M.fill(b.d));return f?[f[0]+b.at[0],f[1]+b.at[0],0,Math.min(f[2],110),f[3]+b.at[1],f[4]+b.at[1]]:null};
 
  /** The ground the light and the glow of the ground cover: the hall's lot, or the house, or the module and the school's wall. */
  b.lit=()=>{const d=b.d;return d&&d.scale==='garage'?[-108,64,-1,24,-24,36]:d&&d.scale==='block'?[-306,-110,-1,26,-110,60]:b.box};
  b.make=(d,o)=>{
+  const F0=M.fill(d);farWorld(b,F0);riverWorld(b,F0);
   const hall=!d.scale||d.scale==='hall';b.hall=hall;for(const g of [b.fixed,b.low,b.hallG])g.visible=hall;b.roof.visible=hall&&b.open<.98;
   if(!hall)return d.scale==='garage'?garage(b,d,o):block(b,d,o);
-  const puffs=[],v=b.vars,e=kit(v,'equip'),a=kit(v,'air'),w=kit(v,'water'),c=kit(v,'controls'),p=kit(v,'power'),sh=kit(v,'shell'),dry=d.reject==='dry'||d.reject==='adia',gnd=d.reject==='ground',hot=tint(clamp(o.hot-4,84,98)),crah=[];
+  const puffs=[],v=b.vars,e=kit(v,'equip'),a=kit(v,'air'),w=kit(v,'water'),c=kit(v,'controls'),p=kit(v,'power'),sh=kit(v,'shell'),dry=d.reject==='dry'||d.reject==='adia',gnd=d.reject==='ground',riv=d.reject==='river',hot=tint(clamp(o.hot-4,84,98)),crah=[];
   // Air handlers along both ends push cold air under the floor.
   for(const s of [-1,1])for(let i=0;i<6;i++){const z=-24+i*9.6;crah.push([s,z]);e.box(s*42,1.6,z,3.6,7.4,7.4,'#8ea5b1',.5);e.box(s*40.15,5.6,z,.1,2.6,6.2,C.mid);e.box(s*40.1,3,z+2,.1,1,1.6,glow('equip','#63f0ff','#36dcf4',1))}
   const tile=mat('air',C.cold,{emissive:C.cold,emissiveIntensity:.5,opacity:.75});for(const z of cold)for(let i=0;i<17;i++)a.box((i-8)*2.7,1.66,z,2.2,.06,3.4,tile);
@@ -457,7 +692,7 @@ function data(b){
   }else{
    for(let i=0;i<n;i++){const [x,z]=pos(i);E.chiller(b,v,x,z,cs,i<o.on);w.pipe([[x+6*cs,3,z],[x+9,3,z],[x+9,12,z]],.45,C.chs);w.pipe([[x-6*cs,3,z],[x-9,3,z],[x-9,15,z]],.45,C.cws)}
    for(const x of two?[-50.5,-73]:[-61]){w.pipe([[x,12,-40],[x,12,40]],r,C.chs);w.pipe([[x+1.8,15,-40],[x+1.8,15,40]],r,C.chr)}for(const x of two?[-68.5,-91]:[-79])w.pipe([[x,15,-40],[x,15,40]],r,C.cws);w.pipe([[CH,12,-28],[-48,12,-28]],r,C.chs);w.pipe([[CH+1.8,15,-26],[-48,15,-26]],r,C.chr);if(!two)w.pipe([[-79,15,-30],[-91,15,-30]],r,C.cws);w.pipe([[-91,15,-40],[-91,15,40]],r,C.cws);
-   const m=Math.max(n,3),ts=Math.min(.95,84/m/10.5);for(let i=0;i<n;i++){const z=-42+(i+.5)*84/m;if(!gnd){E.tower(b,v,-113,z,ts,i<need);w.pipe([[-91,15,z],[-104,15,z],[-104,9*ts,z],[-110,9*ts,z]],.5,C.cws);if(i<need){puffs.push([-113,12.2*ts,z,9*ts,46*ts,9,WET(o)]);for(const [a,q,sx,sz] of [[0,1,4*ts,.15],[1,0,.15,4*ts]])b.flow('water',[[-113+a*4.75*ts,8.6*ts,z+q*4.75*ts],[-113+a*4.75*ts,1.4,z+q*4.75*ts]],{c:'#8fe6ff',n:18,size:.5,spread:[sx,0,sz],v:()=>15})}}
+   const m=Math.max(n,3),ts=Math.min(.95,84/m/10.5);for(let i=0;i<n;i++){const z=-42+(i+.5)*84/m;if(!gnd&&!riv){E.tower(b,v,-113,z,ts,i<need);w.pipe([[-91,15,z],[-104,15,z],[-104,9*ts,z],[-110,9*ts,z]],.5,C.cws);if(i<need){puffs.push([-113,12.2*ts,z,9*ts,46*ts,9,WET(o)]);for(const [a,q,sx,sz] of [[0,1,4*ts,.15],[1,0,.15,4*ts]])b.flow('water',[[-113+a*4.75*ts,8.6*ts,z+q*4.75*ts],[-113+a*4.75*ts,1.4,z+q*4.75*ts]],{c:'#8fe6ff',n:18,size:.5,spread:[sx,0,sz],v:()=>15})}}
     const [x,zc]=pos(i),k=cs;if(i<o.on)b.flow('refrig',[[x-5*k,5*k,zc-1.3*k],[x-3*k,5.4*k,zc],[x-2*k,5.4*k,zc+1.3*k],[x+4*k,3.4*k,zc+1.3*k],[x+4*k,3*k,zc-1.3*k],[x-5*k,3*k,zc-1.3*k]],{c:C.suck,n:14,size:.95,v:()=>9})}
   }
   w.pipe([[-50,12,-28],[42,12,-28]],r,C.chs);w.pipe([[-50,15,-26],[44,15,-26]],r,C.chr);for(const s of [-1,1]){w.pipe([[s*42,12,-28],[s*42,12,25]],r*.85,C.chs);w.pipe([[s*44,15,-26],[s*44,15,25]],r*.85,C.chr)}
@@ -480,14 +715,15 @@ function data(b){
    const x=s*(8+Math.abs(z)*.4);if(!d.wrap)b.flow('air',[[x,6,row+g*7.6],[x,10.4,row+g*5],[x,10,row],[x,5,row]],{c:hot,n:10,size:.55,wide:1,v:()=>9})
   }
   const wv=()=>o.tons>1?12+o.gpm/90:0;for(const s of [-1,1]){b.flow('water',[[CH,12,0],[CH,12,-28],[s*42,12,-28],[s*42,12,25]],{c:'#74b2ff',n:22,pipe:.88,bend:2.6,v:wv});b.flow('water',[[s*44,15,25],[s*44,15,-26],[CR,15,-26],[CR,15,10]],{c:C.chr,n:22,pipe:.88,bend:2.6,v:wv})}
-  if(!dry&&!gnd)b.flow('water',[[-110,9,20],[-104,15,20],[-91,15,20],[-91,15,-30],[TW,15,-30],[TW,15,30]],{c:'#54eaa6',n:20,pipe:.9,bend:2.6,v:wv});
+  if(riv)riverFlows(b,d,o);
+  if(!dry&&!gnd&&!riv)b.flow('water',[[-110,9,20],[-104,15,20],[-91,15,20],[-91,15,-30],[TW,15,-30],[TW,15,30]],{c:'#54eaa6',n:20,pipe:.9,bend:2.6,v:wv});
   if(d.liquid){for(const z of rows)b.flow('water',[[27,9.8,z],[-23,9.8,z],[-23,10.6,z+.8],[28.5,10.6,z+.8]],{c:C.cwr,c2:C.hot,at:.5,n:16,pipe:.34,v:()=>16});b.flow('water',[[28.5,10.6,0],[28.5,17,22],[28.5,17,56],[28.5,8,62]],{c:C.hot,n:10,pipe:.72,v:()=>16})}
   for(const z of rows)b.flow('power',[[50,16,-38],[50,16,z],[-22,16,z],[-22,9,z]],{c:PALE,n:12,pipe:.3,v:()=>30});b.flow('power',grid,{c:PALE,n:7,pipe:.3,bend:10,v:()=>34});b.flow('power',[[138,9,-32],[138,15,-38],[54,15,-38]],{c:PALE,n:10,pipe:.44,bend:2,v:()=>34});
   for(const z of cold)b.flow('controls',[[-18,5.4,z],[-18,17.4,z],[40,17.4,z],[40,17.4,z*1.5],[40.4,9,z*1.5]],{c:C.sig,n:5,pipe:.2,v:()=>26});b.flow('controls',[[40,17.4,-24],[-70,17.4,-30],[-70,9,-28]],{c:C.sig,n:4,pipe:.22,bend:3,v:()=>30});
   for(const z of rows)for(const x of [-15,0,15])b.arrow([x,10,z],[0,1,0],clamp(3+o.perRack*.32,4,15),true,'#ff6b3d')
  };
  const sRows=()=>Math.max(1,Math.round(b.d.solar/60*14)),airy=()=>b.d.reject==='dry'||b.d.reject==='adia';
- const hallPins=[['chiller',()=>airy()?[-112,7,-30]:[b.d.n>5?-59.5:-70,7,b.d.n>3?-32:-28],'equip refrig'],['tower',()=>airy()||b.d.reject==='ground'?null:[-113,14,-10],'equip water'],['crah',()=>[42,9.4,14],'equip air'],['racks',()=>[3,9,20],'equip heat'],['aisle',()=>[-12,5,16],'air heat'],['floor',()=>[20,2,0],'air'],['headers',()=>[10,13,-28],'water'],['cdu',()=>b.d.liquid?[33,9,15]:null,'equip water'],['probe',()=>[18,6,17.6],'controls'],['ups',()=>[62,7.4,-18],'power'],['gen',()=>[116,10,12],'power'],
+ const hallPins=[['chiller',()=>airy()?[-112,7,-30]:[b.d.n>5?-59.5:-70,7,b.d.n>3?-32:-28],'equip refrig'],['tower',()=>airy()||b.d.reject==='ground'||b.d.reject==='river'?null:[-113,14,-10],'equip water'],['crah',()=>[42,9.4,14],'equip air'],['racks',()=>[3,9,20],'equip heat'],['aisle',()=>[-12,5,16],'air heat'],['floor',()=>[20,2,0],'air'],['headers',()=>[10,13,-28],'water'],['cdu',()=>b.d.liquid?[33,9,15]:null,'equip water'],['probe',()=>[18,6,17.6],'controls'],['ups',()=>[62,7.4,-18],'power'],['gen',()=>[116,10,12],'power'],
   ['solar',()=>b.d.solar>0?[160+(sRows()-1)*2.3,7,0]:null,'power equip'],['battery',()=>b.d.store>0?[120,7,32]:b.d.backup==='batt'?[116,6,-10]:null,'power equip'],['wall',()=>b.d.wall?[-126,b.d.reject==='ground'?7:b.d.reject==='tower'?17:12,-20]:null,'equip air'],['heatmain',()=>b.d.reuse!=='none'?[-108,8,-45]:null,'water heat'],['wells',()=>b.d.reject==='ground'?[-113,4,0]:null,'equip water']];
  // Each size has its own parts. A pin that returns null is not in this design.
  const at=k=>()=>b.d&&(b.d.scale||'hall')===k,gate=(k,f)=>()=>at(k)()?f():null,solarRows=()=>clamp(Math.round(b.d.solar/2*10),1,10);
@@ -498,7 +734,9 @@ function data(b){
   ['battery',()=>{const k=b.d&&b.d.scale||'hall';return k==='garage'?b.d.store>0?[-5.5,5.2,-14.2]:null:k==='block'?b.d.store>0?[-135,5,-22]:null:hallPins[12][1]()},'power equip'],
   ['module',gate('block',()=>[-196,9.4,-62]),'equip heat'],['coolers',gate('block',()=>[-190,15,-66]),'equip air'],
   ['heatmain',()=>{const k=b.d&&b.d.scale||'hall';return k==='block'?b.d.reuse==='school'?[-228,8,-66]:null:k==='hall'&&b.d.reuse!=='none'?[-108,8,-45]:null},'water heat'],
-  ['wall',()=>{const k=b.d&&b.d.scale||'hall';return k==='block'?b.d.wall?[-162,16,-66]:null:k==='hall'?hallPins[13][1]():null},'equip air']]
+  ['wall',()=>{const k=b.d&&b.d.scale||'hall';return k==='block'?b.d.wall?[-162,16,-66]:null:k==='hall'?hallPins[13][1]():null},'equip air'],
+  ['river',()=>b.d&&b.d.reject==='river'&&b.riverAt?b.riverAt.pump:null,'water equip'],
+  ...M.OFFSITE.map(id=>[id,()=>b.farPins&&b.d&&b.d.offsite&&b.d.offsite[id]>0?b.farPins[id]||null:null,'power'])]
 
 }
 

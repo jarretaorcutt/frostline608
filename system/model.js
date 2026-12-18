@@ -190,7 +190,9 @@ function mix(d,C,kwh,onKwh){
  const day=Math.min(.5,.3*rs),wd=Math.min(.65,.5*rw),direct=1-(1-day)*(1-wd),varH=Math.min(Math.min(1,rs+rw),direct+d.store/24*.85);
  const annual=Math.min(1,fC+vK/kwh),hourly=fC+rem*varH,gasServed=Math.min(del.gas/kwh,Math.max(0,1-hourly)),grid=Math.max(0,1-hourly-gasServed);
  const tons=(fC*gF+rem*varH*gV+gasServed*SRCS.gas.g)*kwh/1e6+grid*kwh*gridLb(d,C)*.4536/1e6;
- return{annualMatch:annual,hourlyMatch:hourly,tco2:tons,gridShare:grid,firmShare:Math.min(1,(fcK+del.gas)/kwh),supplyMwh,offsiteAcres:acres,offsiteWaterGal:gal,supplyCost:cost,supplyCostMissing:miss,supplyCostPerMwh:all?cost/all:0,
+ // The share of a year's hours each source covers, for the bar in the power menu. They add to 1.
+ const used=Math.min(direct,varH),sw=day+wd?day/(day+wd):0,hours={firm:Object.fromEntries(CLEANFIRM.map(i=>[i,fcK?fC*del[i]/fcK:0])),solar:rem*used*sw,wind:rem*used*(1-sw),battery:rem*(varH-used),gas:gasServed,grid};
+ return{hours,annualMatch:annual,hourlyMatch:hourly,tco2:tons,gridShare:grid,firmShare:Math.min(1,(fcK+del.gas)/kwh),supplyMwh,offsiteAcres:acres,offsiteWaterGal:gal,supplyCost:cost,supplyCostMissing:miss,supplyCostPerMwh:all?cost/all:0,
   pvNeedKw:kwh/C.pv,roofNeedFt2:kwh/C.pv*PVFT2}
 }
 

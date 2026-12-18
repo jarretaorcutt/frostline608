@@ -279,4 +279,8 @@ near(M.wet(95), 76, .1, 'wet bulb in the tower task'); assert(go('evaporative', 
     const x = { ...dc, scale: sc, climate: c.id, reject, it: M.SCALE[sc].it.def, solar: sc === 'garage' ? 5 : 4, store: 4, offsite: sc === 'garage' ? {} : { solar_far: 1, geo: 1, wind: 1 }, reuse: 'none', rain: true, backup: sc === 'garage' ? 'batt' : 'diesel2' };
     for (const T of [c.cold, 55, c.hot]) finite(M.RUN.data(x, T), `${c.id} ${sc} ${reject} ${T}`); finite(M.annual('data', x), 'annual'); for (const t of M.TEST2.data(x)) assert(t.say && !/NaN|undefined|Infinity|null/.test(t.say), `${c.id} ${sc} ${reject}: ${t.say}`); for (const t of M.TEST.data(x)) assert(!/NaN|undefined|Infinity|null/.test(t.say)); }
 }
+// The bar in the power menu: each source's share of a year's hours adds to 1, and the clean ones add to the hourly match.
+for (const off of [{}, { geo: 9 }, { solar_far: 45, wind: 20 }, { nuclear: 10, hydro: 5, gas: 5, solar_far: 5 }]) for (const store of [0, 12]) {
+  const h = M.RUN.data({ ...dc, it: 5000, offsite: off, store, climate: 'reno' }, 90), H = h.hours, clean = Object.values(H.firm).reduce((a, b) => a + b, 0) + H.solar + H.wind + H.battery;
+  near(clean + H.gas + H.grid, 1, 1e-9, 'hours add to 1'); near(clean, h.hourlyMatch, 1e-9, 'clean hours are the hourly match'); near(H.grid, h.gridShare, 1e-9, 'grid hours'); }
 console.log(`System math passed: ${runs.toLocaleString('en-US')} designs and temperatures.`);

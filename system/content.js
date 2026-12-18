@@ -80,7 +80,8 @@ const data={
  brief:d=>({hall:'Servers run all day and all night. Nearly every watt they use turns into heat, and they overheat in minutes when cooling stops.',block:'One shipping container of servers, parked beside the school. Its heat can warm the school, and its fans can be heard from the street.',garage:'One to three racks of servers in the garage of a house. All of it turns to heat, which can warm the house, while the roof makes the power.'})[d.scale]||'',
  controls:d=>{
   const S=M.SCALE[d.scale]||M.SCALE.hall,g=d.scale==='garage',ft=v=>n0(v)+' ft',pk=(list,all)=>all.filter(p=>list.includes(p[0]));
-  const all=[
+  const C=M.climate(d.climate),all=[
+   {id:'climate',label:'Where it is',place:true},
    {id:'scale',label:'How big is it',pick:Object.entries(M.SCALE).map(([k,s])=>[k,s.label])},
    {id:'it',label:'Computing load',min:S.it.min,max:S.it.max,step:S.it.step,show:v=>(g?n1(v):n0(v))+' kW'},
    {id:'circuit',label:'Electric circuit to the garage',pick:[['120-15','120 V, 15 A outlet'],['240-20','240 V, 20 A'],['240-30','240 V, 30 A'],['240-50','240 V, 50 A']]},
@@ -88,18 +89,20 @@ const data={
    {id:'wrap',label:'Panels that separate hot and cold air',flag:1},
    {id:'supply',label:'Supply air temperature',min:56,max:82,step:2,show:v=>v+'°F'},
    {id:'n',label:'How many 150-ton chillers',min:1,max:10,step:1,show:v=>String(v)},
-   {id:'reject',label:g?'Get the heat out with':'Send the heat out with',pick:pk(S.reject,[['tower','Cooling towers'],['dry','Dry air coolers'],['adia','Dry coolers with spray on hot days'],['ground','Wells in the ground'],['split','A quiet heat pump outside'],['evap','A cooler fed by a rain tank']])},
+   {id:'reject',label:g?'Get the heat out with':'Send the heat out with',pick:pk(S.reject,[['tower','Cooling towers'],['dry','Dry air coolers'],['adia','Dry coolers with spray on hot days'],['ground','Wells in the ground'],['river','River water'],['split','A quiet heat pump outside'],['evap','A cooler fed by a rain tank']])},
+   {id:'rise',label:'How much it may warm the river',min:2,max:20,step:1,show:v=>v+'°F'},
    {id:'site',label:'Distance to the nearest home',pick:S.site.map(k=>[k,ft(S.siteFt[k])])},
    {id:'quiet',label:g?'Quiet mode that slows the outdoor fan':'Quiet fans that slow down at night',flag:1},
    {id:'wall',label:'Sound wall around the yard',flag:1},
    {id:'rain',label:g?'Catch roof rain in a tank':'Catch rain for the towers',flag:1},
-   {id:'grid',label:'How clean the grid is here',pick:[['clean','Clean'],['avg','Average'],['coal','Mostly coal']]},
+   {id:'grid',label:'How clean the grid is here',pick:[['local',`Local grid (${n0(C.egridLb)} lb CO2/MWh)`],['clean','Clean'],['avg','Average'],['coal','Mostly coal']]},
    {id:'solar',label:g?'Solar on your roof':'Solar you build',min:S.solar.min,max:S.solar.max,step:S.solar.step,show:v=>v?(g?n1(v):S.solar.unit==='MW'&&S.solar.max<5?n1(v):n0(v))+' '+S.solar.unit:'None'},
    {id:'store',label:'Battery',list:S.store,show:v=>v?v+' hours of the load':'None'},
+   {id:'offsite',label:'Where the power comes from',power:true},
    {id:'backup',label:'Backup power',pick:pk(S.backup,[['none','None'],['diesel2','Older diesel'],['diesel4','Cleaner diesel'],['batt','Battery only']])},
    {id:'reuse',label:'Send the waste heat to',pick:pk(S.reuse,[['none','Nobody'],['school','The school'],['district','Homes on a heating main'],['house','Heat the house']])}];
   // Hidden at this size, never deleted. A cooler only needs a rain tank when it is the cooler.
-  return all.filter(c=>!S.hide.includes(c.id)&&!(g&&c.id==='rain'&&d.reject!=='evap'))},
+  return all.filter(c=>!S.hide.includes(c.id)&&!(g&&c.id==='rain'&&d.reject!=='evap')&&!(c.id==='rise'&&d.reject!=='river'))},
  layers:{
   all:()=>'Chillers on the left, servers in the middle, power on the right. Press a dot to learn what a part does.',
   heat:o=>`Each rack makes ${n0(o.perRack)} kW of heat. ${o.perRack<15?'A hair dryer on high makes about 1.5.':'A home furnace makes about 20.'}`,
@@ -108,7 +111,7 @@ const data={
   water:(o,d)=>d.liquid?'Blue water cools the air. The second loop, green and red, runs straight to the chips and is warm enough to cool outdoors.':'Cold water runs to twelve air handlers along the walls and comes back warmer.',
   refrig:(o,d)=>dry(d)?'Refrigerant stays inside the chillers in the yard.':o.free>=1?'It is cold enough outside to skip the compressors. The refrigerant sits still.':'Refrigerant stays inside the chillers. Nothing with refrigerant goes near the servers.',
   controls:()=>'Sensors at the server inlets run the air handlers. Operators watch inlet temperature before anything else.',
-  power:o=>`The grid delivers ${n0(o.kw)} kW. Servers use ${n0(o.it)} of it. Batteries cover the seconds before the generators start.`},
+  power:(o,d)=>`The grid delivers ${n0(o.kw)} kW. Servers use ${n0(o.it)} of it. Batteries cover the seconds before the generators start.${Object.keys(d.offsite||{}).length?' The glowing lines from the horizon bring power from plants far away.':''}`},
  now:(o,d)=>[['Heat to remove',n0(o.tons+o.liqTons)+' tons'],['Chillers running',`${o.on} of ${d.n}`],['Air at the server inlet',F(o.inlet)],['Outdoors does',n0(o.free*100)+'%'],['Power beyond servers (PUE)',n2(o.pue)],['Sound at the nearest home',n0(o.dbaHome)+' dBA'],['Water for each kWh of computing',n2(o.wue)+' L'],['Clean power, hour by hour',n0(o.hourlyMatch*100)+'%'],['Waste heat reused',n0(o.erf*100)+'%']],
  parts:{
   chiller:{name:(o,d)=>dry(d)?'Air-cooled chiller':'Water-cooled chiller',what:(o,d)=>'One machine here could cool about 50 houses. A good design keeps a spare, because the servers cannot wait for a repair.',read:o=>['Electricity for each ton',o.on?n2(o.kwt)+' kW':'Off'],type:(o,d)=>dry(d)?'Type II':'Type II or III',why:(o,d)=>dry(d)?'This is high-pressure equipment, so it takes Type II or Universal.':'The refrigerant decides. A low-pressure centrifugal machine such as R-123 is Type III. High-pressure R-134a machines are Type II.',link:{href:'simulator.html#calls',name:'Practice recovery on a chiller'}},
@@ -128,6 +131,22 @@ const data={
   heatmain:{name:(o,d)=>d.reuse==='school'?'Heat main to the school':'Heat main to homes',what:()=>'A buried pipe of hot water. A heat pump lifts the data center’s waste heat to 150°F first. The neighbor pays less for heating.',read:o=>['Energy reused',n0(o.erf*100)+'%'],link:learn('heat','Heat')},
   wells:{name:()=>'Well field',what:()=>'Pipes drilled about 300 ft down for each ton. The ground takes the heat in summer. If it never gives the heat back, it warms each year.',read:o=>['Drilled',n0(o.boreFt)+' ft'],link:learn('heat','Heat')}}
 };
+
+/* ---------- power from far away: one entry for each source in places.js ---------- */
+const SRC={
+ solar_far:{name:'Solar far away',short:'Solar farm',color:'#ffd23f',deal:'Meta and Invenergy: 791 MW more of solar and wind, reported 2025.',what:'Panels on open land far from town. Their power reaches the hall over the grid, and 5% is lost on the way. They make nothing at night.'},
+ wind:{name:'Wind',short:'Wind farm',color:'#8fe0ff',deal:'Google and Apex: the 79 MW Rocky Forge wind farm in Virginia, signed 2024.',what:'Turbines on a ridge. Wind is strongest at night and in winter, when solar makes the least, but it comes and goes.'},
+ geo:{name:'Geothermal',short:'Geothermal plant',color:'#ff8a3a',deal:'Google and NV Energy: 115 MW of geothermal from Fervo, approved 2025.',what:'Hot water or steam from deep wells spins a turbine. It runs day and night, in every season.'},
+ nuclear:{name:'Nuclear, large reactor',short:'Nuclear plant',color:'#b79bff',deal:'Meta and Constellation: 1,121 MW from the Clinton plant in Illinois, 20 years from 2027.',what:'A reactor boils water for a turbine, and a big cooling tower lets the heat go. It runs day and night for months.'},
+ smr:{name:'Small modular reactor',short:'Small reactor',color:'#dcc8ff',deal:'Google and Kairos: up to 500 MW of small reactors by 2035, the first 50 MW in 2030.',what:'A factory-built reactor, much smaller than a large one. None is selling power yet, so its numbers here are the large reactor’s.'},
+ hydro:{name:'Hydro',short:'Hydro dam',color:'#3f8cff',deal:'QScale: 142 MW from Hydro-Québec for a 96 MW campus in Lévis, Canada.',what:'A dam holds a lake and lets it fall through turbines. It follows the water year, so a dry summer makes less.'},
+ gas:{name:'Gas, for comparison',short:'Gas plant',color:'#9aa7b2',deal:'No data center deal is listed here. Gas is on the menu to compare.',what:'A gas turbine and a steam turbine on one site. It runs on demand, and it is the dirtiest choice on the menu.'}};
+const FIRM=['geo','nuclear','smr','hydro','gas'];
+const price=x=>x.price?`$${n0(x.price[0])} to $${n0(x.price[1])} per MWh (Lazard, ${x.priceYear})`:x.id==='smr'?'no public price yet':'no price in our table';
+const plantPart=id=>({name:()=>SRC[id].name,what:()=>SRC[id].what+' '+SRC[id].deal,read:(o,d)=>{const m=(d.offsite||{})[id]||0;return['Built',`${n1(m)} MW, ${n0(m*M.SOURCES.find(x=>x.id===id).acres)} acres`]},link:learn('electricity','Electricity')});
+Object.assign(data.parts,{
+ river:{name:()=>'River intake and outfall',what:(o,d)=>`Pumps lift river water through a heat exchanger and send it back warmer. Nothing evaporates. Water at 15°C cooled a data center in Marseille at a PUE of 1.2. States cap how much a plant may warm a river.`,read:(o,d)=>o.riverT==null?['River water','Not used']:['Goes back at',`${F(o.discharge)}, ${n0(d.rise)}°F warmer`],link:learn('evaporative','Evaporative cooling')},
+ ...Object.fromEntries(Object.keys(SRC).map(id=>[id,plantPart(id)]))});
 
 /* ---------- the data center at two other sizes: a module next to the school, a rack in a garage ----------
    Each size can replace the hall's layer captions, its live rows and any part card. Anything it does not replace stays the hall's. */
@@ -214,5 +233,5 @@ const CALLS={
    pick:['Open the aisle doors','Turn off the air handlers','Call for more fans','Start the standby chiller'],right:3,
    why:'All the rows rise together, so the problem is upstream. One chiller tripped and two cannot carry the load. Start the spare first. Diagnose the one that tripped after the hall is safe.',fx:o=>({...o,on:2,inlet:89,hot:111})}]}
 };
-window.SystemContent={LAYERS,B:{house,school,data},CALLS,SIZES,n0,n1,n2,F,TONS}
+window.SystemContent={LAYERS,B:{house,school,data},CALLS,SIZES,SRC,FIRM,price,n0,n1,n2,F,TONS}
 })();
