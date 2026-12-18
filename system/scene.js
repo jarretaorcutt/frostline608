@@ -17,7 +17,12 @@ window.SystemScene=function(host,app){
   scene.environment=pm.fromScene(s,.04).texture;scene.environmentIntensity=.42;pm.dispose()}
  const sun=new T.DirectionalLight('#ffe2c0',3.2),rim=new T.DirectionalLight('#4fb9ff',1.5);scene.add(new T.HemisphereLight('#8fc0e6','#16212c',.62),sun,sun.target,rim,rim.target);
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.35;
- const ground=new T.Mesh(new T.PlaneGeometry(9000,9000),mat('ground','#0c1a25',{roughness:1,metalness:0})),street=SystemFX.street(),flakes=SystemFX.snow(),mark=SystemFX.beacon();
+ /** One big plane, with a rectangular hole for any building that shows the ground below it (def.hole is local x0,x1,z0,z1). The plane lies flat: shape y is minus world z. */
+ function groundShape(){
+  const sh=new T.Shape([new T.Vector2(-4500,-4500),new T.Vector2(4500,-4500),new T.Vector2(4500,4500),new T.Vector2(-4500,4500)]);
+  for(const d of SystemBuildings.list)if(d.hole){const [x0,x1,z0,z1]=d.hole,X0=d.at[0]+x0,X1=d.at[0]+x1,Y0=-(d.at[1]+z1),Y1=-(d.at[1]+z0);sh.holes.push(new T.Path([new T.Vector2(X0,Y0),new T.Vector2(X1,Y0),new T.Vector2(X1,Y1),new T.Vector2(X0,Y1)]))}
+  return new T.ShapeGeometry(sh)}
+ const ground=new T.Mesh(groundShape(),mat('ground','#0c1a25',{roughness:1,metalness:0})),street=SystemFX.street(),flakes=SystemFX.snow(),mark=SystemFX.beacon();
  ground.rotation.x=-PI/2;ground.position.y=-1.4;ground.receiveShadow=true;scene.add(ground,street.group,flakes,mark.group,SystemBuildings.town());
  // A curtain of light that climbs the building as its roof comes off.
  const veil=new T.Mesh(new T.CylinderGeometry(.7071,.7071,1,4,1,true).rotateY(PI/4),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{k:{value:0}},vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float k;varying vec2 q;void main(){gl_FragColor=vec4(vec3(.28,.95,1.15)*k*(pow(max(0.,q.y),5.)*.5+step(.965,q.y)*2.6),1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));veil.visible=false;veil.renderOrder=7;scene.add(veil);
