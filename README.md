@@ -74,6 +74,12 @@ Three buildings stand on one street at real size: a two-ton house, a 90-ton scho
 
 Each building opens with a flawed design. Change the house, the furnace or heat pump, the ducts, the chillers, the cooling tower or the airflow, and watch the rooms, readings and yearly cost respond. **Test** checks the design against common sizing and ventilation limits and says what went wrong. **Service calls** breaks a sound design in nine ways and asks for the cause. Each refrigerant machine shows which EPA 608 certification type it needs.
 
+### A data center you could live next to
+
+The data center also asks a second question: **would you live next to it?** Pick how far away the nearest home is, quiet fans, a sound wall, dry coolers or ground wells instead of towers, rain for the towers, solar and batteries, battery backup instead of diesel, and where the waste heat goes. Rings on the ground show where the sound falls to 55 and 45 dBA. The test list checks sound at the lot line and at the home, low hum, water for each kWh, power beyond the servers, clean power hour by hour, heat reuse and backup engines. The limits come from published rules: Loudoun County's noise table, the Town of Eden, Wisconsin data center ordinance, Germany's Energy Efficiency Act, the Climate Neutral Data Centre Pact and EPA rules for emergency engines. The library lists each one.
+
+Three sizes show what scale changes. A hall of 100 racks can't run on its own land or heat its neighbors alone. A module next to the school can heat the school. A rack in a garage can run on its own roof, be cooled with rain and help heat the house, as long as the circuit, the roof and the neighbor's window allow it.
+
 **Copy a link to it** puts the whole design in a web address, so a student can turn it in. Nothing is uploaded. The choices, tests and service calls also work without 3D.
 
 Loads, airflow and water flow use standard formulas with sea-level air. Building and equipment values are typical samples. They are for learning, not for sizing a real job.
