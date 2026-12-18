@@ -14,4 +14,8 @@ for(const k of keys){
  for(const [id,vals] of Object.entries(M.RANGES[k]||{}))for(const v of vals)check({...(good||start),[id]:v});
  console.log(k,'ok');
 }
+// Fabrication shop: the numbers that its formulas hinge on.
+if(M.TEST.shop){const g=M.GOOD_shop,ok=(d,id)=>M.TEST.shop(d).find(t=>t.id===id).ok,chk=(c,m)=>{if(!c)fail('shop: '+m)};
+ chk(ok({...g,arm:600},'capture'),'600 cfm an arm (100 fpm) should catch the fume');chk(!ok({...g,arm:500},'capture'),'500 cfm an arm should not');chk(!ok({...g,arm:1300},'capture'),'over 200 fpm should not');
+ chk(!ok({...g,fork:'propane'},'co'),'a propane forklift should fail the CO check');chk(!ok({...g,mua:'none'},'pressure'),'exhaust with no makeup air should fail');chk(!ok({...g,hvls:false},'strat'),'no ceiling fans should fail stratification')}
 console.log(keys.length+' park building(s) checked'+(bad?', '+bad+' problem(s)':''));process.exit(bad?1:0)
