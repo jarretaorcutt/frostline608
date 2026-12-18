@@ -12,10 +12,11 @@ function clean(k,raw){
  const d=copy(M.START[k]);if(!raw||typeof raw!=='object')return d;
  for(let pass=0;pass<2;pass++)for(const c of X.B[k].controls(d)){   // twice, because some choices decide which others exist
   let v=raw[c.id];if(v===undefined)continue;if(typeof M.START[k][c.id]==='boolean')v=v===true||v==='true';else if(typeof M.START[k][c.id]==='number')v=+v;
-  if(c.flag)d[c.id]=v;else if(c.pick){if(c.pick.some(p=>p[0]===v))d[c.id]=v}else if(c.list){if(c.list.includes(v))d[c.id]=v}else if(v>=c.min&&v<=c.max)d[c.id]=Math.round((v-c.min)/c.step)*c.step+c.min}
+  if(c.flag)d[c.id]=v;else if(c.pick){if(c.pick.some(p=>p[0]===v))d[c.id]=v}else if(c.list){if(c.list.includes(v))d[c.id]=v}else if(v>=c.min&&v<=c.max)d[c.id]=+(Math.round((v-c.min)/c.step)*c.step+c.min).toFixed(3)}
  return fits(k,d)}
 /** When the plant type changes, keep about the same total tons in sizes that exist. */
 function fits(k,d){
+ if(k==='data'){const was=d.it,S=M.SCALE[d.scale]||M.SCALE.hall;Object.assign(d,M.fill(d));if(d.scale!=='hall'&&(was<S.it.min||was>S.it.max))d.it=S.it.def;return d}   // each size keeps its picks and ranges inside what that size offers
  if(k!=='school')return d;const list=SIZES[d.plant],max=d.plant==='rtu'?12:6;
  if(!list.includes(d.size)){const total=d.n*d.size;d.size=list.reduce((a,b)=>Math.abs(b-d.size)<Math.abs(a-d.size)?b:a);d.n=Math.round(total/d.size)}
  d.n=M.clamp(d.n,1,max);return d}
@@ -48,13 +49,16 @@ function drawPins(list){
  for(const [k,b] of pinEls)if(!seen.has(k)){b.remove();pinEls.delete(k)}
 }
 /* The part each choice changes, so the ring of light starts where the work happened. */
-const TOUCH={sys:'furnace',tons:'outdoor',fire:'furnace',duct:'trunk',plant:'chiller',n:'chiller',size:'chiller',tower:'tower',dt:'pumps',oa:'intake',econ:'intake',kids:'class',it:'racks',liquid:'cdu',wrap:'aisle',supply:'crah',reject:'tower',site:'chiller',quiet:'chiller',wall:'chiller',rain:'tower',grid:'ups',solar:'ups',store:'ups',backup:'gen',reuse:'cdu'},GOOD='#4dffb0',BAD='#ff6a55';
+const TOUCH={sys:'furnace',tons:'outdoor',fire:'furnace',duct:'trunk',plant:'chiller',n:'chiller',size:'chiller',tower:'tower',dt:'pumps',oa:'intake',econ:'intake',kids:'class',it:'racks',liquid:'cdu',wrap:'aisle',supply:'crah',reject:'tower',site:'chiller',quiet:'chiller',wall:'chiller',rain:'tank',circuit:'power',scale:'racks',grid:'ups',solar:'ups',store:'ups',backup:'gen',reuse:'cdu'},GOOD='#4dffb0',BAD='#ff6a55';
 let passing='';
 const val=(f,...a)=>typeof f==='function'?f(...a):f;
 let O={};   // the latest results for each building
 function partOf(id){const k=S.at,p=X.B[k].parts[id],o=O[k],d=now().d;return{...p,name:p.name(o,d),what:p.what(o,d),read:p.read(o,d),type:val(p.type,o,d),why:val(p.why,o,d)}}
+/** Names the checks use for parts that a smaller data center draws under another name. */
+const SAME={block:{chiller:'coolers',tower:'coolers',racks:'module',ups:'module',gen:'module',crah:'module',cdu:'module',aisle:'module',probe:'module',headers:'module',floor:'module'}};
+const real=id=>S.at==='data'?SAME[S.d.data.scale]?.[id]||id:id,first=()=>S.at==='school'?'chiller':S.at==='data'?{garage:'rack',block:'module'}[S.d.data.scale]||'racks':'racks';
 function open(id){
- const known=scene?.B[S.at]?.pins.find(p=>p[0]===id);if(known&&!known[1]())id=S.at==='school'?'chiller':'racks';
+ id=real(id);const known=scene?.B[S.at]?.pins.find(p=>p[0]===id);if(known&&!known[1]())id=first();
  S.part=S.part===id?null:id;showPart();if(S.part)scene?.focus(id);else if(scene?.S.focus)scene.refit();beam()}
 /** Light up the part that failed a check, or the one you just fixed. */
 function beam(){scene?.beacon(S.mark,S.call?GOOD:BAD)}
@@ -75,12 +79,12 @@ function update(all){
  $('.caption').textContent=S.call?'':inside?X.B[k].layers[S.layer](O[k],now().d).replace(scene?'':/, or press a dot[^.]*| Press a dot[^.]*\./,''):'Real size, same street. Pick a building to take its roof off.';
  temp.value=S.call?now().T:S.T;temp.disabled=!!S.call;$('.year').disabled=!!S.call;$('.weather output').textContent=F(+temp.value);temp.setAttribute('aria-valuetext',F(+temp.value));
  if(inside){live();tests();if(S.part)showPart()}}
-function tonsOf(k){const o=M.RUN[k](S.d[k],M.HOT),t=k==='house'?o.load.total/M.TON:k==='school'?o.tons:o.tons+o.liqTons;return`${t<10?t.toFixed(1):n0(t)} tons`}
+function tonsOf(k){const o=M.RUN[k](S.d[k],M.HOT);if(k==='data'&&S.d.data.scale==='garage')return`${o.it.toFixed(1)} kW`;const t=k==='house'?o.load.total/M.TON:k==='school'?o.tons:o.tons+o.liqTons;return`${t<10?t.toFixed(1):n0(t)} tons`}
 
 /* ---------- design tab ---------- */
 function controls(){
  const k=S.at,d=S.d[k],B=X.B[k],box=$('#p-design');
- box.innerHTML=`<p class="brief">${esc(B.brief)}</p><form class="picks">${B.controls(d).map(c=>field(k,c,d[c.id])).join('')}</form><h2>Right now</h2><dl class="live"></dl><h2 id="ct">What it needs and what it can make</h2><div class="chart"></div><div class="foot"><button type="button" class="button" data-act="test">Test this design</button></div>`;
+ box.innerHTML=`<p class="brief">${esc(typeof B.brief==='function'?B.brief(d):B.brief)}</p><form class="picks">${B.controls(d).map(c=>field(k,c,d[c.id])).join('')}</form><h2>Right now</h2><dl class="live"></dl><h2 id="ct">What it needs and what it can make</h2><div class="chart"></div><div class="foot"><button type="button" class="button" data-act="test">Test this design</button></div>`;
  live()}
 const small=s=>s.replace(/ × /,'×');
 function field(k,c,v){
@@ -93,7 +97,9 @@ $('#p-design').addEventListener('input',e=>{
  const k=S.at,d=S.d[k],el=e.target,c=X.B[k].controls(d).find(c=>c.id===el.name);if(!c)return;
  const v=c.flag?el.checked:c.list?c.list[+el.value]:c.pick?c.pick.find(p=>String(p[0])===el.value)[0]:+el.value;d[c.id]=v;S.moved[k]=1;
  touched=c.id;if(el.type==='range'){el.parentNode.querySelector('output').textContent=c.show(v);el.setAttribute('aria-valuetext',c.show(v))}
+ if(c.id==='scale'){const to=M.SCALE[v];d.it=to.it.def;d.solar=0}   // a new size starts from its own default load, and solar changes unit
  fits(k,d);save();later();
+ if(c.id==='scale'){const y=$('.pages').scrollTop;controls();$('.pages').scrollTop=y;$(`#p-design [name="scale"]:checked`)?.focus();S.part=null;showPart();scene?.refit()}
  if(['sys','plant'].includes(c.id)){const y=$('.pages').scrollTop;controls();$('.pages').scrollTop=y;$(`#p-design [name="${c.id}"]:checked`)?.focus()}});
 $('#p-design').addEventListener('submit',e=>e.preventDefault());
 let due=0,touched='';
@@ -118,12 +124,14 @@ function chart(box,k,d,T){
  svg.onpointermove=move;svg.onpointerdown=move;svg.onpointerleave=()=>{h.setAttribute('visibility','hidden');tip.textContent=tell(T)}}
 
 /* ---------- test tab ---------- */
+/** The checks for a building: a main list and, for a data center, the neighbor list. A rack in a garage has only its own list. */
+function lists(k){const d=S.d[k],a=M.TEST[k](d),b=M.TEST2?.[k]?.(d)||null;return d.scale==='garage'?{r:b,r2:null}:{r:a,r2:b}}
 function tests(){
- const k=S.at,r=M.TEST[k](S.d[k]),both=[...r,...(M.TEST2?.[k]?.(S.d[k])||[])],ok=r.filter(t=>t.ok).length,all=ok===r.length,score=$('.score');score.textContent=`${both.filter(t=>t.ok).length}/${both.length}`;score.className='score'+(all?' good':'');passing=all?'all':String(ok);
+ const k=S.at,{r,r2}=lists(k),both=[...r,...(r2||[])],ok=r.filter(t=>t.ok).length,all=ok===r.length,score=$('.score');score.textContent=`${both.filter(t=>t.ok).length}/${both.length}`;score.className='score'+(all?' good':'');passing=all?'all':String(ok);
  if(S.tab!=='test')return;const a=M.annual(k,S.d[k]),b=M.annual(k,M.START[k]),box=$('#p-test'),next=KEYS[KEYS.indexOf(k)+1],less=b.cost-a.cost,same=S.d[k].it===M.START[k].it&&S.d[k].kids===M.START[k].kids,had=document.activeElement?.dataset?.part;
- const li=t=>`<li class="${t.ok?'ok':'no'}"><button type="button" data-part="${t.part}"><b><i aria-hidden="true">${t.ok?'✓':'✕'}</i><span class="sr">${t.ok?'Pass: ':'Fail: '}</span>${esc(t.name)}</b><span>${esc(t.say)}</span></button></li>`,r2=M.TEST2?.[k]?.(S.d[k]),near=r2?`<h2>Would you live next to it?</h2><ol class="checks">${r2.map(li).join('')}</ol>`:'';
- box.innerHTML=`<p class="verdict${all?' good':''}" aria-live="polite">${all?`All ${r.length} checks pass.`:`${ok} of ${r.length} checks pass.`}</p><p class="brief">${all?{house:'This house will be comfortable, quiet and cheaper to run.',school:'This school can keep its doors open on the hottest day with a machine down.',data:'This hall can lose a chiller at 2 a.m. and nobody upstairs will know.'}[k]:changed(k)?'Press a failed check to see the part, then change the design.':'The last designer left you this. Press a failed check to see the part, then fix it.'}</p>
- <ol class="checks">${r.map(li).join('')}</ol>${near}
+ const li=t=>`<li class="${t.ok?'ok':'no'}"><button type="button" data-part="${t.part}"><b><i aria-hidden="true">${t.ok?'✓':'✕'}</i><span class="sr">${t.ok?'Pass: ':'Fail: '}</span>${esc(t.name)}</b><span>${esc(t.say)}</span></button></li>`,near=r2?`<h2>Would you live next to it?</h2><ol class="checks">${r2.map(li).join('')}</ol>`:'';
+ box.innerHTML=`<p class="verdict${all?' good':''}" aria-live="polite">${all?`All ${r.length} checks pass.`:`${ok} of ${r.length} checks pass.`}</p><p class="brief">${all?{house:'This house will be comfortable, quiet and cheaper to run.',school:'This school can keep its doors open on the hottest day with a machine down.',data:{garage:'This rack runs on its own roof, keeps the house warm and does not wake the neighbor.',block:'This module can lose a cooler at 2 a.m. and the school will not know.'}[S.d.data.scale]||'This hall can lose a chiller at 2 a.m. and nobody upstairs will know.'}[k]:changed(k)?'Press a failed check to see the part, then change the design.':'The last designer left you this. Press a failed check to see the part, then fix it.'}</p>
+ ${S.d[k].scale==='garage'?'<h2>Would your neighbor notice?</h2>':''}<ol class="checks">${r.map(li).join('')}</ol>${near}
  <h2>One year</h2><dl class="live"><div><dt>Energy cost</dt><dd>$${n0(a.cost)}</dd></div>${same&&Math.abs(less)>=1?`<div><dt>${less<0?'More than':'Less than'} the first design</dt><dd>$${n0(Math.abs(less))}</dd></div>`:''}<div><dt>Electricity</dt><dd>${n0(a.kwh)} kWh</dd></div>${k==='house'?`<div><dt>Gas</dt><dd>${n0(a.therm)} therms</dd></div>`:`<div><dt>Water evaporated</dt><dd>${n0(a.water)} gal</dd></div>`}</dl>
  <div class="foot">${all?(next?`<button type="button" class="button" data-go2="${next}">Step up to the ${X.B[next].name.toLowerCase()}</button>`:'<button type="button" class="button" data-go2="all">See all three</button>'):'<button type="button" class="button" data-act="design">Change the design</button>'}<button type="button" class="button quiet" data-act="link">Copy a link to it</button>${changed(k)?'<button type="button" class="plain" data-act="reset">Start over with the first design</button>':''}<p class="done" aria-live="polite"></p></div><p class="fine">Sample values for learning, with sea-level air and one climate. A real job needs a full load calculation and the equipment’s own data.</p>`;
  if(had)$(`[data-part="${had}"]`,box)?.focus();}
@@ -183,7 +191,7 @@ $('.pages').addEventListener('click',async e=>{
  if(a.act==='test'||a.act==='design'){tab(a.act);$('#tab-'+a.act).focus({preventScroll:true})}
  if(a.act==='reset'){S.d[k]=copy(M.START[k]);save();tab('design');later();$('#tab-design').focus({preventScroll:true})}
  if(a.act==='link'){const url=location.href.split('#')[0]+'#'+k+'?'+new URLSearchParams(S.d[k]),say=$('.done');try{await navigator.clipboard.writeText(url);say.textContent='Copied. Anyone who opens it sees this design.'}catch{say.innerHTML=`Copy this: <input readonly aria-label="Link to this design" value="${esc(url)}">`;$('input',say).select()}}
- if(a.part){S.part=null;S.mark=M.TEST[k](S.d[k]).find(t=>t.part===a.part&&!t.ok)?a.part:null;open(a.part)}});
+ if(a.part){S.part=null;const {r,r2}=lists(k),id=real(a.part);S.mark=[...r,...(r2||[])].find(t=>real(t.part)===id&&!t.ok)?id:null;open(a.part)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S.part)$('.x',card)?.click()});
 addEventListener('hashchange',()=>{const a=address();if(!a.k)return;if(a.d){S.d[a.k]=clean(a.k,a.d);save()}go(a.k);if(a.lesson)lesson(a.lesson)});
 

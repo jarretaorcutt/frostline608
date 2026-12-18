@@ -77,23 +77,29 @@ const school={
 
 const data={
  name:'Data center',size:'100 racks',
- brief:'Servers run all day and all night. Nearly every watt they use turns into heat, and they overheat in minutes when cooling stops.',
- controls:d=>[
-  {id:'it',label:'Computing load',min:500,max:5000,step:250,show:v=>n0(v)+' kW'},
-  {id:'liquid',label:'Liquid cooling to the chips',flag:1},
-  {id:'wrap',label:'Panels that separate hot and cold air',flag:1},
-  {id:'supply',label:'Supply air temperature',min:56,max:82,step:2,show:v=>v+'°F'},
-  {id:'n',label:'How many 150-ton chillers',min:1,max:10,step:1,show:v=>String(v)},
-  {id:'reject',label:'Send the heat out with',pick:[['tower','Cooling towers'],['dry','Dry air coolers'],['adia','Dry coolers with spray on hot days'],['ground','Wells in the ground']]},
-  {id:'site',label:'Distance to the nearest home',pick:[['town','150 ft'],['edge','600 ft'],['far','2,000 ft']]},
-  {id:'quiet',label:'Quiet fans that slow down at night',flag:1},
-  {id:'wall',label:'Sound wall around the yard',flag:1},
-  {id:'rain',label:'Catch rain for the towers',flag:1},
-  {id:'grid',label:'How clean the grid is here',pick:[['clean','Clean'],['avg','Average'],['coal','Mostly coal']]},
-  {id:'solar',label:'Solar you build',min:0,max:60,step:2,show:v=>v?v+' MW':'None'},
-  {id:'store',label:'Battery',list:[0,4,8,12],show:v=>v?v+' hours of the load':'None'},
-  {id:'backup',label:'Backup power',pick:[['diesel2','Older diesel'],['diesel4','Cleaner diesel'],['batt','Battery only']]},
-  {id:'reuse',label:'Send the waste heat to',pick:[['none','Nobody'],['school','The school'],['district','Homes on a heating main']]}],
+ brief:d=>({hall:'Servers run all day and all night. Nearly every watt they use turns into heat, and they overheat in minutes when cooling stops.',block:'One shipping container of servers, parked beside the school. Its heat can warm the school, and its fans can be heard from the street.',garage:'One to three racks of servers in the garage of a house. All of it turns to heat, which can warm the house, while the roof makes the power.'})[d.scale]||'',
+ controls:d=>{
+  const S=M.SCALE[d.scale]||M.SCALE.hall,g=d.scale==='garage',ft=v=>n0(v)+' ft',pk=(list,all)=>all.filter(p=>list.includes(p[0]));
+  const all=[
+   {id:'scale',label:'How big is it',pick:Object.entries(M.SCALE).map(([k,s])=>[k,s.label])},
+   {id:'it',label:'Computing load',min:S.it.min,max:S.it.max,step:S.it.step,show:v=>(g?n1(v):n0(v))+' kW'},
+   {id:'circuit',label:'Electric circuit to the garage',pick:[['120-15','120 V, 15 A outlet'],['240-20','240 V, 20 A'],['240-30','240 V, 30 A'],['240-50','240 V, 50 A']]},
+   {id:'liquid',label:'Liquid cooling to the chips',flag:1},
+   {id:'wrap',label:'Panels that separate hot and cold air',flag:1},
+   {id:'supply',label:'Supply air temperature',min:56,max:82,step:2,show:v=>v+'°F'},
+   {id:'n',label:'How many 150-ton chillers',min:1,max:10,step:1,show:v=>String(v)},
+   {id:'reject',label:g?'Get the heat out with':'Send the heat out with',pick:pk(S.reject,[['tower','Cooling towers'],['dry','Dry air coolers'],['adia','Dry coolers with spray on hot days'],['ground','Wells in the ground'],['split','A quiet heat pump outside'],['evap','A cooler fed by a rain tank']])},
+   {id:'site',label:'Distance to the nearest home',pick:S.site.map(k=>[k,ft(S.siteFt[k])])},
+   {id:'quiet',label:g?'Quiet mode that slows the outdoor fan':'Quiet fans that slow down at night',flag:1},
+   {id:'wall',label:'Sound wall around the yard',flag:1},
+   {id:'rain',label:g?'Catch roof rain in a tank':'Catch rain for the towers',flag:1},
+   {id:'grid',label:'How clean the grid is here',pick:[['clean','Clean'],['avg','Average'],['coal','Mostly coal']]},
+   {id:'solar',label:g?'Solar on your roof':'Solar you build',min:S.solar.min,max:S.solar.max,step:S.solar.step,show:v=>v?(g?n1(v):S.solar.unit==='MW'&&S.solar.max<5?n1(v):n0(v))+' '+S.solar.unit:'None'},
+   {id:'store',label:'Battery',list:S.store,show:v=>v?v+' hours of the load':'None'},
+   {id:'backup',label:'Backup power',pick:pk(S.backup,[['none','None'],['diesel2','Older diesel'],['diesel4','Cleaner diesel'],['batt','Battery only']])},
+   {id:'reuse',label:'Send the waste heat to',pick:pk(S.reuse,[['none','Nobody'],['school','The school'],['district','Homes on a heating main'],['house','Heat the house']])}];
+  // Hidden at this size, never deleted. A cooler only needs a rain tank when it is the cooler.
+  return all.filter(c=>!S.hide.includes(c.id)&&!(g&&c.id==='rain'&&d.reject!=='evap'))},
  layers:{
   all:()=>'Chillers on the left, servers in the middle, power on the right. Press a dot to learn what a part does.',
   heat:o=>`Each rack makes ${n0(o.perRack)} kW of heat. ${o.perRack<15?'A hair dryer on high makes about 1.5.':'A home furnace makes about 20.'}`,
@@ -122,6 +128,48 @@ const data={
   heatmain:{name:(o,d)=>d.reuse==='school'?'Heat main to the school':'Heat main to homes',what:()=>'A buried pipe of hot water. A heat pump lifts the data center’s waste heat to 150°F first. The neighbor pays less for heating.',read:o=>['Energy reused',n0(o.erf*100)+'%'],link:learn('heat','Heat')},
   wells:{name:()=>'Well field',what:()=>'Pipes drilled about 300 ft down for each ton. The ground takes the heat in summer. If it never gives the heat back, it warms each year.',read:o=>['Drilled',n0(o.boreFt)+' ft'],link:learn('heat','Heat')}}
 };
+
+/* ---------- the data center at two other sizes: a module next to the school, a rack in a garage ----------
+   Each size can replace the hall's layer captions, its live rows and any part card. Anything it does not replace stays the hall's. */
+const LICENSE='This is for learning. A real installation needs a licensed electrician, a permit and a word with your insurer.';
+const SIZED={
+ garage:{
+  layers:{
+   all:()=>'The garage on the left holds the rack. The outdoor unit, the rain tank and the neighbor’s window are outside. Press a dot to learn what a part does.',
+   heat:o=>`All ${n1(o.it)} kW of the rack becomes heat, like a space heater. ${o.reuse>0?'The house takes it.':'It goes outside through the cooler.'}`,
+   equip:(o,d)=>d.reject==='evap'?'A cooler outside the garage wall blows air through wet pads. The tank beside it holds the rain.':'The outdoor unit of a mini-split sits on the garage wall. A short line set joins it to the head inside.',
+   air:()=>'Air from the garage goes through the cooler or the indoor head and comes back cold. Some of the warm air can be sent into the house.',
+   water:(o,d)=>d.reject==='evap'?'The gutter and downspout fill the tank. A small pump sends the water to the cooler’s pads.':'A mini-split uses no water. The pipe into the house carries warm air, not water.',
+   refrig:(o,d)=>d.reject==='split'?'Refrigerant in the line set carries heat from the garage to the outdoor coil.':'The evaporative cooler uses no refrigerant. It uses water.',
+   controls:()=>'A thermostat in the garage runs the cooler. A breaker in the panel stops the circuit if it is asked for too much.',
+   power:(o,d)=>`The panel feeds the rack and its cooling, ${n0(o.kw*1000)} W right now. Roof panels${d.store?' and the wall battery':''} supply what they can.`},
+  now:(o,d)=>[['Computing load',n1(d.it)+' kW'],['Circuit used',`${n0(o.kw*1000)} W of ${n0(o.circuitW)} W`],['Sound at the neighbor’s window',n0(o.neighborDba)+' dBA'],['Roof solar',`${n0(o.roofFt2)} of ${n0(M.ROOF)} ft2`],['Clean power, hour by hour',n0(o.hourlyMatch*100)+'%'],['House heating covered',n0(o.houseShare*100)+'%'],['Water from the rain tank',d.reject==='evap'?n0(o.rainShare*100)+'%':'No water used']],
+  parts:{
+   rack:{name:()=>'Server rack',what:()=>`One to three racks of servers, standing in the garage. Every watt they use turns into heat, so 3 kW of servers is a 3 kW space heater. ${LICENSE}`,read:o=>['Heat from the rack',n1(o.it)+' kW'],link:learn('heat','Heat')},
+   outdoor:{name:(o,d)=>d.reject==='evap'?'Evaporative cooler':'Mini-split, outdoor unit',what:(o,d)=>d.reject==='evap'?'Water evaporates off wet pads and takes heat from the air. It uses little electricity and a lot of water. Its sound level here is our assumption.':'A compressor and a fan outside the wall. A line set joins it to a head inside. Quiet mode slows the fan at night.',read:(o,d)=>d.reject==='evap'?['Water used in a year',n0(o.galYear+o.rainGal)+' gal']:['Electricity for cooling',n2(o.kwCool)+' kW'],type:(o,d)=>d.reject==='split'?'Type II':'',why:()=>'A mini-split joins its indoor and outdoor halves with a line set that a technician charges on site, so it takes a Type II card. Small factory-sealed appliances are Type I.',link:learn('cycle','The refrigeration cycle')},
+   tank:{name:()=>'Rain tank',what:()=>'The gutter and downspout fill it from the roof. A 2,000 ft2 roof sheds about 42,000 gal in a year here. The cooler drinks from the tank first and from the tap when it is empty.',read:(o,d)=>['Roof rain in a year',n0(M.RAINGAR)+' gal'],link:learn('evaporative','Evaporative cooling')},
+   solar:{name:()=>'Roof solar',what:(o,d)=>`Panels on the sunny half of the roof. We give the house ${n0(M.ROOF)} ft2 of it, our assumption, and each kW takes about ${n0(M.PVFT2)} ft2. ${d.solar*M.PVFT2<=M.ROOF?'Yours fit.':'Yours do not all fit, so the drawing stops at the roof’s edge.'}`,read:(o,d)=>['Panels',`${n0(d.solar*M.PVFT2)} ft2 of ${n0(M.ROOF)}`],link:learn('electricity','Electricity')},
+   power:{name:()=>'Circuit and panel',what:(o,d)=>`A circuit may carry only 80% of its breaker for hours at a time. A normal 120 V outlet gives 1,440 W. ${LICENSE}`,read:(o,d)=>['In use now',`${n0(o.kw*1000)} W of ${n0(M.circuitW(d.circuit||'120-15'))} W`],link:learn('electricity','Electricity')},
+   pipe:{name:()=>'Warm air to the house',what:()=>'A short duct carries the rack’s heat into the house when the house is cold. In summer the heat goes outside instead.',read:o=>['Heat to the house now',n1(o.reuse)+' kW'],link:learn('heat','Heat')},
+   battery:{name:()=>'Wall battery',what:()=>'A battery on the garage wall stores daytime roof power for the evening. It can also run the rack through a short outage.',read:(o,d)=>['Stored',d.store+' hours of the load'],link:learn('electricity','Electricity')}}},
+ block:{
+  layers:{
+   all:()=>'One container beside the school, with dry coolers on its roof and a heat main into the school’s boiler room. Press a dot to learn what a part does.',
+   heat:o=>`The module makes ${n0(o.tons)} tons of heat. ${o.reuse>0?'The school takes '+n0(o.reuse*3412/12000)+' tons of it.':'It all goes out through the roof.'}`},
+  now:(o,d)=>[['Heat to remove',n0(o.tons+o.liqTons)+' tons'],['Dry coolers running',`${Math.max(1,M.fill(d).n-1)} of ${M.fill(d).n}`],['Outdoors does',n0(o.free*100)+'%'],['Power beyond servers (PUE)',n2(o.pue)],['Sound at the nearest home',n0(o.dbaHome)+' dBA'],['Water for each kWh of computing',n2(o.wue)+' L'],['Clean power, hour by hour',n0(o.hourlyMatch*100)+'%'],['Waste heat reused',n0(o.erf*100)+'%']],
+  parts:{
+   module:{name:()=>'Container module',what:()=>'Servers, switchgear and cooling in one shipping container, about the size of the 400 kW unit that already heats a public pool. A truck sets it down in a day.',read:o=>['Computing in it',n0(o.it)+' kW'],link:learn('heat','Heat')},
+   coolers:{name:()=>'Dry coolers on the roof',what:()=>'Fans blow outdoor air through coils and no water evaporates. There is one for each 150 kW and a spare. Their fans make the noise the neighbors hear.',read:o=>['Sound at the nearest home',n0(o.dbaHome)+' dBA'],link:learn('chillers','Chillers and towers')},
+   solar:{name:()=>'Solar field',what:()=>'Panels make power only in daylight. A megawatt takes about 8 acres. The drawing stops at 10 rows.',read:(o,d)=>['Built',n1(d.solar)+' MW, '+n0(o.acres)+' acres'],link:learn('electricity','Electricity')},
+   battery:{name:()=>'Battery containers',what:()=>'Batteries hold daytime solar for the evening and carry the module through an outage with no exhaust.',read:(o,d)=>['Stored',d.store+' hours of the load'],link:learn('electricity','Electricity')}}}
+};
+{
+ const H={layers:data.layers,now:data.now,parts:{...data.parts}},pick=(id,f)=>(o,d)=>{const q=SIZED[d.scale]?.parts[id]||H.parts[id]||Object.values(SIZED).map(z=>z.parts[id]).find(Boolean),v=q&&q[f];return typeof v==='function'?v(o,d):v};
+ data.layers=Object.fromEntries(Object.keys(H.layers).map(k=>[k,(o,d)=>(SIZED[d.scale]?.layers[k]||H.layers[k])(o,d)]));
+ data.now=(o,d)=>(SIZED[d.scale]?.now||H.now)(o,d);
+ for(const id of new Set([...Object.keys(H.parts),...Object.values(SIZED).flatMap(s=>Object.keys(s.parts))]))
+  data.parts[id]={name:pick(id,'name'),what:pick(id,'what'),read:pick(id,'read'),type:pick(id,'type'),why:pick(id,'why'),link:(H.parts[id]||Object.values(SIZED).map(s=>s.parts[id]).find(Boolean)).link}
+}
 
 /* ---------- service calls ---------- */
 const hot=(o,t)=>({...o,inside:t,rooms:[-2,-1,0,1,2,2].map(k=>t+k)});

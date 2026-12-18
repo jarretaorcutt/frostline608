@@ -205,20 +205,20 @@ const home=(()=>{let g;return()=>g||(g=(()=>{const sh=new T.Shape();sh.moveTo(-.
 /** From the yard toward the nearest home: southwest, over open ground, in the camera's view. */
 const YARD=[-110,0],DIR=[-.25,.968],spot=(t,s=0)=>[YARD[0]+DIR[0]*t+DIR[1]*s,YARD[1]+DIR[1]*t-DIR[0]*s];
 /** The nearest home, 150 ft away if that is the choice, or a dashed line and arrow pointing the way if it is farther. */
-function neighbor(v,d,tags){
- const ft=M.SITE[d.site],near=d.site==='town',k=kit(v,'town'),[ux,uz]=DIR,name=`Nearest home · ${ft.toLocaleString('en-US')} ft`,warm='#ffd9a0',dashes=[],ry=Math.atan2(-uz,ux);
- for(let t=58;t<(near?124:110);t+=9){const [x,z]=spot(t+2);dashes.push([x,-.7,z,ry])}
+function neighbor(v,d,tags,Y=YARD){
+ const ft=M.siteFt(d),near=ft<=150,k=kit(v,'town'),[ux,uz]=DIR,spot=(t,s=0)=>[Y[0]+DIR[0]*t+DIR[1]*s,Y[1]+DIR[1]*t-DIR[0]*s],name=`Nearest home · ${ft.toLocaleString('en-US')} ft`,warm='#ffd9a0',dashes=[],ry=Math.atan2(-uz,ux);
+ for(let t=ft>=150?58:16;t<(near?ft>=150?124:ft-18:110);t+=9){const [x,z]=spot(t+2);dashes.push([x,-.7,z,ry])}
  many(v,geo('BoxGeometry',5,.12,.5),mat('town',warm,{basic:1}),dashes).castShadow=false;
  if(near){
   const [x,z]=spot(ft),P=mat('town','#ffe0a8',{basic:1});if(!P.userData.hot){P.color.multiplyScalar(1.9);P.userData.hot=1}
   many(v,geo('BoxGeometry',1,1,1),mat('town','#58788e'),[[x,3.5,z,0,40,9,28]]);many(v,home(),mat('town','#2f4a5e'),[[x,8,z,0,43,9,32]]);
   const win=[];for(let i=0;i<4;i++){win.push([x-14+i*9.2,4,z+14.1,0,4,3.4,1]);if(i<3)win.push([x+20.1,4,z-9+i*9,PI/2,4,3.4,1])}many(v,geo('BoxGeometry',1,1,.2),P,win).castShadow=false;
-  ringMat.home(v,30,x,z,-.85);k.cyl(x,15,z,.18,10,warm);k.put(geo('ConeGeometry',2.6,6,12),mat('town',warm,{emissive:'#ffb866',emissiveIntensity:2.4}),x,28,z).rotation.x=PI;
-  label(tags,'town',name,x,37,z,2.6,'#ffd9a0')
+  ringMat.home(v,ft<100?22:30,x,z,-.85);k.cyl(x,15,z,.18,10,warm);k.put(geo('ConeGeometry',2.6,6,12),mat('town',warm,{emissive:'#ffb866',emissiveIntensity:2.4}),x,28,z).rotation.x=PI;
+  label(tags,'town',name,x,37,z,Y===YARD?2.6:1.3,'#ffd9a0')
  }else{
   const [x,z]=spot(124),a=k.put(geo('ConeGeometry',4.2,12,16),mat('town',warm,{emissive:'#ffb866',emissiveIntensity:1.5}),x,1.8,z);a.quaternion.setFromUnitVectors(V3(0,1,0),V3(ux,0,uz));
   const [bx,bz]=spot(111);k.put(geo('CylinderGeometry',1.1,1.1,9,10),mat('town',warm,{emissive:'#ffb866',emissiveIntensity:2}),bx,1.8,bz).quaternion.copy(a.quaternion);
-  label(tags,'town',name,x,24,z,2.6,'#ffd9a0')
+  label(tags,'town',name,x,24,z,Y===YARD?2.6:1.3,'#ffd9a0')
  }
 }
 const V3=(x,y,z)=>new T.Vector3(x,y,z);
@@ -283,22 +283,162 @@ function extras(b,d,o,{v,w,p,dry,gnd}){
  neighbor(v,d,tags)
 }
 
+/* ---------- a rack in a garage, and a module next to the school ----------
+   Both replace the hall: the hall's building is hidden and the lot is drawn again at the size of a house or a shipping container. */
+const BLK=[-190,-66],n0=v=>Math.round(v).toLocaleString('en-US'),GAR={unit:[-26,5],tank:[-26,18.5],win:[-56,5],roof:[8,17]},TILT=Math.atan2(8,17);
+const pane=(c='#ffe0a8',k=1.9)=>{const m=mat('town',c,{basic:1});if(!m.userData.hot){m.color.multiplyScalar(k);m.userData.hot=1}return m};
+const slab=(()=>{let g;return()=>g||(g=new T.BoxGeometry(3.7,.14,5).rotateX(TILT))})(),slabFrame=(()=>{let g;return()=>g||(g=new T.BoxGeometry(3.95,.1,5.25).rotateX(TILT))})();
+const BOX1=()=>geo('BoxGeometry',1,1,1);
+/** A town house: walls, gable roof and lit windows on the faces the camera sees. */
+function townHouse(v,x,z,w,d,wall,roof,front,side){
+ many(v,BOX1(),mat('town',wall),[[x,3.5,z,0,w,9,d]]);many(v,home(),mat('town',roof),[[x,8,z,0,w+3,8,d+4]]);
+ const P=pane(),win=[];for(const q of front)win.push([x+q,4,z+d/2+.1,0,4,3.4,1]);for(const q of side)win.push([x+w/2+.1,4,z+q,PI/2,4,3.4,1]);
+ many(v,geo('BoxGeometry',1,1,.2),P,win).castShadow=false
+}
+/** Round trees, the same as the town's. */
+function trees(v,list){
+ const crown=leafy(7,2);crown.scale(1,1.25,1);crown.translate(0,11,0);
+ many(v,crown,mat('town','#235650',{roughness:.95,flatShading:true,move:'tree'}),list);many(v,new T.CylinderGeometry(.6,.9,6,6).translate(0,1.6,0),mat('town','#3d3a38'),list)
+}
+/** Translucent panels with glowing rims, like the sound wall. */
+const glass=(op=.2)=>mat('shell','#7fd0e8',{opacity:op,emissive:'#2c7391',emissiveIntensity:.8,roughness:.15,metalness:.4,depthWrite:false}),RIM=()=>mat('shell','#9cc4d6',{emissive:'#5fb7d9',emissiveIntensity:.9});
+function garage(b,d,o){
+ const v=b.vars,eq=kit(v,'equip'),a=kit(v,'air'),w=kit(v,'water'),rf=kit(v,'refrig'),p=kit(v,'power'),sh=kit(v,'shell'),tw=kit(v,'town'),tags=b.tags=new T.Group(),evap=d.reject==='evap',warm='#ffd9a0',[ux,uz]=GAR.unit,[tx,tz]=GAR.tank,hot='#ff8a3a';
+ v.add(tags);
+ // The lot: lawn, a driveway, our house with its garage, and the neighbor's house to the west.
+ tw.box(-18,-1.36,10,188,.3,100,mat('town','#17362f',{roughness:1}));tw.box(-9,-1.3,40,27,.3,40,'#1d2f3b');tw.box(-9,-1.25,58,30,.3,3,'#3a4d59');tw.box(30,-1.28,24,3.4,.3,12,'#3a4d59');
+ townHouse(v,30,0,52,30,'#7a9bb0','#34506a',[12,24,38,49],[-6,6]);tw.box(31,0,15.12,4,6.4,.3,'#243847');tw.box(47,8.5,-6,3,10,3,'#5a463e');
+ townHouse(v,-78,0,44,28,'#58788e','#2f4a5e',[-12,0,12],[-6]);
+ trees(v,[[-45,-1,-27,1,.9,1,.9],[18,-1,-30,2,1,1.1,1],[68,-1,-24,3,.95,1,.95],[75,-1,24,4,.9,1,.9],[-104,-1,22,5,1,1.1,1],[-108,-1,-24,6,.9,1,.9],[-48,-1,36,7,.8,.9,.8]]);
+ // The garage: a slab, translucent walls and roof, an open front with the door rolled up.
+ sh.box(-9,-1,0,27,1,31,mat('shell','#2a3d48',{emissive:'#ffcf8a',emissiveIntensity:.1}),.3);
+ const P=glass(),R=RIM();
+ sh.box(-9,0,-15,26,9,.3,P,.4);sh.box(-22,0,0,.3,9,30,P,.4);sh.box(-22,8.7,0,.5,.4,30.4,R);sh.box(-9,8.7,-15,26.4,.4,.5,R);
+ for(const x of [-21.4,3.4])sh.box(x,0,15,1.4,9,1,'#6f8fa3',.3);sh.box(-9,7.2,15,24,1.8,1,'#6f8fa3',.3);sh.box(-9,6.7,14.2,22.4,.45,1.6,'#9fb2ba',.4);
+ many(v,home(),mat('shell','#7fd0e8',{opacity:.17,emissive:'#2c7391',emissiveIntensity:.7,roughness:.2,depthWrite:false,side:T.DoubleSide}),[[-9,8,0,0,29,8,34]]).castShadow=false;
+ for(const z of [-17,17])sh.box(-9,7.8,z,29,.3,.4,R);sh.box(-9,15.8,0,29,.3,.4,R);
+ // Inside: the racks, 1 to 3 as the load grows, with blinking lights; the panel, a bench and shelves.
+ const nr=Math.min(3,Math.ceil(d.it/3.4)),racks=[],lamps=[];
+ for(let i=0;i<nr;i++){const x=-16+i*3.4;racks.push([x,3.5,-11]);for(let j=0;j<9;j++)lamps.push([x,.6+j*.72,-11+1.83])}
+ many(v,geo('BoxGeometry',2.45,7,3.6),mat('racks','#2c3c47',{roughness:.35,metalness:.4}),racks);many(v,geo('BoxGeometry',2.2,.14,3.2),mat('racks','#7f98a6'),racks.map(q=>[q[0],7.05,q[2]]));
+ many(v,geo('BoxGeometry',2,.12,.06),mat('racks','#63f0ff',{emissive:'#2fd8f4',emissiveIntensity:3.2,move:'led'}),lamps).castShadow=false;
+ eq.box(-4,0,-13.6,7,3,2.2,'#6d5a50',.3);eq.box(-4,3,-13.6,7.4,.3,2.6,'#8d7257');eq.box(-19.5,0,-9,2,5,.9,'#6d5a50',.2);eq.box(-19.5,2.5,-9,2,.2,.9,'#8d7257');eq.box(-19.5,0,-3,2,5,.9,'#6d5a50',.2);
+ const wire=mat('power','#ffd23f',{emissive:'#ffd23f',emissiveIntensity:.6});
+ p.box(1.6,2.6,-14.5,3.2,4.4,.6,'#aeb9c0',.4);p.box(1.6,4.5,-14.15,2.2,2.2,.08,'#7e949f');for(let i=0;i<6;i++)p.box(.6+(i%2)*2,2.9+Math.floor(i/2)*.55,-14.12,.7,.3,.06,i===5&&d.circuit==='120-15'&&o.kw*1000>o.circuitW?glow('power','#ff8a6a','#ff4a2a',2.4):glow('power','#9dffc4','#3dff9a',2));
+ const feed=[[1.6,2.4,-14],[1.6,.5,-13.9],[-7.6,.5,-13.9],[-7.6,.5,-12.95]];p.pipe(feed,.16,wire,.8);
+ // The battery on the wall: one unit for each 4 hours.
+ for(let i=0;i<Math.ceil(d.store/4);i++){const x=-4.2-i*2.9;p.box(x,2,-14.55,2.5,4.2,.7,'#e7eef1',.4);p.box(x,2.5,-14.18,2.5,.3,.08,glow('power','#9dffc4','#3dff9a',2.4));p.box(x,3.5,-14.18,.5,.5,.08,glow('power','#9dffc4','#3dff9a',2.4))}
+ // Roof solar on the sunny half: 2.5 panels for each kW, but never more than the roof holds.
+ const cap=Math.floor(M.ROOF/(M.PVFT2/2.5)),want=Math.round(d.solar*2.5),n=Math.min(cap,want),pv=[],fr=[],cs=Math.cos(TILT),sn=Math.sin(TILT);
+ for(let i=0;i<n;i++){const col=i%13,row=Math.floor(i/13),u=3.4+row*5.4,x=6.5+col*4,y=16-u*sn,z=u*cs;pv.push([x,y+.13*cs,z+.13*sn]);fr.push([x,y+.05*cs,z+.05*sn])}
+ if(n){many(v,slabFrame(),mat('power','#9fb2ba',{roughness:.4,metalness:.7}),fr);many(v,slab(),mat('power','#1b3f73',{roughness:.16,metalness:.75,emissive:'#0f3a78',emissiveIntensity:.5,move:'glint'}),pv)}
+ if(n){   // inverter on the front wall, then a cable through the open door to the panel
+  const dc=[[6.5,10.2,12.9],[6.5,8.2,16.4],[6.5,5.6,15.5],[6.5,4.6,15.45]];p.pipe(dc,.14,wire,.6);p.box(6.5,2.2,15.2,2.6,2.8,.7,'#c9d6de',.4);p.box(6.5,3.8,15.58,1.6,.3,.06,glow('power','#9dffc4','#3dff9a',2.4));
+  const ac=[[6.5,1.8,15.1],[2.4,.45,13.6],[-2.6,.45,13.6],[-2.6,.45,-13.2],[1.6,.5,-13.9]];p.pipe(ac,.14,wire,.9);b.flow('power',[...dc,[6.5,1.8,15.1],[2.4,.45,13.6],[-2.6,.45,13.6],[-2.6,.45,-13.2],[1.6,.5,-13.9]],{c:PALE,n:12,pipe:.14,bend:.8,v:()=>9})
+ }
+ if(want)label(tags,'power',n<want?`Roof full: ${n0(n/2.5)} of ${d.solar} kW fit`:`Roof solar · ${d.solar} kW`,31,21,4,.78,n<want?'#ffb27a':'#e9f4fa');
+ b.flow('power',[[-3.6,.5,-13.9],[-3.6,.5,-13.2],[-7.6,.5,-13.2],[-7.6,.5,-12.95]],{c:PALE,n:3,pipe:.14,bend:.5,v:()=>7});
+ // Cooling outside the wall: a mini-split outdoor unit, or an evaporative cooler with a rain tank.
+ const lamp=glow('equip','#63f0ff','#36dcf4',1.2);
+ if(!evap){
+  E.condenser(b,v,ux,uz,1.2);eq.box(-21.4,6.2,2,.9,1.1,3.6,'#e9f0f3',.3);eq.box(-20.92,6.4,2,.06,.18,2.6,lamp);
+  const ls=[[-21.8,7,2.4],[-23.4,7,2.4],[-23.4,2.6,4.2],[-25,2.2,uz]],ls2=[[-21.8,6.6,1.6],[-23.9,6.6,1.6],[-23.9,2.2,3.6],[-25.4,1.9,uz-.6]];
+  rf.pipe(ls,.22,C.suck,.7);rf.pipe(ls2,.12,C.liq,.6);b.flow('refrig',[...ls].reverse(),{c:C.suck,n:9,pipe:.22,bend:.7,v:()=>o.on?8:0});b.flow('refrig',ls2,{c:C.liq,n:6,pipe:.12,bend:.6,v:()=>o.on?8:0});
+  if(o.on)b.flow('air',[[ux,3.6,uz],[ux,12,uz]],{c:HEATED,n:14,size:.4,spread:[.8,.2,.8],v:()=>10})
+ }else{
+  eq.box(ux,0,uz,4.4,4.8,4.4,'#7f99a6',.5);for(let i=0;i<7;i++)eq.box(ux,.9+i*.5,uz+2.25,3.8,.14,.1,'#3a505d');eq.box(ux,4.8,uz,4.8,.35,4.8,'#5f7380',.4);E.fan(b,v,ux,5.45,uz,1.5,5,o.on?4:0);
+  a.duct([[ux+2.2,3.4,uz],[-19,3.4,uz]],1.9,1.5,SUP());b.flow('air',[[ux+2.2,3.4,uz],[-17.5,3.4,uz],[-15,2.4,uz-4]],{c:C.cold,n:12,size:.4,wide:.5,v:()=>o.on?9:0});
+  // The rain tank: the downspout from the gutter fills it, and a pipe sends the water to the pads.
+  const full=d.rain?.86:.07,tank=mat('water','#7fc2ee',{opacity:.3,emissive:'#2a6fa8',emissiveIntensity:.6,roughness:.15,depthWrite:false});
+  w.cyl(tx,0,tz,2.9,7.6,tank,2.9,28);w.cyl(tx,.1,tz,2.7,7.2*full,mat('water','#2f8fd8',{emissive:'#1f6fb8',emissiveIntensity:1.1,roughness:.3}),2.7,28);for(const y of [0,7.6])w.ring(tx,y+.1,tz,2.9,.14,'#9cc4d6');
+  const gut=mat('shell','#9fb2ba',{metalness:.6});sh.box(-9,7.55,17.2,29,.55,.6,gut);
+  const down=[[-23.3,8,17.2],[-23.3,7.1,17.2],[-23.3,7.1,tz],[tx,7.1,tz]],feed2=[[tx,1.3,tz-2.9],[tx,1.3,uz+2.4]];
+  w.pipe(down,.24,gut,.8);w.pipe(feed2,.2,C.chs,.7);w.cyl(tx+2.6,.4,tz+1,.25,1.6,'#9fb2ba');
+  if(d.rain)b.flow('water',[[-23.3,8.4,17.2],[-23.3,7.1,17.2],[-23.3,7.1,tz],[tx,6.9,tz],[tx,3,tz]],{c:'#8fe6ff',n:10,pipe:.24,bend:.8,v:()=>o.T<70?2:6});
+  b.flow('water',feed2,{c:'#6fb4ff',n:8,pipe:.2,bend:.7,v:()=>o.water>0?5:0});
+ }
+ // The warm duct into the house when the rack heats it: through the shared wall, with a glowing room window.
+ if(d.reuse==='house'){
+  const dk=mat('air','#ff9a55',{opacity:.6,emissive:'#ff7a30',emissiveIntensity:.9,depthWrite:false,roughness:.3});
+  a.duct([[-8,7.7,-11],[-8,7.7,-6],[7,7.7,-6]],1.5,1.2,dk,.6);
+  const warmWin=pane('#ffb066',2.3);many(v,geo('BoxGeometry',1,1,.2),warmWin,[[12,4,15.2,0,5.2,3.8,1],[12,4,-15.2,0,5.2,3.8,1]]).castShadow=false;
+  if(o.reuse>0)b.flow('air',[[-8,7.7,-11],[-8,7.7,-6],[7,7.7,-6],[12,7,-6]],{c:'#ff8a3a',n:12,size:.45,wide:.6,v:()=>9});
+  label(tags,'heat','Heat to the house',20,13,-26,.78,'#ffb27a')
+ }
+ b.flow('air',[[-12.6,7.4,-11],[-12.6,13,-9]],{c:HEATED,n:12,size:.45,spread:[1.2,.3,1],v:()=>7});
+ // The neighbor's window, 30 ft from the outdoor unit, and the sound rings around the unit.
+ const [wx,wz]=GAR.win,dash=[];for(let x=ux-5;x>wx+3;x-=7)dash.push([x,-.7,wz,0,4,1,1]);
+ many(v,geo('BoxGeometry',1,.12,.5),mat('town',warm,{basic:1}),dash).castShadow=false;
+ many(v,geo('BoxGeometry',1,1,.2),pane('#ffd9a0',2.6),[[wx+.1,4.2,wz,PI/2,5.4,4.4,1]]).castShadow=false;
+ ringMat.home(v,10,wx,wz,-.85);tw.cyl(wx-.4,8,wz,.15,9,warm);tw.put(geo('ConeGeometry',2,5,12),mat('town',warm,{emissive:'#ffb866',emissiveIntensity:2.4}),wx-.4,22,wz).rotation.x=PI;
+ label(tags,'town',`Neighbor’s window · 30 ft · ${n0(o.neighborDba)} dBA`,wx+12,31,wz,.95,warm);
+ for(const [L,c,i] of [[55,'#ffb52e',0],[45,'#46e58c',1]]){const r=clamp(30*Math.pow(10,(o.neighborDba-L)/20),i?6:0,200);if(r>=5){ringMat[L](v,r,ux,uz);label(tags,'air',`${L} dBA`,ux+(i?-.5:.5)*r-2,7,uz+r*.8+3+i*3,.65,c)}}
+ bake(v)
+}
+function block(b,d,o){
+ const v=b.vars,eq=kit(v,'equip'),w=kit(v,'water'),p=kit(v,'power'),tw=kit(v,'town'),tags=b.tags=new T.Group(),F=M.fill(d),n=F.n,hot='#ff8a3a',[mx,mz]=BLK,puffs=[];v.add(tags);
+ // The lot beside the school: pavement under the module, a fence line, trees.
+ tw.box(-182,-1.3,-43,139,.3,126,mat('town','#16302e',{roughness:1}));tw.box(-190,-1.25,-66,58,.3,28,'#1d2f3b');tw.box(-190,-1.2,-40,6,.3,24,'#3a4d59');
+ trees(v,[[-118,-1,-92,1,.9,1,.9],[-132,-1,-6,2,1,1.1,1],[-246,-1,0,3,.9,1,.9],[-280,-1,-20,4,1,1.1,1]]);
+ // The module: a 40 ft shipping container with a door at one end, grilles and status lights.
+ const C0=mat('shell','#4a82a2',{roughness:.5,metalness:.3}),ribs=[];for(let x=-209;x<-170;x+=1.6)ribs.push([x,4.3,mz+4.08,0,.5,8.2,.16]);
+ eq.box(mx,0,mz,40,8.6,8,C0,.35);many(v,BOX1(),mat('shell','#2c566f'),ribs);
+ for(const x of [-203,-190,-177])eq.box(x,1.6,mz+4.1,8,5,.12,'#18242d',.5);
+ const on=glow('power','#9dffc4','#3dff9a',2.4),warn=glow('power','#ffe38a','#ffc233',2.2);for(let i=0;i<7;i++)eq.box(-208+i*2.2,7.2,mz+4.15,1.4,.3,.08,i===6?warn:on);
+ eq.box(-169.9,.5,mz,.2,7.4,6.6,'#9fb2ba',.4);eq.box(-169.7,.5,mz-.3,.12,7.4,.14,'#33a87c');
+ // Dry coolers on the roof, one for each 150 kW and a spare, with warm air rising off the running ones.
+ const s=Math.min(.85,36/n/20);
+ for(let i=0;i<n;i++){const cx=mx-20+(i+.5)*40/n,g=new T.Group(),run=i<n-1;g.position.set(cx,8.6,mz);g.rotation.y=PI/2;v.add(g);E.aircooled(b,g,0,0,s,run,'#5b93a6');
+  if(run){b.flow('air',[[cx,8.6+5.6*s,mz],[cx,8.6+5.6*s+15,mz]],{c:HEATED,n:16,size:.8,spread:[2.2,.4,2.2],v:()=>13});if(d.reject==='adia'&&o.T>=80)puffs.push([cx,8.6+5.4*s,mz,5,11,6,.4])}}
+ // Heat for the school: a heat pump skid, a buried main and a heat exchanger at the school's wall (the hall's polish).
+ if(d.reuse==='school'){
+  const hotc='#ff8a3a',X=-248,Z=mz,HOT=glow('water','#ffb27a','#ff7a30',2.3),COOL=glow('water','#a8e8ff','#36b8f0',1.8);
+  eq.box(-228,0,Z,12,6,5,'#b5651d',.4);eq.cyl(-228,6,Z,1.6,.6,'#9fb2ba');w.pipe([[-210,4,Z],[-216,4,Z],[-224,4,Z],[-224,6,Z]],.45,hotc);
+  const to=[[-234,-.3,Z],[-243,-.3,Z],[-243,3,Z]],out=[[X,6,Z],[X,17.5,Z],[-303,17.5,Z],[-303,17.5,-51],[-303,7.1,-51]];
+  w.pipe(to,.55,hotc,3);eq.box(X,-.7,Z,16,.7,9,'#2a3d48',.3);eq.box(X,0,Z,12,5.2,5.2,'#8ea5b1',.5);for(let i=0;i<7;i++)eq.box(X-4.8+i*1.6,.4,Z+2.65,.5,4.2,.08,i<4?HOT:COOL);eq.box(X+3,5.2,Z,5,.5,5.6,'#5f7380');eq.box(X+6.5,0,Z,1.4,6.2,1.4,HOT);w.pipe(out,.5,hotc,3);
+  if(o.reuse>1){const f=pts=>b.flow('water',pts,{c:'#ffc58a',n:Math.round(clamp(pts.reduce((q,r,i)=>q+(i?Math.hypot(r[0]-pts[i-1][0],r[2]-pts[i-1][2]):0),0)/9,10,30)),pipe:.5,v:()=>10});f([[-210,4,Z],[-224,4,Z],[-224,6,Z]]);f(to.concat([[X,3,Z]]));f(out)}
+  label(tags,'water','Heat main → school boiler',-262,14,Z-12,1.5,'#ffb27a')
+ }
+ // A sound wall between the module and the nearest home, see-through like the hall's.
+ if(d.wall){const P=glass(.3),R=RIM(),h=16;for(const [x0,z0,x1,z1] of [[-218,-44,-162,-44],[-162,-44,-162,-88]]){const L=Math.hypot(x1-x0,z1-z0),al=x0===x1,mx2=(x0+x1)/2,mz2=(z0+z1)/2;eq.box(mx2,0,mz2,al?.4:L,h,al?L:.4,P);eq.box(mx2,h-.3,mz2,al?.55:L,.35,al?L:.55,R)}}
+ // Solar rows and battery containers east of the module.
+ if(d.solar>0){
+  const rows=clamp(Math.round(d.solar/2*10),1,10),list=[],posts=[],cx=-150+(rows-1)*2.3;for(let i=0;i<rows;i++){const x=-150+i*4.6;for(let j=0;j<4;j++){const z=-96+j*16;list.push([x,0,z]);for(const q of [-5.2,5.2])posts.push([x,.8,z+q])}}
+  eq.box(cx,-1,-72,rows*4.6+6,.3,68,'#1d2c28');many(v,panel(),mat('power','#1b3f73',{roughness:.16,metalness:.75,emissive:'#0f3a78',emissiveIntensity:.5,move:'glint'}),list);many(v,frame(),mat('power','#9fb2ba',{roughness:.4,metalness:.7}),list);many(v,geo('BoxGeometry',.35,1.6,.35),mat('power','#52646f'),posts);
+  p.pipe([[-152,.3,-66],[-169,.3,-66]],.25,'#ffd23f',2);label(tags,'power',`Real field: ${n0(o.acres)} acres`,cx,12,-44,1.5)
+ }
+ for(let i=0;i<Math.ceil(d.store/4);i++)cont(p,-140+i*11,-22);
+ if(d.backup!=='batt')eq.box(-170,0,-30,16,7,8,'#b89a45',.4);
+ // Sound rings and the nearest home, measured from the module.
+ const near=M.siteFt(d);
+ for(const [L,c,i] of [[55,'#ffb52e',0],[45,'#46e58c',1]]){const r=clamp(near*Math.pow(10,(o.dbaHome-L)/20),12,2500);ringMat[L](v,r,mx,mz);label(tags,'air',`${L} dBA`,mx-clamp(r,50,74),9,mz+(i?24:-24),1.4,c)}
+ neighbor(v,d,tags,BLK);
+ bake(v);if(puffs.length)v.add(vapor('water',puffs))
+}
+
 /* ---------- data center ---------- */
 function data(b){
  const W=196,D=96,H=20,q=kit(b.fixed,'shell'),rows=[-20,-12,-4,4,12,20],cold=[-16,0,16];
  q.box(0,-1,0,W+2,1,D+2,C.slab,.3);q.box(-111,-1,0,24,.9,D,'#2a3d48',.2);q.box(122,-1,0,48,.9,D,'#2a3d48',.2);
  for(const [x,z,w,d] of [[-46,0,.5,D-1],[46,0,.5,D-1],[0,-30,92,.5],[0,30,92,.5],[72,0,52,.5]])q.box(x,0,z,w,6,d,C.wallIn,.22);
  q.box(0,0,0,91,1.6,59,'#2c414e',.3);const tiles=[];for(let x=-44;x<=44;x+=4)tiles.push([x,1.63,0,0,.06,1,58]);for(let z=-28;z<=28;z+=4)tiles.push([0,1.63,z,0,90,1,.06]);bake(b.fixed);many(b.fixed,geo('BoxGeometry',1,.02,1),mat('shell','#456173'),tiles);
- b.low=new T.Group();b.root.add(b.low);shell(b,b.root,{w:W,d:D,h:H,win:[{side:2,at:[60,76,90],w:9,head:10}]});
+ b.low=new T.Group();b.hallG=new T.Group();b.root.add(b.low,b.hallG);shell(b,b.hallG,{w:W,d:D,h:H,win:[{side:2,at:[60,76,90],w:9,head:10}]});
  const R=kit(b.roof,'roof');R.box(0,H,0,W+2,1,D+2,'#33495a',.6);for(let i=0;i<6;i++)R.box(-70+i*28,H+1,-20,9,3,9,'#46606e',.4);bake(b.roof);
  const racks=[],lamps=[];rows.forEach((z,r)=>{const n=r===0||r===5?16:17,face=[-20,-4,12].includes(z)?1:-1;for(let i=0;i<n;i++){const x=(i-(n-1)/2)*2.7;racks.push([x,5.15,z]);for(let j=0;j<9;j++)lamps.push([x,2.25+j*.72,z+face*1.83])}});
  many(b.low,geo('BoxGeometry',2.45,7,3.6),mat('racks','#2c3c47',{roughness:.35,metalness:.4}),racks);many(b.low,geo('BoxGeometry',2.2,.14,3.2),mat('racks','#7f98a6'),racks.map(p=>[p[0],8.7,p[2]]));b.leds=many(b.low,geo('BoxGeometry',2,.12,.06),mat('racks','#63f0ff',{emissive:'#2fd8f4',emissiveIntensity:3.2,move:'led'}),lamps);b.leds.castShadow=false;
  for(const z of cold)floorPlate(b,b.low,0,1.68,z,47,4.3,0);for(const z of [-24.4,-8,8,24.4])floorPlate(b,b.low,0,1.68,z,47,4.3,1);
- b.level=open=>{b.roof.position.y=open*70;b.roof.visible=open<.98};
+ b.level=open=>{b.roof.position.y=open*70;b.roof.visible=b.hall!==false&&open<.98};
  /* What the camera frames: the building, plus the nearest home, the heat main and the sound wall when the design has them. */
- b.view=()=>{const d=b.d,[x0,x1,y0,y1,z0,z1]=b.box;if(!d)return[x0,x1,y0,y1,z0,z1];return[Math.min(x0,d.reuse==='school'?-262:-208),x1,y0,y1,Math.min(z0,d.reuse==='school'?-76:z0),Math.max(z1,d.site==='town'?168:150,d.reuse==='district'?112:0)]};
+ b.view=()=>{const d=b.d,[x0,x1,y0,y1,z0,z1]=b.box;if(!d)return[x0,x1,y0,y1,z0,z1];
+  if(d.scale==='garage')return[-62,58,y0,19,-17,26];
+  if(d.scale==='block'){const ft=M.siteFt(d),east=d.solar>0?-150+(clamp(Math.round(d.solar/2*10),1,10)-1)*4.6+8:-124;return[-296,Math.max(-124,east),y0,24,-100,ft<=50?2:ft<=150?46:30]}
+  return[Math.min(x0,d.reuse==='school'?-262:-208),x1,y0,y1,Math.min(z0,d.reuse==='school'?-76:z0),Math.max(z1,d.site==='town'?168:150,d.reuse==='district'?112:0)]};
 
+ /** The ground the light and the glow of the ground cover: the hall's lot, or the house, or the module and the school's wall. */
+ b.lit=()=>{const d=b.d;return d&&d.scale==='garage'?[-108,64,-1,24,-24,36]:d&&d.scale==='block'?[-306,-110,-1,26,-110,60]:b.box};
  b.make=(d,o)=>{
+  const hall=!d.scale||d.scale==='hall';b.hall=hall;for(const g of [b.fixed,b.low,b.hallG])g.visible=hall;b.roof.visible=hall&&b.open<.98;
+  if(!hall)return d.scale==='garage'?garage(b,d,o):block(b,d,o);
   const puffs=[],v=b.vars,e=kit(v,'equip'),a=kit(v,'air'),w=kit(v,'water'),c=kit(v,'controls'),p=kit(v,'power'),sh=kit(v,'shell'),dry=d.reject==='dry'||d.reject==='adia',gnd=d.reject==='ground',hot=tint(clamp(o.hot-4,84,98)),crah=[];
   // Air handlers along both ends push cold air under the floor.
   for(const s of [-1,1])for(let i=0;i<6;i++){const z=-24+i*9.6;crah.push([s,z]);e.box(s*42,1.6,z,3.6,7.4,7.4,'#8ea5b1',.5);e.box(s*40.15,5.6,z,.1,2.6,6.2,C.mid);e.box(s*40.1,3,z+2,.1,1,1.6,glow('equip','#63f0ff','#36dcf4',1))}
@@ -343,8 +483,19 @@ function data(b){
   for(const z of rows)for(const x of [-15,0,15])b.arrow([x,10,z],[0,1,0],clamp(3+o.perRack*.32,4,15),true,'#ff6b3d')
  };
  const sRows=()=>Math.max(1,Math.round(b.d.solar/60*14)),airy=()=>b.d.reject==='dry'||b.d.reject==='adia';
- b.pins=[['chiller',()=>airy()?[-112,7,-30]:[b.d.n>5?-59.5:-70,7,b.d.n>3?-32:-28],'equip refrig'],['tower',()=>airy()||b.d.reject==='ground'?null:[-113,14,-10],'equip water'],['crah',()=>[42,9.4,14],'equip air'],['racks',()=>[3,9,20],'equip heat'],['aisle',()=>[-12,5,16],'air heat'],['floor',()=>[20,2,0],'air'],['headers',()=>[10,13,-28],'water'],['cdu',()=>b.d.liquid?[33,9,15]:null,'equip water'],['probe',()=>[18,6,17.6],'controls'],['ups',()=>[62,7.4,-18],'power'],['gen',()=>[116,10,12],'power'],
-  ['solar',()=>b.d.solar>0?[160+(sRows()-1)*2.3,7,0]:null,'power equip'],['battery',()=>b.d.store>0?[120,7,32]:b.d.backup==='batt'?[116,6,-10]:null,'power equip'],['wall',()=>b.d.wall?[-126,b.d.reject==='ground'?7:b.d.reject==='tower'?17:12,-20]:null,'equip air'],['heatmain',()=>b.d.reuse!=='none'?[-108,8,-45]:null,'water heat'],['wells',()=>b.d.reject==='ground'?[-113,4,0]:null,'equip water']]
+ const hallPins=[['chiller',()=>airy()?[-112,7,-30]:[b.d.n>5?-59.5:-70,7,b.d.n>3?-32:-28],'equip refrig'],['tower',()=>airy()||b.d.reject==='ground'?null:[-113,14,-10],'equip water'],['crah',()=>[42,9.4,14],'equip air'],['racks',()=>[3,9,20],'equip heat'],['aisle',()=>[-12,5,16],'air heat'],['floor',()=>[20,2,0],'air'],['headers',()=>[10,13,-28],'water'],['cdu',()=>b.d.liquid?[33,9,15]:null,'equip water'],['probe',()=>[18,6,17.6],'controls'],['ups',()=>[62,7.4,-18],'power'],['gen',()=>[116,10,12],'power'],
+  ['solar',()=>b.d.solar>0?[160+(sRows()-1)*2.3,7,0]:null,'power equip'],['battery',()=>b.d.store>0?[120,7,32]:b.d.backup==='batt'?[116,6,-10]:null,'power equip'],['wall',()=>b.d.wall?[-126,b.d.reject==='ground'?7:b.d.reject==='tower'?17:12,-20]:null,'equip air'],['heatmain',()=>b.d.reuse!=='none'?[-108,8,-45]:null,'water heat'],['wells',()=>b.d.reject==='ground'?[-113,4,0]:null,'equip water']];
+ // Each size has its own parts. A pin that returns null is not in this design.
+ const at=k=>()=>b.d&&(b.d.scale||'hall')===k,gate=(k,f)=>()=>at(k)()?f():null,solarRows=()=>clamp(Math.round(b.d.solar/2*10),1,10);
+ b.pins=[...hallPins.filter(q=>!['solar','battery','wall','heatmain'].includes(q[0])).map(([id,f,t])=>[id,gate('hall',f),t]),
+  ['rack',gate('garage',()=>[-12.6,9,-9]),'equip heat'],['outdoor',gate('garage',()=>[-26,b.d.reject==='evap'?7.4:4.6,5]),'equip refrig heat'],['tank',gate('garage',()=>b.d.reject==='evap'?[-26,8.8,18.5]:null),'water'],
+  ['solar',()=>{const k=b.d&&b.d.scale||'hall';return b.d.solar>0?k==='garage'?[30,15,8]:k==='block'?[-150+(solarRows()-1)*2.3,7,-72]:hallPins[11][1]():null},'power equip'],
+  ['power',gate('garage',()=>[1.6,5.8,-14.2]),'power controls'],['pipe',gate('garage',()=>b.d.reuse==='house'?[12,7.4,15.6]:null),'air heat'],
+  ['battery',()=>{const k=b.d&&b.d.scale||'hall';return k==='garage'?b.d.store>0?[-5.5,5.2,-14.2]:null:k==='block'?b.d.store>0?[-135,5,-22]:null:hallPins[12][1]()},'power equip'],
+  ['module',gate('block',()=>[-196,9.4,-62]),'equip heat'],['coolers',gate('block',()=>[-190,15,-66]),'equip air'],
+  ['heatmain',()=>{const k=b.d&&b.d.scale||'hall';return k==='block'?b.d.reuse==='school'?[-228,8,-66]:null:k==='hall'&&b.d.reuse!=='none'?[-108,8,-45]:null},'water heat'],
+  ['wall',()=>{const k=b.d&&b.d.scale||'hall';return k==='block'?b.d.wall?[-162,16,-66]:null:k==='hall'?hallPins[13][1]():null},'equip air']]
+
 }
 
 /* ---------- the town around them ---------- */

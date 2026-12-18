@@ -47,6 +47,8 @@ window.SystemScene=function(host,app){
    const s=b.clone().lerp(a,e/A),t=b.clone().lerp(c,e/B);for(let j=0;j<=4;j++){const u=j/4;out.push(s.clone().lerp(b,u).lerp(b.clone().lerp(t,u),u))}}
   out.push(p.at(-1));return out}
 
+ /** The ground a building's light and glow cover. A building that changes size says so with lit(). */
+ const lbox=b=>b.lit?b.lit():b.box;
  const S={at:null,layer:'all',T:95,hold:false,focus:null,W:0,H:0,cam:{x:440,y:0,z:-20,yaw:.5,tilt:.5,dist:1500},fly:null,vis:true,calm:!!app.calm,own:false},goals=new Map();
  let ring=null,lit=null,weather=0,shade=true,clock=0,last=0,slow=.012,ratio=1.6,raf=0,still=0,drag=null;
  const wake=()=>{if(!app.manual&&!raf&&S.vis)raf=requestAnimationFrame(t=>{raf=0;frame(t)})},stir=()=>{still=0;wake()};
@@ -64,7 +66,7 @@ window.SystemScene=function(host,app){
  }
  function aim(k){if(k==='all')return fit([-40,915,-1,28,-110,80],.4,.46);const b=B[k],[x,z]=b.at,q=b.view?b.view():b.box;return fit([q[0]+x,q[1]+x,q[2],q[3],q[4]+z,q[5]+z],b.yaw,b.tilt)}
  function light(){
-  const b=B[S.at],c=b?V(b.at[0]+(b.box[0]+b.box[1])/2,0,b.at[1]):V(440,0,-20),r=b?Math.hypot(b.box[1]-b.box[0],b.box[5]-b.box[4])/2*1.12+(b.key==='school'?30:4):620,q=sun.shadow.camera;
+  const b=B[S.at],x=b&&lbox(b),c=b?V(b.at[0]+(x[0]+x[1])/2,0,b.at[1]+(b.lit?(x[4]+x[5])/2:0)):V(440,0,-20),r=b?Math.hypot(x[1]-x[0],x[5]-x[4])/2*1.12+(b.key==='school'?30:4):620,q=sun.shadow.camera;
   for(const l of [sun,rim]){l.target.position.copy(c);l.target.updateMatrixWorld()}sun.position.copy(c).add(V(-.55,1.25,.62).multiplyScalar(r*1.8));rim.position.copy(c).add(V(r,r*.6,-r));
   q.left=q.bottom=-r;q.right=q.top=r;q.near=1;q.far=r*5;q.updateProjectionMatrix();shade=true
  }
@@ -81,7 +83,7 @@ window.SystemScene=function(host,app){
  }
  /** Send a ring of light across the ground, through everything it meets. */
  function wave(at,color,o={}){if(!S.calm&&!S.hold)ring={t:0,at,color:new T.Color(color),sec:1.5,from:0,power:1,...o}}
- const span=b=>b?Math.hypot(b.box[1]-b.box[0],b.box[5]-b.box[4])*.62:760,middle=b=>b?V(b.at[0]+(b.box[0]+b.box[1])/2,0,b.at[1]+(b.box[4]+b.box[5])/2):V(440,0,-20);
+ const span=b=>b?Math.hypot(lbox(b)[1]-lbox(b)[0],lbox(b)[5]-lbox(b)[4])*.62:760,middle=b=>b?V(b.at[0]+(lbox(b)[0]+lbox(b)[1])/2,0,b.at[1]+(lbox(b)[4]+lbox(b)[5])/2):V(440,0,-20);
  /** Where a labeled part stands in the town, or null when this design does not have it. */
  function place3(id){const b=B[S.at],p=b?.pins.find(p=>p[0]===id)?.[1]();return p?V(p[0]+b.at[0],p[1],p[2]+b.at[1]):null}
  /** A ring of light from one part, or from the middle of the building. */
@@ -103,6 +105,7 @@ window.SystemScene=function(host,app){
  function set(k,d,o){
   const b=B[k],key=JSON.stringify([d,o.mode,o.on,o.fire>0,o.strip>0,o.main>0,Math.round(o.T/8),Math.round((o.hot||0)/3)]);b.d=d;b.o=o;S.T=o.T;b.live.run=k==='house'?(o.run<2?0:.35+.65*o.run/60):1;b.live.air=o.air?o.air.q:o.cfm;
   if(b.view){const vk=b.view().join();if(vk!==b.vk){const first=b.vk===undefined;b.vk=vk;if(!first&&S.at===k&&S.W&&!S.own&&!S.focus&&!S.fly){const to=aim(k);if(S.calm)Object.assign(S.cam,to);else S.fly={from:{...S.cam},to,t:0,sec:.7,hop:0}}}}
+  if(b.lit){const lk=b.lit().join();if(lk!==b.lk){b.lk=lk;if(S.at===k)light()}}
   if(b.drawn!==key){b.drawn=key;b.spin.length=b.flows.length=0;empty(b.vars);empty(b.heat);b.make(d,o);dotsFor(b);settle(b);layer(S.layer);burn()}
   b.rooms.forEach((r,i)=>{
    const hot=r.userData.hot;r.userData.goal=k==='house'?tint(o.rooms[i]):k==='school'?tint(o.inside+(o.short?(i>=12?3:-1):0)):hot?tint(Math.max(84,o.hot-6)):o.inlet<=80.6?new T.Color('#1f8fd0'):tint(o.inlet)});
