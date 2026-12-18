@@ -139,7 +139,7 @@ input[type=range]{accent-color:var(--cyan);height:24px;margin:0}
  .sites{padding:3px}.sites button{flex:1;padding:6px 4px;text-align:center}.sites b{font-size:.88rem}.sites span{font-size:.74rem}
  .layers{position:relative;left:auto;top:auto;display:flex;overflow-x:auto;gap:2px;padding:7px 12px 4px;scrollbar-width:none}.layers button{flex:none;min-height:40px;padding:0 11px;gap:7px;font-size:.92rem}
  .stage .caption{position:static;width:auto;padding:2px 14px 8px;font-size:.93rem;min-height:4.1em}.reading .caption{visibility:visible}
- .weather{position:static;margin:0 12px 12px;padding:3px 4px 3px 12px}.weather input{flex:1;width:auto;min-width:60px}
+ .weather{position:static;margin:0 12px 12px;padding:3px 4px 3px 12px;gap:9px}.weather input{flex:1;width:auto;min-width:50px}.year{min-width:0}
  .look{right:10px;bottom:auto;top:8px}.look button{min-width:44px;height:38px}.look button:is([data-look=in],[data-look=out]){display:none}
  .card{position:fixed;left:8px;right:8px;bottom:8px;width:auto;padding:14px 16px;z-index:20;background:#0f2433}
  .pin:not(.big){width:34px;height:34px;margin:-17px 0 0 -17px}.pin.named:not(.on,.bad,:focus-visible) span{opacity:0}.pin.big span{font-size:.9rem;line-height:28px;padding:1px 11px}
