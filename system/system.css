@@ -29,6 +29,7 @@
 .sites button{display:grid;padding:6px 16px;border-radius:7px;line-height:1.25}
 .sites b{font-weight:650}.sites span{font-size:.8rem;color:var(--mist)}
 .sites+.sites{margin-top:0}
+@media (min-width:900px){.top:has(.sites+.sites) h1{width:100%}.stage:has(.sites+.sites) .layers{top:140px}}   /* two building groups: the title gets its own row, so the layer list can sit below both */
 .sites button:hover{background:#16303f}
 .sites button[aria-pressed=true]{background:var(--ice);color:#0a1c28}.sites button[aria-pressed=true] span{color:#3b5566}
 .layers{position:absolute;left:22px;top:104px;display:grid;gap:2px}
@@ -164,6 +165,7 @@ input[type=range]{accent-color:var(--cyan);height:24px;margin:0}
 .cost{font-size:.84rem;color:#c6d9e5;line-height:1.4}
 
 @media (max-width:1180px){.app{grid-template-columns:minmax(0,1fr) 350px}.sys h1{width:100%}.layers{top:132px}.look{z-index:2;top:16px;bottom:auto}}
+@media (min-width:900px) and (max-width:1100px){.stage:has(.sites+.sites) .layers{top:196px}}
 @media (max-width:899px){
  .sys{display:block;height:auto;overflow:visible}
  .app{display:block;position:relative}
