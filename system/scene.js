@@ -5,6 +5,7 @@ const T=THREE,PI=Math.PI,{V,mat,geo,empty,tint,byLayer,U,live,LAYERS}=SystemKit,
 /* How brightly each flow glows, and the color of the ring of light when you pick its layer. */
 const GLOW={heat:1,equip:1,air:2,water:2.1,refrig:2.3,controls:3,power:3.4},RING={all:'#49dcf5',heat:'#ff7a45',equip:'#b7d3e0',air:'#54cfff',water:'#3f8cff',refrig:'#ffbf4f',controls:'#c9f05a',power:'#ffd23f'};
 
+const wide=k=>k==='all'||k==='park',GROUP=(window.SystemModel||{}).GROUP||{};
 window.SystemScene=function(host,app){
  let renderer;try{renderer=new T.WebGLRenderer({antialias:!SystemFX.able,powerPreference:'high-performance'})}catch{return null}
  const canvas=renderer.domElement,scene=new T.Scene(),BG=new T.Color(app.bg||'#08131d');host.prepend(canvas);scene.background=BG;scene.fog=new T.Fog(BG,900,2600);const fx=SystemFX.pipeline(renderer);
@@ -65,9 +66,10 @@ window.SystemScene=function(host,app){
   return{x:c.x,y:c.y,z:c.z,dist:far*1.02,yaw,tilt}
  }
  function aim(k){
+  if(k==='park')return fit([-520,1440,-60,70,200,470],.4,.46);
   if(k==='all'){const f=B.data.farBox?.(),a=[-40,915,-1,28,-110,80];if(f)for(let i=0;i<6;i++)a[i]=i%2?Math.max(a[i],f[i]):Math.min(a[i],f[i]);return fit(a,.4,.46)}const b=B[k],[x,z]=b.at,q=b.view?b.view():b.box;return fit([q[0]+x,q[1]+x,q[2],q[3],q[4]+z,q[5]+z],b.yaw,b.tilt)}
  function light(){
-  const b=B[S.at],x=b&&lbox(b),c=b?V(b.at[0]+(x[0]+x[1])/2,0,b.at[1]+(b.lit?(x[4]+x[5])/2:0)):V(440,0,-20),r=b?Math.hypot(x[1]-x[0],x[5]-x[4])/2*1.12+(b.key==='school'?30:4):620,q=sun.shadow.camera;
+  const b=B[S.at],x=b&&lbox(b),c=b?V(b.at[0]+(x[0]+x[1])/2,0,b.at[1]+(b.lit?(x[4]+x[5])/2:0)):S.at==='park'?V(460,0,335):V(440,0,-20),r=b?Math.hypot(x[1]-x[0],x[5]-x[4])/2*1.12+(b.key==='school'?30:4):620,q=sun.shadow.camera;
   for(const l of [sun,rim]){l.target.position.copy(c);l.target.updateMatrixWorld()}sun.position.copy(c).add(V(-.55,1.25,.62).multiplyScalar(r*1.8));rim.position.copy(c).add(V(r,r*.6,-r));
   q.left=q.bottom=-r;q.right=q.top=r;q.near=1;q.far=r*5;q.updateProjectionMatrix();shade=true
  }
@@ -153,7 +155,7 @@ window.SystemScene=function(host,app){
  }
  function pins(){
   const b=B[S.at],list=[],at=(id,tags,x,y,z)=>{scr.set(x,y,z).project(cam);list.push({id,tags,x:(scr.x+1)/2*S.W,y:(1-scr.y)/2*S.H})};
-  if(S.at==='all'&&!S.fly)for(const q of all())at(q.key,'',q.at[0]+(q.key==='school'?0:(q.box[0]+q.box[1])/2),q.box[3]>50?44:34,q.at[1]);
+  if(wide(S.at)&&!S.fly)for(const q of all())if((GROUP[q.key]||'main')===(S.at==='park'?'park':'main'))at(q.key,'',q.at[0]+(q.key==='school'?0:(q.box[0]+q.box[1])/2),q.box[3]>50?44:34,q.at[1]);
   if(b&&b.open>.96&&!S.fly)for(const [id,f,tags] of b.pins){const p=f();if(p)at(id,tags,p[0]+b.at[0],p[1],p[2]+b.at[1])}
   app.pins?.(list)
  }
@@ -188,7 +190,7 @@ window.SystemScene=function(host,app){
 
  // Turn, slide and zoom.
  const held=new Map(),mine=()=>{S.fly=null;S.own=true;S.focus=null;stir()};
- const zoom=f=>{const [a,b]=S.at==='all'?[300,5200]:[26,1600];S.cam.dist=clamp(S.cam.dist*f,a,b);mine()},turn=(x,y)=>{S.cam.yaw-=x;S.cam.tilt=clamp(S.cam.tilt+y,.12,1.5);mine()};
+ const zoom=f=>{const [a,b]=wide(S.at)?[300,5200]:[26,1600];S.cam.dist=clamp(S.cam.dist*f,a,b);mine()},turn=(x,y)=>{S.cam.yaw-=x;S.cam.tilt=clamp(S.cam.tilt+y,.12,1.5);mine()};
  const slide=(x,y)=>{const c=S.cam,f=2*c.dist*Math.tan(cam.fov*PI/360)/S.H,s=Math.sin(c.yaw),k=Math.cos(c.yaw),u=y*f/Math.max(.35,Math.sin(c.tilt));c.x-=x*f*k+u*s;c.z-=u*k-x*f*s;mine()};
  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);held.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button>0,d:0}});
  canvas.addEventListener('contextmenu',e=>e.preventDefault());

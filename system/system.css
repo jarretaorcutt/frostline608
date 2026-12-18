@@ -28,6 +28,7 @@
 .sites{display:flex;background:#0b1a26e6;border:1px solid var(--edge);border-radius:10px;padding:4px}
 .sites button{display:grid;padding:6px 16px;border-radius:7px;line-height:1.25}
 .sites b{font-weight:650}.sites span{font-size:.8rem;color:var(--mist)}
+.sites+.sites{margin-top:0}
 .sites button:hover{background:#16303f}
 .sites button[aria-pressed=true]{background:var(--ice);color:#0a1c28}.sites button[aria-pressed=true] span{color:#3b5566}
 .layers{position:absolute;left:22px;top:104px;display:grid;gap:2px}
@@ -170,7 +171,7 @@ input[type=range]{accent-color:var(--cyan);height:24px;margin:0}
  .glass{position:sticky;inset:auto;top:0;z-index:5;height:clamp(200px,38svh,360px);border-bottom:1px solid var(--edge);background:var(--night)}
  #view:after{display:none}#view canvas{touch-action:pan-y}
  .top{position:static;padding:9px 12px 0;display:block}.sys h1{position:absolute;left:14px;top:12px;z-index:6;font-size:1.05rem;width:auto;text-shadow:0 1px 5px #06101a}
- .sites{padding:3px}.sites button{flex:1;padding:6px 4px;text-align:center}.sites b{font-size:.88rem}.sites span{font-size:.74rem}
+ .sites{padding:3px;overflow-x:auto;scrollbar-width:none}.sites+.sites{margin-top:6px}.sites button{flex:1 0 auto;padding:6px 8px;text-align:center;white-space:nowrap}.sites b{font-size:.88rem}.sites span{font-size:.74rem}
  .layers{position:relative;left:auto;top:auto;display:flex;overflow-x:auto;gap:2px;padding:7px 12px 4px;scrollbar-width:none}.layers button{flex:none;min-height:40px;padding:0 11px;gap:7px;font-size:.92rem}
  .stage .caption{position:static;width:auto;padding:2px 14px 8px;font-size:.93rem;min-height:4.1em}.reading .caption{visibility:visible}
  .weather{position:static;margin:0 12px 12px;padding:3px 4px 3px 12px;gap:9px}.weather input{flex:1;width:auto;min-width:50px}.year{min-width:0}

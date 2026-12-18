@@ -743,11 +743,14 @@ function data(b){
 /* ---------- the town around them ---------- */
 /** A round shape with bumps, for leaves. */
 function leafy(r,detail){const g=new T.IcosahedronGeometry(r,detail),p=g.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).divideScalar(r);const k=1+.11*Math.sin(v.x*7+v.y*5)*Math.sin(v.z*8-v.y*4)+.07*Math.sin(v.x*13-v.z*11);p.setXYZ(i,v.x*r*k,v.y*r*k,v.z*r*k)}g.computeVertexNormals();return g}
+/** Lots of the industrial park, south of the z=160 road: world centre and local box. Homes, trees and cars stay out of them. */
+const PARK=[['kitchen',[-20,300],[-60,60,-1,25,-45,45]],['hospital',[356,330],[-120,120,-1,45,-70,70]],['cold',[794,320],[-130,130,-1,35,-70,70]],['shop',[-380,310],[-110,110,-1,35,-60,60]],['mine',[1260,360],[-160,160,-60,70,-90,90]]];
+const inPark=(x,z,m=15)=>PARK.some(([,[ax,az],b])=>x>ax+b[0]-m&&x<ax+b[1]+m&&z>az+b[4]-m&&z<az+b[5]+m);
 function town(){
  const g=new T.Group(),k=kit(g,'town'),homes=[],roofs=[],lit=[],trees=[],dash=[],tm=(c,o)=>mat('town',c,o);const STREET=[-170,135,578,1010];let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
  const road=(x,z,w,d)=>k.box(x,-1.35,z,w,.3,d,'#1b2c38');road(420,-150,2300,30);road(420,160,2300,30);for(const x of STREET)road(x,5,30,280);for(const x of STREET)road(x,-560,26,790);for(const x of STREET)road(x,600,26,850);
  for(const z of [-150,160])for(let x=-700;x<1560;x+=26)dash.push([x,-1.02,z,0,10,1,.5]);many(g,geo('BoxGeometry',1,.05,1),tm('#9db4c0'),dash);
- const free=(x,z)=>!(Math.abs(x)<85&&Math.abs(z-12)<78)&&!(x>160&&x<552&&z>-150&&z<52)&&!(x>606&&x<980&&z>-150&&z<90)&&Math.abs(z+150)>24&&Math.abs(z-160)>24&&!STREET.some(r=>Math.abs(x-r)<32);
+ const free=(x,z)=>!inPark(x,z)&&!(Math.abs(x)<85&&Math.abs(z-12)<78)&&!(x>160&&x<552&&z>-150&&z<52)&&!(x>606&&x<980&&z>-150&&z<90)&&Math.abs(z+150)>24&&Math.abs(z-160)>24&&!STREET.some(r=>Math.abs(x-r)<32);
  for(let x=-640;x<1420;x+=84)for(const z of [-300,-224,-100,-14,72,228,304]){
   const px=x+rnd()*18,pz=z+rnd()*8;if(![-34,0,34].every(q=>free(px+q,pz)))continue;const w=40+rnd()*14,d=28+rnd()*8;homes.push([px,3.5,pz,0,w,9,d]);roofs.push([px,8,pz,0,w+3,7+rnd()*3,d+4]);
   for(let i=0;i<4;i++)if(rnd()>.3)lit.push([px-w/2+w*(i+.6)/4.3,4,pz+d/2+.1,0,4,3.4,1])
@@ -767,9 +770,12 @@ function town(){
  for(let i=0;i<7;i++)trees.push([208+i*29,-1,48,i,.62,.8,.62]);for(const x of [418,446,474])trees.push([x,-1,2,x,.7,.8,.7]);
  const crown=leafy(7,2);crown.scale(1,1.25,1);crown.translate(0,11,0);many(g,crown,tm('#235650',{roughness:.95,flatShading:true,move:'tree'}),trees);many(g,new T.CylinderGeometry(.6,.9,6,6).translate(0,1.6,0),tm('#3d3a38'),trees);
  many(g,leafy(1.6,2),tm('#2a5f4c',{roughness:.95,flatShading:true}),bush);SystemFX.parked(g,lot);
+ for(const [,[x,z],b] of PARK){const top=z+b[4],len=top-175;k.box(x,-1.3,175+len/2,16,.34,len,paved)}   // a short drive from the road into each lot
  bake(g);return g
 }
-window.SystemBuildings={town,list:[
+/** What a building file in system/park/ needs to draw itself the same way the first three are drawn. */
+const lib={T,PI,C,mat,geo,kit,bake,empty,many,tint,shell,E,live,byLayer,vapor,M,clamp,SUP,RET,glow,SIG,GRILLE,PALE,HEATED,label,disc,floorPlate,FOLK,windows,beacon,sheet,ribbon,cont,trees,townHouse,glass,RIM,pane,powerLine,leafy,home,BOX1,V3,dome,WIN,RED,stream,portal,n0};
+window.SystemBuildings={lib,town,list:[
  {key:'house',build:house,at:[0,0],box:[-34,34,-1,13,-21,29],yaw:.62,tilt:.74},
  {key:'school',build:school,at:[300,-60],box:[-106,212,-1,100,-54,56],yaw:.5,tilt:.5},
  {key:'data',build:data,at:[765,-40],box:[-122,205,-1,20,-52,60],yaw:.5,tilt:.72}]};

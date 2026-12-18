@@ -2,9 +2,9 @@
 (function(){
 'use strict';
 const M=SystemModel,X=SystemContent,{LAYERS,CALLS,SIZES,n0,F}=X,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEYS=['house','school','data'],KEEP='frostline-system-1',copy=o=>JSON.parse(JSON.stringify(o)),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEYS=M.KEYS,KEEP='frostline-system-1',copy=o=>JSON.parse(JSON.stringify(o)),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),view=$('#view'),stage=$('.stage'),pinBox=$('#pins'),card=$('.card'),temp=$('#temp');
-const S={at:'house',tab:'design',layer:'all',T:95,part:null,call:null,mark:null,d:copy(M.START),solved:{},moved:{}};
+const wide=k=>k==='all'||k==='park',S={at:'house',tab:'design',layer:'all',T:95,part:null,call:null,mark:null,d:copy(M.START),solved:{},moved:{}};
 
 /* ---------- saved work and links ---------- */
 /** Accept only choices the page itself offers. */
@@ -28,25 +28,25 @@ function load(){
 function save(){try{localStorage.setItem(KEEP,JSON.stringify({d:S.d,solved:S.solved}))}catch{}}
 /** Read the address: a building, then a shared design or a lesson. A lesson never touches the saved design. */
 function address(){
- const [k,q]=location.hash.slice(1).split('?'),p=Object.fromEntries(new URLSearchParams(q||'')),t=window.SystemLessons?.[p.lesson];
- return{k:KEYS.includes(k)||k==='all'?k:null,d:KEYS.includes(k)&&Object.keys(p).some(f=>f in M.START[k])?p:null,lesson:t?.at===k?p.lesson:null}}
+ const [k0,q]=location.hash.slice(1).split('?'),k=k0||new URLSearchParams(location.search).get('at')||'',p=Object.fromEntries(new URLSearchParams(q||'')),t=window.SystemLessons?.[p.lesson];
+ return{k:KEYS.includes(k)||wide(k)?k:null,d:KEYS.includes(k)&&Object.keys(p).some(f=>f in M.START[k])?p:null,lesson:t?.at===k?p.lesson:null}}
 const changed=k=>JSON.stringify(S.d[k])!==JSON.stringify(M.START[k]);
 
 /* ---------- 3D ---------- */
 const pinEls=new Map();
 const scene=[typeof THREE,typeof SystemKit,typeof SystemFX,typeof SystemBuildings,typeof SystemScene].includes('undefined')?null:SystemScene(view,{calm:calm.matches,pad,pins:drawPins});
 if(!scene)stage.classList.add('flat');calm.addEventListener('change',()=>scene?.calm(calm.matches));
-function pad(){const w=view.clientWidth;return w<720?S.at==='all'?{l:44,r:52,t:44,b:6}:{l:8,r:8,t:30,b:6}:S.at==='all'?{l:24,r:24,t:120,b:60}:{l:w>700?136:20,r:20,t:90,b:96}}
+function pad(){const w=view.clientWidth;return w<720?wide(S.at)?{l:44,r:52,t:44,b:6}:{l:8,r:8,t:30,b:6}:wide(S.at)?{l:24,r:24,t:120,b:60}:{l:w>700?136:20,r:20,t:90,b:96}}
 function drawPins(list){
  const seen=new Set(),taken=[],W=view.clientWidth,hits=a=>taken.some(b=>a[0]<b[1]&&b[0]<a[1]&&a[2]<b[3]&&b[2]<a[3]);
  for(const p of list){
   const key=S.at+':'+p.id;seen.add(key);let b=pinEls.get(key);
-  if(!b){b=document.createElement('button');b.type='button';b.className='pin'+(S.at==='all'?' big':'');b.innerHTML='<i></i><span></span>';b.onclick=()=>S.at==='all'?go(p.id):open(p.id);pinBox.append(b);pinEls.set(key,b)}
-  const name=S.at==='all'?X.B[p.id].name:partOf(p.id).name,show=S.layer==='all'||S.at==='all'||p.tags.split(' ').includes(S.layer);if(b.dataset.n!==name){b.dataset.n=name;b.lastChild.textContent=name;b.setAttribute('aria-label',S.at==='all'?`Go to the ${name.toLowerCase()}`:name)}
+  if(!b){b=document.createElement('button');b.type='button';b.className='pin'+(wide(S.at)?' big':'');b.innerHTML='<i></i><span></span>';b.onclick=()=>wide(S.at)?go(p.id):open(p.id);pinBox.append(b);pinEls.set(key,b)}
+  const name=wide(S.at)?X.B[p.id].name:partOf(p.id).name,show=S.layer==='all'||wide(S.at)||p.tags.split(' ').includes(S.layer);if(b.dataset.n!==name){b.dataset.n=name;b.lastChild.textContent=name;b.setAttribute('aria-label',wide(S.at)?`Go to the ${name.toLowerCase()}`:name)}
   b.hidden=!show||p.x<8||p.y<8||p.x>view.clientWidth-8||p.y>view.clientHeight-8;b.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;b.classList.toggle('on',S.part===p.id||S.aim===p.id);b.classList.toggle('bad',S.mark===p.id);b.classList.toggle('fixed',S.mark===p.id&&!!S.call);let left=p.x>W-190,named=S.layer!=='all';
   // Name every dot in a layer, on whichever side is free. A crowded one waits for a hover.
-  if(S.at!=='all'&&named&&!b.hidden){const w=name.length*7.6+46,at=l=>l?[p.x-w,p.x-14,p.y-14,p.y+14]:[p.x+14,p.x+w,p.y-14,p.y+14];if(hits(at(left))&&p.x>W*.3)left=!left;named=!hits(at(left))&&(left||p.x+w<W);if(named)taken.push(at(left));taken.push([p.x-13,p.x+13,p.y-13,p.y+13])}
-  b.classList.toggle('named',named);b.classList.toggle('left',S.at!=='all'&&left)
+  if(!wide(S.at)&&named&&!b.hidden){const w=name.length*7.6+46,at=l=>l?[p.x-w,p.x-14,p.y-14,p.y+14]:[p.x+14,p.x+w,p.y-14,p.y+14];if(hits(at(left))&&p.x>W*.3)left=!left;named=!hits(at(left))&&(left||p.x+w<W);if(named)taken.push(at(left));taken.push([p.x-13,p.x+13,p.y-13,p.y+13])}
+  b.classList.toggle('named',named);b.classList.toggle('left',!wide(S.at)&&left)
  }
  for(const [k,b] of pinEls)if(!seen.has(k)){b.remove();pinEls.delete(k)}
 }
@@ -58,7 +58,7 @@ let O={};   // the latest results for each building
 function partOf(id){const k=S.at,p=X.B[k].parts[id],o=O[k],d=now().d;return{...p,name:p.name(o,d),what:p.what(o,d),read:p.read(o,d),type:val(p.type,o,d),why:val(p.why,o,d)}}
 /** Names the checks use for parts that a smaller data center draws under another name. */
 const SAME={block:{chiller:'coolers',tower:'coolers',racks:'module',ups:'module',gen:'module',crah:'module',cdu:'module',aisle:'module',probe:'module',headers:'module',floor:'module'}};
-const real=id=>S.at==='data'?SAME[S.d.data.scale]?.[id]||id:id,first=()=>S.at==='school'?'chiller':S.at==='data'?{garage:'rack',block:'module'}[S.d.data.scale]||'racks':'racks';
+const real=id=>S.at==='data'?SAME[S.d.data.scale]?.[id]||id:id,first=()=>X.B[S.at].first||(S.at==='school'?'chiller':S.at==='data'?{garage:'rack',block:'module'}[S.d.data.scale]||'racks':'racks');
 function open(id){
  id=real(id);const known=scene?.B[S.at]?.pins.find(p=>p[0]===id);if(known&&!known[1]())id=first();
  S.part=S.part===id?null:id;showPart();if(S.part)scene?.focus(id);else if(scene?.S.focus)scene.refit();beam()}
@@ -76,12 +76,12 @@ function run(k){
  const n=k===S.at?now():{d:S.d[k],T:S.T};let o=M.RUN[k](n.d,n.T);if(n.c&&!S.call.fixed)o={...o,...n.c.fx(o)};O[k]=o;scene?.set(k,n.d,o);return o}
 function update(all){
  for(const k of KEYS)if(all||k===S.at||!O[k])run(k);
- const k=S.at,inside=k!=='all';
- for(const b of $$('[data-go]')){const g=b.dataset.go;b.setAttribute('aria-pressed',g===k);if(g!=='all')b.lastChild.textContent=tonsOf(g)}
+ const k=S.at,inside=!wide(k);
+ for(const b of $$('[data-go]')){const g=b.dataset.go;b.setAttribute('aria-pressed',g===k);if(!wide(g))b.lastChild.textContent=tonsOf(g)}
  $('.caption').textContent=S.call?'':inside?X.B[k].layers[S.layer](O[k],now().d).replace(scene?'':/, or press a dot[^.]*| Press a dot[^.]*\./,''):'Real size, same street. Pick a building to take its roof off.';
  temp.value=S.call?now().T:S.T;temp.disabled=!!S.call;$('.year').disabled=!!S.call;$('.weather output').textContent=F(+temp.value);temp.setAttribute('aria-valuetext',F(+temp.value));
  if(inside){live();tests();if(S.part)showPart()}}
-function tonsOf(k){const o=M.RUN[k](S.d[k],M.HOT);if(k==='data'&&S.d.data.scale==='garage')return`${o.it.toFixed(1)} kW`;const t=k==='house'?o.load.total/M.TON:k==='school'?o.tons:o.tons+o.liqTons;return`${t<10?t.toFixed(1):n0(t)} tons`}
+function tonsOf(k){const o=M.RUN[k](S.d[k],M.HOT);if(X.B[k].big)return X.B[k].big(o,S.d[k]);if(k==='data'&&S.d.data.scale==='garage')return`${o.it.toFixed(1)} kW`;const t=k==='house'?o.load.total/M.TON:k==='school'?o.tons:o.tons+o.liqTons;return`${t<10?t.toFixed(1):n0(t)} tons`}
 
 /* ---------- design tab ---------- */
 function controls(){
@@ -183,11 +183,11 @@ function live(){
 
 /* ---------- chart: load against capacity ---------- */
 function chart(box,k,d,T){
- T=Math.min(T,105);const c=M.curve(k,d),W=330,H=170,L=34,R=8,TP=12,BT=24,scale=k==='house'?1000:1,vals=[...c.need,...(c.give||[])].map(p=>p[1]||0).concat(c.steps||[]),step=[5,10,20,25,50,100,200,250,500].find(s=>s*4>=Math.max(...vals)/scale)||500,top=step*4*scale;
+ T=Math.min(T,105);const c=M.curve(k,d),W=330,H=170,L=34,R=8,TP=12,BT=24,scale=c.scale||(k==='house'?1000:1),vals=[...c.need,...(c.give||[])].map(p=>p[1]||0).concat(c.steps||[]),step=[5,10,20,25,50,100,200,250,500].find(s=>s*4>=Math.max(...vals)/scale)||500,top=step*4*scale;
  const x=t=>L+(W-L-R)*t/105,y=v=>TP+(H-TP-BT)*(1-Math.min(v,top)/top),path=pts=>{let s='',on=false;for(const [t,v] of pts){if(v===null){on=false;continue}s+=(on?'L':'M')+x(t).toFixed(1)+' '+y(v).toFixed(1);on=true}return s};
- const at=(pts,t)=>{const i=Math.min(pts.length-2,Math.floor(t/2.5)),[a,v]=pts[i],[,w]=pts[i+1];return v===null||w===null?null:v+(w-v)*(t-a)/2.5},unit=k==='house'?'k Btu/h':' tons',say=v=>v===null?'none':n0(v/scale)+unit;
- const stepName=k==='school'&&d.plant==='rtu'?'unit':'chiller',tell=t=>{const v=at(c.need,t),g=c.give?at(c.give,t):c.steps.at(-1);return`${F(t)}: needs ${say(v)}, can make ${say(g)}`};
- box.innerHTML=`<p class="key"><span><i class="a"></i>Needs</span><span><i class="b"></i>${c.give?'Can make':`Each line is one more ${stepName}`}</span><span class="u">${k==='house'?'Thousand Btu/h':'Tons'}</span></p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Load and capacity from 0 to 105 degrees outside. At 10 degrees, ${tell(10).slice(6)}. At 95 degrees, ${tell(95).slice(6)}.`)}">`+
+ const at=(pts,t)=>{const i=Math.min(pts.length-2,Math.floor(t/2.5)),[a,v]=pts[i],[,w]=pts[i+1];return v===null||w===null?null:v+(w-v)*(t-a)/2.5},unit=c.unit?' '+c.unit:k==='house'?'k Btu/h':' tons',say=v=>v===null?'none':n0(v/scale)+unit;
+ const stepName=c.stepName||(k==='school'&&d.plant==='rtu'?'unit':'chiller'),tell=t=>{const v=at(c.need,t),g=c.give?at(c.give,t):c.steps.at(-1);return`${F(t)}: needs ${say(v)}, can make ${say(g)}`};
+ box.innerHTML=`<p class="key"><span><i class="a"></i>Needs</span><span><i class="b"></i>${c.give?'Can make':`Each line is one more ${stepName}`}</span><span class="u">${c.unit?c.unit:k==='house'?'Thousand Btu/h':'Tons'}</span></p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Load and capacity from 0 to 105 degrees outside. At 10 degrees, ${tell(10).slice(6)}. At 95 degrees, ${tell(95).slice(6)}.`)}">`+
  [0,1,2,3,4].map(i=>`<line class="g" x1="${L}" x2="${W-R}" y1="${y(i*step*scale)}" y2="${y(i*step*scale)}"/><text x="${L-5}" y="${y(i*step*scale)+3.5}" text-anchor="end">${n0(i*step)}</text>`).join('')+[0,25,50,75,100].map(t=>`<text x="${x(t)}" y="${H-7}" text-anchor="middle">${t}°</text>`).join('')+
  (c.steps||[]).map(v=>`<line class="b" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/>`).join('')+(c.give?`<path class="b" d="${path(c.give)}"/>`:'')+`<path class="a" d="${path(c.need)}"/>`+
  `<line class="t" x1="${x(T)}" x2="${x(T)}" y1="${TP}" y2="${H-BT}"/>${at(c.need,T)===null?'':`<circle class="a" cx="${x(T)}" cy="${y(at(c.need,T))}" r="4.5"/>`}<line class="h" y1="${TP}" y2="${H-BT}" visibility="hidden"/></svg><p class="tip">${esc(tell(T))}</p>`;
@@ -202,12 +202,12 @@ function linkOf(k){const d={...S.d[k]};if(d.offsite)d.offsite=Object.entries(d.o
 function lists(k){const d=S.d[k],a=M.TEST[k](d),b=M.TEST2?.[k]?.(d)||null;return d.scale==='garage'?{r:b,r2:null}:{r:a,r2:b}}
 function tests(){
  const k=S.at,{r,r2}=lists(k),both=[...r,...(r2||[])],ok=r.filter(t=>t.ok).length,all=ok===r.length,score=$('.score');score.textContent=`${both.filter(t=>t.ok).length}/${both.length}`;score.className='score'+(all?' good':'');passing=all?'all':String(ok);
- if(S.tab!=='test')return;const a=M.annual(k,S.d[k]),b=M.annual(k,M.START[k]),box=$('#p-test'),next=KEYS[KEYS.indexOf(k)+1],less=b.cost-a.cost,same=S.d[k].it===M.START[k].it&&S.d[k].kids===M.START[k].kids,had=document.activeElement?.dataset?.part;
+ if(S.tab!=='test')return;const a=M.annual(k,S.d[k]),b=M.annual(k,M.START[k]),box=$('#p-test'),grpKeys=KEYS.filter(j=>M.GROUP[j]===M.GROUP[k]),next=grpKeys[grpKeys.indexOf(k)+1],less=b.cost-a.cost,same=S.d[k].it===M.START[k].it&&S.d[k].kids===M.START[k].kids,had=document.activeElement?.dataset?.part;
  const li=t=>`<li class="${t.ok?'ok':'no'}"><button type="button" data-part="${t.part}"><b><i aria-hidden="true">${t.ok?'✓':'✕'}</i><span class="sr">${t.ok?'Pass: ':'Fail: '}</span>${esc(t.name)}</b><span>${esc(t.say)}</span></button></li>`,near=r2?`<h2>Would you live next to it?</h2><ol class="checks">${r2.map(li).join('')}</ol>`:'';
  box.innerHTML=`<p class="verdict${all?' good':''}" aria-live="polite">${all?`All ${r.length} checks pass.`:`${ok} of ${r.length} checks pass.`}</p><p class="brief">${all?{house:'This house will be comfortable, quiet and cheaper to run.',school:'This school can keep its doors open on the hottest day with a machine down.',data:{garage:'This rack runs on its own roof, keeps the house warm and does not wake the neighbor.',block:'This module can lose a cooler at 2 a.m. and the school will not know.'}[S.d.data.scale]||'This hall can lose a chiller at 2 a.m. and nobody upstairs will know.'}[k]:changed(k)?'Press a failed check to see the part, then change the design.':'The last designer left you this. Press a failed check to see the part, then fix it.'}</p>
  ${S.d[k].scale==='garage'?'<h2>Would your neighbor notice?</h2>':''}<ol class="checks">${r.map(li).join('')}</ol>${near}
  <h2>One year</h2><dl class="live"><div><dt>Energy cost</dt><dd>$${n0(a.cost)}</dd></div>${same&&Math.abs(less)>=1?`<div><dt>${less<0?'More than':'Less than'} the first design</dt><dd>$${n0(Math.abs(less))}</dd></div>`:''}<div><dt>Electricity</dt><dd>${n0(a.kwh)} kWh</dd></div>${k==='house'?`<div><dt>Gas</dt><dd>${n0(a.therm)} therms</dd></div>`:`<div><dt>Water evaporated</dt><dd>${n0(a.water)} gal</dd></div>`}</dl>
- <div class="foot">${all?(next?`<button type="button" class="button" data-go2="${next}">Step up to the ${X.B[next].name.toLowerCase()}</button>`:'<button type="button" class="button" data-go2="all">See all three</button>'):'<button type="button" class="button" data-act="design">Change the design</button>'}<button type="button" class="button quiet" data-act="link">Copy a link to it</button>${changed(k)?'<button type="button" class="plain" data-act="reset">Start over with the first design</button>':''}<p class="done" aria-live="polite"></p></div><p class="fine">${k==='data'?'Sample values for learning. The weather, elevation, sun and grid come from the place you picked.':'Sample values for learning, with sea-level air and one climate.'} A real job needs a full load calculation and the equipment’s own data.</p>`;
+ <div class="foot">${all?(next?`<button type="button" class="button" data-go2="${next}">Step up to the ${X.B[next].name.toLowerCase()}</button>`:(M.GROUP[k]==='park'?'<button type="button" class="button" data-go2="park">See the industrial park</button>':'<button type="button" class="button" data-go2="all">See Main Street</button>')):'<button type="button" class="button" data-act="design">Change the design</button>'}<button type="button" class="button quiet" data-act="link">Copy a link to it</button>${changed(k)?'<button type="button" class="plain" data-act="reset">Start over with the first design</button>':''}<p class="done" aria-live="polite"></p></div><p class="fine">${k==='data'?'Sample values for learning. The weather, elevation, sun and grid come from the place you picked.':'Sample values for learning, with sea-level air and one climate.'} A real job needs a full load calculation and the equipment’s own data.</p>`;
  if(had)$(`[data-part="${had}"]`,box)?.focus();}
 
 /* ---------- service calls ---------- */
@@ -223,9 +223,10 @@ $('#p-calls').addEventListener('click',e=>{
  else if(b.dataset.pick){const c=CALLS[k].list.find(c=>c.id===S.call.id),i=+b.dataset.pick;S.call.pick=i;if(i===c.right){S.solved[c.id]=true;S.mark=c.part;setLayer(c.layer);scene?.focus(c.part);scene?.pulse(c.part,GOOD);beam();save()}calls();$(`#p-calls [data-pick="${i}"]`)?.focus();update()}});
 
 /* ---------- all three ---------- */
+const inGroup=k=>M.GROUP[k]===(S.at==='park'?'park':'main');
 function everything(){
- const rows=[['house','Sun and leaky walls','Air and refrigerant','Open a window'],['school','Students and the fresh air they need','Water to the roof, then air','Send students home'],['data','The servers','Water, air and sometimes liquid to the chip','Servers shut down in minutes']];
- $('#p-all').innerHTML=`<h2 class="lead">One way of thinking, three sizes</h2><p class="brief">Find the heat. Move it somewhere else. A house, a school and a data center all do it with the same seven layers.</p>${rows.map(([k,a,b,c])=>`<section class="three"><h3><button type="button" data-go2="${k}">${X.B[k].name}<b>${tonsOf(k)}</b></button></h3><dl><div><dt>Heat comes from</dt><dd>${a}</dd></div><div><dt>It travels by</dt><dd>${b}</dd></div><div><dt>If cooling stops</dt><dd>${c}</dd></div></dl></section>`).join('')}<p class="fine">Cooling needed at 95°F outside, with your current designs. A larger design framework for institutions will be released separately.</p>`}
+ const park=S.at==='park',rows=KEYS.filter(inGroup).map(k=>[k,...X.ROWS[k]]);
+ $('#p-all').innerHTML=`<h2 class="lead">${park?'The industrial park':'One way of thinking, three sizes'}</h2><p class="brief">${park?'Same seven layers. Here the air you move can also carry germs, grease, fumes, cold or dust.':'Find the heat. Move it somewhere else. A house, a school and a data center all do it with the same seven layers.'}</p>${rows.map(([k,a,b,c])=>`<section class="three"><h3><button type="button" data-go2="${k}">${X.B[k].name}<b>${tonsOf(k)}</b></button></h3><dl><div><dt>Heat comes from</dt><dd>${a}</dd></div><div><dt>It travels by</dt><dd>${b}</dd></div><div><dt>If cooling stops</dt><dd>${c}</dd></div></dl></section>`).join('')}<p class="fine">${park?'Load':'Cooling needed'} at 95°F outside, with your current designs.</p>`}
 
 /* ---------- a task from a lesson ---------- */
 const taskBox=$('.task'),missing=t=>t.need&&Object.entries(t.need).some(([f,ok])=>!ok.includes(S.d[t.at][f]));
@@ -250,12 +251,14 @@ function tab(t){
  S.tab=t;if(t!=='calls'&&S.call){S.call=null;S.mark=null}for(const b of $$('[role=tab]')){const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
  for(const n of ['design','test','calls'])$('#p-'+n).hidden=n!==t;S.mark=null;beam();if(scene?.S.focus){S.part=null;showPart();scene.refit()}if(t==='test')scene?.pulse(null,passing==='all'?GOOD:BAD);if(t==='calls')calls();if(t==='design')controls();$('.pages').scrollTop=0;update()}
 function go(k,quiet){
- stopYear();endLesson();S.at=k;S.part=S.call=S.mark=null;showPart();const all=k==='all';$('.tabs').hidden=all;$('.layers').hidden=all;$('#p-all').hidden=!all;for(const n of ['design','test','calls'])$('#p-'+n).hidden=all||n!==S.tab;view.dataset.still=k;
+ stopYear();endLesson();S.at=k;S.part=S.call=S.mark=null;showPart();const all=wide(k);$('.tabs').hidden=all;$('.layers').hidden=all;$('#p-all').hidden=!all;for(const n of ['design','test','calls'])$('#p-'+n).hidden=all||n!==S.tab;view.dataset.still=k;
  setLayer('all');if(all){everything();$('.pages').scrollTop=0;update(true)}else tab(S.tab);if(!quiet)try{history.replaceState(null,'','#'+k)}catch{}
  scene?.go(k,!!quiet)}
 $('.layers').innerHTML=LAYERS.map(([k,n,c])=>`<button type="button" data-layer="${k}" aria-pressed="${k==='all'}"><i style="background:${c}"></i>${n}</button>`).join('');
 $('.layers').addEventListener('click',e=>{const b=e.target.closest('[data-layer]');if(b){setLayer(b.dataset.layer);update()}});
-$('.sites').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+{const pk=KEYS.filter(k=>M.GROUP[k]==='park');if(pk.length){const g=document.createElement('div');g.className='sites';g.setAttribute('role','group');g.setAttribute('aria-label','Industrial park');
+ g.innerHTML=`<button type="button" data-go="park"><b>Industrial park</b><span>Zoom out</span></button>`+pk.map(k=>`<button type="button" data-go="${k}"><b>${esc(X.B[k].short||X.B[k].name)}</b><span></span></button>`).join('');$('.sites').after(g)}}
+$('.top').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab)});
 $('.tabs').addEventListener('keydown',e=>{const list=$$('[role=tab]'),i=list.indexOf(document.activeElement),j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:list.length-1}[e.key];if(i<0||j===undefined)return;const b=list[(j+list.length)%list.length];e.preventDefault();tab(b.dataset.tab);b.focus()});
 $('.look').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.look;if(a==='in')scene?.zoom(.78);if(a==='out')scene?.zoom(1.28);if(a==='fit')scene?.refit();if(a==='hold'){const b=$('[data-look=hold]'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Play the motion':'Pause the motion');scene?.hold(on)}});
@@ -272,11 +275,11 @@ addEventListener('hashchange',()=>{const a=address();if(!a.k)return;if(a.d){S.d[
 /* ---------- weather ---------- */
 let yr=0;
 function stopYear(){if(yr)cancelAnimationFrame(yr);yr=0;$('.year').textContent='Run a year'}
-temp.addEventListener('input',()=>{stopYear();S.T=+temp.value;later();if(S.at==='all')for(const k of KEYS)run(k)});
+temp.addEventListener('input',()=>{stopYear();S.T=+temp.value;later();if(wide(S.at))for(const k of KEYS)if(inGroup(k))run(k)});
 $('.year').addEventListener('click',()=>{
- if(yr)return stopYear();if(calm.matches){S.T=S.T>50?10:95;update(S.at==='all');return}
+ if(yr)return stopYear();if(calm.matches){S.T=S.T>50?10:95;update(wide(S.at));return}
  $('.year').textContent='Stop';const t0=performance.now(),from=S.T;let seen=null;
- (function step(now){const u=(now-t0)/11000;if(u>=1){S.T=from;stopYear();update();return}const t=Math.round(52-42*Math.cos(u*2*Math.PI));if(t!==seen){seen=t;S.T=t;update(S.at==='all')}yr=requestAnimationFrame(step)})(t0)});
+ (function step(now){const u=(now-t0)/11000;if(u>=1){S.T=from;stopYear();update();return}const t=Math.round(52-42*Math.cos(u*2*Math.PI));if(t!==seen){seen=t;S.T=t;update(wide(S.at))}yr=requestAnimationFrame(step)})(t0)});
 
 load();go(S.at,true);update(true);{const a=address();if(a.lesson)lesson(a.lesson)}
 window.Frostline={S,scene,go,tab,setLayer,update,open};

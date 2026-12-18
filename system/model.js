@@ -358,21 +358,29 @@ function garageNeighbor(d){
  add('water',!evap||h.rainShare>=1,'Water',evap?`The cooler uses ${n0(h.galYear+h.rainGal)} gal a year. The roof drains ${n0(C.rainGar)} gal and the barrel covers ${pc(h.rainShare)}% of it. ${h.rainShare>=1?'The cooler needs no tap water.':d.rain?'Some comes from the tap.':'Turn on rain catching to cover it.'} The goal is 100%.`:'The mini-split uses no water. It moves heat with refrigerant, so the limit of 100% rain cover does not apply.','outdoor');
  add('heat',d.reuse==='house'&&h.houseShare>=GLIM.share,'Heat for the house',d.reuse==='house'?`The rack covers ${pc(h.houseShare)}% of the house’s heating over a year, and ${pc(h.houseShareCold)}% on a ${n0(C.cold)}°F night. The goal is ${pc(GLIM.share)}% a year.`:`The heat goes outside. The goal is ${pc(GLIM.share)}% of the house’s heating over a year.`,'pipe');
  return o}
+const KEYS=['house','school','data'],GROUP={house:'main',school:'main',data:'main'},ON={school:.3},CURVE={},RANGES={};   // RANGES[k]: {control id:[values to sweep]}, used by tests/system_park.js
 const RUN={house,school,data},TEST={house:houseTest,school:schoolTest,data:dataTest},TEST2={data:d=>fill(d).scale==='garage'?garageNeighbor(d):dataNeighbor(d)};
+/** A building file in system/park/ plugs in here. group: 'park' unless told otherwise. */
+function register(k,{start,run,test,test2,on,curve,group='park',ranges}){
+ if(!KEYS.includes(k))KEYS.push(k);
+ START[k]=start;RUN[k]=run;TEST[k]=test;
+ if(test2)TEST2[k]=test2;if(on!==undefined)ON[k]=on;if(curve)CURVE[k]=curve;if(ranges)RANGES[k]=ranges;GROUP[k]=group
+}
 /** A whole year: energy, fuel, water and money. School plants run about 50 hours a week. */
 function annual(k,d){
- const on=k==='school'?.3:1,f=RUN[k],Y=k==='data'?climOf(fill(d)).YEAR:YEAR,g=x=>sum(Y.map(([t,h])=>(f(d,t)[x]||0)*h))*on;
+ const on=ON[k]??1,f=RUN[k],Y=k==='data'?climOf(fill(d)).YEAR:d&&d.climate?climate(d.climate).YEAR:YEAR,g=x=>sum(Y.map(([t,h])=>(f(d,t)[x]||0)*h))*on;
  const r={kwh:g('kw'),therm:g('therm'),water:g('water'),cost:g('cost')};
  if(k==='data'){const e=yearly(fill(d));r.tco2=e.tco2;r.reusedMwh=e.reuseKwh/1000}   // tons of CO2 and MWh of heat sent away, a year
  return r
 }
 /** Lines for the chart: what the building needs, and what the equipment can do. */
 function curve(k,d){
+ if(CURVE[k])return CURVE[k](d);
  const T=[];for(let t=0;t<=105;t+=2.5)T.push(t);
  if(k==='house')return{unit:'Btu/h',need:T.map(t=>[t,houseLoad(d.shell,t).mode==='mild'?null:houseLoad(d.shell,t).total]),give:T.map(t=>{const m=houseLoad(d.shell,t).mode;if(m==='mild')return[t,null];return[t,m==='heat'&&pumps(d)?houseHeat(d,t,clamp(.6+.4*airflow(d.tons,d.duct).perTon/400,.6,1.03)).hp:house(d,t).cap]})};
  if(k==='school')return{unit:'tons',need:T.map(t=>[t,school(d,t).tons]),steps:Array.from({length:d.n},(_,i)=>(i+1)*d.size)};
  const x=data(d,climOf(fill(d)).hot);return{unit:'tons',need:T.map(t=>[t,x.tons*(1-data(d,t).free)]),steps:Array.from({length:d.n},(_,i)=>(i+1)*DC.unit),flat:x.tons}
 }
-const api={PLACES:PL.PLACES,SOURCES:PL.SOURCES,CLIM,CLIMATES,climate,climOf,gridLb,mix,OFFSITE,CLEANFIRM,yearFor,DEFAULT_CLIMATE,SCALE,CIRCUIT,GLIM,ROOF,RAINGAR,PVFT2,circuitW,garageCop,siteFt,fill,TON,KW,HOT,COLD,SHELL,TRUNK,TOWER,DC,SCH,START,RUN,TEST,TEST2,DEF,SITE,GRID,SRC,GEN,COC,SUN,ACRE,BATT,BORE,RAINGAL,NOX,HOMES,HOMEMWH,LIMIT,wet,hum,enth,airflow,houseLoad,houseHeat,houseBalance,schoolLoad,oaMin,annual,curve,gas,pumps,EVAP,clamp};
+const api={register,KEYS,GROUP,ON,CURVE,RANGES,sum,line,fan,pump,PRICE,YEAR,year,n0,n2,PLACES:PL.PLACES,SOURCES:PL.SOURCES,CLIM,CLIMATES,climate,climOf,gridLb,mix,OFFSITE,CLEANFIRM,yearFor,DEFAULT_CLIMATE,SCALE,CIRCUIT,GLIM,ROOF,RAINGAR,PVFT2,circuitW,garageCop,siteFt,fill,TON,KW,HOT,COLD,SHELL,TRUNK,TOWER,DC,SCH,START,RUN,TEST,TEST2,DEF,SITE,GRID,SRC,GEN,COC,SUN,ACRE,BATT,BORE,RAINGAL,NOX,HOMES,HOMEMWH,LIMIT,wet,hum,enth,airflow,houseLoad,houseHeat,houseBalance,schoolLoad,oaMin,annual,curve,gas,pumps,EVAP,clamp};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SystemModel=api;
 })(typeof window!=='undefined'?window:globalThis);

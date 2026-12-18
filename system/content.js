@@ -233,5 +233,7 @@ const CALLS={
    pick:['Open the aisle doors','Turn off the air handlers','Call for more fans','Start the standby chiller'],right:3,
    why:'All the rows rise together, so the problem is upstream. One chiller tripped and two cannot carry the load. Start the spare first. Diagnose the one that tripped after the hall is safe.',fx:o=>({...o,on:2,inlet:89,hot:111})}]}
 };
-window.SystemContent={LAYERS,B:{house,school,data},CALLS,SIZES,SRC,FIRM,price,n0,n1,n2,F,TONS}
+/** For each building: where its heat comes from, how it travels, and what happens if cooling stops. */
+const ROWS={house:['Sun and leaky walls','Air and refrigerant','Open a window'],school:['Students and the fresh air they need','Water to the roof, then air','Send students home'],data:['The servers','Water, air and sometimes liquid to the chip','Servers shut down in minutes']};
+window.SystemContent={LAYERS,B:{house,school,data},CALLS,ROWS,SIZES,SRC,FIRM,price,n0,n1,n2,F,TONS}
 })();
