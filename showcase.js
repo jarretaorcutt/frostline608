@@ -70,7 +70,9 @@ function Showcase(host,o){
   const c=(o.bg||'#08131d').match(/\w\w/g).map(v=>parseInt(v,16)/255);gl.uniform3f(loc.bg,...c)
  }
  const load=im=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t};
- const depthOf=s=>(typeof SHOWCASE_DEPTH!=='undefined')&&SHOWCASE_DEPTH[s.id];
+ let ramp='';     // pictures without a measured depth get a plain floor: far at the top, near at the bottom
+ const flatDepth=()=>{if(!ramp){const c=document.createElement('canvas');c.width=8;c.height=64;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'#3a3a3a');g.addColorStop(1,'#a8a8a8');x.fillStyle=g;x.fillRect(0,0,8,64);ramp=c.toDataURL()}return ramp};
+ const depthOf=s=>(typeof SHOWCASE_DEPTH!=='undefined'&&SHOWCASE_DEPTH[s.id])||flatDepth();
  async function fetchScene(i){
   const s=scenes[i];await pics[i].decode().catch(()=>{});
   if(!gl||s.live||tex[i])return;

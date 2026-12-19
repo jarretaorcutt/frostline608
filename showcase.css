@@ -27,3 +27,12 @@
 .still .show *,.still .pin *{transition:none!important;animation:none!important}
 @media (max-width:720px){.pin b{font-size:11px;padding:5px 8px 6px}}
 @media (prefers-reduced-motion:reduce){.show *,.pin *{transition:none!important;animation:none!important}}
+/* Eight stops on the home stage: the headline fades as it changes, and the tabs share the row. */
+.front .lead h1,.front .lead .say,.front .lead .acts{transition:opacity .26s,transform .26s}
+.front .lead.swap h1,.front .lead.swap .say,.front .lead.swap .acts{opacity:0;transform:translateY(6px)}
+.front .lead h1{min-height:3.1em}
+.front .stagePick{grid-template-columns:repeat(var(--n,4),minmax(0,1fr)) 40px;gap:0 14px}
+.front .stagePick b{font-size:.9rem}.front .stagePick span{font-size:.76rem}
+@media (max-width:980px){.front .lead h1{min-height:0}}
+@media (max-width:760px){.front .stagePick{gap:0 5px;grid-template-columns:repeat(var(--n,4),minmax(0,1fr)) 34px}.front .stagePick b{font-size:0;height:0;overflow:hidden}.front .stagePick [aria-pressed=true] b{font-size:.78rem;height:auto;white-space:nowrap;overflow:visible}.front .stagePick span{display:none}}
+@media (prefers-reduced-motion:reduce){.front .lead.swap h1,.front .lead.swap .say,.front .lead.swap .acts{opacity:1;transform:none}}

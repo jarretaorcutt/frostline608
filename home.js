@@ -1,25 +1,59 @@
-/* The home page stage: the data center in live 3D first, then the three machines. */
+/* The home page stage: eight stops, each with its own headline. The data center opens in live 3D. */
 (function(){
 'use strict';
-const host=document.querySelector('.front .show'),pick=document.querySelector('.stagePick');if(!host||!pick)return;
-const calm=matchMedia('(prefers-reduced-motion:reduce)'),tabs=[...pick.querySelectorAll('[data-stage]')],pause=pick.querySelector('.stagePause');
+const host=document.querySelector('.front .show'),pick=document.querySelector('.stagePick'),lead=document.querySelector('.front .lead');if(!host||!pick||!lead)return;
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),pause=pick.querySelector('.stagePause');
 const wide=()=>innerWidth>980;
+// Each stop: the picture, its tab, the headline, one sentence or two, and where the buttons go.
+const STOPS=[
+ {scene:{id:'system',src:'assets/home-data.webp',live:true},tab:['Next door','Data center'],
+  h:'Design a data center you could live next to.',p:'Quiet enough for the neighbors. Clean power, and almost no water. Pick a place, move a slider, and run the same tests an engineer would. The technology already exists. Frostline lets you see it all in one place, free in your browser.',
+  go:[['Design the data center','system.html#data?climate=reno&grid=local'],['See one that passes','system.html#data?climate=reno&grid=local&reject=dry&n=3&supply=64&liquid=true&site=town&wrap=true&quiet=true&wall=true&backup=batt&reuse=district&rain=true&solar=0&store=0&offsite=geo:9&it=1000']]},
+ {scene:{id:'yard',src:'assets/home-yard.webp'},tab:['In your yard','Garage rack'],
+  h:'Put a data center in your yard that your neighbors and trees will love.',p:'One rack, a mini-split and solar on the roof. Check the noise at the neighbor\u2019s window, send the heat into the house, and see whether it costs you anything a year.',
+  go:[['Build the garage rack','system.html#data?climate=reno&grid=local&scale=garage&it=1&reject=split&quiet=true&solar=12&store=12&circuit=120-15&reuse=house&backup=batt&n=2&wrap=true'],['Start from scratch','system.html#data?climate=reno&grid=local&scale=garage']]},
+ {scene:{id:'hall',src:'assets/home-hall.webp'},tab:['Work in one','Careers'],
+  h:'Want to work in a data center? Here\u2019s what you need to know.',p:'Data centers need HVAC technicians around the clock to keep chillers, pumps and cooling loops running. Learn how the heat leaves a server, then follow the air, water and power through a real design.',
+  go:[['Learn how chillers work','course/chillers.html'],['Walk through the data center','system.html#data?climate=reno&grid=local']]},
+ {scene:{id:'mine',src:'assets/home-mine.webp'},tab:['Gold mine','Nevada'],
+  h:'Understand the HVAC that keeps a Nevada gold mine breathing.',p:'Thousands of feet down, the rock can pass 140\u00b0F. Push fresh air to the working face, clear the diesel exhaust and dust, and cool the deepest levels so people can work.',
+  go:[['Go down the mine','system.html#mine'],['See the industrial park','system.html#park']]},
+ {scene:{id:'garage',src:'assets/garage.webp',pins:[['Data plate',68.2,33.5,64,-46],['Compressor',68.4,57,-92,40],['Service valves',75.6,68,58,42]]},tab:['Refrigeration','The cycle'],
+  h:'Explore the refrigeration cycle.',p:'Open the cabinet and follow the refrigerant around the loop: compressor, condenser, metering device and evaporator. Then read the gauges and work out superheat and subcooling.',
+  go:[['Look inside in 3D','simulator.html#inside'],['Learn the cycle','course/cycle.html']]},
+ {scene:{id:'chiller',src:'assets/chiller.webp',zoom:.95,center:.515,pins:[['Compressor',53,24,-110,-40],['Control panel',77.4,26.5,58,-44],['Service fitting',71.8,62,66,58]]},tab:['Simulations','Service calls'],
+  h:'Run the service call before you run the real one.',p:'Recover refrigerant from a split system, a window unit or a centrifugal chiller, with new conditions each time. Then practice for the EPA 608 exam, with a source for every answer.',
+  go:[['Start a service call','simulator.html#calls'],['Practice the EPA 608 exam','simulator.html#exam']]},
+ {scene:{id:'lab',src:'assets/home-lab.webp'},tab:['Lab design','Training labs'],
+  h:'Design a training lab that passes inspection.',p:'Five things in this lab are wrong. Find them before the fire marshal does. The Lab Design Studio measures every clearance, exit and eyewash, and tells you which rule you broke and who it would hurt.',
+  go:[['Inspect this lab','design.html#inspect'],['Build your own','design.html#build']]},
+ {scene:{id:'park',src:'assets/home-park.webp'},tab:['Safer systems','Industrial park'],
+  h:'Build safer systems, from a kitchen to a hospital.',p:'Hoods that pull smoke and grease out of a kitchen. Operating rooms that keep germs out. Freezers that hold temperature, and shops that clear the fumes. Fix each design until every check passes.',
+  go:[['Explore the industrial park','system.html#park'],['Open the hospital','system.html#hospital']]}];
+// The tabs come from the list, so the page and the stops never disagree.
+pick.querySelectorAll('[data-stage]').forEach(b=>b.remove());
+const tabs=STOPS.map(s=>{const b=document.createElement('button');b.type='button';b.dataset.stage='';b.setAttribute('aria-pressed','false');b.innerHTML='<b></b><span></span>';b.querySelector('b').textContent=s.tab[0];b.querySelector('span').textContent=s.tab[1];pick.insertBefore(b,pause);return b});
+pick.style.setProperty('--n',STOPS.length);
+const h1=lead.querySelector('h1'),say=lead.querySelector('.say'),acts=lead.querySelector('.acts');
+let shown=0;
+function words(i,first){
+ if(i===shown&&!first)return;shown=i;const s=STOPS[i];
+ const put=()=>{h1.textContent=s.h;say.textContent=s.p;acts.replaceChildren(...s.go.map(([t,href],j)=>{const a=document.createElement('a');a.className=j?'button quiet':'button';a.href=href;a.textContent=t;return a}));lead.classList.remove('swap')};
+ if(first||calm.matches)return put();
+ lead.classList.add('swap');setTimeout(put,260);    // fade out, change the words, fade back in
+}
 const stage=Showcase(host,{
  bg:'#08131d',auto:!calm.matches,
- scenes:[
-  {id:'system',src:'assets/home-data.webp',live:true},
-  {id:'garage',src:'assets/garage.webp',pins:[['Data plate',68.2,33.5,64,-46],['Compressor',68.4,57,-92,40],['Service valves',75.6,68,58,42]]},
-  {id:'window',src:'assets/window.webp',pins:[['Data plate',64.5,39,-96,-62],['Compressor',68.5,58,-104,66],['Condenser coil',78,42,62,-44]]},
-  {id:'chiller',src:'assets/chiller.webp',zoom:.95,center:.515,pins:[['Compressor',53,24,-110,-40],['Control panel',77.4,26.5,58,-44],['Service fitting',71.8,62,66,58]]}],
+ scenes:STOPS.map(s=>s.scene),
  frame:(w,h)=>wide()?{x:.7,y:.485,zoom:Math.min(.92,w*.61/h),side:.26}:{x:.5,y:.5,zoom:1.04,side:.02},
- pick(i){tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))},
+ pick(i){tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));words(i)},
  tick(i,p){tabs.forEach((b,j)=>b.style.setProperty('--p',i===j?p.toFixed(3):0))}
 });
 window.stage=stage;
 tabs.forEach((b,i)=>b.onclick=()=>stage.go(i,true));
 const label=()=>{const on=stage.playing();pause.setAttribute('aria-label',pause.title=on?'Pause the tour':'Play the tour');pause.classList.toggle('paused',!on)};
 pause.onclick=()=>{stage.play(!stage.playing());label()};label();if(calm.matches)pause.hidden=true;
-// The data center stays up until its flyover has played, then the tour moves on to the machines.
+// The data center stays up until its flyover has played, then the tour moves on.
 let freed=false;const free=()=>{if(!freed){freed=true;stage.hold(false)}};
 stage.hold(true);setTimeout(free,wide()&&!calm.matches?30000:7000);
 stage.ready.then(()=>stage.open());
