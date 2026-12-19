@@ -87,8 +87,22 @@ with sync_playwright() as p:
     g.click('#tab-calls')
     check(g.locator('#p-calls .jobs b', has_text='Solved').count() == 3, 'progress is still there after a reload')
     g.click('[data-go=all]')
-    g.wait_for_timeout(3500)
+    try:
+        g.wait_for_function("document.querySelectorAll('.pin.big:not([hidden])').length === 3", timeout=15000)
+    except Exception:
+        pass
     check(g.locator('.pin.big:not([hidden])').count() == 3, 'all three buildings are labeled from above')
+    g.click('[data-go=park]')
+    try:
+        g.wait_for_function("document.querySelectorAll('.pin.big:not([hidden])').length === 5", timeout=15000)
+    except Exception:
+        pass
+    check(g.locator('.pin.big:not([hidden])').count() == 5, 'all five park buildings are labeled from above')
+    g.click('[data-go=all]')
+    try:
+        g.wait_for_function("document.querySelectorAll('.pin.big:not([hidden])').length === 3", timeout=15000)
+    except Exception:
+        pass
     g.locator('.pin.big', has_text='House').dispatch_event('click')
     check(g.get_attribute('[data-go=house]', 'aria-pressed') == 'true', 'a label flies you to the building')
     # A shared link opens the same design in a fresh browser. Nonsense in a link is ignored.

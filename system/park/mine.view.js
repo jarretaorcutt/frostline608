@@ -14,7 +14,7 @@ const mine={
  name:'Nevada gold mine and mill',short:'Gold mine',size:'up to 4,000 ft deep, 2,000 hp of diesel, a mill on top',first:'fleet',
  big:o=>n0(o.cfm)+' cfm',
  win:'This mine moves enough air to clear the exhaust, chills the air before it goes down, filters its diesel and its mill dust and runs its fans only when people work. Nevada\u2019s miners can breathe and work.',
- brief:'This one is local. Nevada made about 70% of the gold mined in the United States in 2024, and about 64% in 2025 (USGS). The Nevada Gold Mines joint venture alone dug 2.6 million troy ounces in 2024 (Nevada Bureau of Mines). Much of it comes from deep underground mines on the Carlin trend, where the rock is hot. Rock at Barrick Goldstrike is about 140°F. Diesel trucks add heat and soot. The mill on top makes silica dust. Air is the only thing that carries all of it out. Nevada keeps its own mine inspectors, the Mine Safety and Training Section, founded in 1909. Is this as deep as a gold mine goes? Real Nevada underground mines go thousands of feet down, and this one goes as far as 4,000 ft, so yes: pull the depth slider and watch the rock get hotter. The picture squeezes the depth 25 to 1, so it is not to scale.',
+ brief:'This one is local. Nevada made about 70% of the gold mined in the United States in 2024, and about 64% in 2025 (USGS). The Nevada Gold Mines joint venture alone dug 2.6 million troy ounces in 2024 (Nevada Bureau of Mines). Much of it comes from deep underground mines on the Carlin trend, where the rock is hot. Rock at Barrick Goldstrike is about 140°F. Diesel trucks add heat and soot. The mill on top makes silica dust. Air is the only thing that carries all of it out. Nevada keeps its own mine inspectors, the Mine Safety and Training Section, founded in 1909. How deep do they go? Real Nevada underground mines reach thousands of feet. Pull the depth slider to 4,000 ft and watch the levels add up and the rock get hotter. The picture squeezes the depth 25 to 1, so it is not to scale.',
  controls:d=>[
   {id:'depth',label:'Depth of the deepest level',min:1000,max:4000,step:500,show:v=>n0(v)+' ft'},
   {id:'hp',label:'Diesel fleet at work',min:1000,max:4000,step:500,show:v=>n0(v)+' hp'},
@@ -71,6 +71,8 @@ const DX0=-90,DX1=118,LZ0=20,LH=12;            // the drift ledges run from x -9
 const SH=-84,RX=112,LIFT=34;                  // x of the shaft and of the vent raise
 const BOXG=()=>geo('BoxGeometry',1,1,1);
 const RAMP=[[40,'#2f5bff'],[55,'#2f95e0'],[62,'#35c4c0'],[70,'#e6d84a'],[78,'#ff8a3c'],[88,'#e8452c'],[105,'#8e1a18']].map(([t,c])=>[t,new T.Color(c)]);
+const ROCK=[[50,'#d9b98a'],[90,'#e08a45'],[120,'#d0502c'],[150,'#9a1f18']].map(([t,c])=>[t,new T.Color(c)]);   // rock: sand at the surface, red where it is hot
+const hot=t=>{let i=1;while(i<ROCK.length-1&&t>ROCK[i][0])i++;const a=ROCK[i-1],b=ROCK[i];return'#'+a[1].clone().lerp(b[1],clamp((t-a[0])/(b[0]-a[0]),0,1)).getHexString()};
 const warm=t=>{let i=1;while(i<RAMP.length-1&&t>RAMP[i][0])i++;const a=RAMP[i-1],b=RAMP[i];return'#'+a[1].clone().lerp(b[1],clamp((t-a[0])/(b[0]-a[0]),0,1)).getHexString()};
 const SHIRT=['#f4f7f9','#59c3e8','#ff9d6b','#f2c84b','#7fd08b'].map(c=>new T.Color(c));
 const crowd=(g,list)=>{const o=many(g,FOLK,mat('people','#ffffff',{move:'folk',emissive:'#ff9a5c',emissiveIntensity:.06,roughness:.75}),list);list.forEach((p,i)=>o.setColorAt(i,SHIRT[i%SHIRT.length]));return o};
@@ -185,7 +187,7 @@ function mineBuild(b){
   // ---- heat: the air in each drift, colored by its wet-bulb, and the rock beside the pit, colored by its temperature ----
   for(let i=0;i<N;i++){const t=o.wbBottom-o.comp+K.AUTO_WB*d.depth*FR[i]+o.rise*Math.pow(FR[i],1.2),c=warm(t);
    h.box((DX0+DX1)/2,yL(i),(LZ0+FZ)/2,DX1-DX0,LH,FZ-LZ0,mat('heat',c,{opacity:.13,emissive:c,emissiveIntensity:.25,depthWrite:false}));
-   const tr=K.rockT(d.depth*FR[i]),cr2=warm(40+(tr-51)*.46);h.box(HOLE[0]+.1,yL(i)-1.5,(HOLE[2]+FZ)/2,.3,LH+3,FZ-HOLE[2],mat('heat',cr2,{opacity:.7,emissive:cr2,emissiveIntensity:.5,depthWrite:false}))}
+   const tr=K.rockT(d.depth*FR[i]),cr2=hot(tr);h.box(HOLE[0]+.1,yL(i)-1.5,(HOLE[2]+FZ)/2,.3,LH+3,FZ-HOLE[2],mat('heat',cr2,{opacity:.7,emissive:cr2,emissiveIntensity:.5,depthWrite:false}))}
   // ---- the fleet: trucks, loaders and a drill on the levels, and the soot they make ----
   const body=dsl?'#e5a42c':'#4aa37d',KS=1.5;
   // Each machine is drawn small in its own group and scaled up, so it fills a drift. Not to scale.
