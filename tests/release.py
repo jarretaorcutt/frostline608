@@ -71,9 +71,11 @@ for name, d in docs.items():
         assert path.is_file(), (name, ref)
         if loc.fragment:
             target = path.relative_to(root).as_posix()
-            known = SIM if target == 'simulator.html' else STUDIO | {'plan'} if target == 'design.html' else {'house', 'school', 'data', 'all'} | docs[target].ids if target == 'system.html' else docs[target].ids
+            known = SIM if target == 'simulator.html' else STUDIO | {'plan'} if target == 'design.html' else {'house', 'school', 'data', 'all', 'park', 'kitchen', 'hospital', 'cold', 'shop', 'mine'} | docs[target].ids if target == 'system.html' else docs[target].ids
             fragment, _, query = loc.fragment.partition('?')
-            if query:  # A course page opens its own task in the building that task belongs to.
+            if query and not query.startswith('lesson='):  # A design link: settings for one building.
+                assert target == 'system.html' and all('=' in p for p in query.split('&')), (name, ref)
+            elif query:  # A course page opens its own task in the building that task belongs to.
                 slug = query.removeprefix('lesson=')
                 assert target == 'system.html' and name == f'course/{slug}.html' and TASKS[slug]['at'] == fragment, (name, ref)
                 asked.add(slug)
