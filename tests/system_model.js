@@ -51,9 +51,15 @@ assert(hot(dc).dbaLot > 0 && M.RUN.data(dc, 95).tco2 > 0, 'missing fields fall b
   assert(hot({ ...x, reject: 'dry' }).hum && !hot({ ...x, reject: 'dry', quiet: true }).hum && !a.hum, 'air-cooled fans hum unless quiet'); }
 // Generator test: 75 dBA at 7 m (23 ft) for one set. 1,400 kW of site load is one 2 MW set, so at 150 ft: 75 - 20 log(150/22.97) = 58.7. No engines on batteries.
 near(hot({ ...nb, backup: 'diesel2' }).genDba, 75 - 20 * Math.log10(150 / (7 * 3.281)) + 10 * Math.log10(hot(nb).genSets), .001, 'generator sound'); assert.strictEqual(hot({ ...nb, backup: 'batt' }).genDba, 0);
-// Water: tower makeup is tons x evaporation x 4/3 (4 cycles). 301.4 tons x 1.715 gal/h x 1.333 = 689.
-near(hot(dc).water, hot(dc).did * M.EVAP * 4 / 3, .001, 'tower makeup'); near(hot(dc).water, 689.2, .5, 'tower makeup, by hand');
-near(hot({ ...dc, reject: 'adia' }).water, .2 * 1000 / 3.785, .001, 'spray cooler: 0.2 L per IT kWh, 52.8 gal/h'); assert.strictEqual(hot({ ...dc, reject: 'ground' }).water, 0);
+// Water follows the heat rejected (load plus compressor heat), at 1,050 Btu a pound, x 4/3 at 4 cycles. On a 95°F day the whole heat leaves as vapor.
+near(hot(dc).water, hot(dc).rejBtu / 1050 / 8.33 * 4 / 3, .001, 'tower makeup'); assert(hot(dc).rejBtu > hot(dc).did * 12000, 'compressor heat is rejected too');
+// Spray: nothing below 75°F; above it, .8 of the dry-bulb to wet-bulb gap over a 20°F air rise of the heat evaporates. Chicago's old 95°F day has a 76°F wet bulb.
+near(hot({ ...dc, reject: 'adia' }).water, hot({ ...dc, reject: 'adia' }).rejBtu / 1050 / 8.33 * .8 * (95 - 76) / 20, .001, 'spray cooler on the hot day'); assert.strictEqual(M.RUN.data({ ...dc, reject: 'adia' }, 70).water, 0, 'no spray below 75°F'); assert.strictEqual(hot({ ...dc, reject: 'ground' }).water, 0);
+// Water depends on the place. Towers are nearly climate-blind (the servers' own heat dominates; Lei and Masanet 2022, Wemhoff 2.1 to 2.4 L/kWh Boston to Phoenix). Spray coolers swing widely.
+{ const w = (c, r, liq = false) => M.RUN.data({ ...M.START.data, climate: c, reject: r, liquid: liq }, 60).wue;
+  assert(w('phoenix', 'tower') > w('reno', 'tower') && w('miami', 'tower') > w('seattle', 'tower') * 1.05, 'hot places use more tower water'); assert(w('phoenix', 'tower') / w('reno', 'tower') < 1.4, 'towers vary only a little by climate');
+  assert(w('phoenix', 'adia') > 5 * w('seattle', 'adia') && w('phoenix', 'adia') > w('miami', 'adia'), 'spray water swings by climate and is less in humid air');
+  assert(w('phoenix', 'tower', true) > .85 * w('phoenix', 'tower'), 'liquid cooling alone saves a few percent of tower water, not 70%'); }
 // Rain: 196 x 96 ft roof x 34 in x 0.623 gal x 0.9 = 358,704 gal a year, taken off the tower's makeup and never below zero.
 near(M.RAINGAL, 358704, 1, 'rain off the roof'); { const r = { ...dc, rain: true }, a = M.annual('data', dc), b = M.annual('data', r); near(a.water - b.water, M.RAINGAL, 1, 'rain offsets makeup'); near(hot(r).rainShare, M.RAINGAL / a.water, 1e-6, 'share covered');
   assert.strictEqual(M.annual('data', { ...dc, it: 30, rain: true }).water, 0, 'rain cannot make water negative'); }
@@ -249,13 +255,13 @@ near(M.wet(95), 76, .1, 'wet bulb in the tower task'); assert(go('evaporative', 
   const hall = { climate: 'reno', it: 5000, liquid: true, wrap: true, supply: 74, n: 10, reject: 'dry', backup: 'batt', reuse: 'none', solar: 0, store: 0 }, H = M.CLIM.reno.hot, run = x => M.RUN.data({ ...hall, ...x }, H);
   { const a = run({ offsite: { geo: 10 } }); near(a.supplyMwh.geo, 10 * 8760 * .659 * .95, 1e-6, 'geothermal MWh'); near(a.supplyMwh.geo, 54842, 1, 'geothermal MWh by hand'); near(a.offsiteAcres, 60, 1e-9, 'geothermal acres'); near(a.offsiteWaterGal, a.supplyMwh.geo * 270, 1e-3, 'geothermal water');
     near(a.supplyCost, a.supplyMwh.geo * 87.5, 1e-6, 'geothermal cost'); assert.strictEqual(a.supplyCostMissing.length, 0);
-    near(a.firmShare, 1, 1e-12, 'firm share is capped at the whole load'); near(a.gridShare, 0, 1e-12); near(a.tco2, a.kwhYear * 40 / 1e6, 1e-6, 'lifecycle carbon of geothermal: 40 g per kWh');
+    near(a.firmShare, 1, 1e-12, 'firm share is capped at the whole load'); near(a.gridShare, 0, 1e-12); near(a.tco2, a.kwhYear * 38 / 1e6, 1e-6, 'lifecycle carbon of geothermal: 38 g per kWh (IPCC AR5 median)');
     assert(run({ offsite: { hydro: 5 } }).supplyCostMissing.includes('hydro') && Number.isFinite(run({ offsite: { hydro: 5 } }).supplyCost), 'a source with no price is left out, not NaN');
     near(run({ offsite: { gas: 5 } }).supplyMwh.gas, 5 * 8760 * .587 * .95, 1e-6, 'gas MWh'); }
   // Firm power lesson: nine MW of geothermal covers 99% of the hours with no battery and no solar on site. Eight does not reach 90%.
   { const geo = mw => run({ offsite: { geo: mw } }); assert(geo(9).hourlyMatch >= .9 && geo(8).hourlyMatch < .9 && geo(9).hourlyMatch === geo(9).annualMatch, 'geothermal MW for the hourly goal'); assert(!fl({ ...hall, offsite: { geo: 9 } }).includes('clean') && fl(hall).includes('clean'), 'clean test with firm power');
     // Gas fills the gaps but is not clean, and the same MW of nuclear is firm too.
-    assert.strictEqual(run({ offsite: { gas: 20 } }).hourlyMatch, 0, 'gas is never clean'); near(run({ offsite: { gas: 20 } }).firmShare, 1, 1e-12); near(run({ offsite: { gas: 20 } }).tco2, run().kwhYear * 500 / 1e6, 1e-6, 'gas carbon at 500 g per kWh');
+    assert.strictEqual(run({ offsite: { gas: 20 } }).hourlyMatch, 0, 'gas is never clean'); near(run({ offsite: { gas: 20 } }).firmShare, 1, 1e-12); near(run({ offsite: { gas: 20 } }).tco2, run().kwhYear * 490 / 1e6, 1e-6, 'gas carbon at 490 g per kWh (IPCC AR5 median)');
     assert(run({ offsite: { nuclear: 7 } }).hourlyMatch > .9); assert(run({ offsite: { geo: 4, nuclear: 3 } }).firmShare > run({ offsite: { geo: 4 } }).firmShare);
     // The same energy from far solar (25 MW x .24 x .95 x 8,760) is the yearly total, but the hours are not covered without a battery.
     const sol = (mw, store = 0) => run({ offsite: { solar_far: mw }, store }), E = run().kwhYear / 1000 / (8760 * .24 * .95);
@@ -284,3 +290,11 @@ for (const off of [{}, { geo: 9 }, { solar_far: 45, wind: 20 }, { nuclear: 10, h
   const h = M.RUN.data({ ...dc, it: 5000, offsite: off, store, climate: 'reno' }, 90), H = h.hours, clean = Object.values(H.firm).reduce((a, b) => a + b, 0) + H.solar + H.wind + H.battery;
   near(clean + H.gas + H.grid, 1, 1e-9, 'hours add to 1'); near(clean, h.hourlyMatch, 1e-9, 'clean hours are the hourly match'); near(H.grid, h.gridShare, 1e-9, 'grid hours'); }
 console.log(`System math passed: ${runs.toLocaleString('en-US')} designs and temperatures.`);
+// Lifecycle carbon: IPCC AR5 Annex III medians (wind 11, nuclear 12, PV 41 rooftop and 48 utility, hydro 24, geothermal 38, gas 490), and the source is listed.
+{ const P = require("./../system/places.js"), g = Object.fromEntries(P.SOURCES.map(x => [x.id, x.g])); assert.deepStrictEqual([g.wind, g.nuclear, g.smr, g.solar, g.solar_far, g.hydro, g.geo, g.gas], [11, 12, 12, 41, 48, 24, 38, 490]); assert(/ipcc/.test(P.URLS[P.SOURCES[0].src.lifecycleG]), 'lifecycle source is listed'); }
+// The battery gives back only .85 of the energy solar and wind leave over, so the hourly match can never pass the yearly energy, even with a huge battery.
+for (const solar of [1, 3, 5, 8, 12, 30]) for (const store of [0, 4, 8, 12]) { const e = M.RUN.data({ ...M.START.data, solar, store }, 60); assert(e.hourlyMatch <= e.annualMatch + 1e-9, `hourly <= yearly at ${solar} MW, ${store} h`); }
+// Rack scale chart is in kW, not the hall's 450-ton chart; the block's coolers are 150 kW (42.7 tons) each.
+{ const c = M.curve('data', { ...M.START.data, scale: 'garage', reject: 'split', it: 3 }); assert.strictEqual(c.unit, 'kW'); assert(c.steps[0] >= 3 && c.steps[0] <= 5, 'a heat pump sized to a 3 kW rack'); assert(Math.max(...c.need.map(p => p[1])) <= 3 + 1e-9);
+  const b = M.curve('data', { ...M.START.data, scale: 'block', reject: 'dry', it: 150 }); near(b.steps[0], 150 * 3412 / 12000, 1e-9, 'one block cooler is 42.7 tons'); }
+
