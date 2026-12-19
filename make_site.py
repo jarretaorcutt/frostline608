@@ -174,7 +174,7 @@ def course_pages():
 <p class="where">Module {i + 1} of {n}</p>
 <h1>{escape(m['title'])}</h1>
 <p class="goal"><b>When you finish, you can:</b> {escape(m['goal'][0].lower() + m['goal'][1:])}</p>
-{m['body']}
+{m['body'].replace('<table>', '<div class="tbl" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>').replace('</table>', '</table></div>')}
 <div class="do">{labs}</div>
 {built(m['slug'])}<section class="quiz" data-quiz="{m['slug']}"><h2>Check yourself</h2><noscript><p>The answer check needs JavaScript.</p></noscript>{checks}<p class="tally" aria-live="polite"></p>{nxt}</section>
 <section class="more"><h2>Read more</h2><ul>{''.join(source_line(*r) for r in m['read'])}</ul></section>

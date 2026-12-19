@@ -148,6 +148,7 @@ ul.plain,ol.steps{padding-left:1.25em!important}ul.plain li,ol.steps li{margin:.
 .worked{background:var(--water);border-radius:10px;padding:1.15em 1.4em;margin-top:1.8em}
 .worked ol{padding-left:1.3em!important;margin:.6em 0!important}.worked li{margin:.3em 0}.worked p+p,.worked ol+p{margin-top:.5em}
 .read table{width:100%;border-collapse:collapse;text-align:left;margin-top:1em;font-size:.97rem}
+.read .tbl{overflow-x:auto;margin-top:1em;background:linear-gradient(90deg,#fff 30%,#fff0) left/28px 100% no-repeat local,linear-gradient(270deg,#fff 30%,#fff0) right/28px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,#0a203040,#0000) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,#0a203040,#0000) right/12px 100% no-repeat scroll}.read .tbl table{margin-top:0}.read .tbl:focus-visible{outline:2px solid var(--cyan,#2fdcf5);outline-offset:2px}
 .read th{background:var(--navy);color:#fff;font-weight:650}.read td,.read th{padding:.6em .8em;border-bottom:1px solid var(--line);vertical-align:top}
 
 /* rail */
@@ -263,6 +264,7 @@ ul.plain,ol.steps{padding-left:1.25em!important}ul.plain li,ol.steps li{margin:.
 .rule2,.shelf>li{grid-template-columns:1fr}
 .stations>section{grid-template-columns:22px minmax(0,1fr)}.stations h2,.stations ol{grid-column:2}.stations h2{padding:16px 0 8px}
 .read table{font-size:.9rem}.read td,.read th{padding:.5em .55em}
+.read .tbl table:has(tr>:nth-child(4)){min-width:460px}
 .read tr:has(>:nth-child(5)){font-size:.84rem}.read tr:has(>:nth-child(5))>*{padding:.5em .35em}
 .turns a+a{text-align:left}
 }
