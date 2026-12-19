@@ -7,7 +7,7 @@
 3. Switch to **Check AI** and let the observer critique the 52°F claim. Ask for a missing condition before anyone recommends a charge adjustment.
 4. Close the panel. Start a service call, read the plate and show how the lab blocks a safety mistake. Use the XP counter to inspect the latest technical checks and coaching options.
 
-For a complete lesson, use [the printable teaching portfolio](instructor.html). Its second page is a 20-minute superheat lesson with a worked example and a four-point exit ticket. Its third page is a 50-minute lab design lesson with a rubric. The [course](course.html) gives students the reading, the calculators and questions for each topic.
+For a complete lesson, open [the instructor guide](instructor.html). It starts with the teaching materials, then two printable lessons: [a 20-minute superheat lesson](instructor.html#superheat-lesson) with a worked example and a four-point exit ticket, and [a 50-minute lab design lesson](instructor.html#lab-lesson) with a rubric. The [course](course.html) gives students the reading, the calculators and questions for each topic.
 
 ## Scope and citations
 
