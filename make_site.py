@@ -247,7 +247,7 @@ def library():
 PARK_KEYS = ('kitchen', 'hospital', 'cold', 'shop', 'mine')
 def _park(kind):
     return [f'system/park/{k}.{kind}.js' for k in PARK_KEYS if (ROOT / f'system/park/{k}.{kind}.js').exists()]
-SYSTEM_SCRIPTS = ['vendor/three.js', 'system/places.js', 'system/model.js', *_park('model'), 'system/content.js', 'system/lessons.js', 'system/kit.js', 'system/fx.js', 'system/buildings.js', *_park('view'), 'system/scene.js', 'system/system.js']
+SYSTEM_SCRIPTS = ['vendor/three.js', 'system/places.js', 'system/model.js', *_park('model'), 'system/content.js', 'system/lessons.js', 'system/kit.js', 'system/fx.js', 'system/buildings.js', *_park('view'), 'system/scene.js', 'system/system.js', 'system/tour.js']
 
 
 def hours():
@@ -269,7 +269,7 @@ def build():
                      ['lab.css', 'service.css', 'showcase.css', 'opening.css'], read('simulator.html'), ['WebApplication', 'LearningResource'],
                      {**learn, 'teaches': ['Refrigeration cycle', 'Superheat and subcooling', 'HVAC control circuits', 'EPA Section 608 refrigerant recovery'], 'learningResourceType': 'Interactive simulation', 'browserRequirements': 'JavaScript. WebGL 2 optional for 3D.'}, 'sim'))
     urls.append(page('system.html', 'Design the System | Houses to hospitals and mines, HVAC in 3D | Frostline', 'Open up a house, school, data center, hospital, kitchen, cold storage, shop and a Nevada gold mine in 3D. Pick the equipment, test your design and fix what breaks. Free, no account.',
-                     ['site.css', 'system/system.css'], f'<body class="sys">\n{bar("system.html")}\n{read("system.html").rstrip()}\n' + ''.join(f'<script src="{s}"></script>\n' for s in SYSTEM_SCRIPTS) + '</body>', ['WebApplication', 'LearningResource'],
+                     ['site.css', 'system/system.css', 'system/tour.css'], f'<body class="sys">\n{bar("system.html")}\n{read("system.html").rstrip()}\n' + ''.join(f'<script src="{s}"></script>\n' for s in SYSTEM_SCRIPTS) + '</body>', ['WebApplication', 'LearningResource'],
                      {**learn, 'teaches': ['HVAC system design', 'Heat loads', 'Duct sizing', 'Heat pumps and furnaces', 'Chilled water plants and cooling towers', 'Data center cooling'], 'learningResourceType': 'Interactive simulation', 'browserRequirements': 'JavaScript. WebGL 2 optional for 3D.'}, 'system'))
     urls.append(page('design.html', 'Lab Design Studio | Plan a safe, accessible HVAC lab | Frostline', 'Drag benches, hoods and eyewashes into a real floor plan, check it against 31 OSHA, ADA and lab design rules, then walk through it in 3D. Free, no account.',
                      ['studio/studio.css'], read('design.html').replace('<!--SOUND-->', SOUND), ['WebApplication', 'LearningResource'],

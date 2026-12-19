@@ -1,0 +1,45 @@
+/* Design the System: the guided tour and the helper beside each design choice. Colors come from site.css. */
+.tour-go{position:absolute;z-index:5;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 6px!important;border-radius:17px;background:#0b1a26e6!important;border:1px solid var(--edge)!important;color:var(--ice);font-weight:650!important;font-size:.92rem;white-space:nowrap;box-shadow:0 4px 14px #0006}
+.tour-go i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--cyan);color:#04141d;font-style:normal;font-weight:800;font-size:.85rem}
+.tour-go:hover{border-color:var(--cyan)!important;background:#123247!important}
+.tour-go.tiny{width:34px;padding:0!important;justify-content:center}.tour-go.tiny b{display:none}
+@media (max-width:899px){.glass .tour-go{z-index:7;height:32px;font-size:.84rem;padding-right:11px!important}.glass .tour-go.tiny{width:32px;padding:0!important}}
+.tour-go.mid b{font-size:0}.tour-go.mid b:before{content:"Tour";font-size:.92rem}
+@media (max-width:899px){.tour-go b{font-size:0}.tour-go b:before{content:"Tour";font-size:.84rem}}
+
+.tour{position:fixed;inset:0;z-index:60;pointer-events:none}
+.tour-hole{position:fixed;border-radius:12px;box-shadow:0 0 0 2px var(--cyan),0 0 0 6px #55eafa33,0 0 0 200vmax #030a10a8;transition:left .28s ease,top .28s ease,width .28s ease,height .28s ease}
+.tour-card{position:fixed;pointer-events:auto;width:min(340px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;background:#0f2433;color:var(--ice);border:1px solid #3c6379;border-radius:14px;padding:16px 18px 14px;box-shadow:0 18px 50px #000a;font:15px/1.5 'Segoe UI',system-ui,sans-serif;transition:left .28s ease,top .28s ease}
+.tour.still .tour-hole,.tour.still .tour-card{transition:none}
+.tour-n{margin:0 0 2px;font-size:.8rem;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--cyan)}
+.tour-card h2{margin:0 0 6px;font-size:1.14rem;line-height:1.25;letter-spacing:-.015em;font-weight:720}
+.tour-card h2:focus{outline:0}
+.tour-card p{margin:0}
+#tour-b{color:#d3e3ec}
+.tour-ok{margin-top:10px!important;padding:8px 11px;border-radius:9px;background:#103a30;border:1px solid #2d7a5c;color:#d8f5e7;font-weight:600}
+.tour-bar{height:3px;border-radius:2px;background:#1d3a4b;margin:13px 0 12px;overflow:hidden}.tour-bar i{display:block;height:100%;background:var(--cyan);border-radius:2px;transition:width .28s ease}
+.tour.still .tour-bar i{transition:none}
+.tour-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tour-acts button{min-height:40px;padding:0 15px!important;border-radius:9px;font:inherit;font-weight:650!important;cursor:pointer;text-align:center!important;color:var(--ice);background:none;border:0}
+.tour-skip{margin-right:auto;padding:0 6px!important;color:var(--mist)!important;text-decoration:underline!important;text-underline-offset:.2em}
+.tour-back{border:1px solid var(--edge)!important}
+.tour-back:hover{border-color:#5b8aa1!important}
+.tour-next{background:var(--cyan)!important;color:#04141d!important}
+.tour-next:hover,.tour-try:hover{filter:brightness(1.08)}
+.tour-try{display:block;width:100%;margin-top:11px;min-height:40px;border-radius:9px;background:var(--cyan)!important;color:#04141d!important;font:inherit;font-weight:650!important;text-align:center!important;cursor:pointer;border:0}
+.tour-try[hidden]{display:none}
+.tour-card.trying .tour-next{background:none!important;color:var(--ice)!important;border:1px solid var(--edge)!important}
+.tour-card.trying:has(.tour-ok:not([hidden])) .tour-next{background:var(--cyan)!important;color:#04141d!important;border:0!important}
+.tour-card :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.tour-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+@media (max-width:599px){
+ .tour-card{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-height:46svh;padding:14px 15px 12px}
+ .tour-card h2{font-size:1.06rem}#tour-b{font-size:.94rem}
+ .tour-acts button{min-height:42px;padding:0 13px!important}
+}
+
+.tour-tip{position:fixed;z-index:30;width:250px;padding:10px 12px;border-radius:10px;background:#0b1a26f5;border:1px solid #37596d;box-shadow:0 12px 30px #0009;color:#d3e3ec;font-size:.86rem;line-height:1.42;pointer-events:none;display:grid;gap:6px}
+.tour-tip[hidden]{display:none}
+.tour-tip .tour-part{color:#b9cdd9}.tour-tip .tour-part b{display:block;color:#fff;font-weight:650}
+.tour-tip.low{left:8px;right:8px;bottom:8px;width:auto;top:auto}
+@media (prefers-reduced-motion:reduce){.tour-hole,.tour-card,.tour-bar i{transition:none!important}}
