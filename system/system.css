@@ -51,6 +51,7 @@ input[type=range]{accent-color:var(--cyan);height:24px;margin:0}
 /* pins */
 #view:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#08131dd9,#08131d8c 130px,transparent 270px),linear-gradient(0deg,#08131dd0,transparent 190px),linear-gradient(#08131db0,transparent 130px)}
 #pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.top,.layers{z-index:4}   /* building buttons and layers stay above the part labels */
 .pin{position:absolute;left:0;top:0;pointer-events:auto;width:26px;height:26px;margin:-13px 0 0 -13px;white-space:nowrap;z-index:1}
 .pin i{position:absolute;inset:0;display:grid;place-items:center}
 .pin i:before{content:"";width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid #0a2230;box-shadow:0 0 0 1.5px #ffffffc4;box-sizing:content-box}
@@ -164,7 +165,8 @@ input[type=range]{accent-color:var(--cyan);height:24px;margin:0}
 .mix .hkey{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.8rem}.mix .hkey li{display:flex;align-items:center;gap:5px}.mix .hkey i{width:10px;height:10px;border-radius:3px}.mix .hkey b{font-variant-numeric:tabular-nums;margin-left:2px}
 .cost{font-size:.84rem;color:#c6d9e5;line-height:1.4}
 
-@media (max-width:1180px){.app{grid-template-columns:minmax(0,1fr) 350px}.sys h1{width:100%}.layers{top:132px}.look{z-index:2;top:16px;bottom:auto}}
+@media (max-width:1180px){.app{grid-template-columns:minmax(0,1fr) 350px}.sys h1{width:100%}.layers{top:132px}.look{z-index:5;top:16px;bottom:auto}}
+@media (min-width:900px) and (max-width:1180px){.sites+.sites span{display:none}.sites+.sites button{padding:6px 9px}.sites+.sites b{font-size:.9rem}}   /* the park row drops its second line so all six fit */
 @media (min-width:900px) and (max-width:1100px){.stage:has(.sites+.sites) .layers{top:196px}}
 @media (max-width:899px){
  .sys{display:block;height:auto;overflow:visible}
