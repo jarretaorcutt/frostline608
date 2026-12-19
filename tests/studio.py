@@ -102,6 +102,7 @@ with sync_playwright() as p:
     page.mouse.down()
     page.mouse.move(plan['x'] + plan['width'] / 2, plan['y'] + plan['height'] / 2, steps=8)
     page.mouse.up()
+    page.wait_for_timeout(120)   # the studio ignores clicks for 50 ms after a drop, as a person never clicks that fast
     page.locator('[data-add=table]').click()
     assert len(page.evaluate(items)) == n + 2
     page.reload()
