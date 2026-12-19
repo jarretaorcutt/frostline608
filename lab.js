@@ -41,7 +41,7 @@ let AudioEngine,noticeTimer,raf,answerFn,continueFn,returnFocus,drag,ignoreClick
 const assets=Object.fromEntries(['garage','chiller','window',...equipment.map(a=>a[0])].map(n=>[n,'assets/'+n+'.webp']));
 const picture=(i,extra='')=>'<img '+extra+' src="'+assets[equipment[i][0]]+'" alt="" draggable="false">';
 function tone(kind='pick'){
- if(!state.sound)return;
+ if(!state.sound||window.FrostSound&&FrostSound.muted)return;   // one mute for the whole site
  try{
   AudioEngine??=new (window.AudioContext||window.webkitAudioContext)();
   if(AudioEngine.state==='suspended')AudioEngine.resume().catch(()=>{});
@@ -545,7 +545,8 @@ function pause(){
  show('Lab paused',m.name,'<div class="row"><div class="stat"><b>'+clock(run.seconds)+'</b>Lab time</div><div class="stat"><b>'+run.step+'/5</b>Objectives</div></div><p>'+promptText()+'</p>'+btn('close',icon('play')+'Resume lab')+'<div class="row">'+btn('restart','Restart mission','outline')+btn('missions','Missions','outline')+'</div>',false,true)
 }
 
-function setSound(){state.sound=!state.sound;save();hud();tone('link')}
+function setSound(){state.sound=!state.sound;if(window.FrostSound)FrostSound.setMuted(!state.sound);save();hud();tone('link')}
+addEventListener('load',()=>{if(window.FrostSound&&!state.sound&&!FrostSound.muted)FrostSound.setMuted(true)});   // a simulator muted earlier keeps the site's clicks quiet too
 const actions={
  close,lab:()=>{close();if(run.step<5)choose(state.independent?-1:needed());else results()},
  study:studyPlan,pause,guide,controls,exam,continueQuiz:question,progress,prefs,about,restart,results,missions:listJobs,hint:()=>hint(),
