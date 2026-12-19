@@ -27,4 +27,23 @@ if(M.TEST.mine){const g=M.GOOD_mine,ok=(d,id)=>M.TEST.mine(d).find(t=>t.id===id)
  chk(!ok({...g,cool:0},'heat'),'no cooling should fail the wet-bulb check');chk(!ok({...g,dust:'spray'},'silica'),'water sprays alone should fail the silica check');
  chk(!ok({...g,vod:false},'vod'),'a fan with no demand control should fail the VOD check');
  chk(M.RUN.mine(g,95).kwFan<M.RUN.mine({...g,vod:false},95).kwFan,'VOD should cut fan power')}
+// Kitchen: IMC 507.5 backshelf rates, and the extra-heavy (solid fuel) row.
+if(M.TEST.kitchen){const g=M.GOOD_kitchen,t=(d,id)=>M.TEST.kitchen(d).find(x=>x.id===id),chk=(c,m)=>{if(!c)fail('kitchen: '+m)};
+ chk(t({...g,hood:'back',rate:400},'capture').ok,'a backshelf hood at 400 cfm/ft is allowed over heavy duty');chk(!t({...g,hood:'back',rate:375},'capture').ok,'a backshelf hood under 400 over heavy duty should fail');
+ chk(!t({...g,hood:'back',duty:'xheavy',rate:700},'capture').ok,'a backshelf hood over solid fuel is not allowed');chk(t({...g,duty:'xheavy',rate:550,clean:'month'},'capture').ok,'550 cfm/ft wall canopy over extra-heavy duty passes');
+ chk(!t({...g,duty:'xheavy',rate:550,clean:'quarter'},'grease').ok,'solid fuel needs monthly cleaning')}
+// Cold storage: EPA leak rules, propane circuits, CO2 transcritical point.
+if(M.TEST.cold){const g=M.GOOD_cold,K=M.COLDSTORE,t=(d,id)=>M.TEST.cold(d).find(x=>x.id===id),chk=(c,m)=>{if(!c)fail('cold: '+m)};
+ const big={...g,refr:'r448a',sys:'rack',built:'now'};chk(K.charge(big)>=1500,'the R-448A rack holds 1,500 lb or more');
+ chk(!t({...big,leaks:'quarter'},'leak').ok,'1,500 lb of HFC without automatic leak detection should fail (40 CFR 84.108)');
+ const mid={...big,sys:'dist'};chk(K.charge(mid)>=500&&K.charge(mid)<1500,'distributed R-448A racks hold 500 to 1,500 lb');
+ chk(!t({...mid,leaks:'year'},'leak').ok&&t({...mid,leaks:'quarter'},'leak').ok,'500+ lb of HFC: yearly checks fail, quarterly pass');
+ chk(!t({...g,refr:'r290',sys:'rack'},'safe').ok&&t({...g,refr:'r290',sys:'pack'},'safe').ok,'propane only as packaged units (UL 60335-2-89, 500 g a circuit)');
+ chk(K.CO2_TC>=77&&K.CO2_TC<=82,'CO2 goes transcritical near 80F outside, under its 87.8F critical point')}
+// Charts read a number on a hot day, not "none".
+for(const k of ['cold','shop'])if(M.TEST[k]){const c=M.curve(k,M.START[k]),at=c.need.find(p=>p[0]===95),gv=c.give.find(p=>p[0]===95);if(at[1]===null||gv[1]===null)fail(k+': chart reads none at 95F')}
+// Shop: on the coldest night with exhaust and no makeup air, the hint names the makeup air.
+if(M.TEST.shop){const s=M.TEST.shop(M.START.shop).find(x=>x.id==='heat').say;if(!/makeup air/.test(s))fail('shop: the coldest-night hint should blame the missing makeup air')}
+// Mine: diesel is not reported as natural gas therms.
+if(M.TEST.mine&&M.RUN.mine(M.START.mine,50).therm!==0)fail('mine: diesel should not be counted as gas therms');
 console.log(keys.length+' park building(s) checked'+(bad?', '+bad+' problem(s)':''));process.exit(bad?1:0)

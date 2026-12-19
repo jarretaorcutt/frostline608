@@ -44,11 +44,16 @@ const DUST_GPH={none:0,spray:700,bag:0};            // gal an hour. ASSUMPTION
 // Fans and plant.
 const FAN_SHARE_MAX=.4;               // ventilation uses up to 40% of a mine's electricity (fact 25). Studies give 17 to 50%.
 const VOD_SAVE=.26;                   // ventilation on demand saved 21, 26 and 30% of electricity in three mines (fact 27). The middle one.
-const P_REF=4,Q_REF=300000,Z_REF=2000;  // in. of water at 300,000 cfm in a 2,000 ft mine. ASSUMPTION: the pressure the shaft and drifts cost scales with depth and with cfm squared. Real fans at Nevada mines move 1,100 to 3,500 kW (fact 23).
+const P_REF=4,Q_REF=300000,Z_REF=2000;  // in. of water at 300,000 cfm in a 2,000 ft mine. ASSUMPTION: the pressure the shaft and drifts cost scales with depth and with cfm squared.
+// Scale: real main fans at big Nevada mines draw 1,100 to 3,500 kW (fact 23; Meikle has two of 1,300 kW). This model is a smaller mine, six headings and
+// 2,000 hp of diesel, so its fan draws a few hundred kW. Fan power goes with the cube of the airflow here: about 2.2 times this mine's air would take
+// about 11 times the power, which lands in that 1,100 to 3,500 kW range. The fan card says so on screen.
 const KW_TON=.85;                     // kW a ton of cooling, with pumps and heat rejection. ASSUMPTION
 const GPH_TON=1.7;                    // gal an hour a ton, evaporated to reject its heat. Same formula as the data center tower: 15,000 Btu a ton-hour over 1,050 Btu a lb.
 const SERVICE=(z)=>600+.3*z;          // kW. ASSUMPTION: pumps, hoist, lights and the shop. Pumping lifts water the whole depth.
-const FACE_FPM=20;                    // ft/min at each face, MNM (fact 9)
+// 20 ft/min at each face. ASSUMPTION as a design floor: the MSHA rule that names 20 ft/min, 30 CFR 57.22211, is in Subpart T, the rules for gassy
+// (methane) metal and nonmetal mines. A Carlin-trend gold mine is not normally classed gassy, so no federal rule sets a face speed here.
+const FACE_FPM=20;
 
 const START={depth:2000,hp:2000,fan:300000,cfmhp:75,diesel:'t2',cool:0,spot:false,vod:false,dust:'none',climate:'reno'};
 const GOOD={depth:3000,hp:2000,fan:400000,cfmhp:140,diesel:'t4',cool:2000,spot:false,vod:true,dust:'bag',climate:'reno'};
@@ -88,7 +93,7 @@ function run(d,T){
  const fanKw=fan(d.fan,pr)*(d.vod?1-VOD_SAVE:1),coolKw=c.used*KW_TON,svc=SERVICE(d.depth),bev=d.diesel==='bev'?h.shaft/EFF_B/M.KW:0,dust=DUST_KW[d.dust];
  const kwMine=fanKw+coolKw+svc+bev,kw=kwMine+dust,fuel=d.diesel==='bev'?0:h.shaft/EFF_D/GAL_BTU;
  const dryBottom=T+AUTO_DB*d.depth;   // dry-bulb at the bottom of the shaft with no cooling, the air as it comes off the surface
- return{T,kw,kwMine,kwFan:fanKw,kwCool:coolKw,kwSvc:svc,kwBev:bev,kwDust:dust,therm:fuel*GAL_BTU/1e5,water:c.used*GPH_TON+DUST_GPH[d.dust],cost:kw*PRICE.kwh+fuel*DIESEL,fuel,
+ return{T,kw,kwMine,kwFan:fanKw,kwCool:coolKw,kwSvc:svc,kwBev:bev,kwDust:dust,therm:0,water:c.used*GPH_TON+DUST_GPH[d.dust],cost:kw*PRICE.kwh+fuel*DIESEL,fuel,
   mode:T<=40?'cold':T>=80?'hot':'mild',cfm:d.fan,air:{q:d.fan},face:a.face,plan:a.plan,per:a.per,fpm:a.fpm,press:pr,
   wbs,wb:c.wb,wbRaw:c.wbRaw,comp:c.comp,rise:c.rise,cutF:c.cut,tons:c.used,dryBottom,wbBottom:c.wbs-c.cut+c.comp,
   rock:h.rock,diesel:h.diesel,heat:h.total,rockT:rockT(d.depth),dry:c.dry,over:c.over,dpm:dpm(d),silica:silica(d),
@@ -100,6 +105,8 @@ function share(d){
  const Y=M.climate(d.climate).YEAR;let f=0,t=0;for(const [T,h] of Y){const o=run(d,T);f+=o.kwFan*h;t+=o.kwMine*h}return t?f/t:0
 }
 /** Electricity the fans save in a year with ventilation on demand, kWh. */
+/** Diesel burned in a year, gallons. The yearly panel's "Gas, therms" row is for natural gas, so the mine reports therm 0 and shows gallons itself. */
+const gallons=d=>{const Y=M.climate(d.climate).YEAR;let g=0;for(const [T,h] of Y)g+=run(d,T).fuel*h;return g};
 const saved=d=>{const Y=M.climate(d.climate).YEAR;let s=0;for(const [T,h] of Y)s+=(run({...d,vod:false},T).kwFan-run({...d,vod:true},T).kwFan)*h;return s};
 /** The checks. Each one names the part to look at. */
 function test(d){
@@ -129,10 +136,10 @@ function test(d){
  const sv=saved(d);
  add('vod',!!d.vod,'Ventilation follows the work',d.vod?`Fans slow when nobody is working a level. In three mines that saved 21 to 30% of electricity. Here that is about ${n0(saved({...d,vod:true})/1000)} MWh a year.`
   :`The fan runs flat out all day, even at shift change when the levels are empty. Ventilation on demand saved 21 to 30% of electricity in three mines. Here it would save about ${n0(sv/1000)} MWh a year.`,'vod');
- // Air speed. 20 ft/min at each face, 30 CFR 57.22211 (fact 9). ASSUMPTION: six headings of 168 ft².
+ // Air speed. 20 ft/min at each face: our design floor (see FACE_FPM; 57.22211 is a gassy-mine rule). ASSUMPTION: six headings of 168 ft².
  const vOk=a.fpm>=FACE_FPM;
- add('speed',vOk,'Air moves past every face',vOk?`About ${n0(a.fpm)} ft/min goes past each of the six faces. MSHA asks for at least 20 ft/min.`
-  :`Only about ${n0(a.fpm)} ft/min goes past each of the six faces. MSHA asks for at least 20 ft/min. Smoke and dust hang at the face.`,'face');
+ add('speed',vOk,'Air moves past every face',vOk?`About ${n0(a.fpm)} ft/min goes past each of the six faces. We hold at least 20 ft/min as a design floor. MSHA sets that number for gassy mines (30 CFR 57.22211), and this mine is not gassy.`
+  :`Only about ${n0(a.fpm)} ft/min goes past each of the six faces. We hold at least 20 ft/min as a design floor, the number MSHA sets for gassy mines (30 CFR 57.22211). Smoke and dust hang at the face.`,'face');
  return o
 }
 /** Chart: the tons of cooling the face needs at each outside temperature, and the tons the plant has. Where the need passes the plant, the face is too hot. */
@@ -141,6 +148,6 @@ function curve(d){
  return{unit:'tons',need:T.map(t=>[t,run(d,t).need]),give:T.map(t=>[t,d.cool])}
 }
 M.register('mine',{start:START,run,test,on:ON,curve,ranges:RANGES});
-M.GOOD_mine=GOOD;M.MINE={WB_CEIL,DEPRESS,GRAD,SURF,rockT,AUTO_DB,AUTO_WB,TIER,DUST,DPM_LIMIT,DPM_E,CFM_HP,CFM_HP_LO,CFM_HP_HI,WB_LIMIT,WB_SLOW,WB_STOP,SIL_PEL,SIL_ACT,SIL_RAW,DUST_CUT,FACE_SHARE,HEADS,FACE_FPM,VOD_SAVE,FAN_SHARE_MAX,heat,air,climb,press,silica,dpm,share,saved};
+M.GOOD_mine=GOOD;M.MINE={WB_CEIL,DEPRESS,GRAD,SURF,rockT,AUTO_DB,AUTO_WB,TIER,DUST,DPM_LIMIT,DPM_E,CFM_HP,CFM_HP_LO,CFM_HP_HI,WB_LIMIT,WB_SLOW,WB_STOP,SIL_PEL,SIL_ACT,SIL_RAW,DUST_CUT,FACE_SHARE,HEADS,FACE_FPM,VOD_SAVE,FAN_SHARE_MAX,heat,air,climb,press,silica,dpm,share,saved,gallons};
 if(typeof module!=='undefined'&&module.exports)module.exports=M.RUN.mine;
 })(typeof window!=='undefined'?window:globalThis);

@@ -38,16 +38,33 @@ const LEAKS=[['year','Once a year'],['quarter','Every 3 months'],['monitor','Con
 const LEAK={year:.25,quarter:.139,monitor:.09};
 const BUILT=[['now','2026 to 2031'],['late','2032 or later']];
 const LEAK_LIMIT=.2;                  // 40 CFR 84.106 (AIM Act leak repair, 15 lb or more of HFC, from 2026): fix a leak above 20% a year (facts 13, 14)
+/* 40 CFR 84.106 leak inspections. Once a commercial refrigeration system has gone over the 20% rate, the rule asks for leak inspections every 3 months
+   at 500 lb or more (until four quarters in a row stay under 20%), and once a year from 15 to 500 lb. This mirrors 40 CFR 82.157(g), which EPA's
+   Section 608 pages quote. 40 CFR 84.108: commercial refrigeration with 1,500 lb or more of HFC needs an automatic leak detection system, for systems
+   installed from 1 Jan 2026 and for older ones from 1 Jan 2027, audited and calibrated every year (EPA ER&R fact sheet on ALD, Jan 2026).
+   The rule covers HFCs (and HFC substitutes with a GWP over 53), so not CO2, ammonia or propane.
+   ASSUMPTION: a design that checks only once a year at 500 lb or more fails here. The rule's quarterly schedule starts only after a leak passes 20%,
+   but a yearly walk-around is how a plant gets there (EPA's typical store leaks 25%). */
+const INSPECT_Q=500,ALD_LB=1500;
 const PSM=10000;                      // lb. OSHA PSM and EPA RMP threshold for anhydrous ammonia (fact 20)
-const FLAM_LIMIT=150;                 // lb of propane in one room. ASSUMPTION
+/* Propane. UL 60335-2-89 (2nd edition, 2021) lets self-contained commercial refrigeration hold up to 13 times the lower flammable limit of an A3
+   refrigerant in one circuit: 500 g, about 1.1 lb, of propane in an open case, and 8 times (about 300 g) in a case with doors (UL Code Authority page).
+   Before that the cap was 150 g. So propane works as many small sealed
+   units, each with its own circuit. A central rack with hundreds of pounds of propane would need a machinery room built for a flammable gas
+   (ASHRAE 15) and a secondary loop to the cases. ASSUMPTION: this model allows propane only as packaged units, each circuit at or under 1.1 lb. */
+const FLAM_LIMIT=1.1;                 // lb of propane in one circuit (500 g)
 // EPA AIM Act limits on the GWP of a new system (Federal Register 2026-10387, facts 17 and 18). Cold storage: 700 from 27 Jul 2026. Supermarkets: 1,400 from 1 Jan 2027. From 1 Jan 2032 both: 150 at 200 lb or more, else 300.
 const gwpLimit=(built,lb)=>built==='late'?(lb>=200?150:300):700;
 const START={refr:'r404a',sys:'rack',built:'now',ins:'thin',dock:'open',reclaim:false,leaks:'year',pc:false,climate:'reno'};
 const GOOD={refr:'co2',sys:'rack',built:'late',ins:'thick',dock:'vest',reclaim:true,leaks:'monitor',pc:true,climate:'reno'};
 const RANGES={refr:REF_LIST.map(x=>x[0]),sys:SYS_LIST.map(x=>x[0]),built:BUILT.map(x=>x[0]),ins:INS.map(x=>x[0]),dock:DOCK.map(x=>x[0]),reclaim:[false,true],leaks:LEAKS.map(x=>x[0]),pc:[false,true]};
 
+/* CO2's critical point is 87.8°F (31.0°C). A gas cooler leaves the gas a few degrees above the outside air, so a CO2 plant goes transcritical when the
+   outside air passes about 77 to 80°F (25 to 27°C). ASSUMPTION: 80°F. Below that it condenses like any refrigerant. */
+const CO2_TC=80;
 /** COP at one outdoor temperature. Cool air helps every plant by about 1.2% per °F down to a 60°F floor on the head pressure (facts 8: 1 to 1.5% per °F).
-    CO2 is different: above 57°F (14°C) it runs transcritical and loses about 3.2% per °F (ASSUMPTION fitted to fact 28 and fact 27). Parallel compression adds 11% at 86°F and 20% at 113°F (fact 26) and ASSUMPTION: its gain starts at 40°F. It saves only about 2% a year here, far under the 10 to 12% in fact 27, because most Reno hours are cool. */
+    CO2 is different: its head pressure climbs steeply as the air warms, so above about 57°F (14°C) a plain booster loses about 3.2% per °F
+    (ASSUMPTION fitted to fact 28 and fact 27; Gullo 2017 puts a booster's efficiency limit near 14°C). It runs transcritical above about 80°F (CO2_TC). Parallel compression adds 11% at 86°F and 20% at 113°F (fact 26) and ASSUMPTION: its gain starts at 40°F. It saves only about 2% a year here, far under the 10 to 12% in fact 27, because most Reno hours are cool. */
 function cop(refr,T,pc){
  const c0=REFS[refr].cop;
  if(refr!=='co2'){const t=Math.max(60,T);return c0*(1+(86-t)*(t<86?.012:.015))}
@@ -109,21 +126,24 @@ function test(d){
  add('gwp',gwpOk,'Refrigerant is under the EPA limit',gwpOk?`${R.name} has a GWP of ${gw}. The EPA limit for a new system installed ${d.built==='late'?'in 2032 or later is '+lim+' ('+(lb>=200?'200 lb or more':'under 200 lb')+')':'now is 700 for cold storage'}. ${R.gwp<=3.3?'Natural refrigerants are not limited.':''}${HIST}`
   :`${R.name} has a GWP of ${gw}. For a new system installed ${d.built==='late'?'in 2032 or later':'now'}, the EPA limit is ${lim}${d.built==='late'?' ('+(lb>=200?'150 at 200 lb or more':'300 under 200 lb')+')':' for cold storage (supermarkets get 1,400 from 2027, but this building has both)'}. Pick a refrigerant that fits, such as CO2 or ammonia.${HIST}`,'rack');
  // 40 CFR 84.106: HFC appliance of 15 lb or more must be repaired when it leaks 20% in 12 months. Typical store 25% (EPA GreenChill); GreenChill partners 13.9%.
- const rate=leakRate(d),hfc=d.refr==='r404a'||d.refr==='r448a',leakOk=rate<=LEAK_LIMIT;
- add('leak',leakOk,'Leaks stay under 20% a year',leakOk?`${pc(rate)}% a year is about ${n0(lb*rate)} lb of ${R.name} out of ${n0(lb)} lb. The EPA trigger is 20%. ${d.leaks==='monitor'?'A monitor finds a leak in days, so it stays small.':'GreenChill partners average 13.9%.'}`
+ const rate=leakRate(d),hfc=d.refr==='r404a'||d.refr==='r448a',needAld=hfc&&lb>=ALD_LB&&d.leaks!=='monitor',needQ=hfc&&lb>=INSPECT_Q&&d.leaks==='year',leakOk=rate<=LEAK_LIMIT&&!needAld&&!needQ;
+ const ruleNote=hfc?(lb>=ALD_LB?` At ${n0(lb)} lb of HFC, 40 CFR 84.108 asks for an automatic leak detection system (installed from 2026, or by 2027 for older plants), checked every year.`:lb>=INSPECT_Q?` At ${n0(lb)} lb, once a leak passes 20% the rule asks for an inspection every 3 months.`:''):'';
+ add('leak',leakOk,'Leaks stay under 20% a year',leakOk?`${pc(rate)}% a year is about ${n0(lb*rate)} lb of ${R.name} out of ${n0(lb)} lb. The EPA trigger is 20%.${ruleNote} ${d.leaks==='monitor'?'A monitor finds a leak in days, so it stays small.':'GreenChill partners average 13.9%.'}`
+  :needAld?`${n0(lb)} lb of ${R.name} is 1,500 lb or more, so 40 CFR 84.108 asks for an automatic leak detection system: a monitor that reads all the time, audited and calibrated every year. It applies to systems installed from 1 Jan 2026 and to older ones from 1 Jan 2027. ${d.leaks==='quarter'?'Checks every 3 months by hand are not enough here.':'A check once a year is far from it.'} At ${pc(rate)}% a year this plant loses about ${n0(lb*rate)} lb.`
+  :needQ?`${n0(lb)} lb of ${R.name} is 500 lb or more. Once a leak passes 20% in a year, 40 CFR 84.106 asks for an inspection every 3 months until four quarters in a row stay under it. A check once a year is how a plant gets there: a typical store leaks 25% a year. At ${pc(rate)}% this plant loses about ${n0(lb*rate)} lb. Check every 3 months or add a monitor.`
   :`${pc(rate)}% a year is about ${n0(lb*rate)} lb of ${R.name} out of ${n0(lb)} lb. ${hfc?'The EPA rule (40 CFR 84.106) says repair an HFC system within 30 days when it loses more than 20% in a year.':'The EPA repair rule is written for HFCs, but a leak of this size is still lost product and lost money.'} A typical store leaks 25% a year. Check more often, or keep the lines short.`,'leakdet');
- // ASSUMPTION for propane: 150 lb in one room. Ammonia: OSHA PSM and EPA RMP start at 10,000 lb (not for retail), but 275 lb hurt 33 workers at Cuisine Solutions (CSB, 2024). ASHRAE says smell is 5 ppm, OSHA says 20, EPA says up to 50; IDLH is 300 ppm.
+ // Propane: 500 g a circuit, UL 60335-2-89 (see FLAM_LIMIT). Ammonia: OSHA PSM and EPA RMP start at 10,000 lb (not for retail), but 275 lb hurt 33 workers at Cuisine Solutions (CSB, 2024). ASHRAE says smell is 5 ppm, OSHA says 20, EPA says up to 50; IDLH is 300 ppm.
  let safeOk=true,safeSay;
  if(d.refr==='nh3'){const bad=d.sys!=='rack'||d.leaks!=='monitor';safeOk=!bad;
   safeSay=bad?(d.sys!=='rack'?'Ammonia stays in one machine room with a secondary loop to the cases. It cannot run out to cases and packaged units where shoppers walk.':`${n0(lb)} lb of ammonia is under the 10,000 lb PSM line, but 275 lb put 33 workers in hospital at Cuisine Solutions. People disagree on when you smell it (5 to 50 ppm) and 300 ppm is life threatening. Add a continuous monitor.`):`${n0(lb)} lb of ammonia is under the 10,000 lb line that starts OSHA PSM. It stays in a machine room with a monitor, and a glycol or CO2 loop carries the cold out to the cases.`}
- else if(d.refr==='r290'){const bad=lb>FLAM_LIMIT;safeOk=!bad;safeSay=bad?`${n0(lb)} lb of propane burns. A central rack puts it all in one room. Our limit is ${FLAM_LIMIT} lb in a room. Spread it across small units, which hold far less.`:`${n0(lb)} lb of propane, split across small units. It burns, so each unit holds only a little.`}
+ else if(d.refr==='r290'){const circ=Math.ceil(lb/FLAM_LIMIT),bad=d.sys!=='pack';safeOk=!bad;safeSay=bad?`${n0(lb)} lb of propane burns, and ${d.sys==='rack'?'a central rack puts it all in one machine room':'distributed racks still hold tens of pounds each'}. The safety standard for self-contained cases (UL 60335-2-89) allows up to 500 g, about ${FLAM_LIMIT} lb, in one circuit of an open case and about 300 g in a case with doors. A big propane charge needs a machinery room built for a flammable gas and a secondary loop to the cases. Use packaged units instead.`:`${n0(lb)} lb of propane, split across ${n0(circ)} or more sealed circuits of ${FLAM_LIMIT} lb (500 g) or less, the most UL 60335-2-89 allows in an open self-contained case (cases with doors: about 300 g). It burns, so each circuit holds only a little.`}
  else safeSay=d.refr==='co2'?`CO2 does not burn and its GWP is 1, but it is not harmless: it displaces air, and it is toxic at high concentration (OSHA limit 5,000 ppm over a shift; 40,000 ppm is immediately dangerous to life). A leak in a closed machine room needs a detector, an alarm and ventilation (ASHRAE 15). It works at 1,000 psi or more, so the lines are built heavy.`:`${R.name} is not flammable and is low in toxicity at this charge. The danger is its GWP, which the first check covers.`;
  add('safe',safeOk,'Dangerous gas stays contained',safeSay,'mroom');
- // Fact 26: a CO2 booster hits its efficiency limit near 57°F (14°C); parallel compression pushes that to about 81°F (27°C) and adds 11% at 86°F. Fact 27: +2°C raises a year's electricity by about 5%.
- const co2Ok=d.refr!=='co2'||d.pc||Tc.hot<=57,cp=cop('co2',Tc.hot,d.pc),cpo=cop('co2',Tc.hot,false),cp57=cop('co2',57,false);
+ // Fact 26: a CO2 booster starts losing efficiency near 57°F (14°C), and parallel compression adds 11% at 86°F. CO2 goes transcritical above about 80°F (CO2_TC). Fact 27: +2°C raises a year's electricity by about 5%.
+ const co2Ok=d.refr!=='co2'||d.pc||Tc.hot<=CO2_TC,cp=cop('co2',Tc.hot,d.pc),cpo=cop('co2',Tc.hot,false),cp57=cop('co2',57,false);
  add('co2',co2Ok,d.refr==='co2'?'CO2 holds up on a hot day':'Heat rejection holds up on a hot day',d.refr==='co2'
-  ?(co2Ok?`${Tc.name} reaches ${n0(Tc.hot)}°F. Above 57°F a plain CO2 booster runs transcritical and its COP falls from ${n2(cp57)} to ${n2(cpo)}. Parallel compression lifts that to ${n2(cp)}.`
-   :`${Tc.name} reaches ${n0(Tc.hot)}°F. Above 57°F (14°C) a plain CO2 booster runs transcritical: its COP falls from ${n2(cp57)} to ${n2(cpo)} on that day. Parallel compression moves the limit to about 81°F and adds about 11% at 86°F.`)
+  ?(co2Ok?(Tc.hot<=CO2_TC&&!d.pc?`${Tc.name} reaches ${n0(Tc.hot)}°F, under the ${CO2_TC}°F or so where CO2 goes transcritical, so a plain booster keeps condensing.`:`${Tc.name} reaches ${n0(Tc.hot)}°F. CO2's critical point is 87.8°F, so above about ${CO2_TC}°F outside a CO2 plant runs transcritical. A plain booster's COP falls from ${n2(cp57)} at 57°F to ${n2(cpo)} on that day. Parallel compression lifts that to ${n2(cp)}.`)
+   :`${Tc.name} reaches ${n0(Tc.hot)}°F. CO2's critical point is 87.8°F (31°C), so above about ${CO2_TC}°F outside the gas cooler cannot condense it and the plant runs transcritical. A plain booster's COP falls from ${n2(cp57)} at 57°F to ${n2(cpo)} on that day. Parallel compression adds about 11% at 86°F and 20% at 113°F.`)
   :`${R.name} loses about 1.5% of its COP for each degree above 86°F. At ${n0(Tc.hot)}°F its COP is ${n2(hot.copMt)} for the cooler. CO2 would drop to ${n2(cpo)}, so a CO2 plant in ${Tc.name} needs parallel compression.`,'cond');
  // ASSUMPTION: typical energy is the store's refrigeration (36% of 232 kBtu/ft2, EPA and CBECS 2018) plus a cold store (66.2 kWh/m3, IIR), over all refrigerated and store floor.
  const e=eui(d);
@@ -140,12 +160,13 @@ function test(d){
   :`Air through the dock doors is ${n0(hot.dockCfm)} cfm and ${pc(sh)}% of the refrigeration load on a ${n0(Tc.hot)}°F day. Warm wet air also frosts the coils and ices the floor. We want under 5%. ${d.dock==='open'?'Open doors let it pour in.':'Strip curtains still leak. A vestibule with fast doors keeps most of it out.'}`,'dock');
  return o
 }
-/** Chart: the store's heating, and the heat the rack can hand it. */
+/** Chart: the store's heating, and the heat the rack can hand it. Drawn at every temperature, so a hot day reads "needs 0, can make" the heat the rack
+    has to spare (or 0 with reclaim off) instead of "none". */
 function curve(d){
  const T=[];for(let t=0;t<=105;t+=2.5)T.push(t);
- return{unit:'k Btu/h',scale:1000,need:T.map(t=>[t,t<63?run(d,t).heatNeed:null]),give:T.map(t=>[t,t<63?Math.min(run(d,t).recAvail,1e9):null])}
+ return{unit:'k Btu/h',scale:1000,need:T.map(t=>[t,run(d,t).heatNeed]),give:T.map(t=>[t,run(d,t).recAvail])}
 }
 M.register('cold',{start:START,run,test,on:ON,curve,ranges:RANGES});
-M.GOOD_cold=GOOD;M.COLDSTORE={AREA,CEIL,TONS,TONS_ALL,BOX,CASE,REFS,REF_LIST,SYS,SYS_LIST,INS,DOCK,LEAKS,BUILT,LEAK,LEAK_LIMIT,PSM,FLAM_LIMIT,STORE,cop,boxes,dock,heatNeed,charge,leakRate,coverage,gwpLimit,eui,TYP,R_F};
+M.GOOD_cold=GOOD;M.COLDSTORE={CO2_TC,INSPECT_Q,ALD_LB,AREA,CEIL,TONS,TONS_ALL,BOX,CASE,REFS,REF_LIST,SYS,SYS_LIST,INS,DOCK,LEAKS,BUILT,LEAK,LEAK_LIMIT,PSM,FLAM_LIMIT,STORE,cop,boxes,dock,heatNeed,charge,leakRate,coverage,gwpLimit,eui,TYP,R_F};
 if(typeof module!=='undefined'&&module.exports)module.exports=M.RUN.cold;
 })(typeof window!=='undefined'?window:globalThis);

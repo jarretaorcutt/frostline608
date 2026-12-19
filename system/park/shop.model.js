@@ -30,6 +30,10 @@ const FAN_LEFT=.24,MUA_MIX=.85;
 const STRAT_COST=.25;                 // ASSUMPTION: with nothing mixing the air, the heaters have to make 25% more heat than they would in a well mixed room: the roof and the leaks at the eaves lose the hottest air. Fans leave 6%. That is a 15% saving, inside the 15 to 21% measured in the field (facts 24 to 26).       // ASSUMPTION: a direct-fired unit throws warm air across the room and mixes it a little (fact 23)
 const FAN_KW=1;                       // kW for each HVLS fan. ASSUMPTION: the research file has no fan power (see "Not found")
 // Exhaust: nothing, general roof fans (2,000 cfm a welder, the OSHA 1910.252(c)(2) number, fact 5), or an arm at each station (fact 6 to 9).
+// 1910.252(c)(2) only asks for that 2,000 cfm where a welder has under 10,000 ft3 of room, or the ceiling is under 16 ft, or walls and partitions
+// block cross ventilation. This shop has 480,000 ft3 for six welders (80,000 each) under a 24 ft ceiling, so the rule does not strictly apply here.
+// We use 2,000 cfm a welder as the size of a general system. Stainless fume still has to meet the Cr(VI) limit (1910.1026), which is what the test checks.
+const VOL_PER=VOL/STATIONS,OSHA_VOL=10000,OSHA_CEIL=16;
 const EXH=[['none','None'],['general','General roof fans only'],['arms','An arm at each station']];
 const GENERAL=2000*STATIONS;          // cfm
 const ARM_FPM=6;                      // cfm per fpm. The OSHA table gives 600 cfm for 100 fpm at the arc when the arm is 10 to 12 in away (fact 6, 7), so 6 cfm for each fpm. ASSUMPTION: welders keep the arm there.
@@ -108,7 +112,7 @@ function test(d){
    :f.v<ARM_MIN?`Each arm pulls ${n0(d.arm)} cfm, which is only ${n0(f.v)} fpm at the arc. OSHA (1910.252) asks for 100 fpm, which is 600 cfm when the arm is a foot away. The welder breathes about ${n2(f.bz)} µg/m³ of hexavalent chromium. The limit is 5.`
    :f.v>ARM_MAX?`Each arm pulls ${n0(d.arm)} cfm, which is ${n0(f.v)} fpm at the arc. Over 200 fpm blows the shielding gas off the weld and makes a bad weld. It also pulls ${n0(a.E)} cfm of warm air out of the shop.`
    :`The arms catch fume, but the welder still breathes about ${n2(f.bz)} µg/m³ of hexavalent chromium. The limit is 5 (29 CFR 1910.1026).`)
-  :d.exh==='general'?`Roof fans move ${n0(GENERAL)} cfm, which is the OSHA general rate of 2,000 cfm a welder. They thin the fume out but do not catch it. The welder breathes about ${n2(f.bz)} µg/m³ of hexavalent chromium. The limit is 5. Catch it at the arc.`
+  :d.exh==='general'?`Roof fans move ${n0(GENERAL)} cfm, 2,000 cfm a welder. That is the OSHA general rate (1910.252(c)(2)), which applies where a welder has under ${n0(OSHA_VOL)} ft³ of room, the ceiling is under ${OSHA_CEIL} ft, or walls block the cross draft. Here each welder has ${n0(VOL_PER)} ft³ under a ${H} ft ceiling, so that rule does not strictly apply, but the chromium limit does. Roof fans thin the fume out but do not catch it. The welder breathes about ${n2(f.bz)} µg/m³ of hexavalent chromium. The limit is 5. Catch it at the arc.`
   :`Nothing pulls the fume away. It rises into the welder's face. About ${n2(f.bz)} µg/m³ of hexavalent chromium, and the limit is 5 (29 CFR 1910.1026).`,'arm');
  // Makeup air at least as big as the exhaust (shop.md rule 5). ASSUMPTION: a building 0.02 in. of water below outside (5 Pa) spills vented heaters.
  const pOk=a.Mk>=a.E;
@@ -124,9 +128,9 @@ function test(d){
  add('strat',stOk,'Heat is not stuck at the ceiling',stOk?`The ceiling is ${n0(cold.tCeil)}°F and the floor is ${n0(cold.tFloor)}°F, ${n0(dT)}°F apart. ${d.hvls?'Big slow fans mix the air. A Toronto warehouse saw 19% less gas with them.':'Tube heaters warm the floor first, so the air stratifies less.'}`
   :`The ceiling is ${n0(cold.tCeil)}°F and the floor is ${n0(cold.tFloor)}°F, ${n0(dT)}°F apart. Warm air rises about ${h.s}°F a foot. The roof loses heat through the hottest air in the room while the welders stand in the coldest. Big slow fans cut the gas bill by 19 to 21% in field tests.`,'hvls');
  // Heat on the coldest night (Reno 8°F). The heaters have to cover envelope, door air, exhaust and makeup air.
- const hOk=cold.heatNeed<=cold.cap;
- add('heat',hOk,'Warm on the coldest night',hOk?`At ${n0(Tc.cold)}°F the shop needs ${n0(cold.heatNeed/1000)}k Btu/h from the heaters, and they can make ${n0(cold.cap/1000)}k. The makeup air unit heats its own ${n0(cold.mua)} cfm.`
-  :`At ${n0(Tc.cold)}°F the shop needs ${n0(cold.heatNeed/1000)}k Btu/h from the heaters and they can only make ${n0(cold.cap/1000)}k. The shop holds only ${n0(cold.tHold)}°F and the floor sits near ${n0(cold.tFloorNow)}°F. ${a.E>cold.cap/20?'All that exhaust pulls cold air in, and every cfm has to be heated.':a.door>1200?'Door air is a big part of it.':'A tall room with a hot ceiling loses most of its heat through the roof.'}`,'heater');
+ const hOk=cold.heatNeed<=cold.cap,dTc=TSET-Tc.cold,parts={short:1.08*a.short*dTc,door:1.08*a.door*dTc,env:cold.qRoof+cold.qWall+cold.qFloor},big=Object.keys(parts).reduce((x,y)=>parts[y]>parts[x]?y:x);   // the biggest share of the load names the cause
+ add('heat',hOk,'Warm on the coldest night',hOk?`At ${n0(Tc.cold)}°F the shop needs ${n0(cold.heatNeed/1000)}k Btu/h from the heaters, and they can make ${n0(cold.cap/1000)}k.${cold.mua?` The makeup air unit heats its own ${n0(cold.mua)} cfm.`:''}`
+  :`At ${n0(Tc.cold)}°F the shop needs ${n0(cold.heatNeed/1000)}k Btu/h from the heaters and they can only make ${n0(cold.cap/1000)}k. The shop holds only ${n0(cold.tHold)}°F and the floor sits near ${n0(cold.tFloorNow)}°F. ${big==='short'?`The exhaust pulls out ${n0(a.E)} cfm with ${a.Mk?'too little':'no'} makeup air, so ${n0(a.short)} cfm of ${n0(Tc.cold)}°F air leaks in through the cracks and the heaters have to warm all of it. A makeup air unit heats its own air with its own burner.`:big==='door'?'Door air is the biggest part of it. Faster doors or air curtains keep it out.':'A tall room with a hot ceiling loses most of its heat through the roof.'}`,'heater');
  // ASHRAE 62.1: 10 cfm a person and 0.18 cfm a ft² for general manufacturing (facts 2 and 3). Outdoor air counts when it comes through the makeup unit.
  const oaOk=a.Mk>=OA_REQ;
  add('oa',oaOk,'Enough fresh air for people',oaOk?`Makeup air brings ${n0(a.Mk)} cfm from outside. ASHRAE 62.1 asks for ${n0(OA_REQ)} cfm for ${PEOPLE} people in ${n0(AREA)} ft² (10 cfm a person and 0.18 cfm a ft²).`
@@ -141,10 +145,11 @@ function test(d){
   :`${n0(e)} kBtu for each ft² a year, heat and fans together. A typical warehouse uses ${n2(TYP)}. Look at the roof fans, the makeup air and the dock doors.`,'heater');
  return o
 }
-/** Chart: the heat the shop needs from its heaters at each outside temperature, and what the heaters can make. Where the lines cross, the floor starts to cool. */
+/** Chart: the heat the shop needs from its heaters at each outside temperature, and what the heaters can make. Where the lines cross, the floor starts to cool.
+    Drawn at every temperature, so a hot day reads "needs 0, can make" the heaters' size instead of "none". */
 function curve(d){
  const T=[];for(let t=0;t<=105;t+=2.5)T.push(t);
- return{unit:'k Btu/h',scale:1000,need:T.map(t=>[t,t<HEAT[d.heat].set?run(d,t).heatNeed:null]),give:T.map(t=>[t,t<HEAT[d.heat].set?HEAT[d.heat].out*1000:null])}
+ return{unit:'k Btu/h',scale:1000,need:T.map(t=>[t,t<HEAT[d.heat].set?run(d,t).heatNeed:0]),give:T.map(t=>[t,HEAT[d.heat].out*1000])}
 }
 M.register('shop',{start:START,run,test,on:ON,curve,ranges:RANGES});
 M.GOOD_shop=GOOD;M.SHOP={AREA,H,STATIONS,PEOPLE,DOORS,FANS,OA_REQ,UA,HEAT,HEAT_LIST,EXH,MUA,DOCK,FORK,GENERAL,ARM_FPM,ARM_MIN,ARM_MAX,CR_PEL,CO_NIOSH,CO_OSHA,TSET,ZSET,airflow,slope,tAt,fume,co,eui,TYP,MUA_T,BACKDRAFT_DP,STRAT_LIMIT};
