@@ -49,12 +49,15 @@
   </div>
   <div id="startScreen">
     <div class="launchBar">
-      <div class="labBrand"><img src="assets/mark.svg" alt=""><b>HVAC<span>/</span>R</b><span class="labLabel">Training simulator</span></div>
+      <a class="labBrand" href="index.html" style="color:inherit;text-decoration:none"><img src="assets/mark.svg" alt=""><b>FROSTLINE</b><span class="labLabel">Training simulator</span></a>
       <div class="launchLinks">
-        <button data-front="sources" class="wideLink"><i data-icon="book"></i><span>Study sources</span></button>
-        <a class="hostLink" href="index.html">Home</a><a class="hostLink" href="system.html">System design</a><a class="hostLink wideLink" href="design.html">Lab design</a><a class="hostLink" href="course.html">Course</a><a class="hostLink wideLink" href="instructor.html">Instructor</a><button class="standLink" data-front="author">Instructor</button>
+        <button data-front="sources" class="wideLink" aria-label="Study sources"><i data-icon="book"></i><span>Study sources</span></button>
+        <a class="hostLink wideLink selfLink" href="simulator.html" aria-current="page">Simulator</a><a class="hostLink" href="system.html">System design</a><a class="hostLink wideLink" href="design.html">Lab design</a><a class="hostLink" href="course.html">Course</a><a class="hostLink wideLink" href="library.html">Library</a><a class="hostLink wideLink" href="instructor.html">Instructor</a><button class="standLink" data-front="author">Instructor</button>
         <button data-front="sound" class="homeSound" aria-label="Toggle sound"><i data-icon="sound"></i></button>
       </div>
+      <style>/* Narrower screens keep the site links on one line: the page you are on and the sources label go first. */
+      @media(max-width:1060px){.launchLinks .selfLink{display:none}.launchLinks [data-front=sources] span{display:none}}
+      @media(max-width:860px){.launchLinks{gap:16px}.launchLinks a{font-size:13px}}</style>
     </div>
     <div class="leadScene">
       <div class="machineView" aria-hidden="true"><div class="show"></div></div>

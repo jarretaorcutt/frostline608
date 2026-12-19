@@ -51,11 +51,20 @@ td:nth-child(2){white-space:nowrap;text-align:center}
 .lessons summary{font-weight:700;cursor:pointer}
 .lessons details p{margin-top:.65em}
 .references{padding-left:1em}
+.hero p.name{font-size:clamp(32px,4.6vw,50px);line-height:1.06;letter-spacing:-.045em;font-weight:700;color:white}
+.aboutHead{width:min(950px,100%);margin:44px auto 14px;padding:0 6px;color:white;font-size:1.6rem}
+.teach .lede{margin-top:.6em}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:1.2em}
+.plans a{display:block;padding:1em 1.2em;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-weight:400;text-decoration:none;font-size:.95rem}
+.plans a:hover{border-color:var(--teal);background:#f3fbfc}
+.plans span{display:block;font:700 .74rem/1.45 Consolas,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.plans b{display:block;font-size:1.2rem;letter-spacing:-.02em;margin:.25em 0 .3em}
+.kit{padding-left:1.2em;font-size:.95rem}.kit li{margin:.45em 0}
 @media screen and (max-width:650px){
 .page-nav{gap:12px;flex-wrap:wrap}.page-nav a{font-size:.8rem}.page-nav .logo{font-size:1rem}
 .hero{background-position:0,145% 50%;background-size:auto,80% auto}
 .hero-text{max-width:90%}
-.two,.training{grid-template-columns:1fr}
+.two,.training,.plans{grid-template-columns:1fr}
 .example div{grid-template-columns:1fr 1fr}
 table{font-size:.78rem}
 td,th{padding:.4em}

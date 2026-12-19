@@ -328,7 +328,7 @@ function quiz(box){
  sets.forEach(s=>{let tries=0;const why=$('.why',s),c=+s.dataset.c,text=why.textContent;
   s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const ok=+b.value===c;tries++;b.classList.add(ok?'right':'wrong');why.hidden=false;why.classList.toggle('no',!ok);
    if(ok){if(tries===1)first++;solved++;$$('button',s).forEach(x=>x.disabled=true);why.innerHTML='<b>Yes.</b> ';why.append(text);
-    if(solved===sets.length){load();mem[slug]=Math.max(mem[slug]||0,first+1);save();paint();tally.textContent=`Module finished. You got ${first} of ${sets.length} on the first try.`}else tally.textContent=`${solved} of ${sets.length} answered.`}
+    if(solved===sets.length){load();mem[slug]=Math.max(mem[slug]||0,first+1);save();paint();tally.textContent=`Module finished. You got ${first} of ${sets.length} on the first try.`;const on=$('[data-next]',box);if(on)on.hidden=false}else tally.textContent=`${solved} of ${sets.length} answered.`}
    else{b.disabled=true;why.innerHTML='<b>Not quite.</b> Look again and pick another.'}})})}
 
 if(typeof module==='object'&&module.exports){module.exports={M,TOOLS};return}
@@ -336,6 +336,10 @@ $$('[data-calc]').forEach(el=>{const k=el.dataset.calc;if(CUSTOM[k])CUSTOM[k](el
 $$('[data-figure]').forEach(el=>{if(FIG[el.dataset.figure])el.innerHTML=FIG[el.dataset.figure]()});
 $$('[data-quiz]').forEach(quiz);
 const rail=$('.rail');if(rail&&matchMedia('(max-width:980px)').matches)rail.open=false;
+// On wide screens the module list scrolls by itself: start with this module in view, and drop the "more below" fade at the end.
+if(rail){const here=$('[aria-current]',rail),end=()=>rail.classList.toggle('end',rail.scrollTop+rail.clientHeight>=rail.scrollHeight-4);
+ if(here&&rail.scrollHeight>rail.clientHeight){const r=here.getBoundingClientRect(),b=rail.getBoundingClientRect();if(r.bottom>b.bottom-48||r.top<b.top)rail.scrollTop+=r.top-b.top-b.height/2+r.height/2}
+ end();rail.addEventListener('scroll',end,{passive:true});addEventListener('resize',end);rail.addEventListener('toggle',end)}
 const wipe=$('[data-wipe]');if(wipe)wipe.onclick=()=>{if(confirm('Clear your finished modules in this browser?')){mem={};save();paint()}};
 paint();addEventListener('storage',paint);addEventListener('pageshow',paint);
 })();

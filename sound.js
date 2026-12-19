@@ -98,9 +98,7 @@ var btn=null;
 function paint(){
  if(api)api.muted=muted;
  if(!btn)return;
- btn.setAttribute('aria-pressed',String(!muted));
- btn.setAttribute('aria-label',muted?'Sound off':'Sound on');
- btn.title=muted?'Sound off':'Sound on';
+ btn.setAttribute('aria-pressed',String(!muted));   // The name stays "Sound"; pressed says whether it is on.
  btn.classList.toggle('off',muted)}
 
 var api=window.FrostSound={click:click,tick:tick,good:good,bad:bad,ambient:ambient,muted:muted,setMuted:setMuted};

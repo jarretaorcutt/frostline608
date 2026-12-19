@@ -6,9 +6,11 @@
   <a class="brand" href="index.html" aria-label="Frostline home"><img src="assets/mark.svg" alt="">FROSTLINE<span>Lab Design Studio</span></a>
   <button class="pick" id="pick" aria-haspopup="dialog"><span class="sr">Challenge: </span><b id="title">Free design</b></button>
   <span class="grow"></span>
+  <nav class="siteLinks" aria-label="Frostline"><a href="simulator.html">Simulator</a><a href="system.html">System design</a><a href="design.html" aria-current="page">Lab design</a><a href="course.html">Course</a><a href="library.html">Library</a><a href="instructor.html">Instructor</a></nav>
   <button class="ghost icon undo" id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
   <button class="ghost icon undo" id="redo" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 5 4 4-4 4M20 9H10a5.5 5.5 0 0 0 0 11h3"/></svg></button>
   <button class="go" id="check">Check the lab</button>
+  <!--SOUND-->
   <div class="menu"><button class="ghost icon" id="menuBtn" aria-label="More" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
    <div class="menuList" id="menu" hidden>
     <button data-do="choose">Choose a challenge</button>
@@ -18,10 +20,20 @@
     <button data-do="setup">Teach: make a challenge from this room</button>
     <button data-do="openfile">Teach: open a student or challenge file</button>
     <hr>
-    <a href="simulator.html">Frostline 608 simulator</a>
+    <a href="simulator.html">Simulator</a>
+    <a href="system.html">System design</a>
     <a href="course.html">Course</a>
-    <a href="instructor.html">Instructor guide</a>
+    <a href="library.html">Library</a>
+    <a href="instructor.html">Instructor</a>
    </div></div>
+  <style>/* The site's own links, beside the studio tools. Under 1400 px they live in the menu above. */
+  .siteLinks{display:flex;gap:2px;margin-right:6px}
+  .siteLinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;color:#cfe3ee;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+  .siteLinks a:hover{color:#fff;border-color:#3d6377}.siteLinks a[aria-current]{color:#fff;border-color:var(--cyan)}
+  .soundBtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:50%;color:#cfe3ee}
+  .soundBtn:hover{color:#fff;background:#16293a}.soundBtn .x{display:none}.soundBtn.off .w{display:none}.soundBtn.off .x{display:inline}.soundBtn.off{color:#8aa3b3}
+  @media (max-width:1399px){.siteLinks{display:none}}
+  </style>
  </header>
  <nav class="add" aria-label="Pieces to add"></nav>
  <main class="stage">
