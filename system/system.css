@@ -188,3 +188,11 @@ input[type=range]{accent-color:var(--cyan);height:24px;margin:0}
 @media (prefers-reduced-motion:reduce){.sys *{transition:none!important}}
 @media(prefers-reduced-motion:reduce){.look [data-look=hold]{display:none}}
 .fine.note{margin:6px 0 0!important}
+/* The sound button leads the camera bar so it is easy to find; at the data center it shows the level a neighbor hears. */
+.look .hear{display:flex;align-items:center;gap:7px;padding:0 13px;color:var(--cyan,#2fdcf5);font-weight:650;white-space:nowrap}
+.look .hear svg{width:19px;height:19px;flex:none}
+.look .hear.off{color:#9db6c6}
+.look .hear small{font-size:.78rem;font-weight:700;padding:2px 7px;border-radius:6px;background:#2fdcf51f}
+.look .hear small.ok{color:#7be3a3;background:#7be3a31f}.look .hear small.no{color:#ffc46b;background:#ffc46b1f}
+@media (max-width:1180px){.look .hear span{display:none}.look .hear{padding:0 11px}.look:has(.hear) button:is([data-look=in],[data-look=out]){display:none}}
+@media (max-width:600px){.look{overflow:visible}.look .hear{position:absolute;top:calc(100% + 6px);right:-1px;height:36px;background:#0b1a26e6;border:1px solid var(--edge)!important;border-radius:10px}.look .hear+button{border-left:0}}

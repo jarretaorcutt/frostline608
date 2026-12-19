@@ -133,7 +133,7 @@ function spot(){
  for(const size of ['','mid','tiny']){   // the full words, then just Tour, then a round ?
   go.classList.remove('mid','tiny');if(size)go.classList.add(size);put();const gr=go.getBoundingClientRect();
   if(!(gr.right>room||lr&&gr.right>lr.left-8&&gr.bottom>lr.top&&gr.top<lr.bottom))break}}
-spot();addEventListener('resize',spot);document.fonts?.ready.then(spot);if(window.ResizeObserver)new ResizeObserver(spot).observe($('#title'));
+spot();addEventListener('resize',spot);document.fonts?.ready.then(spot);if(window.ResizeObserver){const ro=new ResizeObserver(spot);ro.observe($('#title'));$('.look')&&ro.observe($('.look'))}
 const live=document.createElement('p');live.id='tour-say';live.className='tour-sr';live.setAttribute('aria-live','polite');document.body.append(live);
 
 /* ---------- a one-line helper for each design choice ---------- */

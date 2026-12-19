@@ -81,7 +81,8 @@ function update(all){
  for(const b of $$('[data-go]')){const g=b.dataset.go;b.setAttribute('aria-pressed',g===k);if(!wide(g))b.lastChild.textContent=tonsOf(g)}
  $('.caption').textContent=S.call?'':inside?X.B[k].layers[S.layer](O[k],now().d).replace(scene?'':/, or press a dot[^.]*| Press a dot[^.]*\./,''):'Real size, same street. Pick a building to take its roof off.';
  temp.value=S.call?now().T:S.T;temp.disabled=!!S.call;$('.year').disabled=!!S.call;$('.weather output').textContent=F(+temp.value);temp.setAttribute('aria-valuetext',F(+temp.value));
- if(inside){live();tests();if(S.part)showPart()}}
+ if(inside){live();tests();if(S.part)showPart()}
+ heardUpdate()}
 function tonsOf(k){const o=M.RUN[k](S.d[k],M.HOT);if(X.B[k].big)return X.B[k].big(o,S.d[k]);if(k==='data'&&S.d.data.scale==='garage')return`${o.it.toFixed(1)} kW`;const t=k==='house'?o.load.total/M.TON:k==='school'?o.tons:o.tons+o.liqTons;return`${t<10?t.toFixed(1):n0(t)} tons`}
 
 /* ---------- design tab ---------- */
@@ -257,6 +258,18 @@ function tab(t){
 const FS=()=>window.FrostSound;
 const HUSH={house:'house',school:'school',data:'data',kitchen:'kitchen',hospital:'hospital',cold:'cold',shop:'shop',mine:'mine',all:'all',park:'park'};
 function hush(k){FS()?.ambient(HUSH[k]||null)}
+/* The sound button on the 3D view. At the data center it also says what a neighbor hears, and the ambience plays at
+   that level, so quieter fans, a wall or more distance really do turn it down. */
+var hearEl,heardNow;   // var without a value: update() can run before this line during start-up, and must not be reset here
+function hearBtn(){if(!hearEl){hearEl=document.createElement('button');hearEl.type='button';hearEl.className='hear';$('.look').prepend(hearEl);hearEl.addEventListener('click',()=>{const f=FS();if(f)f.setMuted(!f.muted);paintHear()})}return hearEl}
+function heardDb(){if(S.at!=='data'||!O.data)return null;const g=S.d.data.scale==='garage',v=g?O.data.neighborDba:O.data.dbaHome;return isFinite(v)?{db:v,where:g?'at the neighbor\u2019s window':'at the nearest home',limit:g?M.GLIM.sound:M.LIMIT.dbaHome}:null}
+function paintHear(){
+ const hear=hearBtn(),off=!FS()||FS().muted,h=heardNow;hear.setAttribute('aria-pressed',String(!off));hear.classList.toggle('off',off);
+ hear.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${off?'<path d="M16 9l5 6m0-6l-5 6" stroke="currentColor" stroke-width="2" fill="none"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'}</svg><span>Sound ${off?'off':'on'}</span>${h?`<small class="${h.db<=h.limit?'ok':'no'}">${n0(h.db)} dBA</small>`:''}`;
+ const say=h?`Sound ${off?'off':'on'}. You hear the data center as it sounds ${h.where}: ${n0(h.db)} dBA. Night limit ${h.limit}. Quieter fans, a wall or more distance turn it down.`:`Sound ${off?'off':'on'}`;
+ hear.setAttribute('aria-label',say);hear.title=say}
+function heardUpdate(){heardNow=heardDb();FS()?.heard(heardNow?heardNow.db:null);paintHear()}
+addEventListener('load',()=>{FS()?.onChange?.(paintHear);heardUpdate()});
 function go(k,quiet){
  stopYear();endLesson();S.at=k;S.part=S.call=S.mark=null;showPart();const all=wide(k);$('.tabs').hidden=all;$('.layers').hidden=all;$('#p-all').hidden=!all;for(const n of ['design','test','calls'])$('#p-'+n).hidden=all||n!==S.tab;view.dataset.still=k;
  setLayer('all');if(all){everything();$('.pages').scrollTop=0;update(true)}else tab(S.tab);if(!quiet)try{history.replaceState(null,'','#'+k)}catch{}

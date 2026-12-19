@@ -11,7 +11,7 @@ function ensure(){
  if(!ctx){
   try{ctx=new AC()}catch(e){return false}
   sfx=ctx.createGain();sfx.gain.value=.5;sfx.connect(ctx.destination);
-  amb=ctx.createGain();amb.gain.value=1;amb.connect(ctx.destination);
+  amb=ctx.createGain();amb.gain.value=heardGain();amb.connect(ctx.destination);
  }
  if(ctx.state==='suspended')ctx.resume().catch(function(){});
  return true}
@@ -88,6 +88,11 @@ function sync(){
  var g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(LEVEL,t+.8);g.connect(amb);
  var kill=recipe(name,g);cur={gain:g,stop:function(){kill();try{g.disconnect()}catch(e){}}}}
 function ambient(name){want=name||null;if(ctx)sync()}
+/* How loud the ambience plays, from the sound level a person would hear. 55 dBA plays at the normal level; every
+   20 dB is ten times the sound pressure, so 45 dBA plays at about a third and 65 at about three times. null resets. */
+var heardDb=null;
+function heardGain(){return heardDb==null?1:Math.min(3,Math.max(.05,Math.pow(10,(heardDb-55)/20)))}
+function heard(db){heardDb=(db==null||!isFinite(db))?null:db;if(amb&&ctx)amb.gain.setTargetAtTime(heardGain(),ctx.currentTime,.25)}
 
 function setMuted(b){
  muted=!!b;try{localStorage.setItem(KEY,muted?'off':'on')}catch(e){}
@@ -97,11 +102,13 @@ function setMuted(b){
 var btn=null;
 function paint(){
  if(api)api.muted=muted;
+ (watchers||[]).forEach(function(f){try{f(muted)}catch(e){}});
  if(!btn)return;
  btn.setAttribute('aria-pressed',String(!muted));   // The name stays "Sound"; pressed says whether it is on.
  btn.classList.toggle('off',muted)}
+var watchers=[];function onChange(f){watchers.push(f)}
 
-var api=window.FrostSound={click:click,tick:tick,good:good,bad:bad,ambient:ambient,muted:muted,setMuted:setMuted};
+var api=window.FrostSound={click:click,tick:tick,good:good,bad:bad,ambient:ambient,heard:heard,onChange:onChange,muted:muted,setMuted:setMuted};
 
 /* ---------- gestures ---------- */
 function first(){if(ensure())sync()}
