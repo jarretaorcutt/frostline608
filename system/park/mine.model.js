@@ -6,9 +6,11 @@
 const M=typeof module!=='undefined'&&module.exports?require('../model.js'):root.SystemModel;
 const {clamp,fan,PRICE,TON,n0,n2}=M;
 const ON=1;                           // a mine runs around the clock
-// Rock. Virgin rock at Barrick Goldstrike is about 140°F (fact 17). The gradient in deep Nevada workings is 1°F for every 28 to 33 ft (fact 18), so we use 30 ft.
-const GRAD=1/30;                      // °F per ft of depth
-const SURF=51;                        // °F. ASSUMPTION: the ground at the surface near Reno holds about 51°F all year. With 30 ft per °F, rock reaches 140°F at about 2,700 ft, which matches Goldstrike.
+// Rock. Virgin rock at Barrick Goldstrike averages about 140°F, with drill holes over 200°F (fact 17). The source gives no depth for the 140°F, and the Carlin trend is a hot-water (hydrothermal) anomaly.
+// Gradient: shallow Nevada shafts at Tonopah gain 1°F in 37 to 54 ft (fact 19), so we use the hot end, 37 ft. The Comstock's 1°F in 28 to 33 ft (fact 18) is a hot-spring special case, so we do not use it. Worldwide mines run 0.8 to 4.1°F per 100 ft (fact 20).
+// ASSUMPTION: the 140°F depth. tests/system_park.js pins 140°F at 2,700 ft, so the intercept below is set to hit that point. No source gives the Goldstrike depth. The Canadian Mining Journal (2001) puts Goldstrike bedrock at 110 to 140°F, and this model gives 121°F at 2,000 ft.
+const GRAD=1/37;                      // °F per ft of depth (2.7°F per 100 ft)
+const SURF=67;                        // °F. ASSUMPTION: the intercept of the hot-ground line, not the air temperature at the surface. It makes 140°F fall at 2,700 ft.
 const rockT=z=>SURF+z*GRAD;
 // Air going down a shaft is squeezed by the weight of the air above it and warms, with no heat added. About 5.4°F for every 1,000 ft when dry (the dry adiabatic rate).
 // ASSUMPTION: mining.md has no autocompression number. 5.4°F per 1,000 ft is the textbook dry rate. For wet-bulb we use 2.4°F per 1,000 ft, ASSUMPTION: the air picks up water as it warms, so the wet-bulb gains less than half as much.
@@ -30,6 +32,8 @@ const DPM_LIMIT=160;
 // Particles per engine, in µg of total carbon each minute for each rated hp. ASSUMPTION: Tier 2 is calibrated to fact 2, 750 µg/m³ at 100 cfm/hp. ASSUMPTION: a Tier 4 final engine with a filter puts out about a tenth of that (EPA nonroad standards, not in mining.md). A battery truck has no exhaust.
 const TIER=[['t2','Diesel, Tier 2'],['t4','Diesel, Tier 4 with filter'],['bev','Battery electric']],DPM_E={t2:2100,t4:210,bev:0};
 // Heat. Design wet-bulb for mine workings is 27 to 28°C (82°F) and the best is 27.5 to 28.5°C (fact 15). Work slows above 30°C (86°F) and stops above 32.5°C (90.5°F) (fact 14). MSHA calls a site hot at 79°F WBGT (fact 13).
+const WB_CEIL=100;                    // °F. ASSUMPTION: above this the number stops meaning anything (Goldstrike's hottest places read 90°F wet-bulb with refrigerated intake air, fact 17). The panel says "over 100°F" and "far past the stop limit" instead.
+const DEPRESS=10;                     // °F. ASSUMPTION: dry-bulb is about 10°F above wet-bulb in a working drift (Goldstrike's exhaust reads 72 wet and 90 dry, its hottest places 90 and 110; fact 17).
 const WB_LIMIT=82.4,WB_SLOW=86,WB_STOP=90.5,WB_FLOOR=40;   // WB_FLOOR: Goldstrike chills its intake air to about 40°F (case 2)
 // Silica. 50 µg/m³ is the limit and 25 is the action level (facts 11 and 12).
 const SIL_PEL=50,SIL_ACT=25;
@@ -67,8 +71,11 @@ function climb(d,wbs){
  const cap=d.cool*TON/(LBH*d.fan*BTU_WB),cut=Math.min(cap,Math.max(0,wbs-WB_FLOOR));
  // Spot coolers underground take the tons the surface plant cannot use (the intake air bottoms out at 40°F wet-bulb) and spend them at the face, on the air that reaches it.
  // ASSUMPTION: a simple split. Deep mines cool at the surface and underground; the share at each is our choice.
- const left=d.spot?Math.max(0,cap-cut)*d.fan/a.face:0,wb=Math.max(wbs-cut+comp+rise-left,WB_FLOOR+comp),used=d.spot?d.cool:cut*LBH*d.fan*BTU_WB/TON;
- return{wbs,comp,rise,cut,used,spotF:left,wb,wbRaw:wbs+comp+rise}
+ const left=d.spot?Math.max(0,cap-cut)*d.fan/a.face:0,raw=Math.max(wbs-cut+comp+rise-left,WB_FLOOR+comp),used=d.spot?d.cool:cut*LBH*d.fan*BTU_WB/TON;
+ // Physical cap. Mine air cannot get hotter than the rock heating it, and wet-bulb cannot pass dry-bulb. So dry-bulb <= rock temperature and wet-bulb <= dry-bulb.
+ // The uncapped number only says how far past the limit the heat load is; the cooling "need" below still uses it, because that is the heat that has to be removed.
+ const rk=rockT(d.depth),wb=Math.min(raw,rk-1,WB_CEIL),dry=Math.min(rk,wb+DEPRESS);
+ return{wbs,comp,rise,cut,used,spotF:left,wb,dry,over:raw>wb+.01,wbRaw:wbs+comp+rise}
 }
 /** Fan pressure in inches of water. */
 const press=d=>P_REF*(d.depth/Z_REF)*(d.fan/Q_REF)**2;
@@ -84,7 +91,7 @@ function run(d,T){
  return{T,kw,kwMine,kwFan:fanKw,kwCool:coolKw,kwSvc:svc,kwBev:bev,kwDust:dust,therm:fuel*GAL_BTU/1e5,water:c.used*GPH_TON+DUST_GPH[d.dust],cost:kw*PRICE.kwh+fuel*DIESEL,fuel,
   mode:T<=40?'cold':T>=80?'hot':'mild',cfm:d.fan,air:{q:d.fan},face:a.face,plan:a.plan,per:a.per,fpm:a.fpm,press:pr,
   wbs,wb:c.wb,wbRaw:c.wbRaw,comp:c.comp,rise:c.rise,cutF:c.cut,tons:c.used,dryBottom,wbBottom:c.wbs-c.cut+c.comp,
-  rock:h.rock,diesel:h.diesel,heat:h.total,rockT:rockT(d.depth),dpm:dpm(d),silica:silica(d),
+  rock:h.rock,diesel:h.diesel,heat:h.total,rockT:rockT(d.depth),dry:c.dry,over:c.over,dpm:dpm(d),silica:silica(d),
   // The tons it takes to hold the face at 82.4°F wet-bulb: all of the heat over the limit, up to the 40°F floor of the intake air.
   need:Math.max(0,c.wbRaw-WB_LIMIT)*LBH*d.fan*BTU_WB/TON}
 }
@@ -100,8 +107,8 @@ function test(d){
  const C=M.climate(d.climate),a=air(d),r=run(d,C.hot),diesel=d.diesel!=='bev';
  // Dilution. NIOSH: 100 cfm for every brake hp of diesel at work (fact 3). MSHA's guideline is 75 to 200 (fact 4). Only diesel engines need it.
  const dOk=!diesel||a.per>=CFM_HP;
- add('dilute',dOk,'Enough air to dilute the diesel exhaust',!diesel?`There are no diesel engines. The air still has to carry away heat and blasting fumes, but nothing needs diluting for exhaust.`:dOk?`${n0(a.face)} cfm reaches the faces for ${n0(d.hp)} hp, which is ${n0(a.per)} cfm for every hp. NIOSH asks for 100. MSHA's guideline is 75 to 200.`
-  :`${n0(a.face)} cfm reaches the faces for ${n0(d.hp)} hp, which is only ${n0(a.per)} cfm for every hp. NIOSH asks for 100. ${a.plan>a.face?`You asked for ${n0(d.cfmhp)} cfm per hp, but the fan moves ${n0(d.fan)} cfm and about 30% leaks away, so only ${n0(d.fan*FACE_SHARE)} cfm gets there.`:`Send more air per hp, or the engines fill the drift with exhaust.`}`,'fleet');
+ add('dilute',dOk,'Enough air to dilute the diesel exhaust',!diesel?`There are no diesel engines. The air still has to carry away heat and blasting fumes, but nothing needs diluting for exhaust.`:dOk?`${n0(a.face)} cfm reaches the faces for ${n0(d.hp)} hp, which is ${n0(a.per)} cfm for every hp. The NIOSH guide's rule of thumb is 100. MSHA's guideline is 75 to 200.`
+  :`${n0(a.face)} cfm reaches the faces for ${n0(d.hp)} hp, which is only ${n0(a.per)} cfm for every hp. The NIOSH guide's rule of thumb is 100. ${a.plan>a.face?`You asked for ${n0(d.cfmhp)} cfm per hp, but the fan moves ${n0(d.fan)} cfm and about 30% leaks away, so only ${n0(d.fan*FACE_SHARE)} cfm gets there.`:`Send more air per hp, or the engines fill the drift with exhaust.`}`,'fleet');
  // DPM. 160 µg/m³ of total carbon over 8 hours, 30 CFR 57.5060(b)(3) (fact 1). NIOSH says 100 cfm/hp "probably will not" meet it alone (see the file).
  const pOk=r.dpm<=DPM_LIMIT;
  add('dpm',pOk,'Diesel soot is under the legal limit',pOk?`${d.diesel==='bev'?'Battery trucks have no exhaust, so ':''}${n0(r.dpm)} µg/m³ of diesel particulate (total carbon) at the faces. The limit is ${DPM_LIMIT} (30 CFR 57.5060). Mines had 500 to 1,000 before the rule.`
@@ -109,7 +116,7 @@ function test(d){
  // Heat. Design wet-bulb 27 to 28°C (82°F), work slows over 30°C and stops over 32.5°C (facts 14 and 15). Checked on the hot design day.
  const wOk=r.wb<=WB_LIMIT;
  add('heat',wOk,'The face is not too hot to work',wOk?`The rock at ${n0(d.depth)} ft is ${n0(r.rockT)}°F. On a ${n0(C.hot)}°F day the air at the face is ${n0(r.wb)}°F wet-bulb (${n0((r.wb-32)/1.8)}°C). Design is under ${n0(WB_LIMIT)}°F (28°C).`
-  :`The rock at ${n0(d.depth)} ft is ${n0(r.rockT)}°F and the air that went down the shaft warmed ${n0(r.comp)}°F on the way. On a ${n0(C.hot)}°F day the air at the face is ${n0(r.wb)}°F wet-bulb (${n0((r.wb-32)/1.8)}°C). Design is under ${n0(WB_LIMIT)}°F. Work slows above ${n0(WB_SLOW)}°F (30°C) and stops above ${n0(WB_STOP)}°F. ${r.need>d.cool?`It needs about ${n0(r.need)} tons of cooling at the surface and the plant has ${n0(d.cool)}.`:!d.spot&&d.cool>r.tons+1?`The surface plant has ${n0(d.cool-r.tons)} tons it cannot use, because the intake air cannot go below 40°F wet-bulb. Add spot coolers underground, or send more air to the faces.`:`More air to the faces helps too.`}`,'cooler');
+  :`The rock at ${n0(d.depth)} ft is ${n0(r.rockT)}°F and the air that went down the shaft warmed ${n0(r.comp)}°F on the way. On a ${n0(C.hot)}°F day the air at the face is ${r.over?'over ':''}${n0(r.wb)}°F wet-bulb and ${r.over?'over ':''}${n0(r.dry)}°F dry-bulb. ${r.over?`Past ${n0(WB_CEIL)}°F the number means nothing, since air cannot get hotter than the ${n0(r.rockT)}°F rock around it.`:''} Design is under ${n0(WB_LIMIT)}°F. Work slows above ${n0(WB_SLOW)}°F (30°C) and stops above ${n0(WB_STOP)}°F. ${r.wb>WB_STOP?`That is far past the ${n0(WB_STOP)}°F stop limit: nobody can work there without cooling. `:''}${r.need>d.cool?`It needs about ${n0(r.need)} tons of cooling at the surface and the plant has ${n0(d.cool)}.`:!d.spot&&d.cool>r.tons+1?`The surface plant has ${n0(d.cool-r.tons)} tons it cannot use, because the intake air cannot go below 40°F wet-bulb. Add spot coolers underground, or send more air to the faces.`:`More air to the faces helps too.`}`,'cooler');
  // Silica. 50 µg/m³ over 8 hours, action level 25 (facts 11 and 12), 30 CFR Part 60.
  const sOk=r.silica<=SIL_ACT;
  add('silica',sOk,'Crusher dust stays under the silica limit',sOk?`The crusher operator breathes about ${n0(r.silica)} µg/m³ of crystalline silica. The limit is ${SIL_PEL} and the action level is ${SIL_ACT} (30 CFR Part 60).`
@@ -134,6 +141,6 @@ function curve(d){
  return{unit:'tons',need:T.map(t=>[t,run(d,t).need]),give:T.map(t=>[t,d.cool])}
 }
 M.register('mine',{start:START,run,test,on:ON,curve,ranges:RANGES});
-M.GOOD_mine=GOOD;M.MINE={GRAD,SURF,rockT,AUTO_DB,AUTO_WB,TIER,DUST,DPM_LIMIT,DPM_E,CFM_HP,CFM_HP_LO,CFM_HP_HI,WB_LIMIT,WB_SLOW,WB_STOP,SIL_PEL,SIL_ACT,SIL_RAW,DUST_CUT,FACE_SHARE,HEADS,FACE_FPM,VOD_SAVE,FAN_SHARE_MAX,heat,air,climb,press,silica,dpm,share,saved};
+M.GOOD_mine=GOOD;M.MINE={WB_CEIL,DEPRESS,GRAD,SURF,rockT,AUTO_DB,AUTO_WB,TIER,DUST,DPM_LIMIT,DPM_E,CFM_HP,CFM_HP_LO,CFM_HP_HI,WB_LIMIT,WB_SLOW,WB_STOP,SIL_PEL,SIL_ACT,SIL_RAW,DUST_CUT,FACE_SHARE,HEADS,FACE_FPM,VOD_SAVE,FAN_SHARE_MAX,heat,air,climb,press,silica,dpm,share,saved};
 if(typeof module!=='undefined'&&module.exports)module.exports=M.RUN.mine;
 })(typeof window!=='undefined'?window:globalThis);
