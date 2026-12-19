@@ -46,9 +46,9 @@ const GPH_TON=1.7;                    // gal an hour a ton, evaporated to reject
 const SERVICE=(z)=>600+.3*z;          // kW. ASSUMPTION: pumps, hoist, lights and the shop. Pumping lifts water the whole depth.
 const FACE_FPM=20;                    // ft/min at each face, MNM (fact 9)
 
-const START={depth:2000,hp:2000,fan:300000,cfmhp:75,diesel:'t2',cool:0,vod:false,dust:'none',climate:'reno'};
-const GOOD={depth:3000,hp:2000,fan:400000,cfmhp:140,diesel:'t4',cool:2000,vod:true,dust:'bag',climate:'reno'};
-const RANGES={depth:[1000,1500,2000,2500,3000,3500,4000],hp:[1000,1500,2000,2500,3000,3500,4000],fan:[100000,200000,300000,400000,500000,600000],cfmhp:[50,75,100,125,150,175,200],diesel:TIER.map(x=>x[0]),cool:[0,500,1000,1500,2000,2500,3000,3500,4000],vod:[false,true],dust:DUST.map(x=>x[0])};
+const START={depth:2000,hp:2000,fan:300000,cfmhp:75,diesel:'t2',cool:0,spot:false,vod:false,dust:'none',climate:'reno'};
+const GOOD={depth:3000,hp:2000,fan:400000,cfmhp:140,diesel:'t4',cool:2000,spot:false,vod:true,dust:'bag',climate:'reno'};
+const RANGES={depth:[1000,1500,2000,2500,3000,3500,4000],hp:[1000,1500,2000,2500,3000,3500,4000],fan:[100000,200000,300000,400000,500000,600000],cfmhp:[50,75,100,125,150,175,200],diesel:TIER.map(x=>x[0]),cool:[0,500,1000,2000,3000,4000,6000,8000],spot:[false,true],vod:[false,true],dust:DUST.map(x=>x[0])};
 
 /** Heat the air takes at the face, in Btu/h, and where it comes from. */
 function heat(d){
@@ -64,8 +64,11 @@ function air(d){
 /** Wet-bulb at the face, °F, with a given outside wet-bulb. Cooling takes enthalpy out of the intake air at the surface, down to 40°F wet-bulb. */
 function climb(d,wbs){
  const a=air(d),h=heat(d),comp=AUTO_WB*d.depth,rise=h.total/(LBH*a.face*BTU_WB);
- const cap=d.cool*TON/(LBH*d.fan*BTU_WB),cut=Math.min(cap,Math.max(0,wbs-WB_FLOOR)),used=cut*LBH*d.fan*BTU_WB/TON;
- return{wbs,comp,rise,cut,used,wb:wbs-cut+comp+rise,wbRaw:wbs+comp+rise}
+ const cap=d.cool*TON/(LBH*d.fan*BTU_WB),cut=Math.min(cap,Math.max(0,wbs-WB_FLOOR));
+ // Spot coolers underground take the tons the surface plant cannot use (the intake air bottoms out at 40°F wet-bulb) and spend them at the face, on the air that reaches it.
+ // ASSUMPTION: a simple split. Deep mines cool at the surface and underground; the share at each is our choice.
+ const left=d.spot?Math.max(0,cap-cut)*d.fan/a.face:0,wb=Math.max(wbs-cut+comp+rise-left,WB_FLOOR+comp),used=d.spot?d.cool:cut*LBH*d.fan*BTU_WB/TON;
+ return{wbs,comp,rise,cut,used,spotF:left,wb,wbRaw:wbs+comp+rise}
 }
 /** Fan pressure in inches of water. */
 const press=d=>P_REF*(d.depth/Z_REF)*(d.fan/Q_REF)**2;
@@ -106,7 +109,7 @@ function test(d){
  // Heat. Design wet-bulb 27 to 28°C (82°F), work slows over 30°C and stops over 32.5°C (facts 14 and 15). Checked on the hot design day.
  const wOk=r.wb<=WB_LIMIT;
  add('heat',wOk,'The face is not too hot to work',wOk?`The rock at ${n0(d.depth)} ft is ${n0(r.rockT)}°F. On a ${n0(C.hot)}°F day the air at the face is ${n0(r.wb)}°F wet-bulb (${n0((r.wb-32)/1.8)}°C). Design is under ${n0(WB_LIMIT)}°F (28°C).`
-  :`The rock at ${n0(d.depth)} ft is ${n0(r.rockT)}°F and the air that went down the shaft warmed ${n0(r.comp)}°F on the way. On a ${n0(C.hot)}°F day the air at the face is ${n0(r.wb)}°F wet-bulb (${n0((r.wb-32)/1.8)}°C). Design is under ${n0(WB_LIMIT)}°F. Work slows above ${n0(WB_SLOW)}°F (30°C) and stops above ${n0(WB_STOP)}°F. ${r.need>d.cool?`It needs about ${n0(r.need)} tons of cooling at the surface and the plant has ${n0(d.cool)}.`:`More air to the faces helps too.`}`,'cooler');
+  :`The rock at ${n0(d.depth)} ft is ${n0(r.rockT)}°F and the air that went down the shaft warmed ${n0(r.comp)}°F on the way. On a ${n0(C.hot)}°F day the air at the face is ${n0(r.wb)}°F wet-bulb (${n0((r.wb-32)/1.8)}°C). Design is under ${n0(WB_LIMIT)}°F. Work slows above ${n0(WB_SLOW)}°F (30°C) and stops above ${n0(WB_STOP)}°F. ${r.need>d.cool?`It needs about ${n0(r.need)} tons of cooling at the surface and the plant has ${n0(d.cool)}.`:!d.spot&&d.cool>r.tons+1?`The surface plant has ${n0(d.cool-r.tons)} tons it cannot use, because the intake air cannot go below 40°F wet-bulb. Add spot coolers underground, or send more air to the faces.`:`More air to the faces helps too.`}`,'cooler');
  // Silica. 50 µg/m³ over 8 hours, action level 25 (facts 11 and 12), 30 CFR Part 60.
  const sOk=r.silica<=SIL_ACT;
  add('silica',sOk,'Crusher dust stays under the silica limit',sOk?`The crusher operator breathes about ${n0(r.silica)} µg/m³ of crystalline silica. The limit is ${SIL_PEL} and the action level is ${SIL_ACT} (30 CFR Part 60).`

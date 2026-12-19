@@ -21,7 +21,8 @@ const mine={
   {id:'fan',label:'Main fan',min:100000,max:600000,step:50000,show:v=>n0(v)+' cfm'},
   {id:'cfmhp',label:'Air sent to the faces',min:50,max:200,step:25,show:v=>v+' cfm per hp'},
   {id:'diesel',label:'Trucks and loaders',pick:K.TIER},
-  {id:'cool',label:'Air cooling at the surface',min:0,max:4000,step:250,show:v=>n0(v)+' tons'},
+  {id:'cool',label:'Air cooling at the surface',min:0,max:8000,step:250,show:v=>n0(v)+' tons'},
+  {id:'spot',label:'Spot coolers underground, for the tons the surface plant cannot use',flag:1},
   {id:'vod',label:'Ventilation on demand',flag:1},
   {id:'dust',label:'Dust control at the mill',pick:K.DUST}],
  layers:{
@@ -228,7 +229,7 @@ function mineBuild(b){
   e.cyl(SH+13,0,50,4.4,10,'#9db4bb',4.4);w.pipe([[SH+13,6,50],[SH+13,6,44],[12,6,44],[12,6,50]],.4,C.chs,.8);b.flow('water',[[SH+13,6,50],[SH+13,6,44],[12,6,44],[40,6,44]],{c:'#7cc4ff',n:12,pipe:.4,bend:1.2,v:()=>2.4});
   w.pipe([[-118,6,72],[-125,6,66],[-132,6,66],[-142,6,72]],.35,C.cws,.8);b.flow('water',[[-118,6,72],[-125,6,66],[-132,6,66],[-142,6,72]],{c:C.cwr,n:8,pipe:.35,bend:1,v:()=>on?4:.3});
   w.pipe([[-130,6,56],[-130,6,40],[SH-9,0,34]],.4,C.chs,.8);w.pipe([[SH-9,0,34],[SH-9,LV[BOT],34]],.4,C.chs,.8);b.flow('water',[[-130,6,56],[-130,6,40],[SH-9,0,34],[SH-9,LV[BOT]/2,34],[SH-9,LV[BOT]+2,34]],{c:C.chr,n:14,pipe:.4,bend:1.2,v:()=>on?4:.3});
-  e.box(SH-14,LV[BOT],23,4,4,3,glow('equip','#cfe6f0','#7fd6ff',.6));   // spot cooler at the deepest level
+  if(d.spot)for(const i of [BOT,Math.max(0,BOT-1)])e.box(SH-14,LV[i],23,4,4,3,glow('equip','#cfe6f0','#7fd6ff',.6));   // spot coolers on the deepest levels, when the design has them
   if(d.dust==='spray')for(const x of [26,32,38]){w.pipe([[x,17,52],[x,14,56]],.2,'#7cc4ff',.4);b.flow('water',[[x,14,56],[x,8,58],[x,2,60]],{c:'#7cc4ff',n:6,size:.5,spread:[.8,.3,.8],v:()=>4})}
   // ---- the dust the crusher makes, and the baghouse that pulls it away ----
   const dn=Math.round(clamp(o.silica/32,3,26)),bagsOff=fl2().bagsTorn;
