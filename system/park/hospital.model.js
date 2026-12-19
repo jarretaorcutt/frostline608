@@ -7,10 +7,14 @@
 const M=typeof module!=='undefined'&&module.exports?require('../model.js'):root.SystemModel;
 const {clamp,PRICE,n0,n2,hum,wet}=M;
 const ROOM={temp:72,or:{n:2,vol:9000,leak:1},aii:{n:2,vol:3200,leak:.35},pe:{n:1,vol:4000,leak:.35},pt:{n:24,vol:4480}};   // 30x30x10, 16x20x10, 20x20x10 and 16x28x10 ft. Leak: ft2 of door gap and cracks (ASSUMPTION)
-const HALLS=8800;                     // ASSUMPTION: halls, lobby and support rooms, about 26,000 ft2 at 2 air changes an hour, cfm
+const HALLS=13200;                    // ASSUMPTION: halls, lobby and support rooms (labs, imaging, clean and soiled rooms), about 26,400 ft2 at an average 3 air changes an hour, cfm
 const OFFSET=.2;                      // ASSUMPTION: a pressurized room is supplied (or exhausted) 20% off balance
-const GAIN=409e3;                     // ASSUMPTION: people, lights, imaging and equipment, 3 W/ft2 over 40,000 ft2, Btu per hour
-const UA=11000;                       // ASSUMPTION: walls, windows and roof, Btu per hour per degree F
+const UA=6000;                        // ASSUMPTION: walls, windows and roof of a two-story, 20,000 ft2 footprint, Btu per hour per degree F
+const SUN=60e3;                       // ASSUMPTION: sun through the windows on a hot afternoon, Btu per hour (scaled down on mild days)
+// Internal gains by room. ASSUMPTION: lights 1.0 W/ft2 (about the 90.1 hospital allowance). Plug and equipment loads: patient and isolation rooms 2.0 W/ft2, halls, labs and imaging 2.0 W/ft2.
+// An operating room gives off 2 to 3 tons from people, lights, surgical lights and equipment (ASHRAE HVAC Design Manual for Hospitals and Clinics, Fig. 8-2); we use 2.5 tons = 30,000 Btu/h each.
+const LPD=1.0,EPD={aii:2,pe:2,pt:2,halls:2},OR_GAIN=30e3,PEOPLE={or:0,aii:2,pe:2,pt:1.5,halls:30};   // PEOPLE: sensible 250 Btu/h each (ASSUMPTION: a patient plus half a staff member per room; 30 staff and visitors in the halls)
+const W2B=3.412;
 const MOIST=35;                       // ASSUMPTION: lb of water a hour from patients, staff and scrub sinks
 const RH_SET=.35;                     // ASSUMPTION: the humidifier holds 35% RH. Std 170 allows 20 to 60% in an OR and a 60% ceiling elsewhere.
 const OR_UNOCC=.3,OR_SHARE=.7;        // ASSUMPTION: ORs are empty 70% of the hours. Unoccupied, they drop to 30% of flow and keep their pressure (the UF Health case study cut flow the same way).
@@ -34,15 +38,34 @@ const dpOf=(Q,leak,set)=>{const q=OFFSET*Q*SET[set],v=Math.abs(q)/(4005*.65*leak
 const ws=t=>hum(t,t);   // saturated air at t
 const rhOf=w=>w/ws(ROOM.temp);
 const RET_T=ROOM.temp;
+const AREA=(()=>{const a={or:ROOM.or.n*ROOM.or.vol/10,aii:ROOM.aii.n*ROOM.aii.vol/10,pe:ROOM.pe.n*ROOM.pe.vol/10,pt:ROOM.pt.n*ROOM.pt.vol/10};a.halls=40000-a.or-a.aii-a.pe-a.pt;return a})();   // floor area by kind of room, ft2 (10 ft ceilings)
+const NROOM={or:ROOM.or.n,aii:ROOM.aii.n,pe:ROOM.pe.n,pt:ROOM.pt.n,halls:1};
+/** Heat each kind of room gives off at outdoor temperature T, Btu/h: lights, equipment, people and the envelope (walls, roof and sun, shared out by floor area). */
+function gains(T){
+ const env=(UA*(T-RET_T)+SUN*clamp((T-20)/75,.3,1)),z={};
+ for(const k of ['or','aii','pe','pt','halls']){
+  const lights=AREA[k]*LPD*W2B,equip=k==='or'?OR_GAIN*NROOM.or-lights:AREA[k]*EPD[k]*W2B,ppl=PEOPLE[k]*NROOM[k]*250,e=env*AREA[k]/40000;
+  z[k]={lights,equip,people:ppl,env:e,total:lights+equip+ppl+e}}
+ const sum=f=>Object.values(z).reduce((a,x)=>a+x[f],0);
+ return{z,lights:sum('lights'),equip:sum('equip'),people:sum('people'),env:sum('env'),total:sum('total')}
+}
 function run(d,T){
- const F=flows(d),Q=F.avg,oaQ=Q*d.oa/100,oaT=T+EPS[d.erv]*(RET_T-T),wOut=hum(T,wet(T));
+ const F=flows(d),Q=F.avg,oaQ=Q*d.oa/100,oaT=T+EPS[d.erv]*(RET_T-T),wOut=hum(T,wet(T)),wRet=.45*ws(RET_T);   // ASSUMPTION: the return air is at 45% RH
+ const wOa=wOut+(d.erv==='wheel'?.6*(wRet-wOut):0);                  // a wheel hands back some moisture too (ASSUMPTION: 60% of the way to room air)
  const tm=d.oa/100*oaT+(1-d.oa/100)*RET_T;                          // mixed air: fresh air after any recovery, plus return air
- const need=RET_T-(GAIN+UA*(T-RET_T))/(1.08*Q);   // the air has to reach the rooms this warm to hold 72°F
- const wMix=d.oa/100*wOut+(1-d.oa/100)*.45*ws(RET_T);   // humidity of the mixed air, ASSUMPTION: the return air is at 45% RH
- // With humidity control the coil chills the air to 55°F whenever the mixed air is too wet (dew point above 55°F), then each room reheats it. Dry weather needs no chilling.
- const deck=d.hum&&wMix>ws(55)?Math.min(55,need):need;
- // Coils. With humidity control the air is always chilled to 55°F and then heated back up at each room (reheat). Without it, the air leaves the coil at the temperature the rooms need.
- const preheat=1.08*Q*Math.max(0,deck-tm),cool=1.08*Q*Math.max(0,tm-deck),reheat=1.08*Q*Math.max(0,need-deck);
+ const wMix=d.oa/100*wOa+(1-d.oa/100)*wRet;                         // humidity of the mixed air
+ // Each kind of room has its own load and its own air (the minimum air changes). The air has to arrive at Tz to hold 72°F in that room.
+ const G=gains(T),zq={or:F.orAvg,aii:F.aii,pe:F.pe,pt:F.pt,halls:F.halls},Tz={};
+ for(const k in zq)Tz[k]=RET_T-G.z[k].total/(1.08*zq[k]);
+ // One coil serves every room, so the air leaves it as cold as the hungriest room needs (never below 52°F, never above 65°F). With humidity control it is chilled to 55°F whenever the mixed air is too wet (dew point above 55°F).
+ let deck=clamp(Math.min(...Object.values(Tz)),52,65);if(d.hum&&wMix>ws(55))deck=Math.min(deck,55);
+ const need=Math.min(...Object.values(Tz)),preheat=1.08*Q*Math.max(0,deck-tm);
+ // Cooling coil: sensible plus latent. The air leaves no wetter than saturated at the coil.
+ const wc=Math.min(wMix,ws(deck)),cool=Math.max(0,4.5*Q*(M.enth(tm,wMix)-M.enth(deck,wc))),coolSens=Math.min(cool,1.08*Q*Math.max(0,tm-deck)),coolLat=cool-coolSens;
+ // Reheat: every room that needs warmer air than the coil made gets it heated again. Rooms with low loads and high air changes (operating rooms, isolation rooms, halls) are the ones that do it.
+ const rz={};let reheat=0;for(const k in zq){rz[k]=1.08*zq[k]*Math.max(0,Tz[k]-deck);reheat+=rz[k]}
+ // Fresh air load before any recovery, so the caption and the readout say the same thing: sensible and latent, Btu/h (negative sensible is heating).
+ const oaSens=1.08*oaQ*(T-RET_T),oaLat=Math.max(0,4775*oaQ*(wOut-wRet));
  // Humidifier: steam to hold RH_SET in winter. A wheel hands back some moisture too (ASSUMPTION: 60% of the way to room air).
  const wT=RH_SET*ws(RET_T),wIn=wOut+(d.erv==='wheel'?.6*(wT-wOut):0);
  const lbs=d.hum?4.5*oaQ*Math.max(0,wT-wIn):0;
@@ -59,10 +82,12 @@ function run(d,T){
  const therm=((preheat+reheat)/.8+steam/.8)/1e5,kw=kwFan+kwCool+kwPump;
  const mode=T<=60?'heat':T>=76?'cool':'mild';
  return{T,kw,therm,water:lbs/8.33,cost:kw*PRICE.kwh+therm*PRICE.therm,mode,
-  cfm:Q,air:{q:Q},oaCfm:oaQ,flows:F,coil:{preheat,cool,reheat,steam},deckT:deck,mixT:tm,supplyT:need,
+  cfm:Q,air:{q:Q},oaCfm:oaQ,flows:F,coil:{preheat,cool,coolSens,coolLat,reheat,steam},deckT:deck,mixT:tm,supplyT:need,tons:cool/12000,reheatBy:rz,gain:G,oaLoad:{sens:oaSens,lat:oaLat},
   dpOr:dpOf(F.or/ROOM.or.n,ROOM.or.leak,d.pOr),dpAii:dpOf(F.aii/ROOM.aii.n,ROOM.aii.leak,d.pAii),dpPe:dpOf(F.pe/ROOM.pe.n,ROOM.pe.leak,d.pPe),
   rh:roomRh,wpc,kwFan,kwCool,steamLb:lbs,fil:{pa:MERV[d.filt].pa,w:pf*.26}}
 }
+/** Fresh air Standard 170 asks for, cfm: outdoor air changes in each kind of room (OR 4, AII 2, PE 2, patient 2). Halls and support rooms are not counted. */
+const minOa=()=>(ROOM.or.n*ROOM.or.vol*LIM.orOa+ROOM.aii.n*ROOM.aii.vol*LIM.aiiOa+ROOM.pe.n*ROOM.pe.vol*LIM.peOa+ROOM.pt.n*ROOM.pt.vol*LIM.ptOa)/60;
 const eui=(d)=>{const a=M.annual('hospital',d);return(a.kwh*3.412+a.therm*100)/40000}   // kBtu per ft2 a year: kWh x 3.412 kBtu, therm x 100 kBtu, over 40,000 ft2
 /** The checks. Each one names the part to look at. */
 function test(d){
@@ -89,10 +114,10 @@ function test(d){
  const ptOk=d.achPt>=LIM.ptAch&&ptOa>=LIM.ptOa;
  add('ward',ptOk,'Patient rooms have fresh air',ptOk?`${d.achPt} air changes an hour, ${n2(ptOa)} of them fresh. Standard 170 asks for 4, with 2 fresh.`
   :d.achPt<LIM.ptAch?`${d.achPt} air changes an hour is too few. Standard 170 asks for 4 in a patient room.`:`${n2(ptOa)} fresh air changes an hour. Standard 170 asks for 2. Raise the outdoor air share.`,'ward');
- // Std 170 Table 7-1: OR MERV 16, AII and patient MERV 14, PE HEPA at the supply.
+ // Std 170-2021 Table 7-1 (Addendum a to 2017 moved the filter rows there): OR MERV 16, AII and patient MERV 14, PE HEPA at the supply, and a MERV 8 prefilter ahead of the first coil (sec. 6.4a). The 2017 edition (Table 6.4) asked MERV 7 then MERV 14 for an OR.
  const orF=MERV[d.filt].rank>=2,peF=d.filt==='hepa'||d.peh;
  add('filter',orF&&peF,'Right filter for each room',orF&&peF?`${MERV[d.filt].name} at the air handler clears every room, and the protective room has HEPA right at its supply. The final filter costs ${n2(cold.fil.w)} W of fan power for each cfm.`
-  :!orF?`${MERV[d.filt].name} is too weak for an operating room. Standard 170 asks for MERV 16, and MERV 14 for wards and isolation rooms.`
+  :!orF?`${MERV[d.filt].name} is too weak for an operating room. The 2021 edition of Standard 170 (Table 7-1) asks for MERV 16 in an operating room, MERV 14 in wards and isolation rooms, and a MERV 8 prefilter ahead of the coils. The 2017 edition asked MERV 14 for an operating room.`
   :'The protective room needs HEPA at its supply. Put one on that room alone. HEPA on the whole air handler pushes far more air through a thick filter.','filt');
  // Std 170 Table 7-1: OR 20 to 60% RH; patient and AII rooms 60% maximum.
  const rhOk=cold.rh*100>=LIM.rhLo&&hot.rh*100<=LIM.rhHi;
@@ -102,21 +127,22 @@ function test(d){
  // Std 170 Addendum w, 6.8.3: no more than 5% of supply air may be exhaust air, and no energy recovery from listed exhaust such as AII rooms. A wheel leaks.
  add('erv',d.erv!=='wheel','Energy recovery without mixing',d.erv==='wheel'?'A wheel carries some exhaust air back into the supply. Standard 170 Addendum w allows at most 5% and none from isolation room exhaust. Use a run-around coil, or none.'
   :d.erv==='coil'?'A run-around coil swaps heat through water. The two air streams never touch, so nothing from the isolation rooms gets back in.':'No energy recovery. Nothing mixes, but the heating bill is high.','erv');
- // ASSUMPTION: the HVAC half of the wing's energy use should be at or under a typical inpatient hospital. CBECS 2018 inpatient healthcare: space heating 62.6 + ventilation 28.6 = 91.2 kBtu/ft2, cooling about 8% of 193.3 = 15.5. Limit 107.
- const e=eui(d);
- add('energy',e<=107,'Energy use is in line',e<=107?`${n0(e)} thousand Btu for each square foot a year for heating, cooling and fans. Typical inpatient hospitals use about 107 for those.`
+ // Energy per ft2 against the cited hospital figure. CBECS 2018 inpatient healthcare: space heating 62.6 + ventilation 28.6 = 91.2 kBtu/ft2, plus cooling about 8% of 193.3 = 15.5. Limit 107. This is the average, so passing means "no worse than a typical hospital".
+ // A design that starves the rooms of fresh air looks efficient, so it is judged separately: the fresh air must cover Standard 170's minimum for every room.
+ const e=eui(d),need=minOa(),have=run(d,M.HOT).oaCfm,starved=have<need*.999;
+ add('energy',e<=107&&!starved,'Energy use is in line',starved?`${n0(e)} thousand Btu for each square foot a year looks low, but only because the air handler brings in ${n0(have)} cfm of fresh air. Standard 170's minimums for these rooms add up to ${n0(need)} cfm. Saving energy by starving the rooms of fresh air is not efficiency.`
+  :e<=107?`${n0(e)} thousand Btu for each square foot a year for heating, cooling and fans, with all ${n0(need)} cfm of required fresh air. Typical inpatient hospitals use about 107 for those (CBECS 2018).`
   :`${n0(e)} thousand Btu for each square foot a year for heating, cooling and fans. Typical inpatient hospitals use about 107 for those (CBECS 2018). Look at the air you cool and then reheat, and at the ORs when nobody is in them.`,'ahu');
  return o
 }
-/** Chart: heat the fresh air needs, and what energy recovery hands back. */
+/** Chart: tons of cooling the coil has to make (sensible plus latent) at each outdoor temperature, against chillers of 100 tons each, with one spare. */
 function curve(d){
- const T=[];for(let t=0;t<=105;t+=2.5)T.push(t);const Q=flows(d).avg*d.oa/100,e=EPS[d.erv];
- const need=t=>t<68?1.08*Q*(RET_T-t):t>78?1.08*Q*(t-RET_T-3):null,give=t=>t<68?1.08*Q*e*(RET_T-t):t>78?1.08*Q*e*(t-RET_T-3):null;
- return{unit:'k Btu/h',scale:1000,need:T.map(t=>[t,need(t)]),give:T.map(t=>[t,give(t)])}
+ const T=[];for(let t=0;t<=105;t+=2.5)T.push(t);const tons=t=>run(d,t).tons,peak=tons(105),n=Math.ceil(peak/100)+1;
+ return{unit:'tons',stepName:'100-ton chiller',need:T.map(t=>[t,tons(t)]),steps:Array.from({length:n},(_,i)=>(i+1)*100)}   // ASSUMPTION: 100-ton chillers, N+1
 }
-const GOOD={achOr:20,achAii:12,achPt:6,oa:40,filt:'16',peh:true,pOr:'pos',pAii:'neg',pPe:'pos',hum:true,erv:'coil',setback:true};
+const GOOD={achOr:20,achAii:12,achPt:6,oa:35,filt:'16',peh:true,pOr:'pos',pAii:'neg',pPe:'pos',hum:true,erv:'coil',setback:true};
 const RANGES={achOr:[10,15,20,30],achAii:[4,6,12,16],achPt:[2,4,6,8],oa:[10,25,40,100],filt:FILTERS.map(x=>x[0]),peh:[false,true],pOr:PRESS.map(x=>x[0]),pAii:PRESS.map(x=>x[0]),pPe:PRESS.map(x=>x[0]),hum:[false,true],erv:ERV.map(x=>x[0]),setback:[false,true]};
 M.register('hospital',{start:START,run,test,on:1,curve,ranges:RANGES});
-M.GOOD_hospital=GOOD;M.HOSPITAL={ROOM,LIM,MERV,FILTERS,PRESS,ERV,EPS,flows,dpOf,clear999,eui,HALLS,SET,OR_UNOCC,OR_SHARE};
+M.GOOD_hospital=GOOD;M.HOSPITAL={minOa,gains,AREA,ROOM,LIM,MERV,FILTERS,PRESS,ERV,EPS,flows,dpOf,clear999,eui,HALLS,SET,OR_UNOCC,OR_SHARE};
 if(typeof module!=='undefined'&&module.exports)module.exports=M.RUN.hospital;
 })(typeof window!=='undefined'?window:globalThis);
