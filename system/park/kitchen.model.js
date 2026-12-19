@@ -9,12 +9,12 @@ const LEN=16;                         // feet of hood, over the whole cooking li
 const ON=.458;                        // ASSUMPTION: open 11 hours a day, every day, is 4,015 of 8,760 hours
 const DUTY=[['light','Light'],['medium','Medium'],['heavy','Heavy']],HOODS=[['wall','Wall canopy'],['island','Island canopy'],['back','Backshelf']];
 /* Minimum exhaust in cfm per linear foot of hood for unlisted hoods, light / medium / heavy duty. null: not allowed.
-   Source: IMC 507.5 (UpCodes, "Capacity of Hoods"). CALIFORNIA DIFFERS: the CMC/UMC asks for 550 cfm per ft over a heavy-duty wall canopy
+   Source: IMC 2015 and 2021 sec. 507.5, "Capacity of hoods" (ICC; UpCodes). The 2024 IMC renumbered it 507.2.10 (wall canopy rates unchanged). Sec. 507.13 / Table 507.13.1 is not the IMC 2015-2024 number. CALIFORNIA DIFFERS: the CMC/UMC asks for 550 cfm per ft over a heavy-duty wall canopy
    and 700 over a heavy-duty island (CEC CKV Design Guide 1). We use the IMC numbers and say so on screen. */
 const IMC={wall:[200,300,400],island:[400,500,600],back:[250,300,null]};
 const DI={light:0,medium:1,heavy:2};
 const req=d=>IMC[d.hood][DI[d.duty]];
-/* NFPA 96 Table 12.4: how often to inspect and clean. Heavy duty (charbroil, wok, 24 hours) every 3 months, moderate every 6, light every 12.
+/* NFPA 96 Table 12.4 (2021 and 2024 editions; it was Table 11.4 in 2017): how often to inspect and clean. Heavy duty (charbroil, wok, 24 hours) every 3 months, moderate every 6, light every 12.
    Solid fuel is monthly and is not drawn here. */
 const MONTHS={month:1,quarter:3,half:6,year:12},NEED={light:12,medium:6,heavy:3};
 const CLEAN=[['month','Every month'],['quarter','Every 3 months'],['half','Every 6 months'],['year','Once a year']];
@@ -29,7 +29,7 @@ const DCKV_FLOW=.7;                   // ASSUMPTION: with demand control the hoo
 const HEAT_TO=65,COOL_TO=68;
 const COLDLIM=55;                     // ASSUMPTION: air colder than 55°F lands on the cooks as a draft
 const ROOMLO=64,ROOMHI=79;            // 18 to 26 °C for kitchens, DIN 33403-3, quoted in an HVAC reference. A European source: we found no US kitchen limit.
-const DPMAX=.02;                      // NFPA 96 sec. 8.3.1 as quoted by Accurex: kitchen no more than 0.02 in. w.c. negative to the rooms around it. About 5 Pa.
+const DPMAX=.02;                      // NFPA 96 sec. 8.3.1 (2021 ed. second draft text; also Accurex white paper, UMC 511.3): kitchen no more than 0.02 in. w.c. negative to the rooms around it. About 5 Pa.
 const OPEN=3.5;                       // ASSUMPTION: ft2 of doors, pass-through and gaps that air squeezes through to reach the kitchen
 const dining=T=>T<70?72:75;
 
@@ -56,14 +56,14 @@ function run(d,T){
 function test(d){
  const o=[],E=d.rate*LEN,r=req(d),hot=air(d,95),cold=air(d,10),dp=cold.dp,add=(id,ok,name,say,part)=>o.push({id,ok,name,say:say.trim(),part});
  const hn={wall:'wall canopy',island:'island canopy',back:'backshelf'}[d.hood],dn=d.duty;
- add('capture',r!==null&&d.rate>=r,'The hood catches the smoke',r===null?`A ${hn} hood is not allowed over heavy-duty cooking. The IMC (507.5) has no rate for it. Pick a canopy.`:d.rate>=r?`${d.rate} cfm for each foot of hood is ${n0(E)} cfm. The IMC (507.5) asks for ${r} for a ${dn}-duty ${hn}. California asks for more over heavy duty, and we use the IMC.`:`${d.rate} cfm for each foot of hood is only ${n0(E)} cfm. The IMC (507.5) asks for ${r} for a ${dn}-duty ${hn}, which is ${n0(r*LEN)} cfm. Smoke and grease roll out past the hood into the room.`,'hood');
+ add('capture',r!==null&&d.rate>=r,'The hood catches the smoke',r===null?`A ${hn} hood is not allowed over heavy-duty cooking. The IMC (2021 sec. 507.5) has no rate for it. Pick a canopy.`:d.rate>=r?`${d.rate} cfm for each foot of hood is ${n0(E)} cfm. The IMC (2021 sec. 507.5) asks for ${r} for a ${dn}-duty ${hn}. California asks for more over heavy duty, and we use the IMC.`:`${d.rate} cfm for each foot of hood is only ${n0(E)} cfm. The IMC (2021 sec. 507.5) asks for ${r} for a ${dn}-duty ${hn}, which is ${n0(r*LEN)} cfm. Smoke and grease roll out past the hood into the room.`,'hood');
  const top=r===null?IMC.wall[2]:r;   // a backshelf hood that is not allowed is judged against the wall canopy rate
  add('waste',d.rate<=top*1.4,'Not pulling too much',d.rate<=top*1.4?`${n0(E)} cfm is ${n2(E/(top*LEN))} times the code minimum. More air than that costs money without catching more smoke.`:`${n0(E)} cfm is ${n2(E/(top*LEN))} times the code minimum. Past about 1.4 times, you pay for fans and for heating and cooling air that does not improve capture. A field study found exhaust alone does not predict capture well.`,'fan');
- add('pressure',dp<=DPMAX,'Doors still open',dp<=DPMAX?`The kitchen sits ${dp.toFixed(3)} in. of water below the rooms around it. NFPA 96 allows 0.02. You can open the back door.`:`The kitchen sits ${dp.toFixed(3)} in. of water below the rooms around it. NFPA 96 allows 0.02. Only ${d.mua}% of the air is replaced on purpose, so the rest is pulled through the door cracks and the hood loses grip.`,'door');
+ add('pressure',dp<=DPMAX,'Doors still open',dp<=DPMAX?`The kitchen sits ${dp.toFixed(3)} in. of water below the rooms around it. NFPA 96 (sec. 8.3.1) says no more than 0.02. You can open the back door.`:`The kitchen sits ${dp.toFixed(3)} in. of water below the rooms around it. NFPA 96 (sec. 8.3.1) says no more than 0.02. Only ${d.mua}% of the air is replaced on purpose, so the rest is pulled through the door cracks and the hood loses grip.`,'door');
  const big=E>5000,ok=!big||d.dckv;
  add('dckv',ok,'Demand ventilation',!big?`${n0(E)} cfm is under 5,000, so the energy code does not ask for demand control.`:d.dckv?`Over 5,000 cfm (${n0(E)} here), ASHRAE 90.1 and the IECC ask for a way to cut waste. Sensors slow the fans when nothing is cooking, and field tests cut fan energy about half.`:`${n0(E)} cfm is over 5,000. ASHRAE 90.1 and the IECC ask for demand control, transfer air or heat recovery. Without one, the fans run full speed all day, even at 3 p.m.`,'dckv');
  const need=NEED[d.duty],gm=MONTHS[d.clean];
- add('grease',gm<=need,'Grease in the duct',gm<=need?`${d.clean==='month'?'Every month':d.clean==='quarter'?'Every 3 months':d.clean==='half'?'Every 6 months':'Once a year'} is enough for ${dn} duty. NFPA 96 (Table 12.4) asks for every ${need===12?'12 months':need+' months'}.`:`NFPA 96 (Table 12.4) asks for a cleaning every ${need} months for ${dn} duty. Once a year lets grease pile up in the duct until a flare-up lights it. Kitchen duct fires burn whole buildings.`,'duct');
+ add('grease',gm<=need,'Grease in the duct',gm<=need?`${d.clean==='month'?'Every month':d.clean==='quarter'?'Every 3 months':d.clean==='half'?'Every 6 months':'Once a year'} is enough for ${dn} duty. NFPA 96 (2021/2024, Table 12.4) asks for every ${need===12?'12 months':need+' months'}.`:`NFPA 96 (2021/2024, Table 12.4) asks for a cleaning every ${need} months for ${dn} duty. Once a year lets grease pile up in the duct until a flare-up lights it. Kitchen duct fires burn whole buildings.`,'duct');
  const cd=d.mua>0&&cold.tm<COLDLIM,ok2=!cd&&cold.tk>=ROOMLO&&hot.tk<=ROOMHI;
  add('comfort',ok2,'Makeup air is comfortable',cd?`Makeup air arrives at ${n0(cold.tm)}°F on a ${M.COLD}°F day. It lands on the cooks like a draft. Heat it.`:cold.tk<ROOMLO?`The kitchen sits at ${n0(cold.tk)}°F on a ${M.COLD}°F day. The goal is ${ROOMLO}°F or more.`:hot.tk>ROOMHI?`The kitchen reaches ${n0(hot.tk)}°F on a ${M.HOT}°F day. The goal is ${ROOMHI}°F or less. ${d.temper==='both'?'Send more of the air through the makeup unit.':'Makeup air that is cooled helps a lot.'}`:`${n0(cold.tk)}°F at ${M.COLD}°F outside and ${n0(hot.tk)}°F at ${M.HOT}°F. Makeup air is ${n0(cold.tm)}°F and ${n0(hot.tm)}°F at the unit. The goal is ${ROOMLO} to ${ROOMHI}°F.`,'mua');
  add('fire',d.supp,'Fire suppression',d.supp?'Wet chemical nozzles aim at the fryers, griddle and duct. They are listed to UL 300 and tied to the gas shutoff.':'No fire system. NFPA 96 asks for automatic suppression listed to UL 300 over every grease appliance, plus a gas shutoff.','supp');
