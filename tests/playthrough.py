@@ -53,6 +53,8 @@ with sync_playwright() as p:
         step(4)
         point(site)
         do("operate")
+        # Both choices look the same until one is picked.
+        assert page.locator('dialog [data-do=resumeCycle]').get_attribute('class')==page.locator('dialog [data-do=finishCycle]').get_attribute('class')
         do("finishCycle")
         assert page.locator("#reason").inner_text()
         do("resumeCycle")
@@ -68,6 +70,9 @@ with sync_playwright() as p:
         do("still")
         do("close")
         step(0)
+        # Objectives not reached yet are shown but cannot open the coach.
+        assert page.locator('#card .step.upcoming').count()==4
+        assert page.locator('#card button[data-step]').count()==1
         page.keyboard.press('h')
         do('next')
         drag(2,'plate')
@@ -78,6 +83,9 @@ with sync_playwright() as p:
         answer()
         nxt()
         step(1)
+        assert not page.locator('dialog[open]').count()
+        assert 'Objective 1 complete' in page.locator('#flash').inner_text()
+        assert page.locator('#card button[data-step]').count()==2
         drag(1,'low')
         page.reload()
         step(1)
@@ -94,13 +102,22 @@ with sync_playwright() as p:
         print('Split system passed',flush=True)
         choose(1)
         point('joint')
-        nxt()
-        for site in ['valve','joint','coil']:
+        step(1)
+        assert not page.locator('dialog[open]').count()
+        for site in ['valve','joint']:
             point(site)
-            nxt()
-        step(2)
-        point('joint')
+            assert not page.locator('dialog[open]').count()
+        point('coil')
         nxt()
+        step(2)
+        # The three sites look alike while the student compares readings.
+        assert page.locator('.tag.ready').count()==0
+        point('coil')
+        step(2)
+        assert not page.locator('dialog[open]').count()
+        point('joint')
+        step(3)
+        assert 'Repeat signal confirmed' in page.locator('#flash').inner_text()
         for n in (3,4):
             step(n)
             point('valve')
@@ -156,6 +173,10 @@ with sync_playwright() as p:
             click('[data-quiz="'+str(kind)+'"]')
             for i in range(8):
                 answer(2 if i==0 else 0)
+                if i==0:
+                    # Four options, and a wrong pick explains why it is wrong.
+                    assert page.locator('dialog .choice').count()==4
+                    assert page.locator('dialog .note .why').count()==1
                 nxt()
         assert page.evaluate('state.missed.length')==4
         click('[data-quiz=missed]')
@@ -167,6 +188,16 @@ with sync_playwright() as p:
         assert page.evaluate('xp()')==1320
         assert page.evaluate('state.missed.length')==0
         print('Question bank, retry queue, scoring and persistence passed',flush=True)
+        # Changing the hash on the open page switches views.
+        page.evaluate("location.hash='#exam'")
+        page.wait_for_function("document.querySelector('#dialog-title')?.textContent==='Choose a practice set'")
+        page.evaluate("location.hash='#calls'")
+        page.wait_for_function("state.fieldActive&&!document.querySelector('#overlay').open")
+        click('[data-do=prefs]')
+        assert page.locator('dialog [data-do=independent]').count()==1
+        do('close')
+        page.evaluate("location.hash='#guided'")
+        page.wait_for_function("!state.fieldActive")
         for a in ['guide','progress','prefs','pause']:
             click('[data-do="'+a+'"]')
             page.keyboard.press('Escape')

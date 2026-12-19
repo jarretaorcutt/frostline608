@@ -61,6 +61,13 @@ function hud(){
  $('#sound').setAttribute('aria-label',$('#sound').title=state.sound?'Mute sound':'Enable sound');
  document.body.classList.toggle('still',state.still);
 }
+// Confirmations stay inline in the mission card. The #feedback live region reads them out.
+let flashText='';
+function flash(s){
+ flashText=s;const e=$('#flash');
+ if(e){e.className='flash on';e.innerHTML=icon('check')+'<span>'+s+'</span>'}
+ $('#feedback').textContent=s+(run.step<5?' '+promptText():'');
+}
 function notify(s,warn=false){
  clearTimeout(noticeTimer);const e=$('#notice');e.innerHTML=icon(warn?'hint':'check')+s;e.className=warn?'show warn':'show';
  noticeTimer=setTimeout(()=>e.className='',warn?4000:2350)
@@ -85,7 +92,8 @@ function promptText(){
 function panel(){
  const n=run.step;
  $('#card').innerHTML='<div class="headrow"><button class="eyebrow" data-do="missions">'+icon('target')+' Mission '+pad(state.id+1)+icon('down')+'</button><span class="type">'+m.type+'</span></div><h1>'+m.name+'</h1><p>'+m.desc+'</p><div class="micro">Objectives <b>'+n+' / 5</b></div>'+track(n)+
- '<div class="steps">'+m.steps.map((s,i)=>'<button class="step '+(i<n?'done':i===n?'current':'')+'" data-step="'+i+'" '+(i===n?'aria-current="step"':'')+'><i>'+(i<n?icon('check'):'')+'</i>'+s[0]+'</button>').join('')+'</div>'+
+ '<div class="steps">'+m.steps.map((s,i)=>i>n?'<div class="step upcoming" aria-disabled="true"><i></i>'+s[0]+'<span class="sr"> (upcoming)</span></div>':'<button class="step '+(i<n?'done':'current')+'" data-step="'+i+'" '+(i===n?'aria-current="step"':'')+' title="'+(i<n?'Review this objective':'Coaching for this objective')+'"><i>'+(i<n?icon('check'):'')+'</i>'+s[0]+'</button>').join('')+'</div>'+
+ '<div id="flash" class="flash'+(flashText?' on':'')+'">'+(flashText?icon('check')+'<span>'+flashText+'</span>':'')+'</div>'+
  (n===5?'<button class="hint" data-do="results">'+icon('trophy')+'Results</button>':'<button class="hint" aria-label="Show hint" data-do="hint">'+icon('hint')+'Show hint<kbd>H</kbd></button>');
 }
 $('#belt').innerHTML=equipment.map((a,i)=>'<button class="tool" data-tool="'+i+'" title="'+a[2]+'" aria-keyshortcuts="'+(i+1)+'"><kbd aria-hidden="true">'+(i+1)+'</kbd>'+picture(i)+'<span>'+a[1]+'</span></button>').join('');
@@ -161,7 +169,7 @@ function drawPoints(){
   if(!tiny&&k==='man'&&run.step===4&&innerWidth<=1100){dx=6;dy=-7}
   const d=Math.round(dx*w/100),v=Math.round(dy*h/100),dir=Math.sign(d);
   const poly=[11*dir+',0',Math.round(d*.4)+',0',Math.round(d*.75)+','+v,d+','+v].join(' ');
-  return '<button data-site="'+k+'" aria-label="'+name+'" class="tag '+(correctTarget(k)&&!state.independent?'ready ':'')+(d<0?'left':'')+'" style="left:'+x+'%;top:'+y+'%;--dx:'+d+'px;--dy:'+v+'px;'+(c?'--glow:'+c:'')+'"><svg aria-hidden="true" class="leader"><polyline points="'+poly+'"/></svg><span class="dot"></span><label>'+name+'</label></button>'
+  return '<button data-site="'+k+'" aria-label="'+name+'" class="tag '+(correctTarget(k)&&!state.independent&&!(state.id===1&&run.step===2)?'ready ':'')+(d<0?'left':'')+'" style="left:'+x+'%;top:'+y+'%;--dx:'+d+'px;--dy:'+v+'px;'+(c?'--glow:'+c:'')+'"><svg aria-hidden="true" class="leader"><polyline points="'+poly+'"/></svg><span class="dot"></span><label>'+name+'</label></button>'
  }).join('');
 }
 function installed(){
@@ -214,14 +222,14 @@ function close(){
 }
 overlay.addEventListener('cancel',e=>{e.preventDefault();close()});
 function start(){run.started=true;save()}
-function advance(){
- const k=run.step;
+function advance(note=''){
+ const k=run.step;if(typeof note!=='string')note='';
  if(k>=5)return;
  const gained=(run.earned||0)<=k;
  run.step++;run.earned=Math.max(run.earned||0,run.step);
  if(run.step===5)state.best[state.id]=Math.max(stars(),state.best[state.id]);
  close();setZoom(false);render(true);tone(run.step===5?'win':'success');
- if(run.step===5)results();else notify((gained?'+50 XP · ':'')+'Objective '+(k+1)+' complete')
+ if(run.step===5)results();else flash((note?note+' ':'')+'Objective '+(k+1)+' complete'+(gained?' · +50 XP':'')+'.')
 }
 function miss(){tone('bad');run.errors++;save()}
 function shuffle(arr){
@@ -255,21 +263,24 @@ function inspect(){
 function hose(k){
  // A hose may be connected in either order. Blue/red identify this simulated rig only.
  if(k!=='man')run.hoses.push(k);save();installed();drawPoints();tone('link');choose(1,false);
- if(run.hoses.length<2){notify((k==='low'?'Blue':'Red')+' hose connected');return}
+ if(run.hoses.length<2){flash((k==='low'?'Blue':'Red')+' hose connected.');return}
  show(banner(),'Manifold connected','<div class="grid"><div class="screen"><span class="micro" style="color:#76baff">Low side</span><div class="digits">201</div>psig</div><div class="screen"><span class="micro" style="color:#ff8987">High side</span><div class="digits" style="color:#ff8987">201</div>psig</div></div><p>Both readings match because this simulated system is off and has equalized. These are static readings. They do not establish how much refrigerant is present.</p>'+action('Log readings',advance));
 
 }
 function prep(){
- if(!run.pad){run.pad=1;render();tone('link');notify('Scale placed · Add a cylinder');return}
+ if(!run.pad){run.pad=1;render();tone('link');flash('Scale placed on the pad.');return}
  run.pad=2;render(true);
  ask('Choose the recovery cylinder','<div class="tutor">'+picture(2)+'<p>Check the label. This job has '+m.mass+' of R-410A. The instructor has verified the marked capacity of each refillable vessel.</p></div>',
  ['Refillable · R-410A · 12 lb available','Refillable · Contains R-22','Disposable supply cylinder'],
  'Use a compatible, properly rated refillable recovery cylinder with enough safe capacity. Mixing refrigerants contaminates the contents.',tare,'Check scale');
 }
 function tare(){
- show(banner(),'Zero the scale','<div class="tutor">'+picture(3)+'<p>The empty cylinder weighs 16.0 lb. Tare it to measure the net weight of refrigerant added.</p></div><div class="screen center"><div class="micro">Scale • gross</div><div class="digits">16.0 lb</div></div>'+action('Tare scale',()=>{
-  tone('link');show(banner(),'Scale ready','<div class="screen center"><div class="micro">Scale • net</div><div class="digits">0.0 lb</div></div><p>The scale now shows only the weight added. The lab monitors safe cylinder capacity separately.</p>'+action('Stage cylinder',advance))
- }))
+ // One dialog: the reading changes in place when the scale is zeroed.
+ show(banner(),'Zero the scale','<div class="tutor">'+picture(3)+'<p id="tareNote" role="status">The empty cylinder weighs 16.0 lb. Tare it to measure the net weight of refrigerant added.</p></div><div class="screen center"><div class="micro" id="tareMode">Scale • gross</div><div class="digits" id="tareRead">16.0 lb</div></div><div id="answers">'+action('Tare scale',()=>{
+  tone('link');$('#tareMode').textContent='Scale • net';$('#tareRead').textContent='0.0 lb';
+  $('#tareNote').textContent='Scale zeroed. It now shows only the weight added. The lab monitors safe cylinder capacity separately.';
+  $('#answers').innerHTML=action('Stage cylinder',advance);$('#answers button').focus({preventScroll:true})
+ })+'</div>')
 }
 const working=()=>run.run%2===0;
 const tenthsTarget=()=>working()?18:16;
@@ -290,9 +301,23 @@ function recovery(){
  low?'The low-pressure row uses millimeters of mercury measured from absolute zero pressure. The equipment date does not change this row.':'For high-pressure systems under 200 lb, the table calls for 0 inches Hg vacuum. At standard atmosphere this corresponds to 0 psig. Dehydration before charging is a separate task.',
  ()=>machine(low?'chiller':'split'),'Open recovery controls')
 }
-function dial(mass){
- const ticks=Array.from({length:41},(_,i)=>'<path d="M130 24v'+(i%5?5:11)+'" stroke="'+((mass?i>=32:i<5)?'#67edbe':'#7091a5')+'" stroke-width="2" transform="rotate('+(-110+i*5.5)+' 130 128)"/>').join('');
- return '<svg class="gauge" viewBox="0 0 260 170"><path stroke="#182b3d" fill="none" stroke-width="11" d="M24.75 166.3A112 112 0 1 1 235.25 166.3"/>'+ticks+'<path id="needle" d="M130 28 125 128h10Z" fill="#ff9258"/><circle cx="130" cy="128" r="9" fill="#bbdaea" stroke="#141e26" stroke-width="4"/></svg>'
+// The split-system gauge is a compound gauge: 30 in Hg vacuum to 0, then 0 to 250 psig.
+const COMPOUND_MAX=250;
+function angle(mode,v){
+ if(mode==='mass')return -110+220*v/2;
+ if(mode==='split')return -88+198*Math.max(0,v)/COMPOUND_MAX;
+ return -110+220*v/gauges[mode][0];
+}
+function dial(mode){
+ const mass=mode==='mass',compound=mode==='split';
+ const at=(a,r)=>[(130+r*Math.sin(a*Math.PI/180)).toFixed(1),(128-r*Math.cos(a*Math.PI/180)).toFixed(1)];
+ const ticks=Array.from({length:41},(_,i)=>{
+  const hit=mass?i>=32:compound?i===4:i<5,vac=compound&&i<4;
+  return '<path d="M130 24v'+(i%5&&!(compound&&i===4)?5:11)+'" stroke="'+(hit?'#67edbe':vac?'#5faaff':'#7091a5')+'" stroke-width="2" transform="rotate('+(-110+i*5.5)+' 130 128)"/>'
+ }).join('');
+ const text=(a,r,t,extra='')=>{const [x,y]=at(a,r);return '<text x="'+x+'" y="'+y+'" '+extra+'>'+t+'</text>'};
+ const scale=compound?'<path stroke="#5faaff" fill="none" stroke-width="11" d="M24.75 166.3A112 112 0 0 1 18.07 124.1"/><g class="gaugeText">'+text(-110,78,'30')+text(-88,78,'0')+[100,200].map(v=>text(angle(mode,v),78,v)).join('')+text(110,78,'250')+'<text x="76" y="141" class="vac">in Hg</text><text x="130" y="88">psig</text></g>':'';
+ return '<svg class="gauge" viewBox="0 0 260 170"><path stroke="#182b3d" fill="none" stroke-width="11" d="M24.75 166.3A112 112 0 1 1 235.25 166.3"/>'+scale+ticks+'<path id="needle" d="M130 28 125 128h10Z" fill="#ff9258"/><circle cx="130" cy="128" r="9" fill="#bbdaea" stroke="#141e26" stroke-width="4"/></svg>'
 }
 const gauges={
  split:[201,0,'psig','System pressure'],chiller:[555,25,'mm Hg abs','Absolute pressure'],mass:[0,0,'lb','Net recovered mass']
@@ -304,13 +329,13 @@ function machine(mode,verify=false){
  const rebound=verify&&run.cycle===0;
  const to=rebound?goal+(low?12:6):goal;
  const label=num=>num.toFixed(mass?1:0)+' '+unit;
- show(banner(),verify?'Isolation check':'Recovery controls','<div class="screen center"><div class="micro">'+kind+'</div>'+dial(mass)+'<div class="digits" id="reading">'+label(from)+'</div><div class="meter"><div id="flow"></div></div><div class="headrow small"><span id="phase">Ready</span><span>Target '+label(goal)+'</span></div></div><p id="advice">'+(verify?'The rig is isolated. Watch what happens over several simulated minutes.':'The instructor has verified the closed recovery path and all equipment limits. Start the accelerated simulation. Pause to inspect a reading.')+'</p>'+btn('operate',verify?'Watch pressure':'Start recovery')+'<div id="answers"></div>');
+ show(banner(),verify?'Isolation check':'Recovery controls','<div class="screen center"><div class="micro">'+kind+'</div>'+dial(mode)+'<div class="digits" id="reading">'+label(from)+'</div><div class="meter"><div id="flow"></div></div><div class="headrow small"><span id="phase">Ready</span><span>Target '+label(goal)+(mode==='split'?' (0 in Hg vacuum)':'')+'</span></div></div><p id="advice">'+(verify?'The rig is isolated. Watch what happens over several simulated minutes.':'The instructor has verified the closed recovery path and all equipment limits. Start the accelerated simulation. Pause to inspect a reading.')+'</p>'+btn('operate',verify?'Watch pressure':'Start recovery')+'<div id="answers"></div>');
  let elapsed=0,then=0,running=false;
  const duration=state.still?600:verify?2800:4200;
  const control=$('[data-do=operate]');
  const paint=(v,p)=>{
   $('#reading').textContent=label(v);$('#flow').style.width=p*100+'%';
-  $('#needle').style.transform='rotate('+(-110+220*v/(mass?2:base))+'deg)';
+  $('#needle').style.transform='rotate('+angle(mode,v)+'deg)';
  };
  paint(from,0);
  function tick(t){
@@ -323,7 +348,7 @@ function machine(mode,verify=false){
   $('#advice').textContent=verify?(rebound?'Pressure has risen above the target.':'The reading held steady throughout the simulated wait.'):(mass?'Minimum recovered mass reached. Check the net weight.':'The machine stopped at the selected target. Check the isolated reading next.');
   if(!verify)$('#answers').innerHTML=action(run.cycle?'Recheck pressure':'Record reading',run.cycle?()=>machine(mode,true):advance);
   else{
-   $('#answers').innerHTML='<div class="row">'+btn('resumeCycle','Resume recovery',rebound?'primary':'outline')+btn('finishCycle','Accept reading',rebound?'outline':'primary')+'</div><div id="reason" role="status"></div>';
+   $('#answers').innerHTML='<div class="row">'+btn('resumeCycle','Resume recovery','outline')+btn('finishCycle','Accept reading','outline')+'</div><div id="reason" role="status"></div>';
    $('[data-do=resumeCycle]').onclick=()=>{if(!rebound){$('#reason').textContent='The pressure is stable at the target. Accept the reading.';return}run.cycle=1;save();machine(mode)};
    $('[data-do=finishCycle]').onclick=()=>{if(rebound){miss();$('#reason').innerHTML='<div class="note wrong">The reading exceeds the target. Refrigerant can remain in oil or liquid pockets. Resume recovery and retest.</div>'}else advance()}
   }
@@ -351,13 +376,15 @@ function sense(x,y){
  }
 }
 function scan(k){
- const score=signals()[sites.indexOf(k)],last=run.step===2;
+ const score=signals()[sites.indexOf(k)],last=run.step===2,name=sceneMap[k][0];
  if(!last&&!run.scans.includes(k))run.scans.push(k);
  drawPoints();save();tone(score>70?'scan':'pick');
- const right=k===strongest();
- if(last&&!right)miss();
- const msg=last?(right?'Repeat signal confirmed. Flag this site for a qualified technician to verify.':'A different site gave a stronger signal. Compare all three readings and try that site again.'):'Compare relative signal strength. These are simulated detector units, not a leak rate.';
- show(banner(),sceneMap[k][0]+' reading','<div class="tutor">'+picture(5)+'<p>'+msg+'</p></div><div class="screen"><div class="micro">Signal strength</div><div class="digits">'+score+' / 100</div><div class="meter"><div style="width:'+score+'%;background:'+(right?'var(--amber)':'var(--cyan)')+'"></div></div></div><div class="list">'+sites.map((s,i)=>'<div class="headrow">'+sceneMap[s][0]+'<b>'+ (run.scans.includes(s)?signals()[i]:'—')+'</b></div>').join('')+'</div>'+action(last?right?'Flag site':'Retest another site':run.scans.length===3?'Compare readings':'Continue survey',last?right?advance:close:run.scans.length===3?advance:close));
+ if(last){
+  if(k===strongest())return advance('Repeat signal confirmed at the '+name.toLowerCase()+' ('+score+' / 100). Flag it for a qualified technician to verify.');
+  miss();return notify('The '+name.toLowerCase()+' reads '+score+'. Another site gave a stronger signal. Compare the readings on the labels.',true);
+ }
+ if(run.scans.length<3)return flash(name+' reads '+score+' / 100. '+(3-run.scans.length)+' site'+(run.scans.length===2?'':'s')+' left to scan.');
+ show(banner(),'Compare the readings','<div class="tutor">'+picture(5)+'<p>All three sites are logged. Compare relative signal strength. These are simulated detector units, not a leak rate.</p></div><div class="screen list">'+sites.map((s,i)=>'<div class="headrow">'+sceneMap[s][0]+'<b>'+signals()[i]+' / 100</b></div>').join('')+'</div>'+safety+action('Compare readings',advance));
 }
 function use(k){
  if(run.step>=5)return results();
@@ -369,7 +396,7 @@ function use(k){
  const step=run.step;
  if(step===0&&state.id!==1)return inspect();
  if(state.id===1){
-  if(step===0)return show(banner(),'Oil on a copper joint','<p>A thin oil film warrants a closer look. Scan this joint and two other sites. The leak may be elsewhere.</p>'+safety+action('Begin survey',advance));
+  if(step===0)return advance('Oil film on the copper joint. It is a clue, not proof: the leak may be elsewhere.');
   if(step<=2)return scan(k);
   if(step===3)return ask('Select a compatible vessel','<p>Service records confirm R-410A. Which vessel can receive the charge?</p>',['Rated R-410A recovery cylinder with verified capacity','A cylinder holding R-22','An empty disposable supply tank'],'Keep the refrigerant stream separate and use a compatible refillable recovery vessel with sufficient remaining capacity.');
   return ask('What happens before major repair?','<p>The instructor confirmed the leak. The entire charge can be recovered to the required endpoint.</p>',['Recover and contain the refrigerant.','Vent the rest to save time.','Add more refrigerant and open the circuit.'],'R-410A is covered by the venting prohibition. The technician must recover the refrigerant before this repair. Collection alone is recovery, not reclamation.');
@@ -402,7 +429,7 @@ function results(){
 function loadJob(id){
  document.body.classList.remove("atHome");
  if(state.fieldActive)actions.lab();
- close();state.id=id;run=getRun();m=missions[id];setZoom(false);render();tone('pick');if(run.step===5)results()
+ close();state.id=id;run=getRun();m=missions[id];flashText='';setZoom(false);render();tone('pick');if(run.step===5)results()
 }
 function restart(){
  const reset=()=>{
@@ -478,6 +505,8 @@ function startQuiz(kind){
  const ids=kind==='missed'?shuffle(state.missed):kind==='mixed'?shuffle(topics.flatMap((_,t)=>group(t).slice(0,2))):group(Number(kind));
  quiz={ids,at:0,right:0,wrong:[],choice:null};question()
 }
+// Option 0 is correct. The third distractor sits after the source index; see training.js.
+const choicesOf=q=>[q[2],q[3],q[4],q[7]];
 function question(){
  const {ids,at}=quiz;
  if(at>=ids.length){
@@ -495,14 +524,15 @@ function question(){
    save();hud();tone(good?'success':'bad')
   }
   $$('.choice').forEach(el=>{el.disabled=true;const v=Number(el.dataset.answer);if(v===0)el.classList.add('good');else if(v===i)el.classList.add('wrong')});
-  $('#answers').innerHTML='<div class="note '+(good?'good':'wrong')+'"><strong>'+(good?'Correct':'Review · '+q[2])+'</strong>'+q[5]+'</div>'+sourceNotes(id)+action(at===ids.length-1?'See results':'Next question',()=>{quiz.at++;quiz.choice=null;question()});
+  const why=good?'':'<p class="why">Why not “'+choicesOf(q)[i]+'”? '+q[8][i-1]+'</p>';
+  $('#answers').innerHTML='<div class="note '+(good?'good':'wrong')+'"><strong>'+(good?'Correct':'Review · '+q[2])+'</strong>'+why+q[5]+'</div>'+sourceNotes(id)+action(at===ids.length-1?'See results':'Next question',()=>{quiz.at++;quiz.choice=null;question()});
   $('#answers button').focus({preventScroll:true});$('#answers').scrollIntoView({block:'nearest'})
  }
- show('Exam prep / '+topics[q[0]]+' / '+(at+1)+' of '+ids.length,q[1],track(at,ids.length)+options(q.slice(2,5),respond),false,true);
+ show('Exam prep / '+topics[q[0]]+' / '+(at+1)+' of '+ids.length,q[1],track(at,ids.length)+options(choicesOf(q),respond),false,true);
  if(quiz.choice!==null)respond(quiz.choice)
 }
 function controls(){
- show('Training lab','How to play','<p>The highlighted tool is equipped. Drag any tool to a glowing marker or its label. You can also select a tool and then click or tap a target.</p><div class="list">'+[['1–6','Equip a tool'],['H','Get a hint'],['Z','Zoom the equipment'],['P','Pause the lab'],['Esc','Close a panel'],['Tab / Enter','Select and use controls']].map(([a,b])=>'<div class="headrow"><kbd>'+a+'</kbd>'+b+'</div>').join('')+'</div><p>Click any objective for coaching. Each new objective earns 50 XP. Wrong answers affect stars, and there’s no time limit. Hints and trying tools are free.</p>'+btn('close','Back to lab'),false,true)
+ show('Training lab','How to play','<p>The highlighted tool is equipped. Drag any tool to a glowing marker or its label. You can also select a tool and then click or tap a target.</p><div class="list">'+[['1–6','Equip a tool'],['H','Get a hint'],['Z','Zoom the equipment'],['P','Pause the lab'],['Esc','Close a panel'],['Tab / Enter','Select and use controls']].map(([a,b])=>'<div class="headrow"><kbd>'+a+'</kbd>'+b+'</div>').join('')+'</div><p>Click the current objective, or one you have finished, for coaching. Later objectives unlock as you reach them. Each new objective earns 50 XP. Wrong answers affect stars, and there’s no time limit. Hints and trying tools are free.</p>'+btn('close','Back to lab'),false,true)
 }
 function about(){
  show('About the project','Frostline 608','<div class="tutor"><img src="assets/mark.svg" alt=""><div><h3>HVAC training lab</h3>A portfolio project by Jarret A. Orcutt</div></div><p>Practice reading a data plate, choosing the right tools and explaining recovery decisions. Service Calls pairs equipment controls with evidence-based decisions. Guided Lab includes four walkthroughs. The offline coach uses programmed feedback based on your errors.</p><p>Independent study aid. No EPA affiliation, approval or certification. Original questions and simulated equipment. Follow qualified supervision and manufacturer procedures for field work.</p>'+btn('guide','Sources and field guide','outline')+btn('close','Back to lab'),false,true)
@@ -517,7 +547,7 @@ function pause(){
 
 function setSound(){state.sound=!state.sound;save();hud();tone('link')}
 const actions={
- close,lab:()=>{close();if(run.step<5){choose(state.independent?-1:needed());notify(state.independent?'Independent practice · Choose the right tool.':promptText())}else results()},
+ close,lab:()=>{close();if(run.step<5)choose(state.independent?-1:needed());else results()},
  study:studyPlan,pause,guide,controls,exam,continueQuiz:question,progress,prefs,about,restart,results,missions:listJobs,hint:()=>hint(),
  independent:()=>{state.independent=!state.independent;render();prefs()},audio:()=>{setSound();prefs()},still:()=>{state.still=!state.still;save();hud();prefs()},
  clear:()=>show('Settings','Erase progress on this device?','<p>This clears all saved missions, XP and practice history for this game in this browser.</p>'+action('Erase progress',()=>{state=initial();quiz=null;loadJob(0)})+btn('prefs','Keep progress','outline'),false,true),

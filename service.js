@@ -40,6 +40,8 @@ const isMass=()=>call.family===1;
 const pct=()=>call.works?90:80;
 const goal=()=>isMass()?+(call.mass*pct()/100).toFixed(2):call.family===2?25:0;
 const target=()=>isMass()?goal().toFixed(2)+' lb':call.family===2?'25 mm Hg abs':'0 in Hg vacuum';
+// The same target in the units the gauges show.
+const gaugeTarget=()=>call.family===0?'0 psig':target();
 const rankIndex=()=>career.cleared>=6&&career.clean>=2&&career.seen.length===3?3:career.cleared>=3&&career.seen.length===3?2:career.cleared?1:0;
 const rank=()=>ranks[rankIndex()];
 const costs=()=>call.events.reduce((n,e)=>n+e.cost,0);
@@ -251,7 +253,7 @@ function verdict(){
  const rising=!isMass()&&c.reading>goal()+.05;
  const answer=isMass()?`The net amount meets ${pct()}% of ${c.mass} lb.`:rising?'Pressure rose above the target. Resume recovery.':'The isolated pressure held at the target. Record it.';
  const opts=isMass()?[answer,'The cylinder is now 100% full.','The scale reading is the cylinder’s tare weight.']:[answer,rising?'The first reading was enough. Accept it.':'Pressure rose above the target. Resume recovery.','A pressure reading alone confirms the system is dry.'];
- fieldModal('Evidence check · Final decision','What does the reading prove?',`<div class="screen"><div class="micro">Target / observed after hold</div><div class="digits" style="font-size:23px">${target()} / ${isMass()?c.amount.toFixed(2)+' lb':fmtP(c.reading)}</div><small>${isMass()?'Compressor '+(c.works?'working':'failed')+' · verified tare':'Automatic isolation · simulated 3-minute wait'}</small></div><div class="choices">${shuffle(opts.map((x,i)=>sub('verdict-'+i,x,'choice'))).join('')}</div><div id="rationale"></div>`)
+ fieldModal('Evidence check · Final decision','What does the reading prove?',`<div class="screen"><div class="micro">Target / observed after hold</div><div class="digits" style="font-size:23px">${gaugeTarget()} / ${isMass()?c.amount.toFixed(2)+' lb':fmtP(c.reading)}</div><small>${isMass()?'Compressor '+(c.works?'working':'failed')+' · verified tare':'Automatic isolation · simulated 3-minute wait'+(c.family===0?' · 0 in Hg vacuum = 0 psig at standard atmosphere':'')}</small></div><div class="choices">${shuffle(opts.map((x,i)=>sub('verdict-'+i,x,'choice'))).join('')}</div><div id="rationale"></div>`)
 }
 function evaluateVerdict(i,b){
  if(i){
@@ -372,12 +374,23 @@ function cue(explicit=false){
  if(call.step===3)return call.running?'Flow active. Turn a valve to change the transfer rate.':call.verify===1?'Watch for a change during isolation.':call.fraction>=1?'Transfer paused. Run the isolation check.':!call.open.some(Boolean)?'Open a channel with its valve control.':'Start the recovery unit. Two open channels move more per second.';
  return 'Use the final reading to decide whether to sign off.';
 }
+// The low-side gauge on psig rigs is a compound gauge: 30 in Hg vacuum to 0, then 0 to 300 psig.
+const compound=i=>i===0&&call.family!==2;
+function pinAngle(i,n){
+ const max=call.family===2?600:i?500:300;
+ return compound(i)?-95+220*cap(n/max,0,1):-125+cap(n/max,0,1)*250;
+}
 function dialSVG(i){
  const color=i?'#ff7a6a':'#4ebdff',max=call.family===2?600:i?500:300;
- const ticks=Array.from({length:51},(_,j)=>{
-  const deg=-125+j*5,theta=deg*Math.PI/180;
-  return `<path transform="rotate(${deg} 70 70)" d="M70 12v${j%5?4:8}" stroke="${j%5?'#758393':color}" stroke-width="${j%5?1:1.8}"/>`+
-  (j%10?'':`<text x="${70+44*Math.sin(theta)}" y="${73-44*Math.cos(theta)}">${j*max/50}</text>`)
+ const mark=(deg,len,stroke,w)=>`<path transform="rotate(${deg} 70 70)" d="M70 12v${len}" stroke="${stroke}" stroke-width="${w}"/>`;
+ const label=(deg,t,cl='')=>{const theta=deg*Math.PI/180;return `<text x="${70+44*Math.sin(theta)}" y="${73-44*Math.cos(theta)}" ${cl}>${t}</text>`};
+ const ticks=compound(i)?
+  Array.from({length:7},(_,j)=>mark(-125+j*5,j%3?4:8,j%3?'#5f8db8':'#7fbaff',j%3?1:1.8)).join('')+label(-125,'30','class="vac"')+
+  Array.from({length:31},(_,j)=>mark(pinAngle(i,j*10),j%5?4:8,j%5?'#758393':color,j%5?1:1.8)).join('')+[0,100,200,300].map(v=>label(pinAngle(i,v),v)).join('')+
+  `<text x="45" y="86" class="vac" style="font-size:6.5px">in Hg</text>`
+ :Array.from({length:51},(_,j)=>{
+  const deg=-125+j*5;
+  return mark(deg,j%5?4:8,j%5?'#758393':color,j%5?1:1.8)+(j%10?'':label(deg,j*max/50))
  }).join('');
  return `<svg viewBox="0 0 140 140" class="realDial" aria-hidden="true"><defs><linearGradient id="rim${i}" x2=".4" y2="1"><stop stop-color="#d3e4ee"/><stop offset=".25" stop-color="#3a5365"/><stop offset=".47" stop-color="#91a4b7"/><stop offset=".7" stop-color="#15202c"/><stop offset="1" stop-color="#62717f"/></linearGradient></defs><circle cx="70" cy="70" r="68" fill="url(#rim${i})"/><circle cx="70" cy="70" r="63" fill="#0a111b" stroke="${color}" stroke-width="3"/><circle cx="70" cy="70" r="60" fill="none" stroke="#384757"/>${ticks}<text x="70" y="54" style="font-size:9px;fill:${color}">${unit()}</text><path id="pin${i}" d="M70 14L73 81H67Z" fill="#ffcf6c"/><circle cx="70" cy="70" r="7" fill="url(#rim${i})"/><rect x="39" y="93" width="62" height="22" rx="4" fill="#182e3e"/><text id="dial${i}" x="70" y="109" style="font-size:16px;fill:white">—</text></svg>`
 }
@@ -423,7 +436,7 @@ function updateReadings(){
  const c=call;
  for(const i of [0,1]){
   const n=c.leads[i]?c.reading:0;
-  $('#pin'+i).style.transform=`rotate(${-125+cap(n/(c.family===2?600:i?500:300),0,1)*250}deg)`;
+  $('#pin'+i).style.transform=`rotate(${pinAngle(i,n)}deg)`;
   $('#dial'+i).textContent=c.leads[i]?n.toFixed(1):'—'
  }
  const yRange=isMass()?goal():c.pressure;
@@ -459,7 +472,7 @@ function paint(){
  <div class="meters">${[0,1].map(i=>`<div>${dialSVG(i)}<b>${sideNames()[i]}</b></div>`).join('')}</div>
  <div class="osc"><div class="headrow"><span class="micro" id="rfLabel">${c.step<2?'Service log':isMass()?'Mass · lb':'Pressure'}</span><b id="probeN">${c.discovered?c.gas:'—'}</b></div>
  <svg viewBox="0 0 245 62" preserveAspectRatio="none"><polyline id="trace" stroke="#50f3ca" stroke-width="2" fill="none"/></svg></div>
- <div id="readings">${c.step<2?findings().map((v,i)=>`<div><span>${f.labels[i]}</span><b>${v}</b></div>`).join(''):`<div>Refrigerant<b>${c.gas}</b></div><div>Charge<b>${c.mass} lb</b></div><div>Target<b>${target()}</b></div>`}</div>
+ <div id="readings">${c.step<2?findings().map((v,i)=>`<div><span>${f.labels[i]}</span><b>${v}</b></div>`).join(''):`<div>Refrigerant<b>${c.gas}</b></div><div>Charge<b>${c.mass} lb</b></div><div>Target<b>${c.family===0?'0 psig (0 in Hg)':target()}</b></div>`}</div>
  ${sub('inside',icon('box')+(c.family?' Split system 3D':' Inside the system'),'insideBtn')}
  </aside></div>
  <div class="strip"><span id="fieldMessage" role="status"></span><span id="cue2">${cue()}</span></div>
@@ -488,12 +501,15 @@ Object.assign(actions,{field:()=>state.fieldActive?roster():enterField(),lab:ent
  progress:()=>state.fieldActive?careerLog():oldProgress(),about:()=>author(),
  prefs:()=>state.fieldActive?settings2():oldPrefs(),
  audio:()=>{setSound();actions.prefs()},still:()=>{state.still=!state.still;save();hud();actions.prefs()},
+ independent:()=>{state.independent=!state.independent;save();if(!state.fieldActive)render();actions.prefs()},
  clear:()=>fieldModal('Settings','Erase all saved progress?',`<p>All career, exam and guided records will be erased in this browser.</p>`+sub('erase','Erase all progress')+btn('close','Keep my record','primary'))
 });
 function settings2(){
- fieldModal('Frostline 608','Service settings',
- btn('audio','Sound effects · '+(state.sound?'On':'Off'),'outline')+
- btn('still','Reduced motion · '+(state.still?'On':'Off'),'outline')+
+ // The same switches as the Guided Lab settings, so a choice made in one place shows in both.
+ const sw=(id,label,v)=>`<button data-do="${id}" class="switch" aria-pressed="${v}">${label}</button>`;
+ fieldModal('Frostline 608','Settings',
+ sw('independent','Independent practice',state.independent)+'<small>In Guided Lab, hide the suggested tool and target. Hints stay available.</small>'+
+ sw('audio','Sound effects',state.sound)+sw('still','Reduce motion and shorten cycles',state.still)+
  sub('help','Controls and simulation limits')+sub('author','Meet the developer')+sub('roster','Change work order')+btn('clear','Erase local progress','outline')+
  `<small>${canSave?'Progress is saved in this browser.':'This browser cannot store progress.'} No accounts or analytics. Shorter cycles are included with reduced motion.</small>`)
 }
@@ -608,6 +624,17 @@ function launchLink(){
  else if(k==='author')author();
 }
 launchLink();
+// Links such as simulator.html#exam also work after the page has loaded.
+window.addEventListener('hashchange',()=>{
+ const k=location.hash.slice(1);
+ if(k==='sources')return actions.sources?.();
+ if(!['calls','inside','pt','controls','ai','guided','exam','author'].includes(k))return;
+ document.body.classList.remove('atHome');
+ if(state.fieldActive)stopForModal();
+ if(overlay.open)close();
+ if(!state.fieldActive&&k!=='calls')render();
+ launchLink();
+});
 
 
 })();

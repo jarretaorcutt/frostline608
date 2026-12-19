@@ -53,6 +53,7 @@ header .brand b{font-size:21px}
 .meters{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:6px;margin:14px -6px}
 .realDial{width:100%;display:block;filter:drop-shadow(0 4px 4px #0006)}
 .realDial text{text-anchor:middle;fill:#b7ccdb;font:700 9px var(--mono)}
+.realDial text.vac{fill:#7fbaff}
 .realDial path[id^=pin]{transform-origin:70px 70px}
 .meters b{color:#7ccaff;font:700 11px var(--mono);letter-spacing:1px;text-transform:uppercase}
 .meters div+div b{color:#ff938a}
