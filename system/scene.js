@@ -99,8 +99,9 @@ window.SystemScene=function(host,app){
  /** Move in on a part, unless the visitor has already chosen a view. */
  function look3(id){
   const b=B[S.at],at=b&&place3(id);if(!at)return;pulse(id);if(S.calm||app.manual||S.own&&!S.focus)return;S.focus=id;S.own=true;
-  const base=aim(S.at),p=pad(),to={x:at.x,y:at.y,z:at.z,yaw:base.yaw-.16,tilt:clamp(base.tilt-.1,.42,1),dist:base.dist*(b.key==='house'?.56:.44)};
-  S.fly={from:{...S.cam},to,t:0,sec:1.1,hop:0};stir()}
+  // A gentle move: the first part brings the camera partway in; once it is close, the next part only slides over to it at the same distance and angle.
+  const base=aim(S.at),near=base.dist*(b.key==='house'?.66:.58),close=S.cam.dist<=near*1.15,to=close?{x:at.x,y:at.y,z:at.z,yaw:S.cam.yaw,tilt:S.cam.tilt,dist:S.cam.dist}:{x:at.x,y:at.y,z:at.z,yaw:base.yaw-.08,tilt:clamp(base.tilt-.05,.42,1),dist:near};
+  S.fly={from:{...S.cam},to,t:0,sec:close?.6:.9,hop:0};stir()}
  function beacon(id,color){lit=id?{id,k:0}:null;if(id)mark.set(color);else mark.group.visible=false;stir()}
 
  function fade(){
@@ -142,10 +143,12 @@ window.SystemScene=function(host,app){
    o.instanceMatrix.needsUpdate=true;if(o.instanceColor)o.instanceColor.needsUpdate=true
   }
  }
+ /** A data center in a place whose cold design day is above freezing never sees snow (Phoenix, Miami). Other buildings keep the old weather. */
+ const mild=()=>{const b=B[S.at],M=window.SystemModel;if(!M||S.at!=='data'||!b||!b.d)return false;return M.climOf(M.fill(b.d)).cold>32};
  /** Light, snow, traffic, flames and the ring. */
  function alive(dt,b){
   const go=quiet()?0:dt,t=U.time.value+=go;street.move(t);
-  const cold=clamp((36-S.T)/14,0,1),k=S.calm?1:Math.min(1,dt*2.2);weather=mix(weather,cold,k);U.frost.value=weather;
+  const cold=mild()?0:clamp((36-S.T)/14,0,1),k=S.calm?1:Math.min(1,dt*2.2);weather=mix(weather,cold,k);U.frost.value=weather;
   warmth.set('#ffc894').lerp(quick.set('#fff0de'),clamp((100-S.T)/40,0,1)).lerp(quick.set('#bcd8ff'),weather);sun.color.lerp(warmth,k);sun.intensity=mix(3.3,2.2,weather);
   const c=middle(b),r=span(b);U.at.value.lerp(c,S.calm?1:Math.min(1,dt*3));U.reach.value=mix(U.reach.value,r*1.25,S.calm?1:Math.min(1,dt*3));
   flakes.visible=weather>.02;if(flakes.visible){const u=flakes.material.uniforms;u.k.value=weather;u.at.value.set(c.x,-1,c.z);u.box.value.set(r*3.4,b?b.box[3]+r*.7:300,r*3.4);u.px.value=2*renderer.getPixelRatio()*clamp(S.H/760,.7,1.6);if(b){u.keep.value.set(b.box[0]+b.at[0],b.box[1]+b.at[0],b.box[4]+b.at[1],b.box[5]+b.at[1]);u.top.value=b.open>.4?b.box[3]:0}else u.top.value=-9}
@@ -194,17 +197,19 @@ window.SystemScene=function(host,app){
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();S.vis=false});canvas.addEventListener('webglcontextrestored',()=>{light();look()});
 
  // Turn, slide and zoom.
+ let tap=null;
  const held=new Map(),mine=()=>{S.fly=null;S.own=true;S.focus=null;stir()};
  const zoom=f=>{const [a,b]=wide(S.at)?[300,5200]:[26,1600];S.cam.dist=clamp(S.cam.dist*f,a,b);mine()},turn=(x,y)=>{S.cam.yaw-=x;S.cam.tilt=clamp(S.cam.tilt+y,.12,1.5);mine()};
  const slide=(x,y)=>{const c=S.cam,f=2*c.dist*Math.tan(cam.fov*PI/360)/S.H,s=Math.sin(c.yaw),k=Math.cos(c.yaw),u=y*f/Math.max(.35,Math.sin(c.tilt));c.x-=x*f*k+u*s;c.z-=u*k-x*f*s;mine()};
- canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);held.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button>0,d:0}});
+ canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);held.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button>0,d:0};tap=held.size===1?{x:e.clientX,y:e.clientY,t:performance.now()}:null});
  canvas.addEventListener('contextmenu',e=>e.preventDefault());
  canvas.addEventListener('pointermove',e=>{
   if(!drag||!held.has(e.pointerId))return;held.set(e.pointerId,[e.clientX,e.clientY]);
   if(held.size===2){const [a,b]=[...held.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;if(drag.d){zoom(drag.d/d);slide(mx-drag.mx,my-drag.my)}Object.assign(drag,{d,mx,my});return}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(dx||dy)drag.pan?slide(dx,dy):turn(dx*.006,dy*.005)
  });
- const up=e=>{held.delete(e.pointerId);const [q]=held.values();drag=q?{x:q[0],y:q[1],d:0}:null};canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+ // A short press that barely moved is a click on empty space (the dots are buttons above the canvas). The page decides what that does.
+ const up=e=>{if(tap&&e.type==='pointerup'&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<6&&performance.now()-tap.t<500)app.tap?.();tap=null;held.delete(e.pointerId);const [q]=held.values();drag=q?{x:q[0],y:q[1],d:0}:null};canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
  canvas.addEventListener('wheel',e=>{if(app.wheel&&!app.wheel(e))return;e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-120,120)*.0013))},{passive:false});
  canvas.addEventListener('keydown',e=>{const a={ArrowLeft:()=>turn(.12,0),ArrowRight:()=>turn(-.12,0),ArrowUp:()=>turn(0,.07),ArrowDown:()=>turn(0,-.07),'+':()=>zoom(.85),'=':()=>zoom(.85),'-':()=>zoom(1.18)}[e.key];if(a&&!e.ctrlKey&&!e.metaKey){a();e.preventDefault()}});
  size();light();

@@ -13,8 +13,9 @@ function clean(k,raw){
  for(let pass=0;pass<2;pass++)for(const c of X.B[k].controls(d)){   // twice, because some choices decide which others exist
   let v=raw[c.id];if(v===undefined)continue;if(typeof M.START[k][c.id]==='boolean')v=v===true||v==='true';else if(typeof M.START[k][c.id]==='number')v=+v;
   if(c.place){if(M.CLIM[v])d[c.id]=v}else if(c.power){const o=typeof v==='string'?Object.fromEntries(v.split(',').map(p=>p.split(':'))):v;d.offsite={};for(const id of M.OFFSITE)if(o&&+o[id]>0)d.offsite[id]=+o[id]}
-  else if(c.flag)d[c.id]=v;else if(c.pick){if(c.pick.some(p=>p[0]===v))d[c.id]=v}else if(c.list){if(c.list.includes(v))d[c.id]=v}else if(v>=c.min&&v<=c.max)d[c.id]=+(Math.round((v-c.min)/c.step)*c.step+c.min).toFixed(3)}
- if(k==='data'&&raw.climate===undefined){d.climate='chicago';if(raw.grid===undefined)d.grid='coal'}   // an older link or save has no place: it keeps the numbers it had
+  else if(c.flag)d[c.id]=v;else if(c.pick){if(c.pick.some(p=>p[0]===v))d[c.id]=v}else if(c.list){if(c.list.includes(v))d[c.id]=v;else if(Number.isFinite(v)&&c.list.every(Number.isFinite))d[c.id]=c.list.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a)}
+  else if(Number.isFinite(v)){v=M.clamp(v,c.min,c.max);d[c.id]=+M.clamp(Math.round((v-c.min)/c.step)*c.step+c.min,c.min,c.max).toFixed(3)}}   // too big or too small: the nearest value the slider offers
+ // A link or save with no place opens in Reno, the page's own default, on Reno's grid. (The model alone still reads a bare design as the old Chicago one.)
  return fits(k,d)}
 /** When the plant type changes, keep about the same total tons in sizes that exist. */
 function fits(k,d){
@@ -34,7 +35,7 @@ const changed=k=>JSON.stringify(S.d[k])!==JSON.stringify(M.START[k]);
 
 /* ---------- 3D ---------- */
 const pinEls=new Map();
-const scene=[typeof THREE,typeof SystemKit,typeof SystemFX,typeof SystemBuildings,typeof SystemScene].includes('undefined')?null:SystemScene(view,{calm:calm.matches,pad,pins:drawPins});
+const scene=[typeof THREE,typeof SystemKit,typeof SystemFX,typeof SystemBuildings,typeof SystemScene].includes('undefined')?null:SystemScene(view,{calm:calm.matches,pad,pins:drawPins,tap:()=>{if(S.part)$('.x',card)?.click()}});   // a click on empty space closes the open part
 if(!scene)stage.classList.add('flat');calm.addEventListener('change',()=>scene?.calm(calm.matches));
 function pad(){const w=view.clientWidth;return w<720?wide(S.at)?{l:44,r:52,t:44,b:6}:{l:8,r:8,t:30,b:6}:wide(S.at)?{l:24,r:24,t:120,b:60}:{l:w>700?136:20,r:20,t:90,b:96}}
 function drawPins(list){
@@ -93,7 +94,7 @@ function field(k,c,v){
  const id=`${k}-${c.id}`;
  if(c.place)return placeHTML(S.d[k]);if(c.power)return powerHTML(S.d[k]);
  if(c.flag)return`<label class="flag"><input type="checkbox" name="${c.id}"${v?' checked':''}><i></i><span>${esc(c.label)}</span></label>`;
- if(c.pick)return`<fieldset class="pick n${c.pick.length}"><legend>${esc(c.label)}</legend>${c.pick.map(([a,b])=>`<label><input type="radio" name="${c.id}" value="${a}"${a===v?' checked':''}><span>${esc(small(b))}</span></label>`).join('')}</fieldset>`;
+ if(c.pick)return`<fieldset class="pick n${c.pick.length}"><legend>${esc(c.label)}</legend>${c.pick.map(([a,b])=>`<label><input type="radio" name="${c.id}" value="${a}"${a===v?' checked':''}><span>${esc(small(b))}</span></label>`).join('')}</fieldset>${c.note?`<p class="fine note">${esc(c.note)}</p>`:''}`;
  const at=c.list?c.list.indexOf(v):v,max=c.list?c.list.length-1:c.max;
  return`<div class="slide"><label for="${id}">${esc(c.label)}</label><output for="${id}">${esc(c.show(v))}</output><input id="${id}" type="range" name="${c.id}" min="${c.list?0:c.min}" max="${max}" step="${c.list?1:c.step}" value="${at}" aria-valuetext="${esc(c.show(v))}"></div>`}
 $('#p-design').addEventListener('input',e=>{
@@ -118,7 +119,7 @@ function seek(q){
   .filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]||a[1].name.localeCompare(b[1].name)).slice(0,8).map(x=>x[1])}
 function placeCard(C){
  const f=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
- return`<p class="air">Air here is ${n0(C.dens*100)}% as dense as at sea level.</p><dl class="pfacts">${f('Elevation',n0(C.elevFt)+' ft')}${f('Rain',(C.rainIn<10?C.rainIn.toFixed(1):n0(C.rainIn))+' in a year')}${f('Hot design day',F(C.hot))}${f('Cold design day',F(C.cold))}${f('Solar yield',n0(C.pv)+' kWh per kW a year')}${f('Local grid',n0(C.egridLb)+' lb CO2 per MWh')}</dl>${C.pvNear?`<p class="fine">Solar yield is the figure for ${esc(C.pvNear)}, the nearest city with published data.</p>`:''}`}
+ return`<p class="air">Air here is ${n0(C.dens*100)}% as dense as at sea level.</p><dl class="pfacts">${f('Elevation',n0(C.elevFt)+' ft')}${f('Rain',(C.rainIn<10?C.rainIn.toFixed(1):n0(C.rainIn))+' in a year')}${f('Hot design day',F(C.hot))}${f('Cold design day',F(C.cold))}${f('Solar yield',n0(C.pv)+' kWh per kW a year')}${f('Local grid',n0(C.egridLb)+' lb CO2 per MWh')}</dl><p class="fine">Design days are ASHRAE’s: about 1% of a year’s hours are hotter than the hot one, and 0.4% are colder than the cold one.</p>${C.pvNear?`<p class="fine">Solar yield is the figure for ${esc(C.pvNear)}, the nearest city with published data.</p>`:''}`}
 function placeHTML(d){
  const C=M.climate(d.climate);
  return`<div class="place"><label for="pl-q" class="lab">Where it is</label><div class="combo"><input id="pl-q" type="text" role="combobox" aria-expanded="false" aria-controls="pl-list" aria-autocomplete="list" aria-activedescendant="" autocomplete="off" spellcheck="false" placeholder="Search a city" value="${esc(placeName(C))}"><ul id="pl-list" role="listbox" aria-label="Places" hidden></ul></div>
@@ -162,7 +163,7 @@ function powerHTML(d){
  <div class="srcs">${M.OFFSITE.map(id=>{
   const x=M.SOURCES.find(q=>q.id===id),i=X.SRC[id],max=Z.offsite[id],step=max<=2?.25:5,v=d.offsite[id]||0,firm=X.FIRM.includes(id),sid='os-'+id;
   return`<div class="src" data-src="${id}"><div class="slide"><label for="${sid}">${i.name} <span class="tag ${firm?'firm':'var'}">${firm?'runs all night':'needs a battery for night'}</span></label><output for="${sid}">${mw(v)}</output><input id="${sid}" type="range" name="os.${id}" min="0" max="${max}" step="${step}" value="${v}" aria-valuetext="${mw(v)}"></div>
-  <p class="facts"><span>${n0(x.g)} g CO2/kWh</span><span>${n0(x.gal)} gal water/MWh</span><span>${frac(x.acres)} acres/MW</span><span>${esc(X.price(x))}</span></p><p class="deal">${esc(i.deal)}</p></div>`}).join('')}</div>
+  <p class="facts"><span>${n0(x.g)} g CO2/kWh</span><span>${n0(x.gal)} gal water/MWh</span><span>${frac(x.acres)} acres/MW</span><span>${esc(X.price(x))}</span></p>${x.priceNote?`<p class="fine">${esc(x.priceNote)}</p>`:''}<p class="deal">${esc(i.deal)}</p></div>`}).join('')}</div>
  <div class="mix" aria-live="off"></div><p class="cost"></p></section>`}
 /** The bar: the share of a year's hours each source covers. They add to 100%. */
 function mixBar(o,d){
@@ -170,7 +171,7 @@ function mixBar(o,d){
  for(const id of ['geo','nuclear','smr','hydro'])parts.push([X.SRC[id].name,X.SRC[id].color,H.firm[id]]);
  parts.push(['Solar',X.SRC.solar_far.color,H.solar],['Wind',X.SRC.wind.color,H.wind],['Battery','#4dffb0',H.battery],['Gas',X.SRC.gas.color,H.gas],['Grid','#6f8294',H.grid]);
  const on=parts.filter(p=>p[2]>.0005),pc=v=>(v*100<1&&v>0?'<1':n0(v*100))+'%',say=on.map(p=>`${p[0]} ${pc(p[2])}`).join(', ');
- const bought=o.supplyCost>0?`Bought power costs about $${o.supplyCost>=1e6?(o.supplyCost/1e6).toFixed(1)+' million':n0(o.supplyCost)} a year, about $${n0(o.supplyCostPerMwh)} per MWh${o.supplyCostMissing.length?`, not counting ${o.supplyCostMissing.map(i=>X.SRC[i].name.toLowerCase()).join(' or ')}, which have no public price`:''}.${o.offsiteAcres>0?` Far-away land: ${n0(o.offsiteAcres)} acres.`:''}`:'';
+ const bought=o.supplyCost>0?`Bought power costs about $${o.supplyCost>=1e6?(o.supplyCost/1e6).toFixed(1)+' million':n0(o.supplyCost)} a year, about $${n0(o.supplyCostPerMwh)} per MWh${o.supplyCostMissing.length?`, not counting ${o.supplyCostMissing.map(i=>X.SRC[i].name.toLowerCase()).join(' or ')}, which have no public price`:''}${(S.d.data.offsite||{}).nuclear?'. Nuclear is priced as a new plant':''}.${o.offsiteAcres>0?` Far-away land: ${n0(o.offsiteAcres)} acres.`:''}`:'';
  $('#p-design .cost').textContent=bought;
  box.innerHTML=`<p class="bigpc"><b>${n0(o.hourlyMatch*100)}%</b><span>of the year’s hours run on clean power. The yearly total says ${n0(o.annualMatch*100)}%.</span></p><div class="hrs" role="img" aria-label="Share of the year’s hours covered by: ${esc(say)}">${on.map(p=>`<i style="flex:${p[2]};background:${p[1]}"></i>`).join('')}</div><ul class="hkey">${on.map(p=>`<li><i style="background:${p[1]}"></i>${esc(p[0])}<b>${pc(p[2])}</b></li>`).join('')}</ul>`}
 let due=0,touched='';
@@ -201,11 +202,13 @@ function linkOf(k){const d={...S.d[k]};if(d.offsite)d.offsite=Object.entries(d.o
 /** The checks for a building: a main list and, for a data center, the neighbor list. A rack in a garage has only its own list. */
 function lists(k){const d=S.d[k],a=M.TEST[k](d),b=M.TEST2?.[k]?.(d)||null;return d.scale==='garage'?{r:b,r2:null}:{r:a,r2:b}}
 function tests(){
- const k=S.at,{r,r2}=lists(k),both=[...r,...(r2||[])],ok=r.filter(t=>t.ok).length,all=ok===r.length,score=$('.score');score.textContent=`${both.filter(t=>t.ok).length}/${both.length}`;score.className='score'+(all?' good':'');passing=all?'all':String(ok);
+ const k=S.at,{r,r2}=lists(k),ok=r.filter(t=>t.ok).length,all=ok===r.length,score=$('.score'),ok2=r2?r2.filter(t=>t.ok).length:0,every=all&&(!r2||ok2===r2.length);
+ // Two lists get two counts, so a hall that fails most neighbor checks never shows a green badge. Green only when both pass.
+ const word=r2?`Equipment ${ok} of ${r.length}, neighbors ${ok2} of ${r2.length}`:`${ok} of ${r.length}`;score.textContent=r2?`${ok}/${r.length} · ${ok2}/${r2.length}`:`${ok}/${r.length}`;score.className='score'+(every?' good':'');score.title=word;score.setAttribute('aria-label',word);   // the tab is narrow: numbers here, the words in its label and on the Test pagepassing=every?'all':String(ok);
  if(S.tab!=='test')return;const a=M.annual(k,S.d[k]),b=M.annual(k,M.START[k]),box=$('#p-test'),grpKeys=KEYS.filter(j=>M.GROUP[j]===M.GROUP[k]),next=grpKeys[grpKeys.indexOf(k)+1],less=b.cost-a.cost,same=S.d[k].it===M.START[k].it&&S.d[k].kids===M.START[k].kids,had=document.activeElement?.dataset?.part;
  const li=t=>`<li class="${t.ok?'ok':'no'}"><button type="button" data-part="${t.part}"><b><i aria-hidden="true">${t.ok?'✓':'✕'}</i><span class="sr">${t.ok?'Pass: ':'Fail: '}</span>${esc(t.name)}</b><span>${esc(t.say)}</span></button></li>`,near=r2?`<h2>Would you live next to it?</h2><ol class="checks">${r2.map(li).join('')}</ol>`:'';
- const okB=r2?r2.filter(t=>t.ok).length:0,say2=k==='data'&&r2?`${all?`All ${r.length} equipment checks pass.`:`${ok} of ${r.length} equipment checks pass.`} ${okB} of ${r2.length} neighbor checks pass. The tab badge counts both lists: ${ok+okB}/${r.length+r2.length}.`:all?`All ${r.length} checks pass.`:`${ok} of ${r.length} checks pass.`;
- box.innerHTML=`<p class="verdict${all?' good':''}" aria-live="polite">${say2}</p><p class="brief">${all?{house:'This house will be comfortable, quiet and cheaper to run.',school:'This school can keep its doors open on the hottest day with a machine down.',data:{garage:'This rack runs on its own roof, keeps the house warm and does not wake the neighbor.',block:'This module can lose a cooler at 2 a.m. and the school will not know.'}[S.d.data.scale]||'This hall can lose a chiller at 2 a.m. and nobody upstairs will know.'}[k]||X.B[k].win||'Every check passes. Now try the service calls.':changed(k)?'Press a failed check to see the part, then change the design.':'The last designer left you this. Press a failed check to see the part, then fix it.'}</p>
+ const okB=r2?r2.filter(t=>t.ok).length:0,say2=k==='data'&&r2?`Equipment ${ok}/${r.length} · Neighbors ${okB}/${r2.length}.${every?' Every check passes.':all?' The equipment works, but the neighbors would notice.':''}`:all?`All ${r.length} checks pass.`:`${ok} of ${r.length} checks pass.`;
+ box.innerHTML=`<p class="verdict${every?' good':''}" aria-live="polite">${say2}</p><p class="brief">${all?{house:'This house will be comfortable, quiet and cheaper to run.',school:'This school can keep its doors open on the hottest day with a machine down.',data:{garage:'This rack runs on its own roof, keeps the house warm and does not wake the neighbor.',block:'This module can lose a cooler at 2 a.m. and the school will not know.'}[S.d.data.scale]||'This hall can lose a chiller at 2 a.m. and nobody upstairs will know.'}[k]||X.B[k].win||'Every check passes. Now try the service calls.':changed(k)?'Press a failed check to see the part, then change the design.':'The last designer left you this. Press a failed check to see the part, then fix it.'}</p>
  ${S.d[k].scale==='garage'?'<h2>Would your neighbor notice?</h2>':''}${k==='data'&&r2?'<h2>Does the equipment work?</h2>':''}<ol class="checks">${r.map(li).join('')}</ol>${near}
  <h2>One year</h2><dl class="live"><div><dt>Energy cost</dt><dd>$${n0(a.cost)}</dd></div>${same&&Math.abs(less)>=1?`<div><dt>${less<0?'More than':'Less than'} the first design</dt><dd>$${n0(Math.abs(less))}</dd></div>`:''}<div><dt>Electricity</dt><dd>${n0(a.kwh)} kWh</dd></div>${k==='house'||(M.GROUP[k]==='park'&&a.therm>=1)?`<div><dt>Gas</dt><dd>${n0(a.therm)} therms</dd></div>`:''}${k==='school'||k==='data'||(M.GROUP[k]==='park'&&a.water>=1)?`<div><dt>Water evaporated</dt><dd>${n0(a.water)} gal</dd></div>`:''}</dl>
  <div class="foot">${all?(next?`<button type="button" class="button" data-go2="${next}">Step up to the ${X.B[next].name.toLowerCase()}</button>`:(M.GROUP[k]==='park'?'<button type="button" class="button" data-go2="park">See the industrial park</button>':'<button type="button" class="button" data-go2="all">See Main Street</button>')):'<button type="button" class="button" data-act="design">Change the design</button>'}<button type="button" class="button quiet" data-act="link">Copy a link to it</button>${changed(k)?'<button type="button" class="plain" data-act="reset">Start over with the first design</button>':''}<p class="done" aria-live="polite"></p></div><p class="fine">${k==='data'?'Sample values for learning. The weather, elevation, sun and grid come from the place you picked.':'Sample values for learning, with sea-level air and one climate.'} A real job needs a full load calculation and the equipment’s own data.</p>`;
@@ -278,12 +281,15 @@ addEventListener('hashchange',()=>{const a=address();if(!a.k)return;if(a.d){S.d[
 
 /* ---------- weather ---------- */
 let yr=0;
+const yearSpan=()=>{if(S.at!=='data')return[10,94];const C=M.climOf(M.fill(S.d.data));return[Math.max(0,Math.round(C.cold)),Math.min(110,Math.round(C.hot))]};
 function stopYear(){if(yr)cancelAnimationFrame(yr);yr=0;$('.year').textContent='Run a year'}
 temp.addEventListener('input',()=>{stopYear();S.T=+temp.value;later();if(wide(S.at))for(const k of KEYS)if(inGroup(k))run(k)});
 $('.year').addEventListener('click',()=>{
- if(yr)return stopYear();if(calm.matches){S.T=S.T>50?10:95;update(wide(S.at));return}
+ if(yr)return stopYear();if(calm.matches){const [lo,hi]=yearSpan();S.T=S.T>50?lo:S.at==='data'?hi:95;update(wide(S.at));return}
  $('.year').textContent='Stop';const t0=performance.now(),from=S.T;let seen=null;
- (function step(now){const u=(now-t0)/11000;if(u>=1){S.T=from;stopYear();update();return}const t=Math.round(52-42*Math.cos(u*2*Math.PI));if(t!==seen){seen=t;S.T=t;update(wide(S.at))}yr=requestAnimationFrame(step)})(t0)});
+ // The data center has a place: its year runs from that place's cold design day to its hot one. The others keep 10 to 94°F.
+ const [lo,hi]=yearSpan();
+ (function step(now){const u=(now-t0)/11000;if(u>=1){S.T=from;stopYear();update();return}const t=Math.round((lo+hi)/2-(hi-lo)/2*Math.cos(u*2*Math.PI));if(t!==seen){seen=t;S.T=t;update(wide(S.at))}yr=requestAnimationFrame(step)})(t0)});
 
 load();go(S.at,true);update(true);{const a=address();if(a.lesson)lesson(a.lesson)}
 window.Frostline={S,scene,go,tab,setLayer,update,open};

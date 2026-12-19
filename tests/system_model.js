@@ -66,8 +66,8 @@ near(M.RAINGAL, 358704, 1, 'rain off the roof'); { const r = { ...dc, rain: true
 // WUE is liters over IT kWh. The grid's own water adds 4.52 L per kWh of site power, less the solar share.
 near(hot(dc).wue, M.annual('data', dc).water * 3.785 / (1000 * 8760), 1e-6, 'wue'); near(hot(dc).waterSource, hot(dc).wue + hot(dc).pueYear * 4.52, 1e-6, 'water at the power plant');
 near(hot(dc).households, M.annual('data', dc).water / 365 / 300, 1e-6, 'households at 300 gal a day');
-// Solar: 44 MW x 1,000 x 1,308 = 57,552,000 kWh. Land: 44 x 8 = 352 acres. Annual match is capped at 1.
-{ const x = { ...nb, solar: 44 }, a = hot(x); near(a.solarKwh, 57552000, 1, 'solar kWh'); near(a.acres, 352, 1e-9, 'acres'); near(a.annualMatch, Math.min(1, 57552000 / a.kwhYear), 1e-9, 'annual match');
+// Solar: 44 MW x 1,000 x 1,308 = 57,552,000 kWh. Land: 44 x 7 = 308 acres (one land figure, 7 acres per MW, from places.js). Annual match is capped at 1.
+{ const x = { ...nb, solar: 44 }, a = hot(x); near(a.solarKwh, 57552000, 1, 'solar kWh'); near(a.acres, 308, 1e-9, 'acres'); near(a.annualMatch, Math.min(1, 57552000 / a.kwhYear), 1e-9, 'annual match');
   near(hot({ ...nb, solar: 2 }).annualMatch, 2 * 1308 * 1000 / hot(nb).kwhYear, 1e-6, 'a small field covers part');
   // Hourly: day share .5 for a big field + 12 h / 24 x .85 = .425. Winter is worse and the text says so.
   near(hot({ ...x, store: 12 }).hourlyMatch, .5 + .425, 1e-9, 'hourly match'); assert(hot({ ...x, store: 0 }).hourlyMatch < hot({ ...x, store: 12 }).hourlyMatch && hot({ ...x, store: 12 }).hourlyMatch < a.annualMatch + 1e-9);
@@ -273,10 +273,10 @@ near(M.wet(95), 76, .1, 'wet bulb in the tower task'); assert(go('evaporative', 
     assert(run({ offsite: { wind: 30 } }).hourlyMatch > 0 && run({ offsite: { wind: 30 } }).hourlyMatch <= run({ offsite: { wind: 30 } }).annualMatch); }
   // fill() keeps offsite inside the scale's limits, drops junk, and the garage has none.
   assert.deepStrictEqual(M.fill({ offsite: { geo: 500, wind: -3, bogus: 4, nuclear: 'x' } }).offsite, { geo: 60 }); assert.deepStrictEqual(M.fill({ scale: 'garage', offsite: { geo: 5 } }).offsite, {}); assert.deepStrictEqual(M.fill({ scale: 'block', offsite: { wind: 9 } }).offsite, { wind: 2 });
-  // River: 60°F in mild weather, 80°F from 95°F, a straight line between. Flow = Btu/h / (500 x rise). Nothing evaporates. Discharge <= min(river + 5, 90).
+  // River: 60°F at 65°F air, 80°F from 95°F, 40°F at 35°F and below, one straight line between (it used to stop at 60°F; winter rivers run colder). Flow = Btu/h / (500 x rise). Nothing evaporates. Discharge <= min(river + 5, 90).
   { const rv = { ...hall, reject: 'river', climate: 'chicago', supply: 74, rise: 5 }, at = (x, T) => M.RUN.data({ ...rv, ...x }, T);
-    near(M.CLIM.reno.river(65), 60, 1e-9); near(M.CLIM.reno.river(80), 70, 1e-9, 'river at 80°F air'); near(M.CLIM.reno.river(100), 80, 1e-9);
-    const m = at({}, 55), w = at({}, 95); near(m.riverT, 60, 1e-9); near(m.discharge, 65, 1e-9, 'warms 5°F'); assert.strictEqual(m.water, 0, 'no tower water'); assert(m.free > 0 && w.free < m.free, 'free cooling in mild weather, chillers in summer');
+    near(M.CLIM.reno.river(65), 60, 1e-9); near(M.CLIM.reno.river(80), 70, 1e-9, 'river at 80°F air'); near(M.CLIM.reno.river(100), 80, 1e-9); near(M.CLIM.reno.river(50), 50, 1e-9, 'river at 50°F air'); near(M.CLIM.reno.river(20), 40, 1e-9, 'winter river floor');
+    const m = at({}, 55), w = at({}, 95); near(m.riverT, 160 / 3, 1e-9); near(m.discharge, 160 / 3 + 5, 1e-9, 'warms 5°F'); assert.strictEqual(m.water, 0, 'no tower water'); assert(m.free > 0 && w.free < m.free, 'free cooling in mild weather, chillers in summer');
     near(m.riverGpm, (m.did * 12000 + m.kwChill * 3412) / (500 * 5), 1e-6, 'river flow'); near(at({ rise: 10 }, 55).riverGpm, m.riverGpm / 2, 1e-6, 'twice the rise, half the water');
     assert(!fl(rv).includes('river') && fl({ ...rv, rise: 10 }).includes('river'), 'warming the river 10°F fails'); assert(M.TEST2.data(rv).some(t => t.id === 'river') && !M.TEST2.data(hall).some(t => t.id === 'river'), 'the river test only shows for river cooling');
     assert(M.fill({ ...rv, scale: 'block', it: 150 }).reject === 'river' && M.fill({ scale: 'garage', reject: 'river' }).reject === 'split'); }
@@ -289,7 +289,6 @@ near(M.wet(95), 76, .1, 'wet bulb in the tower task'); assert(go('evaporative', 
 for (const off of [{}, { geo: 9 }, { solar_far: 45, wind: 20 }, { nuclear: 10, hydro: 5, gas: 5, solar_far: 5 }]) for (const store of [0, 12]) {
   const h = M.RUN.data({ ...dc, it: 5000, offsite: off, store, climate: 'reno' }, 90), H = h.hours, clean = Object.values(H.firm).reduce((a, b) => a + b, 0) + H.solar + H.wind + H.battery;
   near(clean + H.gas + H.grid, 1, 1e-9, 'hours add to 1'); near(clean, h.hourlyMatch, 1e-9, 'clean hours are the hourly match'); near(H.grid, h.gridShare, 1e-9, 'grid hours'); }
-console.log(`System math passed: ${runs.toLocaleString('en-US')} designs and temperatures.`);
 // Lifecycle carbon: IPCC AR5 Annex III medians (wind 11, nuclear 12, PV 41 rooftop and 48 utility, hydro 24, geothermal 38, gas 490), and the source is listed.
 { const P = require("./../system/places.js"), g = Object.fromEntries(P.SOURCES.map(x => [x.id, x.g])); assert.deepStrictEqual([g.wind, g.nuclear, g.smr, g.solar, g.solar_far, g.hydro, g.geo, g.gas], [11, 12, 12, 41, 48, 24, 38, 490]); assert(/ipcc/.test(P.URLS[P.SOURCES[0].src.lifecycleG]), 'lifecycle source is listed'); }
 // The battery gives back only .85 of the energy solar and wind leave over, so the hourly match can never pass the yearly energy, even with a huge battery.
@@ -297,4 +296,21 @@ for (const solar of [1, 3, 5, 8, 12, 30]) for (const store of [0, 4, 8, 12]) { c
 // Rack scale chart is in kW, not the hall's 450-ton chart; the block's coolers are 150 kW (42.7 tons) each.
 { const c = M.curve('data', { ...M.START.data, scale: 'garage', reject: 'split', it: 3 }); assert.strictEqual(c.unit, 'kW'); assert(c.steps[0] >= 3 && c.steps[0] <= 5, 'a heat pump sized to a 3 kW rack'); assert(Math.max(...c.need.map(p => p[1])) <= 3 + 1e-9);
   const b = M.curve('data', { ...M.START.data, scale: 'block', reject: 'dry', it: 150 }); near(b.steps[0], 150 * 3412 / 12000, 1e-9, 'one block cooler is 42.7 tons'); }
-
+// ---------- Facilities review fixes ----------
+{ const S = M.START.data, ph = { ...S, climate: 'phoenix', it: 5000, n: 3 }, hotP = M.CLIM.phoenix.hot;
+  // Too little cooling: the 124°F inlet hall must not pass PUE or water, and the checks say why.
+  const h = M.RUN.data(ph, hotP), t = Object.fromEntries(M.TEST.data(ph).map(x => [x.id, x])), n = Object.fromEntries(M.TEST2.data(ph).map(x => [x.id, x]));
+  assert(h.short > 0 && h.shortHot && h.inlet > 100, 'the small Phoenix plant is short');
+  assert(!t.cap.ok && !t.pue.ok && /not meaningful/.test(t.pue.say), 'PUE is flagged when capacity is short');
+  assert(!n.pue.ok && !n.water.ok && /not meaningful/.test(n.pue.say) && /not meaningful/.test(n.water.say), 'yearly PUE and water are flagged too');
+  assert(!M.RUN.data(S, 92).shortHot, 'the start design has enough cooling');
+  // Air-cooled capacity falls 1% for each °F above 95°F; at 95°F and below nothing changes. Towers are not derated.
+  const dry = { ...S, climate: 'chicago', reject: 'dry' }, c95 = M.RUN.data(dry, 95).cap;
+  near(M.RUN.data(dry, 105).cap, c95 * .9, 1e-9, 'dry cooler derate at 105°F'); near(M.RUN.data(dry, 80).cap, c95, 1e-9, 'no derate below 95°F');
+  near(M.RUN.data({ ...dry, reject: 'tower' }, 105).cap, M.RUN.data({ ...dry, reject: 'tower' }, 95).cap, 1e-9, 'towers are not derated');
+  assert(M.RUN.data({ ...dry, reject: 'adia' }, 105).cap > M.RUN.data(dry, 105).cap, 'spray cools the air the coil sees');
+  // One land figure for solar.
+  assert.strictEqual(M.ACRE, 7); assert.strictEqual(M.ACRE, M.SOURCES.find(x => x.id === 'solar').acres);
+  // Nuclear's price is a new-build price, and says so.
+  assert.strictEqual(M.SOURCES.find(x => x.id === 'nuclear').priceBasis, 'new-build'); }
+console.log(`System math passed: ${runs.toLocaleString('en-US')} designs and temperatures.`);

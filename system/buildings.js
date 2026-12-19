@@ -605,7 +605,7 @@ function garage(b,d,o){
  many(v,geo('BoxGeometry',1,.12,.5),mat('town',warm,{basic:1}),dash).castShadow=false;
  many(v,geo('BoxGeometry',1,1,.2),pane('#ffd9a0',2.6),[[wx+.1,4.2,wz,PI/2,5.4,4.4,1]]).castShadow=false;
  ringMat.home(v,10,wx,wz,-.85);tw.cyl(wx-.4,8,wz,.15,9,warm);tw.put(geo('ConeGeometry',2,5,12),mat('town',warm,{emissive:'#ffb866',emissiveIntensity:2.4}),wx-.4,22,wz).rotation.x=PI;
- label(tags,'town',`Neighbor’s window · 30 ft · ${n0(o.neighborDba)} dBA`,wx+12,31,wz,.95,warm);
+ label(tags,'town',`Neighbor’s window · 30 ft · ${n0(o.neighborDba)} dBA`,wx+15,12,wz-6,.8,warm);   // low and close to the window, so it stays below the building buttons on screen
  for(const [L,c,i] of [[55,'#ffb52e',0],[45,'#46e58c',1]]){const r=clamp(30*Math.pow(10,(o.neighborDba-L)/20),i?6:0,200);if(r>=5){ringMat[L](v,r,ux,uz);label(tags,'air',`${L} dBA`,ux+(i?-.5:.5)*r-2,7,uz+r*.8+3+i*3,.65,c)}}
  bake(v)
 }

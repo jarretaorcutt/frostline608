@@ -228,7 +228,7 @@ with sync_playwright() as p:
     w.on('pageerror', lambda e: bad.append(str(e)))
     w.route('**/system/scene.js', lambda r: r.abort())
     ready(w, '#data')
-    check(score(w).count('/') == 1 and w.locator('.flat').count() == 1, 'a lost 3D file falls back to the still picture')
+    check(score(w).count('/') == 2 and w.locator('.flat').count() == 1, 'a lost 3D file falls back to the still picture')  # the data center shows two counts: equipment and neighbors
     b.close()
 assert not bad, bad
 print('Design the System passed.')
