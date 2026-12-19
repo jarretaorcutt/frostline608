@@ -258,3 +258,10 @@ ul.plain,ol.steps{padding-left:1.25em!important}ul.plain li,ol.steps li{margin:.
 .built{display:block;background:#fff;color:#111;border:1px solid #9fb5c0;break-inside:avoid}.built img,.built .button{display:none}.built h2,.built p{color:#111}
 .worked,.quiz fieldset,.loops{break-inside:avoid}
 }
+
+.soundBtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-6px 0;padding:0;border:0;border-radius:50%;background:none;color:#cfe3ee;cursor:pointer}
+.soundBtn[hidden]{display:none}
+.soundBtn:hover{color:#fff;background:#16293a}
+.soundBtn:focus-visible{outline:3px solid #ec8a20;outline-offset:2px}
+.soundBtn .x{display:none}.soundBtn.off .w{display:none}.soundBtn.off .x{display:inline}.soundBtn.off{color:#8aa3b3}
+@media (max-width:720px){.bar .logo{width:auto}.bar nav{order:3}.soundBtn{order:2}}

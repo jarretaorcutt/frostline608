@@ -116,15 +116,18 @@ def page(path, title, desc, css, body, kind='WebPage', extra=None, card='home', 
 <link rel="manifest" href="{up}manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Frostline">
 {share}{head}{links}</head>
-{body.replace('{up}', up).rstrip()}
+{(body.rstrip()[:-7] + '<script src="{up}sound.js"></script>\n</body>' if body.rstrip().endswith('</body>') else body).replace('{up}', up).rstrip()}
 {tail.replace('{up}', up)}</html>
 ''')
     return url
 
 
+SOUND = '<button type="button" class="soundBtn" data-sound hidden aria-pressed="true" aria-label="Sound on" title="Sound on"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16 9l5 6m0-6l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>'
+
+
 def bar(current):
     items = ''.join(f'<a href="{{up}}{h}"{" aria-current=page" if h == current else ""}>{n.replace(SHORT, LONG)}</a>' for h, n in NAV)
-    return f'<a class="skip" href="#main">Skip to the page</a><header class="bar"><a class="logo" href="{{up}}index.html"><img src="{{up}}assets/mark.svg" alt="" width="30" height="30">FROSTLINE</a><nav aria-label="Frostline">{items}</nav></header>'
+    return f'<a class="skip" href="#main">Skip to the page</a><header class="bar"><a class="logo" href="{{up}}index.html"><img src="{{up}}assets/mark.svg" alt="" width="30" height="30">FROSTLINE</a><nav aria-label="Frostline">{items}</nav>{SOUND}</header>'
 
 
 FOOT = '''<footer class="siteFoot"><p>Frostline is an independent teaching project by <a href="{up}instructor.html">Jarret A. Orcutt</a>, EPA Section 608 Universal certified technician. It was built with AI-assisted development. The code is free to use, change and share under the <a href="https://github.com/jarretaorcutt/frostline608/blob/main/LICENSE">MIT License</a>.</p>
