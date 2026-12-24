@@ -1,0 +1,44 @@
+/* The small live charts rig/chart.js draws. They sit in a dark tray. Blue is the low side and red the high side, checked for color blindness on this background.
+   Words never wear the color of a line: the mark beside them does. */
+.chart{--tray:#07131d;--ink:#edf6fb;--dim:#a9c0cf;--faint:#7893a3;--hair:#13283a;--axis:#33505f;--low:#3d94f0;--high:#f0613f;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#c64fc0;margin:0;color:var(--dim);font-size:.9rem;line-height:1.4}
+.chart figcaption b{display:block;color:var(--ink);font-weight:700;font-size:1rem;line-height:1.3;text-wrap:balance}.chart figcaption>span{display:block;margin-top:2px;text-wrap:pretty}
+.chart-plot{position:relative;margin-top:10px;outline:0;border-radius:8px;cursor:crosshair;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.chart-plot:focus-visible{outline:3px solid #ffb648;outline-offset:4px}
+.chart .chart-plot svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:none;stroke-width:0}
+.chart-plot text{fill:var(--dim);font-size:12px;font-family:inherit;font-variant-numeric:tabular-nums}
+.chart-plot :is(.name,.zone){font-size:12px;fill:var(--dim)}.chart-plot .zone{fill:var(--faint);font-weight:600}
+.chart-plot :is(.lab,.lab text,.zone,.rh){paint-order:stroke;stroke:var(--tray);stroke-width:4px;stroke-linejoin:round}
+.chart-plot .lab,.chart-plot .lab text{font-size:12.5px;font-weight:600;fill:var(--dim)}.chart-plot .lab .b,.chart-plot text.b{fill:var(--ink);font-weight:750}
+.chart-plot .rh{font-size:11px;fill:var(--faint)}
+.chart-plot :is(.grid,.axis){stroke:var(--hair);stroke-width:1;shape-rendering:crispEdges}.chart-plot .axis{stroke:var(--axis)}
+/* what is liquid, what is boiling */
+.chart .wet{stop-color:#3d94f0;stop-opacity:.24}.chart .wet.end{stop-opacity:.03}.chart .mix{stop-color:#8fd0f2;stop-opacity:.17}.chart .mix.end{stop-color:#c5d3da;stop-opacity:.05}.chart .lo{stop-color:var(--low)}.chart .hi{stop-color:var(--high)}
+.chart-plot .edge{stroke:#8fb4c8;stroke-width:1.5;stroke-linejoin:round;opacity:.8}.chart-plot .curve{stroke:#d7e6ee;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.chart-plot .humid{stroke:#33505f;stroke-width:1}
+/* the machine on it */
+.chart-plot .ring{stroke:var(--tray);stroke-width:7;stroke-linejoin:round;opacity:.85}
+.chart-plot .leg{stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round}.chart-plot .leg.evap{stroke:var(--low)}.chart-plot .leg.cond{stroke:var(--high)}
+.chart-plot .leg.on{stroke-width:5}.chart-plot .leg.off{stroke-width:2.25;opacity:.72}
+.chart-plot .ghost{stroke:#7f99a8;stroke-width:1.5;stroke-linejoin:round;opacity:.75}
+.chart-plot .bead{fill:#fff}.chart-plot .dot circle{stroke:var(--tray);stroke-width:2}.chart-plot .dot.low circle{fill:var(--low)}.chart-plot .dot.high circle{fill:var(--high)}
+.chart-plot .dot text{fill:#04121b;font-size:11.5px;font-weight:800}
+.chart-plot .idle :is(.leg,.ring,.ghost,.was,.bead,.dot,.lab,.zone.in){display:none}
+.chart-plot .bar{stroke-width:6;stroke-linecap:butt}.chart-plot .bar.low{stroke:var(--low)}.chart-plot .bar.high{stroke:var(--high)}
+.chart-plot .drop{stroke:#4d6b7c;stroke-width:1;shape-rendering:crispEdges}.chart-plot .drop.far{stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;shape-rendering:auto}
+.chart-plot .spot circle{stroke:var(--tray);stroke-width:2;fill:var(--s1)}.chart-plot :is(.spot,.end).low circle{fill:var(--low)}.chart-plot :is(.spot,.end).high circle{fill:var(--high)}.chart-plot .end circle{stroke:var(--tray);stroke-width:2}.chart-plot .spot.now circle{fill:#fff}
+.chart-plot .pill rect{fill:#10283a;stroke:var(--axis);stroke-width:1}.chart-plot .pill.low rect{stroke:var(--low)}.chart-plot .pill.high rect{stroke:var(--high)}.chart-plot .pill text{fill:var(--ink);font-weight:700}
+.chart-plot .dewline{stroke:#6f93a8;stroke-width:1;shape-rendering:crispEdges}
+.chart-plot .line{stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}.chart-plot .s1{stroke:var(--s1)}.chart-plot .s2{stroke:var(--s2)}.chart-plot .s3{stroke:var(--s3)}.chart-plot .s4{stroke:var(--s4)}.chart-plot .wash{fill:var(--s1);opacity:.1}
+.chart-plot .limit{stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 4}
+.chart-key{display:flex;flex-wrap:wrap;gap:2px 16px;margin:6px 0 0}.chart-key[hidden]{display:none}.chart-key span{display:inline-flex;align-items:center;gap:7px}
+.chart :is(.chart-key,.chart-tip) i{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--s1)}.chart i.s2{background:var(--s2)}.chart i.s3{background:var(--s3)}.chart i.s4{background:var(--s4)}
+/* reading one spot */
+.chart-plot .cross{opacity:0;pointer-events:none}.chart-plot .cross.on{opacity:1}.chart-plot .cross path{stroke:#8fb4c8;stroke-width:1;shape-rendering:crispEdges}.chart-plot .cross circle{fill:#fff;stroke:var(--tray);stroke-width:2}
+.chart-tip{position:absolute;left:0;top:0;z-index:2;max-width:220px;padding:7px 11px 8px;border-radius:9px;background:#0f2536;border:1px solid #3a586a;box-shadow:0 6px 18px rgba(0,0,0,.45);color:var(--dim);font-size:.84rem;line-height:1.35;pointer-events:none;white-space:nowrap}
+.chart-tip[hidden]{display:none}.chart-tip :is(b,em,span){display:block}.chart-tip em{font-style:normal;font-weight:600}.chart-tip :is(b,strong){color:var(--ink);font-weight:700}.chart-tip b{font-size:.92rem}.chart-tip i{margin-right:7px;vertical-align:middle}
+.chart-table{margin-top:4px;font-size:.88rem}.chart-said{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* In a wide enough chart the table's button shares the line with the name of the axis, which stands at the right end. */
+.chart.snug .chart-table{margin-top:-24px}.chart.snug .chart-table summary{position:relative;z-index:1}
+.chart-table summary{width:max-content;max-width:100%;padding:5px 0;color:#8fe6f5;font-weight:600;cursor:pointer}.chart-table summary:focus-visible{outline:3px solid #ffb648;outline-offset:2px;border-radius:4px}
+.chart-scroll{overflow-x:auto}.chart-scroll:focus-visible{outline:3px solid #ffb648;outline-offset:2px}.chart-table :is(table,thead,tbody,tr,th,td){background:none}.chart-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.chart-table :is(th,td){padding:5px 8px 5px 0;text-align:left;font-weight:500;vertical-align:top;border-top:1px solid #1c3345}.chart-table thead th{border-top:0;color:var(--dim);font-size:.82rem}.chart-table tbody th{color:var(--ink);font-weight:600}
+@media (forced-colors:active){.chart-plot svg{forced-color-adjust:none;background:#07131d}}

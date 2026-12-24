@@ -1,0 +1,30 @@
+/* The rig: canvas, labels that follow parts. */
+.rig-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:0;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.rig-canvas.turning,.rig-canvas.holding{cursor:grabbing}
+.rig-canvas.can{cursor:pointer}
+.rig-canvas:focus-visible{box-shadow:inset 0 0 0 3px #49dcf5}
+.rig-tags{position:absolute;inset:0;overflow:hidden;pointer-events:none;font:600 14px/1.25 Inter,system-ui,sans-serif;color:#f2f9fd}
+.rig-tag{position:absolute;left:0;top:0;width:0;height:0;border:0;padding:0;background:none;color:inherit;font:inherit;transition:opacity .25s}
+.rig-tag i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(8,19,29,.7)}
+.rig-tag i::after{content:"";position:absolute;left:50%;bottom:50%;width:1.5px;height:calc(var(--dy)*-1);background:linear-gradient(#ffffffd9,#ffffff40);transform-origin:bottom}
+/* Only the label itself: words.js puts a refrigerant's name in a span of its own inside it. */
+.rig-tag>span{position:absolute;left:var(--dx);top:var(--dy);transform:translate(-50%,-100%);white-space:nowrap;padding:5px 10px;border-radius:7px;background:rgba(8,19,29,.86);border:1px solid rgba(140,200,225,.35);pointer-events:auto}
+/* The graphics chip went away and did not come back. It lies where the picture was, under the panel and the buttons, so a lesson can still be finished. */
+.rig-gone{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;box-sizing:border-box;text-align:center;font:600 17px/1.5 Inter,system-ui,sans-serif;color:#f2f9fd;background:#0a1119;pointer-events:none}.rig-gone~.rig-tags{visibility:hidden}
+/* Behind something: the pin dims, the words stay easy to read. */
+.rig-tag.behind i{opacity:.4}.rig-tag.behind>span{opacity:.86;border-style:dashed}
+button.rig-tag{pointer-events:auto;cursor:pointer}
+button.rig-tag:hover>span,button.rig-tag:focus-visible>span{background:#0e3444;border-color:#49dcf5}
+/* Where a carried tool can go, and the tool itself. */
+.rig-tag.spot>span,.rig-tag.spot i::after{display:none}
+.rig-tag.spot i{left:-15px;top:-15px;width:30px;height:30px;background:none;border:3px solid #ffd54a;box-shadow:0 0 0 2px rgba(8,19,29,.65),inset 0 0 0 2px rgba(8,19,29,.4);animation:rig-spot 1.5s ease-in-out infinite}
+.rig-tag.spot.near i{background:#ffd54a66;transform:scale(1.35);animation:none}
+.rig-tag.grip>span{background:#49dcf5;color:#04141c;border-color:#49dcf5}
+.rig-tag.grip i{background:#49dcf5}
+/* Beside the thing, with an arrow that points at it. It fades as soon as the thing is in the hand. */
+.rig-tag:is(.to-l,.to-r,.to-u,.to-d) i{display:none}.rig-tag:is(.to-l,.to-r,.to-u,.to-d)>span::before{content:"";position:absolute;top:50%;margin-top:-6px;border:6px solid transparent}.rig-tag.to-l>span::before{right:100%;border-right-color:#49dcf5}.rig-tag.to-r>span::before{left:100%;border-left-color:#49dcf5}
+.rig-tag:is(.to-u,.to-d)>span::before{left:calc(50% + var(--tip,0px));margin:0 0 0 -6px}.rig-tag.to-u>span::before{top:auto;bottom:100%;border-bottom-color:#49dcf5}.rig-tag.to-d>span::before{top:100%;border-top-color:#49dcf5}
+.rig-tag.grip.held{opacity:0}
+.rig-tag.live>span{font-weight:700}.rig-tag.live b{font-size:1.15em;color:#fff}
+@keyframes rig-spot{50%{transform:scale(1.2);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.rig-tag{transition:none}.rig-tag.spot i{animation:none}}

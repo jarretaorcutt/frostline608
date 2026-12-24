@@ -1,0 +1,108 @@
+/* One page deeper: what stands under a right answer, and the page that slides out beside the machine like a drawer. rig/deep.js opens and closes it.
+   .deep.out is the drawer beside the machine, .deep.up the sheet over the picture on a phone. rig/deep.js picks one, and changes it when the window turns.
+   .flat is the same pages under the written lesson, each one behind the front of its own drawer. */
+.play{--card:392px;--soft:cubic-bezier(.3,.02,.12,1)}.play,.flat{--steel:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px),linear-gradient(180deg,#4d6572,#3a4f5b 55%,#2c3f4a)}
+.play.deeper{--card:var(--deep)}
+@media (min-width:900px),(min-width:640px) and (max-height:500px){
+ .play-card{width:var(--card);transition:width .6s var(--soft),height .6s var(--soft)}
+ .play-reads{max-width:calc(100% - var(--card) - 78px);transition:max-width .6s var(--soft)}
+ .play-tell{left:calc(50% + var(--card)/2 + 12px);max-width:min(560px,calc(100% - var(--card) - 88px))}
+}
+
+/* ---------- under a right answer ---------- */
+.play .dig{margin-top:12px}.play .dig-row{display:flex;gap:8px}
+.play .dig-row button{flex:1 1 auto;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid #3f6072;background:#122a3b;font-weight:700;font-size:.97rem;line-height:1.2;transition:background .15s,border-color .15s}
+.play .dig-row button:hover{background:#1a3b50;border-color:#55eafa}.play .dig-row svg{width:18px;height:18px;color:#8fe6f5}
+/* Go deeper is the front of the drawer it opens: brushed steel, light from above, and a finger pull. */
+.play .dig-row .dig-deep{position:relative;flex-direction:column;gap:5px;padding:7px 14px 8px;border-color:#6f8794 #3f5663 #22353f;background:var(--steel);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 5px rgba(0,0,0,.35)}
+.play .dig-row .dig-deep:hover{border-color:#55eafa;background:var(--steel);filter:brightness(1.18)}.play .dig-row .dig-deep svg{display:none}
+.play .dig-row .dig-deep::after{content:"";width:52px;height:6px;border-radius:3px;background:#0a1822;box-shadow:inset 0 2px 2px #000,0 1px 0 rgba(255,255,255,.28)}
+.play .dig .cite{margin-top:10px}
+.play-card.tight .play-body>.say{display:none}
+
+/* ---------- the page ---------- */
+.play .deep{z-index:3;display:flex;flex-direction:column;background:linear-gradient(180deg,#0f2433,#0b1b28 38%)}
+.play .deep.out{position:absolute;inset:0 0 0 auto;width:calc(var(--deep) - 2px);border-radius:0 0 15px 15px;opacity:0;transition:opacity .3s ease}.play .deep.out.open{opacity:1}
+.play-card>:is(.play-head,.play-body,.play-foot){transition:opacity .28s ease}
+.play:is(.deeper,.sheet) .play-card>:is(.play-head,.play-body,.play-foot){opacity:0}.play:is(.deeper,.sheet) .play-hint{opacity:0}
+.play-card.drawn{overflow:hidden}.play-card.drawn>:is(.play-head,.play-body,.play-foot){width:390px}
+.deep-roll{flex:1;min-height:0;overflow:auto;-webkit-mask:linear-gradient(transparent,#000 14px);mask:linear-gradient(transparent,#000 14px);overscroll-behavior:contain;padding:20px 26px 6px;scrollbar-width:thin;scrollbar-color:#3c5a6b transparent}.deep.out .deep-roll{padding-right:42px}
+.deep-head .where{display:flex;align-items:center;gap:8px;color:#8fe6f5;font-size:.9rem;font-weight:700}.deep-head .where svg{width:17px;height:17px}.deep-head .where span{color:#a9c0cf;font-weight:600}.deep-head .where span::before{content:"·";margin-right:8px;color:#5f7f90}
+.play .deep-head h2{margin-top:3px;font-size:1.75rem;line-height:1.12;letter-spacing:-.027em;font-weight:750;text-wrap:balance}
+/* Reading on the left, what moves on the right from the very top, and where it comes from along the bottom. In one column what moves comes right after the text. */
+.deep-cols{display:grid;grid-template-columns:minmax(0,1fr);column-gap:26px;padding:0 0 18px}.deep-cols>*+*{margin-top:16px}.deep-cols>.say{margin-top:12px}
+.deep-cols.two{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);grid-template-rows:auto auto auto auto 1fr auto}.deep-cols.two>*{grid-column:1}.deep-cols.two>.deep-live{grid-column:2;grid-row:1/6;margin-top:2px}.deep-cols.two>.deep-src{grid-column:1/-1;grid-row:6}.deep-cols.two .cite-list{columns:2;column-gap:26px}.deep-src .cite-list li{break-inside:avoid;margin:0 0 9px}
+.deep-cols>.say{color:#d9e7ef;font-size:1.02rem;line-height:1.55}.deep-cols>.say p+p{margin-top:.7em}.deep-cols>.say b{color:#fff}
+:is(.deep,.flat-page) h3{margin:0;font-size:1rem;line-height:1.3;font-weight:700;color:#fff}
+/* Two notes, ruled off like the lines of a data plate. */
+.deep-note,.deep-src{border-top:1px solid #234052;padding-top:12px}.deep-note :is(h3,summary){display:flex;align-items:center;gap:8px}.deep-note svg{width:18px;height:18px;color:#ffc759}.deep-note.rule svg{color:#8fe6f5}:is(.play,.flat) .deep-note p{margin-top:4px;color:#cfdfe8;line-height:1.5}
+.deep-note summary{min-height:44px;margin-top:-6px;font-weight:700;color:#fff;cursor:pointer;list-style:none}.deep-note summary::-webkit-details-marker{display:none}.deep-note summary::after{content:"";width:9px;height:9px;margin:-4px 6px 0 auto;border:solid #8fe6f5;border-width:0 2px 2px 0;transform:rotate(45deg)}.deep-note[open] summary::after{transform:rotate(-135deg);margin-top:4px}details.deep-note{padding-top:6px}details.deep-note+.deep-src{margin-top:8px}
+.deep-src h3{font-size:.92rem;color:#b9cedb}.deep-src .cite-list{margin:7px 0 10px}
+/* What moves sits in a tray: lower than the page around it, with light on the lip. */
+.deep-live{display:flex;flex-direction:column;gap:12px}
+.tray{padding:13px 15px 11px;border-radius:13px;background:#07131d;box-shadow:inset 0 2px 7px rgba(0,0,0,.7),inset 0 0 0 1px rgba(0,0,0,.35),0 1px 0 rgba(170,215,235,.13)}
+/* The slider and its answer stay in sight at the bottom of the page for as long as the chart they move is on the screen. */
+.deep-hand{position:sticky;bottom:12px;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 14px;padding:9px 15px 3px;border-radius:13px;background:#143044;border:1px solid #2b4d61;box-shadow:0 -6px 18px rgba(4,12,19,.5),0 4px 12px rgba(4,12,19,.4);color:#b9cedb;font-size:.95rem;font-weight:600}
+.deep-hand b{color:#fff;font-size:1.15rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.deep-hand label{cursor:pointer}
+/* A turned steel knob on a slot. */
+:is(.play,.flat) .deep-hand input{-webkit-appearance:none;appearance:none;flex:1 0 100%;width:100%;margin:0;background:none;height:36px;cursor:pointer;touch-action:pan-y}
+:is(.play,.flat) .deep-hand input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#39bfd1 var(--p),#0b1c28 var(--p));box-shadow:inset 0 1px 3px rgba(0,0,0,.75)}
+:is(.play,.flat) .deep-hand input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;border:1px solid #0a1822;background:radial-gradient(circle,#0d2230 0 3.5px,transparent 4.5px),conic-gradient(from 20deg,#dbe8ee,#7f97a4,#e6f0f4,#8aa2af,#cfdde4,#7f97a4,#dbe8ee);box-shadow:0 2px 6px rgba(0,0,0,.6)}
+:is(.play,.flat) .deep-hand input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#39bfd1 var(--p),#0b1c28 var(--p));box-shadow:inset 0 1px 3px rgba(0,0,0,.75)}
+:is(.play,.flat) .deep-hand input::-moz-range-thumb{box-sizing:border-box;width:26px;height:26px;border-radius:50%;border:1px solid #0a1822;background:radial-gradient(circle,#0d2230 0 3.5px,transparent 4.5px),conic-gradient(from 20deg,#dbe8ee,#7f97a4,#e6f0f4,#8aa2af,#cfdde4,#7f97a4,#dbe8ee);box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.deep-sum h3{font-size:1rem}.deep-sum dl{margin:6px 0 0}.deep-sum dl div{display:flex;justify-content:space-between;gap:14px;padding:3px 0;color:#a9c0cf;font-size:.95rem}.deep-sum dd{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.deep-sum dd b{color:#edf6fb;font-weight:700}
+:is(.play,.flat) .deep-sum .eq{margin-top:6px;padding-top:8px;border-top:1px solid #2b4557;color:#cfe0e9;font-size:.95rem;font-variant-numeric:tabular-nums}
+:is(.play,.flat) .deep-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:1px}.deep-out b{font-size:1.75rem;line-height:1.2;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:#fff}.deep-out span{color:#a9c0cf;font-weight:600}
+:is(.play,.flat) .deep-sum .fine{margin-top:4px;color:#8ba4b3;font-size:.86rem}
+.deep-foot{flex:none;display:flex;gap:8px;justify-content:space-between;align-items:center;padding:12px 26px 16px;border-top:1px solid #1b3546;background:#0b1b28}.deep.out .deep-foot{padding-right:42px;border-radius:0 0 15px 15px}
+.deep-foot{position:relative}.deep-foot::before{content:"";position:absolute;inset:auto 0 calc(100% + 1px);height:14px;background:linear-gradient(#0b1b2800,#0b1b28);pointer-events:none}   /* a line that goes on under the edge fades out and is not cut in half */
+.play .deep-foot button{min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid #3a586a;background:none;font-weight:700;display:inline-flex;align-items:center;gap:6px}.play .deep-foot button:hover{border-color:#55eafa}.play .deep-foot .onward{background:#55eafa;border-color:#55eafa;color:#06222b}.play .deep-foot .onward:hover{background:#8df2fd}
+/* The front of the drawer: brushed steel with a finger pull. Pushing it does the same as Back to the lesson. */
+.play .deep-front{position:absolute;inset:0 0 0 auto;width:18px;padding:0;border:0;border-left:1px solid #050e15;border-radius:0 0 14px 0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(90deg,#2a3f4c,#5c7482 34%,#47606e 62%,#22343f)}
+.deep-front i{position:absolute;left:5px;top:50%;width:7px;height:84px;margin-top:-42px;border-radius:4px;background:#0a1822;box-shadow:inset 0 2px 3px #000,0 1px 0 rgba(255,255,255,.28)}
+.play .deep-front:hover{filter:brightness(1.22)}.play .deep.up .deep-front,.play .deep.out .deep-grip{display:none}
+
+/* Short laptop screens: less air. */
+@media (min-width:900px) and (max-height:740px){.play .dig{margin-top:9px}.play .dig .cite{margin-top:8px;font-size:.81rem;line-height:1.42}.play .dig-row button{min-height:40px;padding:6px 8px}.deep-roll{padding-top:14px}.play .deep-head h2{font-size:1.5rem}.deep-cols>*+*{margin-top:12px}.deep-cols>.say{margin-top:8px;font-size:.97rem;line-height:1.48}.deep-live{gap:9px}.tray{padding-top:10px}.deep-foot{padding-top:9px;padding-bottom:11px}}
+
+/* ---------- a phone: the same page is a sheet that comes up over the picture ---------- */
+.play.sheet{z-index:40}html.deep-lock{overflow:hidden;scrollbar-gutter:stable}
+.play .deep.up{position:fixed;inset:auto 0 0;height:58svh;border-radius:18px 18px 0 0;z-index:30;box-shadow:0 -10px 34px rgba(0,0,0,.55),0 -1px 0 rgba(150,200,222,.35);transform:translateY(105%);transition:transform .42s var(--soft),height .42s var(--soft)}
+.play .deep.up.open{transform:translateY(max(0px,var(--pull,0px)));height:calc(58svh - min(0px,var(--pull,0px)))}.play.full .deep.up.open{height:calc(93svh - min(0px,var(--pull,0px)))}.play .deep.up.held{transition:none}
+.play .deep-grip{display:block;flex:none;width:100%;height:30px;padding:0;border:0;border-radius:18px 18px 0 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),linear-gradient(180deg,#5c7482,#3a515e 45%,#1f323d);touch-action:none;cursor:grab}
+.deep-grip i{display:block;width:74px;height:7px;margin:0 auto;border-radius:4px;background:#0a1822;box-shadow:inset 0 2px 3px #000,0 1px 0 rgba(255,255,255,.3)}
+.deep.up .deep-roll{padding:14px 16px 6px}.play .deep.up .deep-head h2{font-size:1.5rem}.deep.up .deep-foot{padding:10px 16px calc(12px + env(safe-area-inset-bottom));touch-action:none}.play .deep.up .deep-foot button{padding:9px 11px;gap:4px;font-size:.96rem;white-space:nowrap}
+.deep.up :is(.tray,.deep-hand){margin:0 -4px;padding-left:12px;padding-right:12px}
+/* On its side a phone has no height to give away. The page takes the whole screen, and the bars get thin. */
+@media (max-height:500px){
+ .play.full .play-top{visibility:hidden}.play .deep.up,.play.full .deep.up.open{height:100svh;border-radius:0}.play .deep.up .deep-grip{display:none}.deep.up .deep-roll{padding:10px 18px 4px}.deep.up .deep-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}.play .deep.up .deep-head h2{font-size:1.3rem;margin:0}.deep-cols>.say{margin-top:6px;font-size:.98rem;line-height:1.48}
+ .deep.up .deep-foot{padding:5px 18px 6px}.play .deep.up .deep-foot button{min-height:40px;padding:5px 13px}.deep.up .tray{padding-top:9px}.deep-hand{padding-top:5px}:is(.play,.flat) .deep-hand input{height:32px}
+}
+@media (max-width:380px){.play .dig-row button,.play .deep.up .deep-foot button{font-size:.92rem;padding:8px;gap:5px}.play .deep-foot svg{display:none}}
+@media (max-width:340px){.play .dig-row button,.play .deep.up .deep-foot button{white-space:normal;line-height:1.2}.play .dig-row svg{display:none}}
+@media (prefers-reduced-motion:reduce){.play .deep{transition:none!important}}
+
+/* ---------- the same pages under the written lesson: a chest of drawers ---------- */
+.read .paper>.flat{max-width:900px;margin-top:3em;padding-top:.2em;border-top:1px solid var(--line)}
+.flat>details{margin-top:10px;border-radius:13px;background:#0c1d2a;box-shadow:inset 0 0 0 1px #ffffff14}
+.flat>details>summary{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding:12px 96px 13px 18px;border:1px solid;border-color:#6f8794 #3f5663 #22353f;border-radius:12px;background:var(--steel);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 5px rgba(0,0,0,.35);text-shadow:0 1px 2px rgba(0,0,0,.6);cursor:pointer;list-style:none}
+.flat summary::-webkit-details-marker{display:none}.flat>details>summary:hover{border-color:#55eafa;filter:brightness(1.12)}.flat>details>summary b{font-size:1.1rem;line-height:1.35}.flat>details>summary span{color:#d3e2ea;font-size:.95rem}
+.flat>details>summary::after{content:"";position:absolute;right:20px;top:50%;width:58px;height:7px;margin-top:-3px;border-radius:4px;background:#0a1822;box-shadow:inset 0 2px 2px #000,0 1px 0 rgba(255,255,255,.28)}
+.flat>details[open]>summary{border-radius:12px 12px 0 0}
+.flat-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);grid-auto-rows:auto;column-gap:28px;padding:18px 20px 20px}.flat-page>*{grid-column:1}.flat-page>*+*{margin-top:18px}.flat-page>.flat-live{grid-column:2;grid-row:1/12;margin-top:4px}.flat-page>.deep-src{grid-column:1/-1;grid-row:12}.flat-page:not(:has(.flat-live))>*{grid-column:1/-1}
+.flat-page>.say p+p{margin-top:.7em}.flat .deep-src .cite-list{columns:2;column-gap:28px}.flat .cite{font-size:.9rem}.flat-more .cite{margin-top:8px}.flat-see{justify-self:start}.flat-see+.say{margin-top:12px}
+.flat-more ol{margin:.6em 0 0;padding-left:1.4em;list-style:upper-alpha}.flat-more li+li{margin-top:.25em}.flat-more{border-top:1px solid #234052;padding-top:12px}.flat-more>p{margin-top:4px}
+.flat-more summary{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;list-style:none}.flat-more details[open] summary{margin-bottom:-4px}
+.flat .play-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:760px){.flat-page{display:block;padding:14px 15px 16px}.flat>details>summary{padding:11px 74px 12px 14px}.flat>details>summary::after{right:14px;width:46px}.flat .deep-src .cite-list{columns:auto}.flat .tray,.flat .deep-hand{margin-left:-5px;margin-right:-5px;padding-left:12px;padding-right:12px}}
+
+/* ---------- on paper: the page that is out, in ink ---------- */
+@media print{
+ html.deep-lock{overflow:visible}.play:is(.deeper,.sheet){display:block!important;position:static;height:auto;min-height:0;overflow:visible;background:none;color:#000;isolation:auto}
+ .play:is(.deeper,.sheet) :is(.play-stage,.play-reads,.play-live,.play-head,.play-body,.play-foot,.deep-grip,.deep-foot,.deep-front,.deep-hand input,.chart-table,.chart-said){display:none!important}
+ .play.deeper .play-card,.play.sheet .play-card{position:static;width:auto;height:auto!important;max-height:none;margin:0;border:0;box-shadow:none;background:none;overflow:visible!important}
+ .play .deep:is(.out,.up){position:static;width:auto;height:auto!important;transform:none!important;opacity:1;background:none;box-shadow:none;border-radius:0}.deep .deep-roll{overflow:visible;padding:0;-webkit-mask:none;mask:none}
+ .play .deep :is(h2,h3,p,b,span,dt,dd,div,li,a,cite,summary,label){color:#000!important;background:none!important;text-shadow:none}.play .deep :is(.tray,.deep-hand){position:static;margin:0;border:1px solid #999;box-shadow:none;break-inside:avoid}.deep-note,.deep-src,.play .deep-sum .eq{border-color:#999}
+ .flat{border-color:#999!important}.flat>details{background:none;box-shadow:none;border:1px solid #999}.flat>details>summary{background:none;border:0;box-shadow:none;text-shadow:none;padding-right:14px}.flat>details>summary::after,.flat .deep-hand input,.flat-see,.flat .chart-table{display:none!important}.flat :is(h2,h3,p,b,span,dt,dd,li,a,cite,summary,label){color:#000!important;background:none!important}.flat :is(.tray,.deep-hand){position:static;background:none;border:1px solid #999;box-shadow:none;break-inside:avoid}
+ :is(.deep,.flat) .chart{--tray:#fff;--ink:#000;--dim:#333;--faint:#555;--hair:#ddd;--axis:#777}:is(.deep,.flat) .chart-plot :is(.curve,.edge){stroke:#444}:is(.deep,.flat) .chart-plot :is(.pill rect){fill:#fff}:is(.deep,.flat) .chart-plot .spot.now circle{fill:#000}
+}
