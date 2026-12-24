@@ -1,0 +1,34 @@
+<main id="main" class="rec pap" data-paper>
+<header><h1>Print a test</h1>
+<p class="recSay">A paper test from the Section 608 practice questions, with an answer sheet, and a key with the reason and the source for every answer. Pick the sections and print.</p></header>
+<noscript><p class="recWarn">This page needs JavaScript to deal the questions.</p></noscript>
+<div class="papTwo">
+<div class="ctl">
+<fieldset><legend>Sections</legend>
+<label class="ck"><input type="checkbox" name="sec" value="core"><span>Core<small data-n="core"></small></span></label>
+<label class="ck"><input type="checkbox" name="sec" value="type1"><span>Type I: small appliances<small data-n="type1"></small></span></label>
+<label class="ck"><input type="checkbox" name="sec" value="type2"><span>Type II: high pressure<small data-n="type2"></small></span></label>
+<label class="ck"><input type="checkbox" name="sec" value="type3"><span>Type III: low pressure<small data-n="type3"></small></span></label>
+</fieldset>
+<fieldset><legend>Length</legend>
+<label class="ck"><input type="radio" name="per" value="10"><span>10 questions a section</span></label>
+<label class="ck"><input type="radio" name="per" value="25"><span>25 questions a section, like the real test</span></label>
+<label class="ck"><input type="radio" name="per" value="0"><span>Every question we have</span></label>
+</fieldset>
+<fieldset><legend>For each student</legend>
+<label class="ck"><input type="checkbox" name="on" value="test" checked><span>The test</span></label>
+<label class="ck"><input type="checkbox" name="on" value="sheet" checked><span>The answer sheet</span></label>
+</fieldset>
+<label class="tx">Class or title, if you want one<input data-in="title" maxlength="80" autocomplete="off" placeholder="HVAC 101, spring quiz"></label>
+<div class="ver"><p class="k">Version number</p><p class="v" data-part="code"></p><p class="s" data-part="sum"></p>
+<p class="acts"><button type="button" class="button" data-do="print">Print the test</button><button type="button" class="button quiet" data-do="key">Print the key</button></p>
+<p class="s" data-part="pages"></p>
+<p class="acts"><button type="button" class="link" data-do="again">Deal a new version</button></p></div>
+<label class="tx">Have a number from an old test?<input data-in="code" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="E25-4817-3F"></label>
+<p class="acts"><button type="button" class="link" data-do="back">Bring that test back</button></p>
+<p class="note" role="status" data-part="note"></p>
+<p class="fine">The same number gives the same test on any device, so you only need to keep the number. For two versions in one room, print one, deal again and print the other.</p>
+</div>
+<div class="look" data-part="look" tabindex="0" role="region" aria-label="How the pages will look"></div>
+</div>
+</main>

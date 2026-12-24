@@ -1,0 +1,32 @@
+/* Print a test. The pages look the same on the screen and on paper, so what a teacher checks is what comes out of the printer. */
+.papTwo{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:28px 48px;align-items:start;margin-top:36px}
+.pap fieldset{margin:0 0 22px;padding:0;border:0}.pap legend{padding:0 0 6px;font:740 1.16rem/1.25 var(--head);color:#fff}
+.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:7px 0;cursor:pointer;color:#dbe7ee;line-height:1.4}.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:#3fdcf3}.ck small{display:block;color:var(--mist);font-size:.92rem}
+.pap .tx{display:block;margin-top:18px;font-weight:650;color:#fff}.pap .tx input{display:block;width:100%;margin-top:6px;padding:10px 13px;min-height:46px;border:1px solid #41667c;border-radius:9px;background:#081620;color:#fff;font:400 1.02rem/1.4 var(--sans)}
+.ver{margin-top:22px;padding:20px 22px 22px;border-radius:16px;background:linear-gradient(#11293a,#0b1a26);box-shadow:inset 0 0 0 1px #ffffff1c}.ver .k{color:#c3d5e0}.ver .v{margin-top:2px;font:750 1.7rem/1.2 var(--mono);letter-spacing:-.02em;color:#fff}.ver .s{margin-top:4px;color:var(--mist)}.ver .acts{margin-top:16px}.ver .button:disabled{opacity:.45;cursor:default}
+.pap .note{min-height:1.6em;margin-top:10px;color:#ffe0a3;max-width:52ch}.pap .note:empty{display:none}.pap .fine{margin-top:14px}
+.look{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-height:calc(100vh - var(--bar) - 40px);overflow:auto;position:sticky;top:calc(var(--bar) + 16px);padding:4px;border-radius:10px}
+
+/* ---------- the pages ---------- */
+.tst{color:#14252f;background:#fff;font:400 9.2pt/1.33 var(--sans)}.look .cap{margin:0;color:#c3d5e0}.look .cap b{color:#fff}.look .cap~.cap{margin-top:10px}.look .tst{padding:.5in .6in .6in;border-radius:6px;box-shadow:0 20px 40px -20px #000}
+.tst :is(h2,h3,p,dl,dd,ol){margin:0;padding:0}.tst ol{list-style:none}
+.tst header{display:flex;justify-content:space-between;align-items:center;padding-bottom:7pt;border-bottom:1.5pt solid #0a2233}.tst .mark{display:flex;align-items:center;gap:7pt;font:800 13pt/1 var(--head);color:#0a2233}.tst .kind{font:600 10.5pt/1 var(--mono);color:#0a2233}
+.tst .ttl{font:800 20pt/1.15 var(--head)!important;letter-spacing:-.015em!important;color:#0a2233!important;margin-top:9pt!important}.tst .for{color:#38505e;font-size:11pt}
+.tst h3{font:750 12.5pt/1.2 var(--head)!important;letter-spacing:0!important;color:#0a2233!important;break-after:avoid}
+.tst .fill{display:grid;grid-template-columns:1fr 2in;gap:24pt;margin-top:9pt!important}.tst .fill div{display:flex;gap:6pt;align-items:flex-end}.tst .fill dt{color:#38505e;font-size:9.5pt}.tst .fill dd{flex:1;border-bottom:.75pt solid #5c717d;height:15pt}
+.tst .how{margin-top:8pt!important;color:#38505e;max-width:none;break-after:avoid}.tst section{margin-top:12pt}
+.qs{columns:2;column-gap:22pt;margin-top:6pt!important;counter-reset:q}.qs>li{display:grid;grid-template-columns:18pt minmax(0,1fr);break-inside:avoid;padding-bottom:6.5pt;counter-increment:q}.qs>li::before{content:counter(q);grid-row:span 2;font-weight:700;color:#0a2233}.qs p{color:#0a2233;font-weight:600}.qs ol{grid-column:2;margin-top:1.5pt!important}.qs ol li{display:grid;grid-template-columns:15pt minmax(0,1fr);padding:.4pt 0;color:#14252f}.qs .sh{display:grid;grid-template-columns:1fr 1fr;column-gap:10pt}.qs ol b{font-weight:600;color:#38505e}
+.qs>li.end{display:block;counter-increment:none;padding:0 0 0 18pt;break-before:avoid;color:#4a606d;font-size:9pt}.qs>li.end::before{content:none}
+/* the answer sheet */
+.ans .side{display:grid;grid-template-columns:repeat(4,1fr);gap:20pt;margin-top:4pt}.ans .long .bub{columns:4;column-gap:20pt}.ans .few{grid-template-columns:repeat(2,1fr);gap:44pt}.ans .long>section{break-inside:avoid}.ans .long .bub li{padding:1pt 0}.ans .long .bub li:nth-child(5n){margin-bottom:3pt}
+.bub{margin-top:6pt!important}.bub li{display:flex;align-items:center;gap:6pt;padding:2.3pt 0;break-inside:avoid}.bub li:nth-child(5n){margin-bottom:5pt}.bub b{width:17pt;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;color:#0a2233}.bub i{width:13pt;height:13pt;border:.8pt solid #38505e;border-radius:50%;display:grid;place-items:center;font:500 7.5pt/1 var(--sans);color:#38505e}
+.ans .score{margin-top:8pt!important;padding-top:7pt;border-top:.75pt solid #7f929d;font-size:9.5pt;color:#38505e;line-height:1.7}.ans .score u{display:inline-block;width:26pt;border-bottom:.75pt solid #5c717d;text-decoration:none}
+@media print,(min-width:761px){.ans .few .bub li{gap:15pt;padding:2.2pt 0}.ans .few .bub i{width:15pt;height:15pt;font-size:8pt}}
+/* the key */
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:0 26pt}.quick p{display:grid;grid-template-columns:repeat(10,1fr);gap:3pt 0;margin-top:5pt!important}.quick span{font-weight:700;color:#0a2233;white-space:nowrap}.quick small{display:inline-block;min-width:11pt;margin:0 3pt 0 0;text-align:right;font-size:7.5pt;font-weight:400;color:#4a606d}
+.why{columns:2;column-gap:26pt;margin-top:6pt!important;font-size:8.8pt;line-height:1.35}.why li{display:grid;grid-template-columns:18pt 14pt minmax(0,1fr);break-inside:avoid;padding-bottom:6pt}.why .qn{color:#4a606d;font-variant-numeric:tabular-nums}.why li>b{color:#00606f;font-weight:800}.why strong{color:#0a2233;font-weight:650}.why .ref{color:#4a606d;white-space:nowrap}
+.srcs ol{columns:2;column-gap:26pt;counter-reset:s;margin-top:6pt!important;font-size:7.7pt;line-height:1.28}.srcs li{display:grid;grid-template-columns:20pt minmax(0,1fr);counter-increment:s;padding:1pt 0 2.2pt;break-inside:avoid;overflow-wrap:anywhere}.srcs li::before{content:"[" counter(s) "]";color:#4a606d}.srcs b{color:#0a2233;font-weight:650}.srcs span{color:#00606f}
+
+@media (max-width:1100px){.papTwo{grid-template-columns:minmax(0,1fr)}.look{position:static;max-height:none}}
+@media (max-width:760px){.look .tst{padding:20px 16px}.qs,.why,.srcs ol{columns:1}.quick{grid-template-columns:1fr}.ans .side,.ans .long .bub{grid-template-columns:repeat(2,1fr);columns:2}}
+@media print{@page{size:letter;margin:.45in .55in .55in}.papPage #paper .tst+.tst{break-before:page}.qs,.why,.srcs ol{columns:2}.quick{grid-template-columns:repeat(2,1fr)}.ans .side:not(.few){grid-template-columns:repeat(4,1fr);columns:auto}.ans .long .bub{columns:4}}
