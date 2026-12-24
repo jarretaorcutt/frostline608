@@ -1,0 +1,19 @@
+/* The quiet line under a question: its sources, the skill, and "Tell us". cite.js draws it. Everything starts with .cite, so it can sit on any page. */
+.cite{--cite-ink:#a9c0cf;--cite-link:#cfe6f0;color:var(--cite-ink);font-size:.84rem;line-height:1.5;text-wrap:pretty}
+.cite p,.cite-list{margin:0;padding:0}
+.cite p{display:inline}.cite p+p::before{content:" "}
+.cite cite,.cite-list cite{font-style:normal;color:var(--cite-link,#cfe6f0)}
+.cite a,.cite button,.cite-list a{color:var(--cite-link,#cfe6f0);text-decoration:underline;text-decoration-color:#5f8497;text-decoration-thickness:1px;text-underline-offset:.2em}
+.cite button{font:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;text-decoration-style:dotted}
+.cite :is(a,button):hover,.cite-list a:hover{color:#fff;text-decoration-color:currentColor}
+.cite :is(a,button):focus-visible,.cite-list a:focus-visible{outline:3px solid #ffb648;outline-offset:2px;border-radius:3px}
+/* The small arrow says a link leaves the site. It has no words, so a screen reader skips it and hears "opens in a new tab" instead. */
+a.out:not(.button)::after{content:"\2197";content:"\2197"/"";display:inline-block;margin-left:.12em;font-size:.82em;line-height:1;opacity:.75;text-decoration:none}
+.cite .sr,.cite-list .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cite .cite-text{display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:8px 10px;border:1px solid #3a586a;border-radius:8px;background:#08131d;color:#dfeaf1;font:inherit}
+.cite-list{list-style:none;color:#a9c0cf;font-size:.9rem;line-height:1.45}
+.cite-list li+li{margin-top:8px}.cite-list a{font-weight:600}.cite-list .by{color:#a9c0cf}
+.cite-list .kind{display:inline-block;padding:0 7px;border:1px solid #35505f;border-radius:5px;color:#b9cedb;font-size:.78rem;font-weight:600;line-height:1.5}
+/* Under a finger: the sources, the skill and "Tell us" each on a line of their own, and links far enough apart to hit the right one. */
+@media (pointer:coarse){.cite{font-size:.92rem;line-height:1.75}.cite p{display:block}.cite p+p{margin-top:2px}.cite p+p::before{content:none}.cite-tell :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 5px;margin:-6px 0 -8px -5px}.cite-tell button{margin-left:6px}.cite-list li+li{margin-top:14px}.cite-list a{line-height:1.7}}
+@media print{.cite{color:#333}.cite :is(a,cite){color:#000}.cite-tell{display:none!important}}

@@ -1,0 +1,15 @@
+{
+"bench/bench-recover": {"t": "Recover the refrigerant", "h": "bench.html#recover", "g": "Recovery bench", "m": 15},
+"bench/bench-repair": {"t": "Open it and test it", "h": "bench.html#repair", "g": "Recovery bench", "m": 10},
+"bench/bench-evacuate": {"t": "Evacuate and charge", "h": "bench.html#evacuate", "g": "Recovery bench", "m": 15},
+"bench/bench-find-leak": {"t": "The vacuum will not hold", "h": "bench.html#find-leak", "g": "Recovery bench", "m": 5},
+"bench/bench-find-wet": {"t": "It passed 500 and then it did not", "h": "bench.html#find-wet", "g": "Recovery bench", "m": 5},
+"bench/bench-find-oil": {"t": "It gets stuck near 1,500", "h": "bench.html#find-oil", "g": "Recovery bench", "m": 5},
+"bench/bench-job": {"t": "The job, start to finish", "h": "bench.html#job", "g": "Recovery bench", "m": 30},
+"fault/call": {"t": "Any service call", "h": "faults.html", "g": "Find the fault", "m": 10},
+"sim/calls": {"t": "A service call in the simulator", "h": "simulator.html#calls", "g": "Simulator", "m": 10},
+"sim/questions": {"t": "Exam prep in the simulator", "h": "simulator.html#exam", "g": "Simulator", "m": 10, "r": 1},
+"sim/coach": {"t": "Coach practice", "h": "simulator.html#calls", "g": "Simulator", "m": 5, "r": 1},
+"sim/checks": {"t": "Technical lab checks", "h": "simulator.html#inside", "g": "Simulator", "m": 15},
+"walk/hospital": {"t": "The hospital walk", "h": "system.html#hospital?inside=1", "g": "Go inside", "m": 20}
+}

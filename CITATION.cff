@@ -1,0 +1,17 @@
+# GitHub reads this file and shows a "Cite this repository" button.
+cff-version: 1.2.0
+message: Frostline 608 is the work of Jarret A. Orcutt. Cite the author whenever you teach with it, print it, show it or quote it.
+type: software
+title: Frostline 608
+abstract: Free HVAC/R training in the browser. 3D machines to work on, EPA Section 608 practice, and buildings to design and walk through.
+authors:
+  - family-names: Orcutt
+    given-names: Jarret A.
+    website: https://jarretaorcutt.github.io/
+date-released: 2026-12-24
+url: https://jarretaorcutt.github.io/frostline608/
+license-url: https://github.com/jarretaorcutt/frostline608/blob/main/LICENSE
+keywords:
+  - HVAC/R training
+  - EPA Section 608
+  - career and technical education

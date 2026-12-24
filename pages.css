@@ -1,0 +1,87 @@
+/* The teacher page. On screen it matches the rest of the site. Each lesson plan prints as white pages, alone or with the others. */
+.teach main{padding-bottom:70px}
+.teachTop,.teachPart,.sheets{padding:0 var(--side)}
+.teachTop{padding-top:46px}
+.teachTop .say,.teachPart>.say{margin:14px 0 28px;font-size:1.16rem;color:#d5e4ed;max-width:62ch}
+.teachPart{padding-top:84px}
+.teachPart h2{max-width:22em}
+.teachPart>p{max-width:72ch;margin-top:14px;color:#cddde7}
+.teachPart .citeAs{display:grid;gap:12px;max-width:72ch;margin:24px 0 22px}.citeAs dt{color:#9fb6c4;font-size:.92rem}.citeAs dd{margin:4px 0 0;padding:12px 16px;border:1px solid #234457;border-radius:10px;background:#0b1a26;color:#fff;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.teach .fine{margin-top:16px;color:var(--mist);font-size:.97rem}
+.teachPart .goTo{display:flex;flex-wrap:wrap;gap:12px 14px;margin:0 0 34px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:52px;align-items:center}
+.shot{border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:radial-gradient(90% 80% at 50% 38%,#21475c,#0c1d29 72%);box-shadow:0 34px 60px -34px #000,inset 0 0 0 1px #ffffff17}.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.hub .how{counter-reset:n;margin-top:22px;display:grid;gap:18px}
+.how li{position:relative;padding-left:54px;min-height:40px;color:#c9dae5}.how b{color:#fff;display:block}
+.how li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:2px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 1.05rem/1 var(--head);color:#04141d;background:linear-gradient(160deg,#ffd98c,#ffb648)}
+
+/* ---------- every lesson in one table ---------- */
+.week section+section{margin-top:26px}
+.week h3{display:flex;align-items:center;gap:14px;font-size:1.22rem;font-weight:750;padding-bottom:9px}
+.week h3::after{content:"";flex:1;height:7px;border-radius:9px;background:linear-gradient(#ffffff70,#fff0 40%,#0000 60%,#0006),linear-gradient(90deg,var(--from),var(--to))}
+.week li{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 5.6em 3em;gap:4px 26px;align-items:baseline;padding:11px 4px;border-bottom:1px solid #1b3646}
+.week li:last-child{border-bottom:0}
+.week a{font-weight:650;color:#fff;text-decoration:none}.week a:hover{text-decoration:underline}
+.week p{color:#bfd1dc;line-height:1.45}.week .t{color:#d5e4ed;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.week .k{font:750 .82rem/1 var(--head);color:#04141d;background:var(--cyan);border-radius:5px;padding:4px 7px;justify-self:start}.week .k.none{visibility:hidden}
+
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px;margin-top:22px}.cols3 h3{font-size:1.14rem;font-weight:740}.cols3 p{margin-top:7px;color:#bfd1dc}
+
+/* ---------- plan sheets ---------- */
+.sheets{padding-top:64px;display:grid;gap:34px}
+.sheet{position:relative;min-width:0;padding:clamp(22px,4vw,54px);border-radius:20px;background:linear-gradient(#11293a,#0b1a26);box-shadow:inset 0 0 0 1px #ffffff14,0 40px 70px -44px #000}
+.sheet>*{max-width:860px}
+.by{color:var(--amber);font-weight:650;margin-bottom:12px}.by span{color:#b9cedb;font-weight:400;margin-left:.6em}
+.hub .sheet h2.big,.sheet .name{font:800 clamp(2rem,3.6vw,3rem)/1.05 var(--head);letter-spacing:-.028em;color:#fff}
+.sheet .lede{margin-top:14px;font-size:1.28rem;line-height:1.42;color:#e3eff6}
+.sheet h3{margin-top:28px;font-size:1.24rem;font-weight:750}.sheet h4,.author h3{margin:0 0 4px;font:700 1.08rem/1.35 var(--head);color:#fff}
+.sheet h3+p{margin-top:6px}.sheet p{color:#cddde7}
+.printOne{position:absolute;right:clamp(18px,3vw,40px);top:clamp(18px,3vw,38px)}.printOne[hidden]{display:none}
+.example{margin-top:22px;padding:18px 22px 20px;border-radius:14px;background:#07141e;box-shadow:inset 0 0 0 1px #ffffff14}.example span{color:#9fd9e6;font-size:.96rem}
+.example div{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}.example b{font:700 1.6rem/1.15 var(--mono);letter-spacing:-.03em;color:#fff}.example b:last-child{color:var(--amber)}.example small{display:block;font:400 .93rem/1.35 var(--sans);letter-spacing:0;color:#b9cedb;margin-top:5px}
+.timeline{margin-top:16px}.timeline section{display:grid;grid-template-columns:5.2em 1fr;gap:20px;padding:15px 0;border-top:1px solid #ffffff17}.timeline section>b{font:700 1.02rem/1.5 var(--mono);color:var(--amber);letter-spacing:-.02em}
+.marking{margin-top:12px;padding:18px 22px 20px;border-radius:14px;background:#12303f;border-left:5px solid var(--cyan)}
+.sheet .detail{margin-top:18px}.sheet .foot{margin-top:22px;padding-top:14px;border-top:1px solid #ffffff17;font-size:.93rem;color:var(--mist)}
+.sheet table{width:100%;margin-top:22px;border-collapse:collapse;text-align:left}.sheet th{padding:10px 12px;color:#fff;font-weight:700;border-bottom:2px solid #3f6478}.sheet td{padding:11px 12px;border-bottom:1px solid #ffffff17;color:#cddde7;vertical-align:top}.sheet td:nth-child(2){white-space:nowrap}
+.hub .aboutHead{margin:20px 0 -8px}
+.author .hero{margin-bottom:26px}.eyeline{color:var(--amber);font-weight:650}.author .strap{font-weight:700;color:#fff;font-size:1.12rem;margin-top:8px}.launch{display:inline-block;margin-top:14px;font-weight:650}.author>h2{margin-top:40px}.author .lede+p{margin-top:12px}.author .hero p{margin-top:8px}
+.two,.training{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:12px}.hub .training{gap:8px 30px}.training b{color:#9fe6f2}
+
+@media (min-width:1100px){.sheet>.board{max-width:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 56px;margin-top:10px}.board>.steps{grid-column:1;grid-row:1/3}.board>.side{grid-column:2}.board .example{margin-top:28px}.board .example div{grid-template-columns:1fr 1fr;gap:18px 14px}.lab-side{margin-top:0}}
+/* who made it on the left, what they bring on the right */
+@media screen and (min-width:1100px){.author{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:0 64px;align-items:start}.author>*{grid-column:2}.author .hero{grid-column:1;grid-row:1/span 14}}
+@media (max-width:1000px){.split,.cols3{grid-template-columns:1fr;gap:28px}.week li{grid-template-columns:minmax(0,1fr) 5.6em 3em}.week li p{grid-column:1/-1;grid-row:2}}
+@media (max-width:760px){
+.teachTop,.teachPart,.sheets{padding-left:18px;padding-right:18px}.teachTop{padding-top:28px}.teachPart{padding-top:58px}
+.printOne{position:static;width:100%;margin-bottom:18px}.example div{grid-template-columns:1fr 1fr}.two,.training{grid-template-columns:1fr}
+.timeline section{grid-template-columns:1fr;gap:2px}.sheet td,.sheet th{padding:9px 6px;font-size:.95rem}.sheet{border-radius:14px}
+.week a{display:inline-block;padding:7px 0}
+}
+
+@media screen and (max-width:480px){
+.example div{grid-template-columns:1fr;gap:9px}.example b{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;font-size:1.3rem}.example small{margin:0}
+.sheet :is(table,tbody,tr,td){display:block}.sheet thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sheet tr{padding:12px 0;border-bottom:1px solid #ffffff17}.sheet td,.sheet td:nth-child(2){padding:2px 0;border:0;white-space:normal;text-align:left}
+}
+
+/* ---------- paper: white sheets, dark ink, each plan on its own page. body.one prints only the plan whose button was pressed. ---------- */
+@page{size:letter;margin:.55in .6in}
+@media print{
+.teach{font:10.6pt/1.4 'Segoe UI',system-ui,sans-serif;background:#fff}
+.teachTop,.teachPart,.sheets{padding:0;display:block}.teachPart{margin-top:18pt}
+.teachTop .tiles,.shot,.printOne,.launch{display:none!important}.split{display:block}
+.teach :is(h1,h2,h3,h4,.name,.how b,.week a,.sheet th,.author .strap,.example b,.example b:last-child){color:#0a2233!important}
+.teach :is(p,li,td,dd,.say,.fine,.foot,.detail,.week p,.week .t,.example small,.example span,.by span){color:#24333d!important}
+.teach :is(.by,.eyeline,.timeline section>b,.training b){color:#00606f!important}
+.hub.teach h1{font-size:25pt}.teachPart h2{font-size:15pt}.hub .sheet h2.big,.sheet .name{font-size:23pt}
+.how li::before{background:none;border:1pt solid #00606f;color:#00606f!important}
+.week li{grid-template-columns:15em 1fr 4.6em 2.4em;padding:3.5pt 0;border-color:#c7d3da;break-inside:avoid}.week h3{font-size:12pt;break-after:avoid;padding-bottom:2pt}.week h3::after{height:2pt;background:#9fb4c0}.week .k{background:none;color:#00606f!important;padding:0}
+.sheet{padding:0;margin:0;background:none;box-shadow:none;border-radius:0;break-before:page}.sheet>*{max-width:none}.board{display:block}
+.sheet .lede{font-size:13pt;margin-top:6pt}.sheet h3{margin-top:10pt;font-size:12pt}.sheet h4{font-size:11pt}
+.example{background:#eef5f8;box-shadow:none;padding:9pt 12pt;margin-top:10pt}.example b{font-size:16pt}.marking{background:#eef5f8;border-left-color:#00606f;padding:9pt 12pt;break-inside:avoid}
+.timeline section{padding:4.5pt 0;border-color:#c7d3da;break-inside:avoid}.sheet .foot{border-color:#c7d3da;font-size:9pt;margin-top:10pt;padding-top:7pt}.sheet .detail{margin-top:9pt}
+.sheet td,.sheet th{padding:5pt 7pt;border-color:#c7d3da}.hub .aboutHead{break-before:page;margin:0 0 8pt}.aboutHead+.sheet{break-before:auto}
+/* A lesson plan is one sheet of paper. */
+.sheet.lesson{font-size:10pt;line-height:1.32}.sheet.lesson .by{margin-bottom:5pt}.sheet.lesson .board{margin-top:0}.sheet.lesson .lede{font-size:12.5pt;line-height:1.35}
+.sheet.lesson :is(.example,.marking){margin-top:8pt;padding:6pt 11pt}.sheet.lesson :is(.timeline,table,.detail,.foot){margin-top:7pt}.sheet.lesson h4{margin-bottom:1pt}.sheet.lesson .foot{padding-top:5pt}
+.one main{padding-bottom:0!important}.one main>:not(.sheets),.one .sheets>:not(.printing){display:none!important}.one .sheet.printing{break-before:auto}
+}

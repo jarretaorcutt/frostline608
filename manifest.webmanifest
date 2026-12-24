@@ -1,0 +1,59 @@
+{
+  "name": "Frostline: HVAC training",
+  "short_name": "Frostline",
+  "description": "Free HVAC/R training: 3D lessons, service calls, EPA 608 practice and design tools, by Jarret A. Orcutt.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08131d",
+  "theme_color": "#08131d",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "en-US",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "shortcuts": [
+    {
+      "name": "Lessons",
+      "url": "./course.html"
+    },
+    {
+      "name": "Practice",
+      "url": "./practice.html"
+    },
+    {
+      "name": "Section 608 practice exam",
+      "url": "./exam.html",
+      "short_name": "608 exam"
+    },
+    {
+      "name": "Build",
+      "url": "./build.html"
+    },
+    {
+      "name": "Go inside",
+      "url": "./inside.html"
+    }
+  ]
+}
