@@ -1,0 +1,4068 @@
+{
+ "asof": "2026-12-23",
+ "rights": "Our own words are copyright 2026 Jarret A. Orcutt, all rights reserved. The wording under \"standards\" is EPA’s. EPA allows it for non-commercial, scientific and educational use. Name EPA as the source.",
+ "say": {
+  "scope": "This covers refrigerant work, service and the science behind them. It does not replace a full program. Installing, duct, pipe, maintenance and customer work are taught in your shop.",
+  "hands": "Shown on screen. Your instructor signs off the hands-on part.",
+  "exam": "Only the practice exam asks this. Its lesson is still to come.",
+  "gap": "Not taught here yet.",
+  "maps": "Our questions ask this EPA topic.",
+  "part": "Our questions ask part of this EPA topic.",
+  "hole": "Our questions do not fully ask this EPA topic yet.",
+  "checked": "EPA has not checked this map.",
+  "first": "For a first job",
+  "more": "After a first job",
+  "teacher": "For the teacher"
+ },
+ "strands": [
+  {
+   "id": "saf",
+   "name": "Working safely"
+  },
+  {
+   "id": "heat",
+   "name": "Heat and pressure"
+  },
+  {
+   "id": "cyc",
+   "name": "The cycle"
+  },
+  {
+   "id": "ele",
+   "name": "Electricity and motors"
+  },
+  {
+   "id": "shp",
+   "name": "Tubing and brazing"
+  },
+  {
+   "id": "ref",
+   "name": "Refrigerants"
+  },
+  {
+   "id": "law",
+   "name": "The rules"
+  },
+  {
+   "id": "rec",
+   "name": "Recovery"
+  },
+  {
+   "id": "vac",
+   "name": "Test, evacuate and charge"
+  },
+  {
+   "id": "a2l",
+   "name": "Refrigerants that burn"
+  },
+  {
+   "id": "air",
+   "name": "Air"
+  },
+  {
+   "id": "hot",
+   "name": "Heating and hot water"
+  },
+  {
+   "id": "des",
+   "name": "Sizing and design"
+  },
+  {
+   "id": "job",
+   "name": "Service calls"
+  },
+  {
+   "id": "crf",
+   "name": "Cold rooms and store refrigeration"
+  },
+  {
+   "id": "big",
+   "name": "Chillers, towers and evaporative coolers"
+  },
+  {
+   "id": "lab",
+   "name": "Planning a school lab"
+  }
+ ],
+ "skills": [
+  {
+   "id": "saf-01",
+   "strand": "saf",
+   "can": "Shut the power off, drain the capacitor and prove the unit is dead",
+   "trade": "Electrical lockout and verification",
+   "level": "first",
+   "hands": true,
+   "stored": 5,
+   "maps": {},
+   "src": [
+    [
+     "cfr29-1910-147",
+     ""
+    ],
+    [
+     "cfr29-1910-333",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "saf-02",
+   "strand": "saf",
+   "can": "Say how refrigerant can hurt you, and dress for it",
+   "trade": "Refrigerant hazards and protective gear",
+   "level": "first",
+   "hands": true,
+   "stored": 7,
+   "maps": {
+    "epa608": [
+     "core-safety-1"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "core-safety-2"
+    ]
+   },
+   "src": [
+    [
+     "ashraesafe",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Safety"
+    ]
+   ]
+  },
+  {
+   "id": "saf-03",
+   "strand": "saf",
+   "can": "Act on a carbon monoxide alarm or a gas smell: everyone out, then call from outside",
+   "trade": "Carbon monoxide and gas leak response",
+   "level": "first",
+   "stored": 4,
+   "maps": {},
+   "src": [
+    [
+     "epa-co-protect",
+     "Play it Safe"
+    ],
+    [
+     "epa-co-indoor",
+     ""
+    ],
+    [
+     "oxbox-j951x",
+     "p. 1"
+    ]
+   ]
+  },
+  {
+   "id": "saf-04",
+   "strand": "saf",
+   "can": "Get ready for hot work, watch for fire after it, and say what a flame does to refrigerant",
+   "trade": "Hot work and fire prevention",
+   "level": "first",
+   "hands": true,
+   "stored": 8,
+   "maps": {
+    "epa608": [
+     "type1-safety-1"
+    ]
+   },
+   "src": [
+    [
+     "cfr29-1910-252",
+     ""
+    ],
+    [
+     "cfr29-1910-157",
+     ""
+    ],
+    [
+     "epatopics",
+     "Type 1, Safety"
+    ]
+   ]
+  },
+  {
+   "id": "saf-05",
+   "strand": "saf",
+   "can": "Say when to stay out of a machinery room or a cold room, and what keeps people safe in one",
+   "trade": "Machinery room and cold room safety",
+   "level": "first",
+   "stored": 7,
+   "maps": {
+    "epa608": [
+     "type2-safety-2",
+     "type3-safety-1",
+     "type3-safety-2"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "core-safety-1",
+     "core-safety-2"
+    ]
+   },
+   "src": [
+    [
+     "ashrae-15",
+     ""
+    ],
+    [
+     "ashrae15-2022-o",
+     ""
+    ],
+    [
+     "ashraesafe",
+     ""
+    ],
+    [
+     "cfr29-1915-11",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Safety; Type 2, Safety; Type 3, Safety"
+    ]
+   ]
+  },
+  {
+   "id": "saf-06",
+   "strand": "saf",
+   "can": "Walk through a shop and find what breaks a safety rule",
+   "trade": "Shop safety inspection",
+   "level": "first",
+   "stored": 6,
+   "maps": {},
+   "src": [
+    [
+     "cfr29-1910-151",
+     ""
+    ],
+    [
+     "cfr29-1910-303",
+     ""
+    ],
+    [
+     "cfr29-1910-106",
+     ""
+    ],
+    [
+     "cfr29-1910-253",
+     ""
+    ],
+    [
+     "cfr29-1910-252",
+     "paragraph (c)(2)"
+    ],
+    [
+     "cfr29-1910-157",
+     ""
+    ],
+    [
+     "cfr29-1910-36",
+     ""
+    ],
+    [
+     "cfr29-1910-176",
+     "paragraph (a)"
+    ]
+   ]
+  },
+  {
+   "id": "saf-07",
+   "strand": "saf",
+   "can": "Climb a ladder, work on a roof, work alone and lift without getting hurt",
+   "trade": "Ladders, roofs, working alone, lifting and fall protection",
+   "level": "first",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "heat-01",
+   "strand": "heat",
+   "can": "Say which way heat flows, and tell heat that warms from heat that melts or boils",
+   "trade": "Sensible and latent heat",
+   "level": "first",
+   "stored": 7,
+   "maps": {},
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 2"
+    ],
+    [
+     "sugarman-2007",
+     "p. 17 to 18"
+    ]
+   ]
+  },
+  {
+   "id": "heat-02",
+   "strand": "heat",
+   "can": "Work out heat in Btu and cooling in tons",
+   "trade": "Btu and tons of cooling",
+   "level": "first",
+   "stored": 6,
+   "maps": {},
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 13 and 18"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 30"
+    ]
+   ]
+  },
+  {
+   "id": "heat-03",
+   "strand": "heat",
+   "can": "Explain why pressure sets the temperature a liquid boils at, and read it off a chart",
+   "trade": "Saturation and the pressure-temperature chart",
+   "level": "first",
+   "stored": 14,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "type1-recover-1",
+     "type2-cycle-2"
+    ]
+   },
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 50 to 51"
+    ],
+    [
+     "lennox-14hpx",
+     "p. 27, table 3"
+    ],
+    [
+     "coolprop",
+     ""
+    ],
+    [
+     "epatopics",
+     "Type 1, Recovery Techniques; Type 2, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "heat-04",
+   "strand": "heat",
+   "can": "Read a gauge in psig, in psia and in inches of mercury",
+   "trade": "Gauge, absolute and vacuum pressure",
+   "level": "first",
+   "stored": 5,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "core-cycle-2",
+     "type2-cycle-2"
+    ]
+   },
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 24"
+    ],
+    [
+     "epatopics",
+     "Core, Refrigeration; Type 2, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "heat-05",
+   "strand": "heat",
+   "can": "Follow the cycle on a pressure and enthalpy chart",
+   "trade": "Pressure-enthalpy chart",
+   "level": "more",
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "cyc-06",
+   "strand": "cyc",
+   "can": "Name the parts of the loop in order, and say what is in each line",
+   "trade": "Refrigerant circuit components",
+   "level": "first",
+   "stored": 5,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "core-cycle-1",
+     "type2-cycle-3"
+    ]
+   },
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 27"
+    ],
+    [
+     "esco-quick-guide-2019",
+     "p. 21 and 27"
+    ],
+    [
+     "epatopics",
+     "Core, Refrigeration; Type 2, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "cyc-01",
+   "strand": "cyc",
+   "can": "Say where the heat in a house goes when the cooling runs",
+   "trade": "Heat absorbed and heat rejected",
+   "level": "first",
+   "stored": 5,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "core-cycle-1"
+    ]
+   },
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 67"
+    ],
+    [
+     "epatopics",
+     "Core, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "cyc-02",
+   "strand": "cyc",
+   "can": "Find the compressor and say what it does to pressure",
+   "trade": "Compressor function",
+   "level": "first",
+   "stored": 4,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "core-cycle-1"
+    ]
+   },
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 27"
+    ],
+    [
+     "epatopics",
+     "Core, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "cyc-10",
+   "strand": "cyc",
+   "can": "Tell a scroll compressor from a piston one, and say how each squeezes vapor",
+   "trade": "Compressor types",
+   "level": "first",
+   "stored": 5,
+   "maps": {},
+   "src": [
+    [
+     "carrier-service",
+     "p. 20"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 78 to 79"
+    ]
+   ]
+  },
+  {
+   "id": "cyc-03",
+   "strand": "cyc",
+   "can": "Say what the condenser does, and why head pressure follows the outdoor temperature",
+   "trade": "Condenser and head pressure",
+   "level": "first",
+   "stored": 5,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "type2-cycle-2"
+    ]
+   },
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 40 to 41 and 67"
+    ],
+    [
+     "carrier-service",
+     "p. 25"
+    ],
+    [
+     "epatopics",
+     "Type 2, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "cyc-04",
+   "strand": "cyc",
+   "can": "Say what a metering device does to pressure and temperature",
+   "trade": "Metering device function",
+   "level": "first",
+   "stored": 6,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "core-cycle-1"
+    ]
+   },
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 29 to 30"
+    ],
+    [
+     "esco-quick-guide-2019",
+     "p. 27"
+    ],
+    [
+     "epatopics",
+     "Core, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "cyc-09",
+   "strand": "cyc",
+   "can": "Explain how a TXV and a fixed orifice feed the coil",
+   "trade": "Expansion valves and fixed orifices",
+   "level": "first",
+   "stored": 8,
+   "maps": {},
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 87"
+    ],
+    [
+     "esco-quick-guide-2019",
+     "p. 27 and 29"
+    ],
+    [
+     "carrier-service",
+     "p. 31"
+    ]
+   ]
+  },
+  {
+   "id": "cyc-11",
+   "strand": "cyc",
+   "can": "Pick the right gauge set, and connect it to the right ports",
+   "trade": "Manifold gauge sets",
+   "level": "first",
+   "hands": true,
+   "stored": 5,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "core-cycle-2"
+    ]
+   },
+   "src": [
+    [
+     "lennox-14hpx",
+     "p. 24, figure 20"
+    ],
+    [
+     "epatopics",
+     "Core, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "cyc-05",
+   "strand": "cyc",
+   "can": "Find superheat from a gauge and a pipe thermometer",
+   "trade": "Superheat",
+   "level": "first",
+   "hands": true,
+   "stored": 14,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "core-cycle-1",
+     "type2-cycle-2"
+    ]
+   },
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 29"
+    ],
+    [
+     "carrier-service",
+     "p. 37"
+    ],
+    [
+     "epatopics",
+     "Core, Refrigeration; Type 2, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "cyc-07",
+   "strand": "cyc",
+   "can": "Find subcooling from a gauge and a pipe thermometer",
+   "trade": "Subcooling",
+   "level": "first",
+   "hands": true,
+   "stored": 4,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "type2-cycle-2"
+    ]
+   },
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 29"
+    ],
+    [
+     "carrier-service",
+     "p. 36"
+    ],
+    [
+     "epatopics",
+     "Type 2, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "cyc-08",
+   "strand": "cyc",
+   "can": "Say what ruins a compressor: a high compression ratio, liquid coming back, or starting it in a vacuum",
+   "trade": "Compressor failure: ratio, floodback and vacuum",
+   "level": "first",
+   "stored": 9,
+   "maps": {
+    "epa608": [
+     "type2-safety-1"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "type2-cycle-2",
+     "type2-cycle-3"
+    ]
+   },
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 29 and 43"
+    ],
+    [
+     "carrier-service",
+     "p. 23, 27 and 30"
+    ],
+    [
+     "htpg-systems",
+     "p. 12"
+    ],
+    [
+     "epatopics",
+     "Type 2, Refrigeration; Type 2, Safety"
+    ]
+   ]
+  },
+  {
+   "id": "ele-02",
+   "strand": "ele",
+   "can": "Measure volts, amps and ohms, and work out how much a circuit can carry",
+   "trade": "Electrical measurements",
+   "level": "first",
+   "hands": true,
+   "stored": 6,
+   "maps": {},
+   "src": [
+    [
+     "carrier-service",
+     "p. 12, 13 and 22"
+    ],
+    [
+     "carrier-24abb",
+     "p. 7"
+    ],
+    [
+     "rheem-rp14",
+     "p. 25"
+    ]
+   ]
+  },
+  {
+   "id": "ele-05",
+   "strand": "ele",
+   "can": "Read a wiring diagram and match it to the unit",
+   "trade": "Wiring diagrams",
+   "level": "first",
+   "stored": 6,
+   "maps": {},
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 25 to 26 and 53"
+    ]
+   ]
+  },
+  {
+   "id": "ele-03",
+   "strand": "ele",
+   "can": "Follow a 24 volt call through its switches to the contactor",
+   "trade": "Low-voltage control circuits",
+   "level": "first",
+   "stored": 7,
+   "maps": {},
+   "src": [
+    [
+     "carrier-service",
+     "p. 12"
+    ],
+    [
+     "bluefin-cn2p2430",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "ele-04",
+   "strand": "ele",
+   "can": "Find an open switch with a meter",
+   "trade": "Open circuit troubleshooting",
+   "level": "first",
+   "hands": true,
+   "stored": 9,
+   "maps": {},
+   "src": [
+    [
+     "carrier-service",
+     "p. 12 to 13"
+    ],
+    [
+     "rheem-rp14",
+     "p. 38"
+    ]
+   ]
+  },
+  {
+   "id": "ele-06",
+   "strand": "ele",
+   "can": "Explain what makes a motor turn, and what sets its speed",
+   "trade": "Motor theory",
+   "level": "first",
+   "stored": 8,
+   "maps": {},
+   "src": [
+    [
+     "usmotors-1296",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "ele-07",
+   "strand": "ele",
+   "can": "Test a capacitor and the windings of a motor",
+   "trade": "Capacitor and motor winding tests",
+   "level": "first",
+   "hands": true,
+   "stored": 6,
+   "maps": {},
+   "src": [
+    [
+     "carrier-service",
+     "p. 12 and 24"
+    ],
+    [
+     "cfr29-1910-333",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "ele-08",
+   "strand": "ele",
+   "can": "Wire a thermostat, and replace a contactor, a relay or a motor",
+   "trade": "Control and motor replacement",
+   "level": "first",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "ele-09",
+   "strand": "ele",
+   "can": "Check three-phase power, a motor starter and a variable speed drive",
+   "trade": "Three-phase power, starters and drives",
+   "level": "more",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "shp-01",
+   "strand": "shp",
+   "can": "Size, cut, ream and bend copper tube",
+   "trade": "Tube cutting, bending and swaging",
+   "level": "first",
+   "hands": true,
+   "stored": 7,
+   "maps": {},
+   "src": [
+    [
+     "mitsubishi-ocd940",
+     "p. 9"
+    ],
+    [
+     "lennox-14hpx",
+     "p. 12"
+    ],
+    [
+     "malco-tbm",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "shp-02",
+   "strand": "shp",
+   "can": "Make a flare joint that does not leak",
+   "trade": "Flaring",
+   "level": "first",
+   "hands": true,
+   "stored": 6,
+   "maps": {},
+   "src": [
+    [
+     "mitsubishi-ocd940",
+     "p. 9"
+    ],
+    [
+     "mitsubishi-mxz",
+     "p. 5"
+    ]
+   ]
+  },
+  {
+   "id": "shp-03",
+   "strand": "shp",
+   "can": "Braze a joint: set up the torch, flow nitrogen and let the copper melt the rod",
+   "trade": "Brazing",
+   "level": "first",
+   "hands": true,
+   "stored": 8,
+   "maps": {},
+   "src": [
+    [
+     "cfr29-1910-253",
+     ""
+    ],
+    [
+     "cfr29-1926-350",
+     "paragraph (g)(3)"
+    ],
+    [
+     "lennox-14hpx",
+     "p. 11 to 13"
+    ],
+    [
+     "carrier-service",
+     "p. 26"
+    ]
+   ]
+  },
+  {
+   "id": "shp-09",
+   "strand": "shp",
+   "can": "Solder copper water pipe, and join steel, plastic and gas pipe",
+   "trade": "Soldering and pipe joining",
+   "level": "first",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "shp-10",
+   "strand": "shp",
+   "can": "Pick, use and care for hand tools, power tools and meters",
+   "trade": "Hand and power tools",
+   "level": "first",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "ref-01",
+   "strand": "ref",
+   "can": "Say how refrigerants harm the ozone layer, the climate and people, how we know, and which are worst",
+   "trade": "Ozone depletion and global warming",
+   "level": "first",
+   "stored": 15,
+   "maps": {
+    "epa608": [
+     "core-environment-1",
+     "core-environment-2",
+     "core-environment-4",
+     "core-environment-5",
+     "core-environment-6",
+     "core-environment-7"
+    ],
+    "epa609": [
+     "82.40(a)(2)(iii)"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "core-environment-3"
+    ],
+    "epa609": [
+     "82.40(a)(2)(ii)"
+    ]
+   },
+   "src": [
+    [
+     "epaozone",
+     ""
+    ],
+    [
+     "epaods",
+     ""
+    ],
+    [
+     "epagwp",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Environmental Impacts"
+    ]
+   ]
+  },
+  {
+   "id": "ref-02",
+   "strand": "ref",
+   "can": "Find out which refrigerant is in a unit, and which pressure class it is",
+   "trade": "Refrigerant identification",
+   "level": "first",
+   "stored": 11,
+   "maps": {
+    "epa608": [
+     "core-rules-1",
+     "type2-cycle-1"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "type3-cycle-2"
+    ]
+   },
+   "src": [
+    [
+     "d-class",
+     ""
+    ],
+    [
+     "cfr84-58",
+     "paragraph (a)"
+    ],
+    [
+     "epatopics",
+     "Core, Section 608 Regulations; Type 2, Refrigeration; Type 3, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "ref-03",
+   "strand": "ref",
+   "can": "Say why a blend glides, and why you charge it as a liquid",
+   "trade": "Blends and temperature glide",
+   "level": "first",
+   "stored": 8,
+   "maps": {
+    "epa608": [
+     "core-oils-3"
+    ]
+   },
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 33"
+    ],
+    [
+     "mitsubishi-ocd940",
+     "p. 3"
+    ],
+    [
+     "coolprop",
+     "R-407C"
+    ],
+    [
+     "epatopics",
+     "Core, Substitute Refrigerants and oils"
+    ]
+   ]
+  },
+  {
+   "id": "ref-04",
+   "strand": "ref",
+   "can": "Say which refrigerant and oil may go into a unit, and why nothing is a drop-in",
+   "trade": "Refrigerant and oil compatibility",
+   "level": "first",
+   "stored": 10,
+   "maps": {
+    "epa608": [
+     "core-oils-1",
+     "core-oils-2",
+     "type1-recover-6",
+     "type2-cycle-4"
+    ]
+   },
+   "src": [
+    [
+     "esco-quick-guide-2019",
+     "p. 12 and 17"
+    ],
+    [
+     "snapw",
+     ""
+    ],
+    [
+     "epar22a",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Substitute Refrigerants and oils; Type 1, Recovery Techniques; Type 2, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "ref-06",
+   "strand": "ref",
+   "can": "Label, carry and ship a refrigerant cylinder the right way",
+   "trade": "Cylinder handling and shipping",
+   "level": "first",
+   "stored": 6,
+   "maps": {
+    "epa608": [
+     "core-shipping-1"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "core-safety-3"
+    ]
+   },
+   "src": [
+    [
+     "dot209",
+     ""
+    ],
+    [
+     "dot39",
+     ""
+    ],
+    [
+     "dot101",
+     ""
+    ],
+    [
+     "cfr49-173-6",
+     ""
+    ],
+    [
+     "ashraesafe",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Safety; Core, Shipping"
+    ]
+   ]
+  },
+  {
+   "id": "law-01",
+   "strand": "law",
+   "can": "Say which refrigerants were phased out, when, under which agreement, and which are being cut back",
+   "trade": "Phaseout and phasedown",
+   "level": "first",
+   "stored": 7,
+   "maps": {
+    "epa608": [
+     "core-law-1",
+     "core-law-2",
+     "core-law-7"
+    ]
+   },
+   "src": [
+    [
+     "epa-ods-phaseout",
+     ""
+    ],
+    [
+     "epaclass1",
+     ""
+    ],
+    [
+     "epahcfc22",
+     ""
+    ],
+    [
+     "epaaim",
+     ""
+    ],
+    [
+     "r847",
+     ""
+    ],
+    [
+     "r8454",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Clean Air Act and Montreal Protocol"
+    ]
+   ]
+  },
+  {
+   "id": "law-02",
+   "strand": "law",
+   "can": "Explain the venting ban, what it leaves out, and what breaking it costs",
+   "trade": "Venting prohibition",
+   "level": "first",
+   "stored": 8,
+   "maps": {
+    "epa608": [
+     "core-law-3",
+     "core-law-5",
+     "core-rules-7"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "core-law-6"
+    ]
+   },
+   "src": [
+    [
+     "epavent",
+     ""
+    ],
+    [
+     "r154a1",
+     ""
+    ],
+    [
+     "r154a2",
+     ""
+    ],
+    [
+     "r154n",
+     ""
+    ],
+    [
+     "r154iso",
+     ""
+    ],
+    [
+     "cfr194",
+     "Table 1, 42 U.S.C. 7413"
+    ],
+    [
+     "epatopics",
+     "Core, Clean Air Act and Montreal Protocol; Core, Section 608 Regulations"
+    ]
+   ]
+  },
+  {
+   "id": "law-09",
+   "strand": "law",
+   "can": "Say what has to happen before a unit or a cylinder goes to scrap",
+   "trade": "Disposal requirements",
+   "level": "first",
+   "exam": true,
+   "stored": 5,
+   "maps": {
+    "epa608": [
+     "core-law-4"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "core-rules-7"
+    ]
+   },
+   "src": [
+    [
+     "r154a1",
+     ""
+    ],
+    [
+     "r155b",
+     ""
+    ],
+    [
+     "r156rec",
+     ""
+    ],
+    [
+     "r84116",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Clean Air Act and Montreal Protocol; Core, Section 608 Regulations"
+    ]
+   ]
+  },
+  {
+   "id": "law-03",
+   "strand": "law",
+   "can": "Pick the certification a job needs, Section 608 by type or Section 609",
+   "trade": "Certification types",
+   "level": "first",
+   "stored": 9,
+   "maps": {
+    "epa608": [
+     "core-rules-3"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "type1-levels-1"
+    ],
+    "epa609": [
+     "82.40(a)(2)(iv)"
+    ]
+   },
+   "src": [
+    [
+     "epacert",
+     ""
+    ],
+    [
+     "r161a",
+     ""
+    ],
+    [
+     "r34a",
+     ""
+    ],
+    [
+     "r32d",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Section 608 Regulations; Type 1, Recovery Requirements"
+    ]
+   ]
+  },
+  {
+   "id": "law-04",
+   "strand": "law",
+   "can": "Say who needs an EPA card, how you earn and keep it, and who may buy refrigerant",
+   "trade": "Technician certification and sales restriction",
+   "level": "first",
+   "stored": 7,
+   "maps": {
+    "epa608": [
+     "core-rules-6"
+    ]
+   },
+   "src": [
+    [
+     "epacert",
+     ""
+    ],
+    [
+     "r161app",
+     ""
+    ],
+    [
+     "r161copy",
+     ""
+    ],
+    [
+     "epasales",
+     ""
+    ],
+    [
+     "r154c",
+     ""
+    ],
+    [
+     "r161scrap",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Section 608 Regulations"
+    ]
+   ]
+  },
+  {
+   "id": "law-05",
+   "strand": "law",
+   "can": "Tell recover, recycle and reclaim apart, and say where each may go and how pure reclaimed refrigerant must be",
+   "trade": "Recovery, recycling and reclamation",
+   "level": "first",
+   "stored": 9,
+   "maps": {
+    "epa608": [
+     "core-rules-5",
+     "core-threer-1",
+     "core-threer-2",
+     "core-threer-3"
+    ]
+   },
+   "part": {
+    "epa609": [
+     "82.40(a)(2)(i)"
+    ]
+   },
+   "src": [
+    [
+     "eparrr",
+     ""
+    ],
+    [
+     "d-three",
+     ""
+    ],
+    [
+     "epareclaim",
+     ""
+    ],
+    [
+     "r154d",
+     ""
+    ],
+    [
+     "r84104",
+     ""
+    ],
+    [
+     "r156h",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Section 608 Regulations; Core, Three R Definitions"
+    ]
+   ]
+  },
+  {
+   "id": "law-06",
+   "strand": "law",
+   "can": "Work out a leak rate, and say if it is over the limit",
+   "trade": "Leak rate calculation",
+   "level": "first",
+   "stored": 7,
+   "maps": {
+    "epa608": [
+     "type2-rates-1",
+     "type2-rates-2",
+     "type3-rates-1",
+     "type3-rates-2"
+    ]
+   },
+   "src": [
+    [
+     "d-leak",
+     ""
+    ],
+    [
+     "r157c2",
+     ""
+    ],
+    [
+     "r84106c",
+     ""
+    ],
+    [
+     "epatopics",
+     "Type 2, Leak repair requirements; Type 3, Leak repair requirements"
+    ]
+   ]
+  },
+  {
+   "id": "law-07",
+   "strand": "law",
+   "can": "Say which systems the leak repair rule covers, what it asks for, and by when",
+   "trade": "Leak repair requirements",
+   "level": "more",
+   "exam": true,
+   "stored": 12,
+   "maps": {
+    "epa608": [
+     "type2-rates-4",
+     "type3-leaks-4",
+     "type3-leaks-5"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "type2-rates-2",
+     "type2-rates-3"
+    ]
+   },
+   "src": [
+    [
+     "epaleak",
+     ""
+    ],
+    [
+     "epaer",
+     ""
+    ],
+    [
+     "cfr82-157",
+     ""
+    ],
+    [
+     "cfr84-106",
+     ""
+    ],
+    [
+     "r84108",
+     ""
+    ],
+    [
+     "epatopics",
+     "Type 2, Leak repair requirements; Type 3, Leak Detection"
+    ]
+   ]
+  },
+  {
+   "id": "law-08",
+   "strand": "law",
+   "can": "Tell a self-contained recovery machine from a system-dependent one, and say if it is legal for the job",
+   "trade": "Recovery equipment certification",
+   "level": "first",
+   "exam": true,
+   "stored": 4,
+   "maps": {
+    "epa608": [
+     "core-rules-2",
+     "core-rules-4",
+     "type2-levels-3"
+    ]
+   },
+   "src": [
+    [
+     "d-self",
+     ""
+    ],
+    [
+     "r158d",
+     ""
+    ],
+    [
+     "r158h",
+     ""
+    ],
+    [
+     "r156e",
+     ""
+    ],
+    [
+     "epaequip",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Section 608 Regulations; Type 2, Recovery Requirements"
+    ]
+   ]
+  },
+  {
+   "id": "rec-01",
+   "strand": "rec",
+   "can": "Keep refrigerants apart with the right recovery cylinder and a clean machine",
+   "trade": "Recovery cylinders and cross-contamination",
+   "level": "first",
+   "stored": 8,
+   "maps": {
+    "epa608": [
+     "core-recover-1",
+     "core-safety-3",
+     "type2-recover-3"
+    ]
+   },
+   "src": [
+    [
+     "dot39",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Recovery Techniques; Core, Safety; Type 2, Recovery Techniques"
+    ]
+   ]
+  },
+  {
+   "id": "rec-02",
+   "strand": "rec",
+   "can": "Weigh what you recover, and stop at 80 percent full",
+   "trade": "Cylinder fill limits",
+   "level": "first",
+   "hands": true,
+   "stored": 12,
+   "maps": {
+    "epa608": [
+     "core-safety-4"
+    ]
+   },
+   "src": [
+    [
+     "cfr82-f-appb3",
+     ""
+    ],
+    [
+     "cfr49-173-304a",
+     ""
+    ],
+    [
+     "mitsubishi-ocd940",
+     "p. 7"
+    ],
+    [
+     "epatopics",
+     "Core, Safety"
+    ]
+   ]
+  },
+  {
+   "id": "rec-03",
+   "strand": "rec",
+   "can": "Hook up a recovery machine, clear the air and open the path in order",
+   "trade": "Recovery machine setup",
+   "level": "first",
+   "hands": true,
+   "stored": 14,
+   "maps": {},
+   "src": [
+    [
+     "mitsubishi-ocd940",
+     "p. 7"
+    ],
+    [
+     "malco-meru",
+     "p. 2"
+    ],
+    [
+     "r158d",
+     "low-loss fittings on the hoses"
+    ]
+   ]
+  },
+  {
+   "id": "rec-04",
+   "strand": "rec",
+   "can": "Speed up a recovery: liquid first, short wide hoses, a warm unit and a cool cylinder",
+   "trade": "Recovery methods and speed",
+   "level": "first",
+   "stored": 12,
+   "maps": {
+    "epa608": [
+     "core-recover-2",
+     "type2-recover-1",
+     "type2-recover-2"
+    ]
+   },
+   "src": [
+    [
+     "malco-meru",
+     "p. 2"
+    ],
+    [
+     "mitsubishi-mszgx",
+     "p. EN-13"
+    ],
+    [
+     "epatopics",
+     "Core, Recovery Techniques; Type 2, Recovery Techniques"
+    ]
+   ]
+  },
+  {
+   "id": "rec-05",
+   "strand": "rec",
+   "can": "Find how deep to recover a system from the EPA table",
+   "trade": "Required evacuation levels",
+   "level": "first",
+   "stored": 12,
+   "maps": {
+    "epa608": [
+     "type2-levels-1-1",
+     "type2-levels-1-4",
+     "type2-levels-1-5"
+    ]
+   },
+   "src": [
+    [
+     "r156t1",
+     ""
+    ],
+    [
+     "epaevac",
+     ""
+    ],
+    [
+     "d-class",
+     ""
+    ],
+    [
+     "epatopics",
+     "Type 2, Recovery Requirements"
+    ]
+   ]
+  },
+  {
+   "id": "rec-06",
+   "strand": "rec",
+   "can": "Say what makes a repair major, and how deep to recover for a small repair or a leaking system",
+   "trade": "Major repairs and leaking systems",
+   "level": "first",
+   "exam": true,
+   "stored": 7,
+   "maps": {
+    "epa608": [
+     "type2-levels-1-2",
+     "type2-levels-1-3",
+     "type2-levels-2",
+     "type3-levels-1-3",
+     "type3-levels-2"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "type3-levels-1-1",
+     "type3-levels-1-2"
+    ]
+   },
+   "src": [
+    [
+     "d-major",
+     ""
+    ],
+    [
+     "r156zero",
+     ""
+    ],
+    [
+     "r156oil",
+     ""
+    ],
+    [
+     "r156leak",
+     ""
+    ],
+    [
+     "epaservice",
+     ""
+    ],
+    [
+     "epatopics",
+     "Type 2, Recovery Requirements; Type 3, Recovery Requirements"
+    ]
+   ]
+  },
+  {
+   "id": "rec-07",
+   "strand": "rec",
+   "can": "Wait after a recovery, and act when the pressure comes back",
+   "trade": "Pressure rise after recovery",
+   "level": "first",
+   "stored": 8,
+   "maps": {
+    "epa608": [
+     "type2-recover-4",
+     "type3-levels-4"
+    ]
+   },
+   "src": [
+    [
+     "r156a",
+     ""
+    ],
+    [
+     "esco-609-2016",
+     "p. 5"
+    ],
+    [
+     "epatopics",
+     "Type 2, Recovery Techniques; Type 3, Recovery Requirements"
+    ]
+   ]
+  },
+  {
+   "id": "rec-08",
+   "strand": "rec",
+   "can": "Tell when a unit counts as a small appliance",
+   "trade": "Small appliance definition",
+   "level": "first",
+   "stored": 4,
+   "maps": {
+    "epa608": [
+     "type1-levels-1"
+    ]
+   },
+   "src": [
+    [
+     "d-small",
+     ""
+    ],
+    [
+     "epatopics",
+     "Type 1, Recovery Requirements"
+    ]
+   ]
+  },
+  {
+   "id": "rec-11",
+   "strand": "rec",
+   "can": "Pick the recovery target for a small appliance: 90 percent, 80 percent or 4 inches of vacuum",
+   "trade": "Small appliance recovery targets",
+   "level": "first",
+   "stored": 8,
+   "maps": {
+    "epa608": [
+     "type1-levels-2",
+     "type1-levels-3"
+    ]
+   },
+   "src": [
+    [
+     "r156b",
+     ""
+    ],
+    [
+     "epaservice",
+     ""
+    ],
+    [
+     "epatopics",
+     "Type 1, Recovery Requirements"
+    ]
+   ]
+  },
+  {
+   "id": "rec-09",
+   "strand": "rec",
+   "can": "Work out the ounces or pounds to recover from a small appliance",
+   "trade": "Small appliance recovery calculation",
+   "level": "first",
+   "stored": 10,
+   "maps": {
+    "epa608": [
+     "type1-levels-3"
+    ]
+   },
+   "src": [
+    [
+     "r156b",
+     ""
+    ],
+    [
+     "epaservice",
+     ""
+    ],
+    [
+     "epatopics",
+     "Type 1, Recovery Requirements"
+    ]
+   ]
+  },
+  {
+   "id": "rec-10",
+   "strand": "rec",
+   "can": "Get the charge out of a sealed refrigerator, dead compressor or not, and take your fittings off after",
+   "trade": "Recovery from sealed units",
+   "level": "first",
+   "hands": true,
+   "exam": true,
+   "stored": 11,
+   "maps": {
+    "epa608": [
+     "type1-recover-2",
+     "type1-recover-3",
+     "type1-recover-4",
+     "type1-recover-5"
+    ]
+   },
+   "src": [
+    [
+     "d-self",
+     ""
+    ],
+    [
+     "r154e",
+     ""
+    ],
+    [
+     "epatopics",
+     "Type 1, Recovery Techniques"
+    ]
+   ]
+  },
+  {
+   "id": "vac-01",
+   "strand": "vac",
+   "can": "Leak test before you charge: pick the right gas, test with dry nitrogen and judge the result",
+   "trade": "Nitrogen pressure test",
+   "level": "first",
+   "hands": true,
+   "stored": 16,
+   "maps": {
+    "epa608": [
+     "core-safety-5",
+     "type2-leaks-2",
+     "type2-leaks-3"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "core-safety-6"
+    ]
+   },
+   "src": [
+    [
+     "mitsubishi-ocd940",
+     "p. 25"
+    ],
+    [
+     "carrier-service",
+     "p. 33"
+    ],
+    [
+     "r154n",
+     ""
+    ],
+    [
+     "esco-609-2016",
+     "p. 7"
+    ],
+    [
+     "epatopics",
+     "Core, Safety; Type 2, Leak Detection"
+    ]
+   ]
+  },
+  {
+   "id": "vac-02",
+   "strand": "vac",
+   "can": "Spot the signs of a leak, and pin it down with soap or dye",
+   "trade": "Leak location",
+   "level": "first",
+   "hands": true,
+   "stored": 12,
+   "maps": {
+    "epa608": [
+     "type2-leaks-1"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "core-cycle-3"
+    ]
+   },
+   "src": [
+    [
+     "carrier-service",
+     "p. 33"
+    ],
+    [
+     "whirlpool-r105",
+     "p. 22 to 23"
+    ],
+    [
+     "cfr82-152",
+     "the words for a follow-up verification test"
+    ],
+    [
+     "epatopics",
+     "Core, Refrigeration; Type 2, Leak Detection"
+    ]
+   ]
+  },
+  {
+   "id": "vac-03",
+   "strand": "vac",
+   "can": "Sweep for a leak with an electronic detector, and check a reading before you trust it",
+   "trade": "Electronic leak detection",
+   "level": "first",
+   "hands": true,
+   "stored": 5,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "core-cycle-3",
+     "type2-leaks-3"
+    ]
+   },
+   "src": [
+    [
+     "carrier-service",
+     "p. 33"
+    ],
+    [
+     "cfr82-152",
+     "the words for a follow-up verification test"
+    ],
+    [
+     "epatopics",
+     "Core, Refrigeration; Type 2, Leak Detection"
+    ]
+   ]
+  },
+  {
+   "id": "vac-09",
+   "strand": "vac",
+   "can": "Say why you pull a deep vacuum: what air and moisture do inside a system",
+   "trade": "Purpose of evacuation",
+   "level": "first",
+   "stored": 4,
+   "maps": {
+    "epa608": [
+     "core-dryout-1"
+    ]
+   },
+   "src": [
+    [
+     "htpg-systems",
+     "p. 12"
+    ],
+    [
+     "epatopics",
+     "Core, Dehydration Evacuation"
+    ]
+   ]
+  },
+  {
+   "id": "vac-04",
+   "strand": "vac",
+   "can": "Set up a vacuum pump and put the micron gauge where it tells the truth",
+   "trade": "Vacuum pump and micron gauge setup",
+   "level": "first",
+   "hands": true,
+   "stored": 10,
+   "maps": {},
+   "src": [
+    [
+     "carrier-service",
+     "p. 35"
+    ],
+    [
+     "htpg-systems",
+     "p. 12"
+    ]
+   ]
+  },
+  {
+   "id": "vac-05",
+   "strand": "vac",
+   "can": "Pull a deep vacuum, then tell a tight system from a wet or leaking one",
+   "trade": "Deep vacuum and decay test",
+   "level": "first",
+   "hands": true,
+   "stored": 13,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "core-dryout-1"
+    ]
+   },
+   "src": [
+    [
+     "carrier-service",
+     "p. 35, fig. 36"
+    ],
+    [
+     "htpg-systems",
+     "p. 12"
+    ],
+    [
+     "esco-quick-guide-2019",
+     "p. 17"
+    ],
+    [
+     "trane-4twx6",
+     "p. 11"
+    ],
+    [
+     "epatopics",
+     "Core, Dehydration Evacuation"
+    ]
+   ]
+  },
+  {
+   "id": "vac-06",
+   "strand": "vac",
+   "can": "Weigh in a charge, with the extra for a long line set",
+   "trade": "Charging by weight",
+   "level": "first",
+   "hands": true,
+   "stored": 5,
+   "maps": {},
+   "src": [
+    [
+     "lennox-14hpx",
+     "p. 24"
+    ],
+    [
+     "rheem-rp14",
+     "p. 28"
+    ]
+   ]
+  },
+  {
+   "id": "vac-10",
+   "strand": "vac",
+   "can": "Check the charge on a running unit: superheat with a fixed orifice, subcooling with a TXV",
+   "trade": "Charging by superheat and subcooling",
+   "level": "first",
+   "hands": true,
+   "stored": 5,
+   "maps": {},
+   "src": [
+    [
+     "carrier-service",
+     "p. 36 to 37"
+    ],
+    [
+     "carrier-24abb",
+     "p. 4 to 6"
+    ],
+    [
+     "estar-hvac-checklist",
+     "p. 1, items 2.1 to 2.16"
+    ]
+   ]
+  },
+  {
+   "id": "vac-07",
+   "strand": "vac",
+   "can": "Work through a repair in order, from recovery to caps back on",
+   "trade": "Repair sequence",
+   "level": "first",
+   "hands": true,
+   "stored": 11,
+   "maps": {},
+   "src": [
+    [
+     "epaservice",
+     ""
+    ],
+    [
+     "carrier-service",
+     "p. 33 and 35"
+    ]
+   ]
+  },
+  {
+   "id": "vac-08",
+   "strand": "vac",
+   "can": "Service a car air conditioner by its label and its own fittings",
+   "trade": "Motor vehicle air conditioning service",
+   "level": "first",
+   "hands": true,
+   "stored": 6,
+   "maps": {},
+   "part": {
+    "epa609": [
+     "82.40(a)(2)(i)"
+    ]
+   },
+   "src": [
+    [
+     "esco-609-2016",
+     "p. 5 to 9"
+    ],
+    [
+     "epa609",
+     ""
+    ],
+    [
+     "epa-mvac-fittings",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "a2l-01",
+   "strand": "a2l",
+   "can": "Say what a safety class such as A2L means, and what it takes for the gas to burn",
+   "trade": "Flammability classes",
+   "level": "first",
+   "stored": 9,
+   "maps": {},
+   "src": [
+    [
+     "ashrae-unep-classes",
+     ""
+    ],
+    [
+     "ashrae34",
+     ""
+    ],
+    [
+     "ahri-a2l-ch2",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "a2l-02",
+   "strand": "a2l",
+   "can": "Spot and handle an A2L cylinder: red band, label, left-hand threads",
+   "trade": "A2L cylinder handling",
+   "level": "first",
+   "hands": true,
+   "stored": 7,
+   "maps": {},
+   "src": [
+    [
+     "cfr49-173-301",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "a2l-03",
+   "strand": "a2l",
+   "can": "Check the room size and the leak sensor on an A2L unit",
+   "trade": "A2L charge limits and leak sensors",
+   "level": "first",
+   "stored": 5,
+   "maps": {},
+   "src": [
+    [
+     "ashrae152",
+     ""
+    ],
+    [
+     "mitsubishi-ocd940",
+     "p. 10 and 40"
+    ]
+   ]
+  },
+  {
+   "id": "a2l-04",
+   "strand": "a2l",
+   "can": "Make an A2L system safe before you light a torch",
+   "trade": "A2L service safety",
+   "level": "first",
+   "hands": true,
+   "stored": 5,
+   "maps": {},
+   "src": [
+    [
+     "mitsubishi-mszgx",
+     "p. EN-13"
+    ],
+    [
+     "mitsubishi-ocd940",
+     "p. 6"
+    ],
+    [
+     "snapw",
+     ""
+    ],
+    [
+     "ahri-a2l-ch2",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "air-02",
+   "strand": "air",
+   "can": "Explain relative humidity, dew point and wet bulb",
+   "trade": "Psychrometrics",
+   "level": "first",
+   "stored": 5,
+   "maps": {},
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 26 to 31"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 9 and 12"
+    ]
+   ]
+  },
+  {
+   "id": "air-01",
+   "strand": "air",
+   "can": "Tell when a cooling coil takes water out of the air",
+   "trade": "Dehumidification",
+   "level": "first",
+   "stored": 10,
+   "maps": {},
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 74"
+    ],
+    [
+     "ashrae-systems-2000",
+     "p. 2.5"
+    ]
+   ]
+  },
+  {
+   "id": "air-03",
+   "strand": "air",
+   "can": "Size a drain trap, fill it, and keep the pan draining",
+   "trade": "Condensate drainage",
+   "level": "first",
+   "hands": true,
+   "stored": 4,
+   "maps": {},
+   "src": [
+    [
+     "ashrae62-2001-t",
+     ""
+    ],
+    [
+     "bosch-sv",
+     "p. 8"
+    ],
+    [
+     "ashrae-systems-2000",
+     "p. 3.4"
+    ]
+   ]
+  },
+  {
+   "id": "air-04",
+   "strand": "air",
+   "can": "Measure static pressure, find what chokes the air, and balance the rooms",
+   "trade": "Static pressure and air balancing",
+   "level": "first",
+   "hands": true,
+   "stored": 11,
+   "maps": {},
+   "src": [
+    [
+     "estar-hvac-checklist",
+     "p. 1, items 3.2 to 3.8 and 4.2"
+    ],
+    [
+     "jci-rgf19",
+     "p. 32"
+    ],
+    [
+     "acca-jsd",
+     "p. 28"
+    ],
+    [
+     "ashrae-systems-2000",
+     "p. 2.7"
+    ],
+    [
+     "lbnl-registers-2003",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "air-05",
+   "strand": "air",
+   "can": "Work out air speed, and what a faster fan costs",
+   "trade": "Air velocity and the fan laws",
+   "level": "first",
+   "stored": 5,
+   "maps": {},
+   "src": [
+    [
+     "acca-manual-zr",
+     "p. 224 and 227"
+    ],
+    [
+     "acca-qi-plan",
+     "p. 26"
+    ],
+    [
+     "ge-nf96",
+     "p. 4"
+    ],
+    [
+     "jci-rgf19",
+     "p. 8"
+    ]
+   ]
+  },
+  {
+   "id": "air-06",
+   "strand": "air",
+   "can": "Choose a filter, fit it, and know when to change it",
+   "trade": "Filtration",
+   "level": "first",
+   "stored": 12,
+   "maps": {},
+   "src": [
+    [
+     "epa-merv",
+     ""
+    ],
+    [
+     "epa-air-cleaners-3",
+     "p. 17 and 21"
+    ]
+   ]
+  },
+  {
+   "id": "air-07",
+   "strand": "air",
+   "can": "Read a carbon dioxide meter, and bring in enough fresh air",
+   "trade": "Ventilation",
+   "level": "first",
+   "stored": 5,
+   "maps": {},
+   "src": [
+    [
+     "ashrae-pd-co2",
+     ""
+    ],
+    [
+     "epa-codes-iaq",
+     ""
+    ],
+    [
+     "ashrae621s",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "air-08",
+   "strand": "air",
+   "can": "Keep air moving the right way between hospital rooms",
+   "trade": "Room pressure control",
+   "level": "more",
+   "stored": 11,
+   "maps": {},
+   "src": [
+    [
+     "std170w",
+     ""
+    ],
+    [
+     "ashrae170-2021-errata",
+     ""
+    ],
+    [
+     "ashrae170-2021-i",
+     ""
+    ],
+    [
+     "ashrae170-2008-l",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "air-09",
+   "strand": "air",
+   "can": "Find what keeps the air from clearing in a kitchen, a shop or a mine",
+   "trade": "Exhaust and makeup air",
+   "level": "more",
+   "stored": 7,
+   "maps": {},
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 4 and 10 to 11"
+    ],
+    [
+     "cfr30-57-5060",
+     ""
+    ],
+    [
+     "cfr30-57-8529",
+     ""
+    ],
+    [
+     "cfr30-60",
+     "section 60.10"
+    ],
+    [
+     "cfr29-1910-1000",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "air-10",
+   "strand": "air",
+   "can": "Follow air through a large air handler, and say what each part does",
+   "trade": "Air handling units",
+   "level": "more",
+   "stored": 5,
+   "maps": {},
+   "src": [
+    [
+     "ashrae-systems-2000",
+     "p. 2.6 to 2.8"
+    ]
+   ]
+  },
+  {
+   "id": "air-11",
+   "strand": "air",
+   "can": "Make, hang and seal duct",
+   "trade": "Duct fabrication and sealing",
+   "level": "first",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "air-12",
+   "strand": "air",
+   "can": "Set a blower speed or a fan belt, and prove the airflow in the duct",
+   "trade": "Blower and belt adjustment",
+   "level": "first",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "hot-01",
+   "strand": "hot",
+   "can": "Put the start-up of a gas furnace in order, set its temperature rise, and find the step that failed",
+   "trade": "Gas furnace sequence of operation",
+   "level": "first",
+   "hands": true,
+   "stored": 6,
+   "maps": {},
+   "src": [
+    [
+     "jci-rgf19",
+     "p. 31 and 33"
+    ],
+    [
+     "sugarman-2007",
+     "p. 60 to 61"
+    ]
+   ]
+  },
+  {
+   "id": "hot-02",
+   "strand": "hot",
+   "can": "Check that a burner gets enough air, and that its burned gas goes up the vent",
+   "trade": "Combustion air and venting",
+   "level": "first",
+   "hands": true,
+   "stored": 2,
+   "maps": {},
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 49 and 63"
+    ],
+    [
+     "oxbox-j951x",
+     "p. 7 and 9"
+    ]
+   ]
+  },
+  {
+   "id": "hot-09",
+   "strand": "hot",
+   "can": "Set the gas pressure with a manometer, and check a heat exchanger for cracks",
+   "trade": "Gas pressure and heat exchanger checks",
+   "level": "first",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "hot-07",
+   "strand": "hot",
+   "can": "Test a gas or oil burner with a flue gas analyzer",
+   "trade": "Combustion analysis",
+   "level": "first",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "hot-03",
+   "strand": "hot",
+   "can": "Explain how a heat pump heats, defrosts and gets help in the cold",
+   "trade": "Heat pump operation",
+   "level": "first",
+   "stored": 11,
+   "maps": {},
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 30 to 32"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 75"
+    ]
+   ]
+  },
+  {
+   "id": "hot-10",
+   "strand": "hot",
+   "can": "Find the fault in a heat pump: the reversing valve, the defrost control or the extra heat",
+   "trade": "Heat pump troubleshooting",
+   "level": "first",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "hot-08",
+   "strand": "hot",
+   "can": "Find the fault in a set of electric heat strips",
+   "trade": "Electric heat",
+   "level": "first",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "hot-04",
+   "strand": "hot",
+   "can": "Follow hot water around a loop, and set its flow",
+   "trade": "Hydronic heating",
+   "level": "first",
+   "hands": true,
+   "stored": 10,
+   "maps": {},
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 23 and 64 to 65"
+    ]
+   ]
+  },
+  {
+   "id": "hot-05",
+   "strand": "hot",
+   "can": "Keep a boiler or water heater from bursting: expansion tank, relief valve and cutoffs",
+   "trade": "Boiler and water heater safety controls",
+   "level": "first",
+   "stored": 11,
+   "maps": {},
+   "src": [
+    [
+     "amtrol-sizing",
+     ""
+    ],
+    [
+     "weilmclain-cga4",
+     "p. 2"
+    ]
+   ]
+  },
+  {
+   "id": "hot-06",
+   "strand": "hot",
+   "can": "Look after a tank water heater",
+   "trade": "Storage water heaters",
+   "level": "first",
+   "hands": true,
+   "stored": 9,
+   "maps": {},
+   "src": [
+    [
+     "epa-watersense-16",
+     "Legionella"
+    ],
+    [
+     "epa-legionella-iaq",
+     ""
+    ],
+    [
+     "cpscscald",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "des-01",
+   "strand": "des",
+   "can": "Find where heat gets into a building, and where it leaks out",
+   "trade": "Building heat gain and loss",
+   "level": "first",
+   "stored": 7,
+   "maps": {},
+   "src": [
+    [
+     "ashrae-systems-2000",
+     "p. 3.1"
+    ],
+    [
+     "acca-jsd",
+     "p. 7"
+    ]
+   ]
+  },
+  {
+   "id": "des-02",
+   "strand": "des",
+   "can": "Work out the heat that comes through a wall",
+   "trade": "Heat transmission",
+   "level": "first",
+   "stored": 4,
+   "maps": {},
+   "src": [
+    [
+     "acca-jsd",
+     "p. 5"
+    ],
+    [
+     "sugarman-2007",
+     "p. 17"
+    ]
+   ]
+  },
+  {
+   "id": "des-03",
+   "strand": "des",
+   "can": "Pick the right size unit, and say why bigger is not better",
+   "trade": "Equipment sizing",
+   "level": "first",
+   "stored": 5,
+   "maps": {},
+   "src": [
+    [
+     "acca-jsd",
+     "p. 21"
+    ],
+    [
+     "acca-manual-s-c",
+     "table N1.16.2.1"
+    ]
+   ]
+  },
+  {
+   "id": "des-04",
+   "strand": "des",
+   "can": "Find what is wrong with a system design, and fix it without breaking something else",
+   "trade": "System design review",
+   "level": "more",
+   "stored": 0,
+   "maps": {},
+   "src": [
+    [
+     "acca-jsd",
+     "p. 3"
+    ]
+   ]
+  },
+  {
+   "id": "des-05",
+   "strand": "des",
+   "can": "Read building plans, and size the duct for each room",
+   "trade": "Plan reading and duct design",
+   "level": "more",
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "des-06",
+   "strand": "des",
+   "can": "Work out the heating and cooling load of a house, room by room",
+   "trade": "Load calculation",
+   "level": "more",
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "des-07",
+   "strand": "des",
+   "can": "Compare running costs from an efficiency rating and a utility rate",
+   "trade": "Efficiency ratings and operating cost",
+   "level": "first",
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "job-02",
+   "strand": "job",
+   "can": "Check the airflow before you blame the refrigerant",
+   "trade": "Low airflow",
+   "level": "first",
+   "stored": 9,
+   "maps": {},
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 42 and 48"
+    ]
+   ]
+  },
+  {
+   "id": "job-01",
+   "strand": "job",
+   "can": "Tell a low charge from the other causes of low suction",
+   "trade": "Undercharge",
+   "level": "first",
+   "stored": 7,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "type2-leaks-1"
+    ]
+   },
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 42 and 48"
+    ],
+    [
+     "carrier-service",
+     "p. 37"
+    ],
+    [
+     "epatopics",
+     "Type 2, Leak Detection"
+    ]
+   ]
+  },
+  {
+   "id": "job-03",
+   "strand": "job",
+   "can": "Find a blockage: a plugged drier, or a valve that will not open",
+   "trade": "Restrictions",
+   "level": "first",
+   "stored": 7,
+   "maps": {},
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 42 and 48"
+    ],
+    [
+     "carrier-service",
+     "p. 37"
+    ]
+   ]
+  },
+  {
+   "id": "job-04",
+   "strand": "job",
+   "can": "Spot an overcharge, and take out the extra",
+   "trade": "Overcharge",
+   "level": "first",
+   "stored": 4,
+   "maps": {},
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 42 and 48"
+    ]
+   ]
+  },
+  {
+   "id": "job-05",
+   "strand": "job",
+   "can": "Tell when air is mixed in with the refrigerant",
+   "trade": "Non-condensables",
+   "level": "first",
+   "stored": 7,
+   "maps": {},
+   "part": {
+    "epa608": [
+     "type1-recover-1"
+    ]
+   },
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 42"
+    ],
+    [
+     "epatopics",
+     "Type 1, Recovery Techniques"
+    ]
+   ]
+  },
+  {
+   "id": "job-06",
+   "strand": "job",
+   "can": "Find what keeps a condenser from getting rid of heat: a dirty coil or a dead fan",
+   "trade": "High head pressure",
+   "level": "first",
+   "stored": 4,
+   "maps": {},
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 42 and 48"
+    ]
+   ]
+  },
+  {
+   "id": "job-10",
+   "strand": "job",
+   "can": "Spot a compressor with worn valves by its two pressures",
+   "trade": "Compressor valve failure",
+   "level": "first",
+   "stored": 3,
+   "maps": {},
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 42 and 48"
+    ]
+   ]
+  },
+  {
+   "id": "job-11",
+   "strand": "job",
+   "can": "Work a service call from start to finish without skipping a step",
+   "trade": "Complete service call",
+   "level": "first",
+   "hands": true,
+   "stored": 3,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "job-07",
+   "strand": "job",
+   "can": "Listen to a customer, and explain the fault in plain words",
+   "trade": "Customer service",
+   "level": "first",
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "job-08",
+   "strand": "job",
+   "can": "Do a planned maintenance visit",
+   "trade": "Preventive maintenance",
+   "level": "first",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "job-09",
+   "strand": "job",
+   "can": "Set, connect and start up new equipment: a furnace, a split system, a rooftop unit or a ductless one",
+   "trade": "Installation and start-up",
+   "level": "first",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "job-12",
+   "strand": "job",
+   "can": "Write up a job: the readings, the parts, and the refrigerant in and out",
+   "trade": "Service records",
+   "level": "first",
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "job-13",
+   "strand": "job",
+   "can": "Find what the code, the permit and the maker’s manual ask for before you start",
+   "trade": "Codes, permits and maker's instructions",
+   "level": "first",
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "job-14",
+   "strand": "job",
+   "can": "Service a rooftop unit and its economizer",
+   "trade": "Rooftop units and economizers",
+   "level": "more",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "crf-01",
+   "strand": "crf",
+   "can": "Hold a cold room or a truck at the right temperature and humidity",
+   "trade": "Cold room load and humidity",
+   "level": "more",
+   "stored": 8,
+   "maps": {},
+   "src": [
+    [
+     "suncam-163",
+     "p. 3 and 23"
+    ],
+    [
+     "htpg-systems",
+     "p. 14 and 23"
+    ],
+    [
+     "htpg-unit-coolers",
+     "p. 2 and 4"
+    ],
+    [
+     "fr-walkin-2024",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "crf-02",
+   "strand": "crf",
+   "can": "Run a defrost, and find out why one failed",
+   "trade": "Defrost",
+   "level": "more",
+   "hands": true,
+   "stored": 10,
+   "maps": {},
+   "src": [
+    [
+     "htpg-systems",
+     "p. 22 and 27"
+    ],
+    [
+     "htpg-alltemp",
+     "p. 2"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 75"
+    ]
+   ]
+  },
+  {
+   "id": "crf-03",
+   "strand": "crf",
+   "can": "Work safely on a cold storage system that runs on carbon dioxide or ammonia",
+   "trade": "Carbon dioxide and ammonia systems",
+   "level": "more",
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "crf-04",
+   "strand": "crf",
+   "can": "Find the fault in a store cooler, a freezer or an ice machine",
+   "trade": "Commercial refrigeration troubleshooting",
+   "level": "more",
+   "hands": true,
+   "gap": true,
+   "maps": {},
+   "src": []
+  },
+  {
+   "id": "big-01",
+   "strand": "big",
+   "can": "Follow the heat through a chilled water plant, and work out tons from the water flow",
+   "trade": "Chilled water systems",
+   "level": "more",
+   "stored": 6,
+   "maps": {},
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 13 to 14 and 23"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 72"
+    ]
+   ]
+  },
+  {
+   "id": "big-02",
+   "strand": "big",
+   "can": "Judge a cooling tower by its range and approach, and keep the water side clean",
+   "trade": "Cooling towers",
+   "level": "more",
+   "hands": true,
+   "stored": 6,
+   "maps": {},
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 75"
+    ],
+    [
+     "epa-towers",
+     "p. 6-9 and 6-12"
+    ],
+    [
+     "peterson-surge",
+     "p. 66"
+    ]
+   ]
+  },
+  {
+   "id": "big-03",
+   "strand": "big",
+   "can": "Set up, run and judge an evaporative cooler",
+   "trade": "Evaporative cooling",
+   "level": "more",
+   "hands": true,
+   "stored": 12,
+   "maps": {},
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 45 to 46"
+    ],
+    [
+     "sugarman-2007",
+     "p. 32"
+    ]
+   ]
+  },
+  {
+   "id": "big-04",
+   "strand": "big",
+   "can": "Explain how an absorption chiller cools with heat",
+   "trade": "Absorption cooling",
+   "level": "more",
+   "stored": 5,
+   "maps": {},
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 52 to 53"
+    ],
+    [
+     "ashrae-systems-2000",
+     "p. 4.1"
+    ]
+   ]
+  },
+  {
+   "id": "big-07",
+   "strand": "big",
+   "can": "Trace a fault in a large building, from the tower and the pumps to the room",
+   "trade": "Large building troubleshooting",
+   "level": "more",
+   "stored": 7,
+   "maps": {},
+   "src": [
+    [
+     "peterson-surge",
+     "p. 62"
+    ]
+   ]
+  },
+  {
+   "id": "big-08",
+   "strand": "big",
+   "can": "Say why a low-pressure chiller pulls air in, how you can tell, and what its purge does",
+   "trade": "Air in low-pressure chillers, and purge units",
+   "level": "more",
+   "stored": 14,
+   "maps": {
+    "epa608": [
+     "type3-leaks-2",
+     "type3-cycle-1"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "type3-cycle-2"
+    ]
+   },
+   "src": [
+    [
+     "coolprop",
+     "R-123"
+    ],
+    [
+     "epatopics",
+     "Type 3, Leak Detection; Type 3, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "big-09",
+   "strand": "big",
+   "can": "Leak test and charge a low-pressure chiller without hurting it",
+   "trade": "Low-pressure leak testing and charging",
+   "level": "more",
+   "stored": 11,
+   "maps": {
+    "epa608": [
+     "type3-leaks-1-1",
+     "type3-leaks-1-2",
+     "type3-leaks-3",
+     "type3-charge-1",
+     "type3-charge-2",
+     "type3-levels-3"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "core-dryout-1",
+     "type2-leaks-2",
+     "type3-levels-1-2"
+    ]
+   },
+   "src": [
+    [
+     "r156low",
+     ""
+    ],
+    [
+     "epatopics",
+     "Core, Dehydration Evacuation; Type 2, Leak Detection; Type 3, Leak Detection; Type 3, Recharging Techniques; Type 3, Recovery Requirements"
+    ]
+   ]
+  },
+  {
+   "id": "big-10",
+   "strand": "big",
+   "can": "Recover a low-pressure chiller: how deep, in what order, with the oil hot and the water moving",
+   "trade": "Low-pressure recovery",
+   "level": "more",
+   "stored": 15,
+   "maps": {
+    "epa608": [
+     "type3-recover-1",
+     "type3-recover-2",
+     "type3-recover-3",
+     "type3-recover-4",
+     "type3-levels-1-5"
+    ]
+   },
+   "part": {
+    "epa608": [
+     "type3-recover-5",
+     "type3-levels-1-2",
+     "type3-cycle-2"
+    ]
+   },
+   "src": [
+    [
+     "r156t1",
+     ""
+    ],
+    [
+     "epaevac",
+     ""
+    ],
+    [
+     "epatopics",
+     "Type 3, Recovery Techniques; Type 3, Recovery Requirements; Type 3, Refrigeration"
+    ]
+   ]
+  },
+  {
+   "id": "lab-01",
+   "strand": "lab",
+   "can": "Lay out a training lab that passes the safety rules",
+   "trade": "Training lab layout",
+   "level": "teacher",
+   "stored": 0,
+   "maps": {},
+   "src": [
+    [
+     "cfr29-1910-151",
+     ""
+    ],
+    [
+     "cfr29-1910-303",
+     ""
+    ],
+    [
+     "cfr29-1910-106",
+     ""
+    ],
+    [
+     "cfr29-1910-253",
+     ""
+    ],
+    [
+     "cfr29-1910-252",
+     "paragraph (c)(2)"
+    ],
+    [
+     "cfr29-1910-157",
+     ""
+    ],
+    [
+     "cfr29-1910-36",
+     ""
+    ],
+    [
+     "cfr29-1910-176",
+     "paragraph (a)"
+    ]
+   ]
+  },
+  {
+   "id": "lab-02",
+   "strand": "lab",
+   "can": "Lay out a shop so a person who uses a wheelchair or cannot hear can work in it",
+   "trade": "Accessible lab layout",
+   "level": "teacher",
+   "stored": 7,
+   "maps": {},
+   "src": [
+    [
+     "cfr36-1191",
+     ""
+    ]
+   ]
+  }
+ ],
+ "standards": {
+  "epa608": {
+   "title": "Section 608 technician certification test topics",
+   "by": "U.S. Environmental Protection Agency",
+   "url": "https://www.epa.gov/section608/test-topics",
+   "source": "epatopics",
+   "edition": "Page last updated November 24, 2026",
+   "opened": "2026-12-23",
+   "reuse": "ok",
+   "note": "The wording is EPA’s, whole. EPA prints no numbers, so the short names for the topics are ours. EPA has not checked this map. EPA’s page says the rule covers equipment with CFCs or HCFCs. Since 2018 the recovery and certification rules cover HFCs too, and the site teaches that.",
+   "in": {
+    "core-environment-1": "Core, Environmental Impacts",
+    "core-environment-2": "Core, Environmental Impacts",
+    "core-environment-3": "Core, Environmental Impacts",
+    "core-environment-4": "Core, Environmental Impacts",
+    "core-environment-5": "Core, Environmental Impacts",
+    "core-environment-6": "Core, Environmental Impacts",
+    "core-environment-7": "Core, Environmental Impacts",
+    "core-law-1": "Core, Clean Air Act and Montreal Protocol",
+    "core-law-2": "Core, Clean Air Act and Montreal Protocol",
+    "core-law-3": "Core, Clean Air Act and Montreal Protocol",
+    "core-law-4": "Core, Clean Air Act and Montreal Protocol",
+    "core-law-5": "Core, Clean Air Act and Montreal Protocol",
+    "core-law-6": "Core, Clean Air Act and Montreal Protocol",
+    "core-law-7": "Core, Clean Air Act and Montreal Protocol",
+    "core-rules-1": "Core, Section 608 Regulations",
+    "core-rules-2": "Core, Section 608 Regulations",
+    "core-rules-3": "Core, Section 608 Regulations",
+    "core-rules-4": "Core, Section 608 Regulations",
+    "core-rules-5": "Core, Section 608 Regulations",
+    "core-rules-6": "Core, Section 608 Regulations",
+    "core-rules-7": "Core, Section 608 Regulations",
+    "core-oils-1": "Core, Substitute Refrigerants and oils",
+    "core-oils-2": "Core, Substitute Refrigerants and oils",
+    "core-oils-3": "Core, Substitute Refrigerants and oils",
+    "core-cycle-1": "Core, Refrigeration",
+    "core-cycle-2": "Core, Refrigeration",
+    "core-cycle-3": "Core, Refrigeration",
+    "core-threer-1": "Core, Three R Definitions",
+    "core-threer-2": "Core, Three R Definitions",
+    "core-threer-3": "Core, Three R Definitions",
+    "core-recover-1": "Core, Recovery Techniques",
+    "core-recover-2": "Core, Recovery Techniques",
+    "core-dryout-1": "Core, Dehydration Evacuation",
+    "core-safety-1": "Core, Safety",
+    "core-safety-2": "Core, Safety",
+    "core-safety-3": "Core, Safety",
+    "core-safety-4": "Core, Safety",
+    "core-safety-5": "Core, Safety",
+    "core-safety-6": "Core, Safety",
+    "core-shipping-1": "Core, Shipping",
+    "type1-levels-1": "Type 1, Recovery Requirements",
+    "type1-levels-2": "Type 1, Recovery Requirements",
+    "type1-levels-3": "Type 1, Recovery Requirements",
+    "type1-recover-1": "Type 1, Recovery Techniques",
+    "type1-recover-2": "Type 1, Recovery Techniques",
+    "type1-recover-3": "Type 1, Recovery Techniques",
+    "type1-recover-4": "Type 1, Recovery Techniques",
+    "type1-recover-5": "Type 1, Recovery Techniques",
+    "type1-recover-6": "Type 1, Recovery Techniques",
+    "type1-safety-1": "Type 1, Safety",
+    "type2-leaks-1": "Type 2, Leak Detection",
+    "type2-leaks-2": "Type 2, Leak Detection",
+    "type2-leaks-3": "Type 2, Leak Detection",
+    "type2-rates-1": "Type 2, Leak repair requirements",
+    "type2-rates-2": "Type 2, Leak repair requirements",
+    "type2-rates-3": "Type 2, Leak repair requirements",
+    "type2-rates-4": "Type 2, Leak repair requirements",
+    "type2-recover-1": "Type 2, Recovery Techniques",
+    "type2-recover-2": "Type 2, Recovery Techniques",
+    "type2-recover-3": "Type 2, Recovery Techniques",
+    "type2-recover-4": "Type 2, Recovery Techniques",
+    "type2-levels-1-1": "Type 2, Recovery Requirements: Evacuation requirements for high-pressure appliances in each of the following situations:",
+    "type2-levels-1-2": "Type 2, Recovery Requirements: Evacuation requirements for high-pressure appliances in each of the following situations:",
+    "type2-levels-1-3": "Type 2, Recovery Requirements: Evacuation requirements for high-pressure appliances in each of the following situations:",
+    "type2-levels-1-4": "Type 2, Recovery Requirements: Evacuation requirements for high-pressure appliances in each of the following situations:",
+    "type2-levels-1-5": "Type 2, Recovery Requirements: Evacuation requirements for high-pressure appliances in each of the following situations:",
+    "type2-levels-2": "Type 2, Recovery Requirements",
+    "type2-levels-3": "Type 2, Recovery Requirements",
+    "type2-cycle-1": "Type 2, Refrigeration",
+    "type2-cycle-2": "Type 2, Refrigeration",
+    "type2-cycle-3": "Type 2, Refrigeration",
+    "type2-cycle-4": "Type 2, Refrigeration",
+    "type2-safety-1": "Type 2, Safety",
+    "type2-safety-2": "Type 2, Safety",
+    "type3-leaks-1-1": "Type 3, Leak Detection: Order of preference of leak test pressurization methods for low-pressure systems",
+    "type3-leaks-1-2": "Type 3, Leak Detection: Order of preference of leak test pressurization methods for low-pressure systems",
+    "type3-leaks-2": "Type 3, Leak Detection",
+    "type3-leaks-3": "Type 3, Leak Detection",
+    "type3-leaks-4": "Type 3, Leak Detection",
+    "type3-leaks-5": "Type 3, Leak Detection",
+    "type3-rates-1": "Type 3, Leak repair requirements",
+    "type3-rates-2": "Type 3, Leak repair requirements",
+    "type3-recover-1": "Type 3, Recovery Techniques",
+    "type3-recover-2": "Type 3, Recovery Techniques",
+    "type3-recover-3": "Type 3, Recovery Techniques",
+    "type3-recover-4": "Type 3, Recovery Techniques",
+    "type3-recover-5": "Type 3, Recovery Techniques",
+    "type3-charge-1": "Type 3, Recharging Techniques",
+    "type3-charge-2": "Type 3, Recharging Techniques",
+    "type3-levels-1-1": "Type 3, Recovery Requirements: Evacuation requirements for low-pressure appliances in each of the following situations:",
+    "type3-levels-1-2": "Type 3, Recovery Requirements: Evacuation requirements for low-pressure appliances in each of the following situations:",
+    "type3-levels-1-3": "Type 3, Recovery Requirements: Evacuation requirements for low-pressure appliances in each of the following situations:",
+    "type3-levels-1-4": "Type 3, Recovery Requirements: Evacuation requirements for low-pressure appliances in each of the following situations:",
+    "type3-levels-1-5": "Type 3, Recovery Requirements: Evacuation requirements for low-pressure appliances in each of the following situations:",
+    "type3-levels-2": "Type 3, Recovery Requirements",
+    "type3-levels-3": "Type 3, Recovery Requirements",
+    "type3-levels-4": "Type 3, Recovery Requirements",
+    "type3-cycle-1": "Type 3, Refrigeration",
+    "type3-cycle-2": "Type 3, Refrigeration",
+    "type3-safety-1": "Type 3, Safety",
+    "type3-safety-2": "Type 3, Safety"
+   },
+   "items": {
+    "core-environment-1": "Destruction of ozone by chlorine",
+    "core-environment-2": "Presence of chlorine in chlorofluorocarbon (CFC) and hydrochlorofluorocarbon (HCFC) refrigerants",
+    "core-environment-3": "Identification of CFC, HCFC, and hydrofluorocarbon (HFC) refrigerants (not chemical formulas, but idea that R-12 is a CFC, R-22 is an HCFC, R-134 is an HFC, etc.)",
+    "core-environment-4": "Idea that CFCs have higher ozone-depletion potential (ODP) than HCFCs, which in turn have higher ODP than HFCs",
+    "core-environment-5": "Understanding of the atmospheric effects from the types of refrigerants",
+    "core-environment-6": "Health and environmental effects of stratospheric ozone depletion",
+    "core-environment-7": "Evidence of stratospheric ozone depletion and role of CFCs and HCFCs",
+    "core-law-1": "CFC phaseout date",
+    "core-law-2": "R-22 phaseout date",
+    "core-law-3": "Venting prohibition at servicing",
+    "core-law-4": "Venting prohibition at disposal",
+    "core-law-5": "Venting prohibition on substitute refrigerants",
+    "core-law-6": "Maximum penalty under the Clean Air Act",
+    "core-law-7": "Montreal Protocol (the international agreement to phase out production of ozone-depleting substances)",
+    "core-rules-1": "Definition/identification of high and low-pressure refrigerants",
+    "core-rules-2": "Definition of system-dependent versus self-contained recovery/recycling equipment",
+    "core-rules-3": "Identification of equipment covered by the rule (all air-conditioning and refrigeration equipment containing CFCs or HCFCs except motor vehicle air conditioners)",
+    "core-rules-4": "Need for third-party certification of recycling and recovery equipment",
+    "core-rules-5": "Standard for reclaimed refrigerant [Air Conditioning, Heating, and Refrigeration Institute (AHRI) Standard 700-2016]",
+    "core-rules-6": "The sales restriction",
+    "core-rules-7": "The Clean Air Act prohibition on venting",
+    "core-oils-1": "Absence of \"drop-in\" replacements",
+    "core-oils-2": "Incompatibility of substitute refrigerants with many lubricants used with CFC and HCFC refrigerants and incompatibility of CFC and HCFC refrigerants with many new lubricants (includes identification of lubricants for given refrigerants, such as esters with R-134; alkylbenzenes for HCFCs)",
+    "core-oils-3": "Fractionation problem--tendency of different components of blends to leak at different rates",
+    "core-cycle-1": "Refrigerant states (vapor versus liquid) and pressures at different points of refrigeration cycle; how/when cooling occurs",
+    "core-cycle-2": "Refrigeration gauges (color codes, ranges of different types, proper use)",
+    "core-cycle-3": "Leak Detection",
+    "core-threer-1": "Recover",
+    "core-threer-2": "Recycle",
+    "core-threer-3": "Reclaim",
+    "core-recover-1": "Need to avoid mixing refrigerants",
+    "core-recover-2": "Factors affecting speed of recovery (ambient temperature, size of recycling or recovery equipment, hose length and diameter, etc.)",
+    "core-dryout-1": "Need to evacuate system to eliminate air and moisture at the end of service",
+    "core-safety-1": "Risks of exposure to refrigerant (e.g., oxygen deprivation, cardiac effects, frost bite, long-term hazards)",
+    "core-safety-2": "Personal protective equipment [gloves, goggles, self-contained breathing apparatus (SCBA)-in extreme cases, etc.]",
+    "core-safety-3": "Reusable (or \"recovery\") cylinders versus disposable cylinders [ensure former Department of Transportation (DOT) approved, know former's yellow and gray color code, never refill latter]",
+    "core-safety-4": "Risks of filling cylinders more than 80 percent full",
+    "core-safety-5": "Use of nitrogen rather than oxygen or compressed air for leak detection",
+    "core-safety-6": "Use of pressure regulator and relief valve with nitrogen",
+    "core-shipping-1": "Labels required for refrigerant cylinders (refrigerant identification, DOT classification tag)",
+    "type1-levels-1": "Definition of \"small appliance\"",
+    "type1-levels-2": "Evacuation requirements for small appliances with and without working compressors using recovery equipment manufactured before November 15, 1993",
+    "type1-levels-3": "Evacuation requirements for small appliances with and without working compressors using recovery equipment manufactured after November 15, 1993",
+    "type1-recover-1": "Use of pressure and temperature to identify refrigerants and detect noncondensables",
+    "type1-recover-2": "Methods to recover refrigerant from small appliances with inoperative compressors using a system-dependent or \"passive\" recovery device (e.g., heat and sharply strike the compressor, use a vacuum pump with non-pressurized recovery container)",
+    "type1-recover-3": "Need to install both high and low side access valves when recovering refrigerant from small appliances with inoperative compressors",
+    "type1-recover-4": "Need to operate operative compressors when recovering refrigerant with a system-dependent (\"passive\") recovery device",
+    "type1-recover-5": "Should remove solderless access fittings at conclusion of service",
+    "type1-recover-6": "Hydrofluorocarbon (HFC)-134a (also called R-134a) as likely substitute for chlorofluorocarbon (CFC)-12 (also called R-12)",
+    "type1-safety-1": "Decomposition products of refrigerants at high temperatures",
+    "type2-leaks-1": "Signs of leakage in high-pressure systems (excessive superheat, traces of oil for hermetics)",
+    "type2-leaks-2": "Need to leak test before charging or recharging equipment",
+    "type2-leaks-3": "Order of preference for leak test gases [nitrogen alone best, but nitrogen with trace quantity of hydrochlorofluorocarbon (HCFC)-22 (also called R-22) better than pure refrigerant]",
+    "type2-rates-1": "Allowable leak rate for commercial and industrial process refrigeration",
+    "type2-rates-2": "Allowable leak rate for other appliances containing more than 50 pounds of refrigerant",
+    "type2-rates-3": "Leak repair recordkeeping",
+    "type2-rates-4": "Extensions to the timeframe to repair leaks that exceed the threshold leak rate",
+    "type2-recover-1": "Recovering liquid at beginning of recovery process speeds up process",
+    "type2-recover-2": "Other methods for speeding recovery (chilling recovery vessel, heating appliance or vessel from which refrigerant is being recovered)",
+    "type2-recover-3": "Methods for reducing cross-contamination and emissions when recovery or recycling machine is used with a new refrigerant",
+    "type2-recover-4": "Need to wait a few minutes after reaching required recovery vacuum to see if system pressure rises (indicating that there is still liquid refrigerant in the system or in the oil)",
+    "type2-levels-1-1": "Disposal",
+    "type2-levels-1-2": "Major versus non-major repairs",
+    "type2-levels-1-3": "Leaky versus non-leaky appliances",
+    "type2-levels-1-4": "Appliance (or component) containing less versus more than 200 pounds",
+    "type2-levels-1-5": "Recovery/recycling equipment built before versus after November 15, 1993",
+    "type2-levels-2": "Definition of \"major\" repairs",
+    "type2-levels-3": "Prohibition on using system-dependent recovery equipment on systems containing more than 15 pounds of refrigerant",
+    "type2-cycle-1": "How to identify refrigerant in appliances",
+    "type2-cycle-2": "Pressure-temperature relationships of common high-pressure refrigerants [may use standard temperature-pressure chart--be aware of need to add 14.7 to translate pounds per square inch gauge (psig) to pounds per square inch absolute (psia)]",
+    "type2-cycle-3": "Components of high-pressure appliances (receiver, evaporator, accumulator, etc.) and state of refrigerant (vapor versus liquid) in them",
+    "type2-cycle-4": "The idea that hydrocarbons are not approved for retrofits",
+    "type2-safety-1": "Shouldn't energize hermetic compressors under vacuum",
+    "type2-safety-2": "Equipment room requirements under American Society of Heating, Refrigerating, and Air-Conditioning Engineers (ASHRAE) Standard 15 (oxygen deprivation sensor with all refrigerants)",
+    "type3-leaks-1-1": "Hot water method or built-in system heating/pressurization device such Prevac",
+    "type3-leaks-1-2": "Nitrogen",
+    "type3-leaks-2": "Signs of leakage into a low-pressure system (e.g., excessive purging)",
+    "type3-leaks-3": "Maximum leak test pressure for low-pressure centrifugal chillers",
+    "type3-leaks-4": "Leak inspection requirements for appliances that exceed the leak rate",
+    "type3-leaks-5": "Reporting for chronically leaking appliances",
+    "type3-rates-1": "Allowable annual leak rate for commercial and industrial process refrigeration",
+    "type3-rates-2": "Allowable annual leak rate for other appliances containing more than 50 pounds of refrigerant",
+    "type3-recover-1": "Recovering liquid at beginning of recovery process speeds up process",
+    "type3-recover-2": "Need to recover vapor in addition to liquid",
+    "type3-recover-3": "Need to heat oil to 130°F before removing it to minimize refrigerant release",
+    "type3-recover-4": "Need to circulate or remove water from chiller during refrigerant evacuation to prevent freezing",
+    "type3-recover-5": "High-pressure cut-out level of recovery devices used with low-pressure appliances",
+    "type3-charge-1": "Need to introduce vapor before liquid to prevent freezing of water in the tubes",
+    "type3-charge-2": "Need to charge centrifugals through evaporator charging valve",
+    "type3-levels-1-1": "Disposal",
+    "type3-levels-1-2": "Major versus non-major repairs",
+    "type3-levels-1-3": "Leaky versus non-leaky appliances",
+    "type3-levels-1-4": "Appliance (or component) containing less versus more than 200 pounds",
+    "type3-levels-1-5": "Recovery/recycling equipment built before versus after November 15, 1993",
+    "type3-levels-2": "Definitions of \"major\" and \"non-major\" repairs",
+    "type3-levels-3": "Allowable methods for pressurizing a low-pressure system for a non-major repair (controlled hot water and system heating/pressurization device such as Prevac)",
+    "type3-levels-4": "Need to wait a few minutes after reaching required recovery vacuum to see if system pressure rises (indicating that there is still liquid refrigerant in the system or in the oil)",
+    "type3-cycle-1": "Purpose of purge unit in low-pressure systems",
+    "type3-cycle-2": "Pressure-temperature relationships of low-pressure refrigerants",
+    "type3-safety-1": "Equipment room requirements under ASHRAE Standard 15 (oxygen deprivation sensor with all refrigerants)",
+    "type3-safety-2": "Under ASHRAE Standard 15, need to have equipment room refrigerant sensor for R-123"
+   },
+   "asks": {
+    "core-environment-1": [
+     "exam/core-01",
+     "exam/core-08",
+     "exam/core-09"
+    ],
+    "core-environment-2": [
+     "exam/core-01",
+     "exam/core-11",
+     "refrigerants/look-inside-r-22"
+    ],
+    "core-environment-3": [
+     "refrigerants/count-the-green-ones"
+    ],
+    "core-environment-4": [
+     "exam/core-10",
+     "refrigerants/count-the-green-ones"
+    ],
+    "core-environment-5": [
+     "exam/core-12",
+     "exam/core-76",
+     "refrigerants/how-big-is-one-leak",
+     "refrigerants/check-3"
+    ],
+    "core-environment-6": [
+     "exam/core-06",
+     "exam/core-07",
+     "exam/core-72"
+    ],
+    "core-environment-7": [
+     "exam/core-08",
+     "exam/core-09"
+    ],
+    "core-law-1": [
+     "exam/core-15"
+    ],
+    "core-law-2": [
+     "exam/core-16"
+    ],
+    "core-law-3": [
+     "exam/core-18",
+     "exam/core-19",
+     "sim/q-2"
+    ],
+    "core-law-4": [
+     "exam/core-20",
+     "exam/type1-30",
+     "exam/type1-31"
+    ],
+    "core-law-5": [
+     "exam/core-03",
+     "exam/type1-29",
+     "sim/q-2"
+    ],
+    "core-law-6": [
+     "exam/core-17"
+    ],
+    "core-law-7": [
+     "exam/core-14",
+     "sim/q-5"
+    ],
+    "core-rules-1": [
+     "exam/core-27",
+     "exam/core-28",
+     "sim/job-4/1",
+     "sim/job-4/1/which-pressure-class-applies",
+     "sim/q-16",
+     "sim/q-24"
+    ],
+    "core-rules-2": [
+     "exam/core-26",
+     "exam/type2-03"
+    ],
+    "core-rules-3": [
+     "exam/core-21",
+     "exam/core-23",
+     "vehicles/one-truck-two-cold-systems",
+     "vehicles/sorter-1",
+     "vehicles/sorter-2",
+     "vehicles/sorter-3",
+     "vehicles/sorter-4",
+     "vehicles/sorter-5",
+     "vehicles/sorter-6",
+     "vehicles/sorter-7",
+     "vehicles/sorter-8"
+    ],
+    "core-rules-4": [
+     "exam/core-25"
+    ],
+    "core-rules-5": [
+     "exam/core-39",
+     "sim/q-1"
+    ],
+    "core-rules-6": [
+     "exam/core-24",
+     "refrigerants/who-can-buy-it"
+    ],
+    "core-rules-7": [
+     "exam/core-03",
+     "exam/core-18",
+     "exam/core-19",
+     "exam/core-20",
+     "exam/type1-29",
+     "sim/q-2"
+    ],
+    "core-oils-1": [
+     "exam/core-34"
+    ],
+    "core-oils-2": [
+     "exam/core-33",
+     "exam/core-73",
+     "exam/type1-27"
+    ],
+    "core-oils-3": [
+     "exam/core-35",
+     "exam/core-36",
+     "refrigerants/which-way-up",
+     "a2l/liquid-at-the-valve",
+     "bench-evacuate/which-way-up"
+    ],
+    "core-cycle-1": [
+     "exam/core-44",
+     "exam/core-45",
+     "exam/core-46",
+     "exam/core-47",
+     "exam/core-48",
+     "cycle/where-the-cooling-happens",
+     "cycle/the-hottest-pipe",
+     "cycle/the-big-drop",
+     "cycle/check-2"
+    ],
+    "core-cycle-2": [
+     "exam/core-49",
+     "exam/core-50",
+     "exam/core-51"
+    ],
+    "core-cycle-3": [
+     "exam/core-52",
+     "exam/type2-09",
+     "bench-find-leak/soap-the-joints",
+     "sim/job-2/2",
+     "sim/job-2/3",
+     "sim/coach/1"
+    ],
+    "core-threer-1": [
+     "exam/core-02",
+     "sim/q-0"
+    ],
+    "core-threer-2": [
+     "exam/core-02",
+     "sim/q-7"
+    ],
+    "core-threer-3": [
+     "exam/core-38",
+     "exam/core-39",
+     "sim/q-1"
+    ],
+    "core-recover-1": [
+     "exam/core-43",
+     "sim/job-2/4",
+     "sim/coach/2"
+    ],
+    "core-recover-2": [
+     "exam/core-41",
+     "exam/core-42",
+     "exam/core-77"
+    ],
+    "core-dryout-1": [
+     "exam/core-53",
+     "exam/core-54",
+     "exam/core-55",
+     "exam/core-56",
+     "exam/core-57",
+     "exam/type3-22"
+    ],
+    "core-safety-1": [
+     "exam/core-58",
+     "exam/core-59",
+     "exam/core-61",
+     "exam/core-78",
+     "sim/call/chiller/safety"
+    ],
+    "core-safety-2": [
+     "exam/core-59",
+     "exam/core-60",
+     "exam/type3-39"
+    ],
+    "core-safety-3": [
+     "exam/core-63",
+     "exam/core-64",
+     "exam/core-68",
+     "refrigerants/something-is-wrong-on-this-deck"
+    ],
+    "core-safety-4": [
+     "exam/core-04",
+     "recovery/why-only-80",
+     "sim/q-4"
+    ],
+    "core-safety-5": [
+     "exam/core-05",
+     "exam/type2-06",
+     "recovery/check-3",
+     "tubing/now-prove-it",
+     "tubing/check-3",
+     "bench-repair/pick-your-gas"
+    ],
+    "core-safety-6": [
+     "exam/core-65"
+    ],
+    "core-shipping-1": [
+     "exam/core-69",
+     "exam/core-70"
+    ],
+    "type1-levels-1": [
+     "exam/type1-01",
+     "exam/type1-06",
+     "exam/type1-07",
+     "exam/type1-08",
+     "sim/job-3/1",
+     "sim/job-3/1/which-service-category-applies",
+     "sim/q-8",
+     "sim/q-13"
+    ],
+    "type1-levels-2": [
+     "exam/type1-10",
+     "sim/q-15"
+    ],
+    "type1-levels-3": [
+     "exam/type1-02",
+     "exam/type1-03",
+     "exam/type1-09",
+     "exam/type1-10",
+     "exam/type1-11",
+     "exam/type1-12",
+     "sim/q-9",
+     "sim/q-10",
+     "sim/q-11",
+     "sim/q-12",
+     "sim/q-14"
+    ],
+    "type1-recover-1": [
+     "exam/type1-22",
+     "exam/type1-23",
+     "exam/type1-24",
+     "exam/type1-25"
+    ],
+    "type1-recover-2": [
+     "exam/type1-04",
+     "exam/type1-15",
+     "exam/type1-16"
+    ],
+    "type1-recover-3": [
+     "exam/type1-14"
+    ],
+    "type1-recover-4": [
+     "exam/type1-13"
+    ],
+    "type1-recover-5": [
+     "exam/type1-05",
+     "exam/type1-21"
+    ],
+    "type1-recover-6": [
+     "exam/type1-26"
+    ],
+    "type1-safety-1": [
+     "exam/type1-33",
+     "exam/type1-34",
+     "lab-safety/something-smells-sharp"
+    ],
+    "type2-leaks-1": [
+     "exam/type2-01",
+     "exam/type2-08",
+     "sim/job-2/1",
+     "sim/q-19"
+    ],
+    "type2-leaks-2": [
+     "exam/type2-07",
+     "exam/type3-22"
+    ],
+    "type2-leaks-3": [
+     "exam/type2-06",
+     "exam/type2-09"
+    ],
+    "type2-rates-1": [
+     "exam/type2-10",
+     "exam/type2-12",
+     "refrigerants/check-2"
+    ],
+    "type2-rates-2": [
+     "exam/type2-11",
+     "exam/type2-13",
+     "exam/type2-14"
+    ],
+    "type2-rates-3": [
+     "exam/type2-20"
+    ],
+    "type2-rates-4": [
+     "exam/type2-21"
+    ],
+    "type2-recover-1": [
+     "exam/type2-04",
+     "exam/type2-27",
+     "recovery/where-is-the-liquid",
+     "bench-job/liquid"
+    ],
+    "type2-recover-2": [
+     "exam/type2-23"
+    ],
+    "type2-recover-3": [
+     "exam/type2-24"
+    ],
+    "type2-recover-4": [
+     "exam/type2-05",
+     "bench-job/wait",
+     "sim/q-20"
+    ],
+    "type2-levels-1-1": [
+     "exam/type2-37"
+    ],
+    "type2-levels-1-2": [
+     "exam/type2-33",
+     "exam/type2-34"
+    ],
+    "type2-levels-1-3": [
+     "exam/type2-35",
+     "exam/type2-36"
+    ],
+    "type2-levels-1-4": [
+     "exam/type2-02",
+     "exam/type2-28",
+     "exam/type2-29",
+     "sim/q-17",
+     "sim/q-18",
+     "sim/q-22"
+    ],
+    "type2-levels-1-5": [
+     "exam/type2-30"
+    ],
+    "type2-levels-2": [
+     "exam/type2-33"
+    ],
+    "type2-levels-3": [
+     "exam/type2-03",
+     "sim/q-23"
+    ],
+    "type2-cycle-1": [
+     "exam/type2-43",
+     "bench-recover/read-the-plate-first",
+     "bench-job/plate",
+     "sim/job-1/1"
+    ],
+    "type2-cycle-2": [
+     "exam/core-47",
+     "exam/type2-42",
+     "exam/type2-44",
+     "sim/q-21",
+     "compressors/check-1",
+     "cycle/a-hotter-day/more-1",
+     "superheat/check-1",
+     "superheat/check-2"
+    ],
+    "type2-cycle-3": [
+     "exam/type2-40",
+     "exam/type2-41"
+    ],
+    "type2-cycle-4": [
+     "exam/type2-45"
+    ],
+    "type2-safety-1": [
+     "exam/type2-46"
+    ],
+    "type2-safety-2": [
+     "exam/type2-47"
+    ],
+    "type3-leaks-1-1": [
+     "exam/type3-05"
+    ],
+    "type3-leaks-1-2": [
+     "exam/type3-10"
+    ],
+    "type3-leaks-2": [
+     "exam/type3-06",
+     "exam/type3-09",
+     "sim/q-26",
+     "chillers/the-box-that-hides-a-leak",
+     "chillers/check-3"
+    ],
+    "type3-leaks-3": [
+     "exam/type3-07",
+     "chillers/test-it-gently"
+    ],
+    "type3-leaks-4": [
+     "exam/type2-18",
+     "exam/type3-14"
+    ],
+    "type3-leaks-5": [
+     "exam/type3-13"
+    ],
+    "type3-rates-1": [
+     "exam/type2-10",
+     "exam/type2-12",
+     "refrigerants/check-2"
+    ],
+    "type3-rates-2": [
+     "exam/type3-11",
+     "exam/type3-12"
+    ],
+    "type3-recover-1": [
+     "exam/type3-19"
+    ],
+    "type3-recover-2": [
+     "exam/type3-16",
+     "exam/type3-19"
+    ],
+    "type3-recover-3": [
+     "exam/type3-04"
+    ],
+    "type3-recover-4": [
+     "exam/type3-17",
+     "sim/job-4/3",
+     "sim/q-28",
+     "chillers/before-you-open-it-up"
+    ],
+    "type3-recover-5": [
+     "exam/type3-18"
+    ],
+    "type3-charge-1": [
+     "exam/type3-03",
+     "exam/type3-21"
+    ],
+    "type3-charge-2": [
+     "exam/type3-20"
+    ],
+    "type3-levels-1-1": [
+     "exam/type3-31"
+    ],
+    "type3-levels-1-2": [
+     "exam/type3-02",
+     "exam/type3-27",
+     "exam/type3-29",
+     "sim/q-25"
+    ],
+    "type3-levels-1-3": [
+     "exam/type3-31"
+    ],
+    "type3-levels-1-5": [
+     "exam/type3-24",
+     "sim/q-31"
+    ],
+    "type3-levels-2": [
+     "exam/type3-29"
+    ],
+    "type3-levels-3": [
+     "exam/type3-27",
+     "exam/type3-28"
+    ],
+    "type3-levels-4": [
+     "exam/type3-25",
+     "sim/q-29",
+     "sim/coach/5"
+    ],
+    "type3-cycle-1": [
+     "exam/type3-01",
+     "sim/q-27"
+    ],
+    "type3-cycle-2": [
+     "exam/core-27",
+     "exam/type3-26",
+     "exam/type3-34",
+     "exam/type3-35"
+    ],
+    "type3-safety-1": [
+     "exam/type2-47",
+     "exam/type3-37",
+     "exam/type3-39"
+    ],
+    "type3-safety-2": [
+     "exam/type3-38"
+    ]
+   },
+   "holes": {
+    "core-environment-3": "We ask which one harms ozone more. We do not ask which family R-12, R-22 and R-134a belong to.",
+    "core-law-6": "We ask how big the fine can get, and take “tens of thousands of dollars or more a day”. We do not ask for the figure.",
+    "core-safety-6": "We ask about the regulator. The relief valve is only in the explanation.",
+    "type2-rates-3": "We ask what the tech leaves with the owner. We do not ask how long the owner keeps the records.",
+    "type3-recover-5": "We ask what the cut-out protects. We do not ask at what pressure it works.",
+    "type3-levels-1-1": "We ask about a leaking chiller on its way to scrap. We do not ask about a tight one.",
+    "type3-levels-1-4": "Nothing here asks if a small charge changes how deep you go on a low-pressure chiller.",
+    "type3-cycle-2": "We ask what a wrong pressure means. We do not ask anyone to read the pressure of R-123 off a chart."
+   }
+  },
+  "epa609": {
+   "title": "Section 609 test subject material for motor vehicle air conditioning (40 CFR 82.40(a)(2))",
+   "by": "U.S. Environmental Protection Agency",
+   "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-B/section-82.40",
+   "source": "cfr82-40",
+   "edition": "eCFR as of 2026-12-21; last amended 86 FR 15595, Mar. 24, 2021",
+   "opened": "2026-12-23",
+   "reuse": "ok",
+   "note": "Each line is shortened to what the paragraph is about. Read the rule at the link. EPA has not checked this map, and this site is not a Section 609 course.",
+   "items": {
+    "82.40(a)(2)(i)": "Standards for the service and repair of MVACs and MVAC-like appliances: containing refrigerant, extraction equipment, extraction and recycle equipment, and refrigerant purity",
+    "82.40(a)(2)(ii)": "Anticipated future technological developments, such as HFC-134a in new motor vehicle air conditioners",
+    "82.40(a)(2)(iii)": "Environmental consequences of refrigerant release and of stratospheric ozone layer depletion",
+    "82.40(a)(2)(iv)": "Requirements imposed under section 609 of the Act"
+   },
+   "asks": {
+    "82.40(a)(2)(i)": [
+     "vehicles/back-into-the-same-truck",
+     "vehicles/check-1",
+     "vehicles/what-is-in-it",
+     "vehicles/hook-up-the-low-side",
+     "vehicles/one-part-never-goes-back-in",
+     "vehicles/a-small-system-a-small-charge"
+    ],
+    "82.40(a)(2)(ii)": [
+     "exam/core-76"
+    ],
+    "82.40(a)(2)(iii)": [
+     "exam/core-01",
+     "exam/core-07",
+     "exam/core-12"
+    ],
+    "82.40(a)(2)(iv)": [
+     "exam/core-23",
+     "vehicles/sorter-1",
+     "vehicles/sorter-2",
+     "vehicles/sorter-3",
+     "vehicles/sorter-4",
+     "vehicles/sorter-5",
+     "vehicles/sorter-6",
+     "vehicles/sorter-7",
+     "vehicles/sorter-8"
+    ]
+   },
+   "holes": {
+    "82.40(a)(2)(i)": "We ask about car parts, labels, fittings and reuse. We do not ask about the machines that recover and recycle, or how pure the refrigerant must be.",
+    "82.40(a)(2)(ii)": "We ask what kind of refrigerant R-1234yf is. We do not ask how car air conditioning got from R-12 to R-134a to R-1234yf.",
+    "82.40(a)(2)(iv)": "We ask which card a job needs. We do not ask about approved machines, the shop’s statement to EPA, or its records."
+   }
+  }
+ },
+ "waiting": [
+  {
+   "id": "onet",
+   "title": "O*NET 49-9021.00: heating, air conditioning and refrigeration mechanics and installers",
+   "by": "O*NET, U.S. Department of Labor",
+   "url": "https://www.onetonline.org/link/summary/49-9021.00",
+   "why": "Nobody here has opened it. O*NET lets anyone use its words with a credit line."
+  },
+  {
+   "id": "nate",
+   "title": "NATE exam outlines (KATEs)",
+   "by": "North American Technician Excellence",
+   "url": "https://natex.org/technician/take-an-exam/kate",
+   "why": "Nobody here has opened it, and NATE asks for written permission before its content is used."
+  },
+  {
+   "id": "hvac-excellence",
+   "title": "Employment Ready exams",
+   "by": "HVAC Excellence, ESCO Institute",
+   "url": "https://www.escogroup.org/certifications/employmentready.aspx",
+   "why": "Nobody here has opened it. All rights are reserved, so we may give the name of an exam and a link."
+  },
+  {
+   "id": "nccer",
+   "title": "HVACR, sixth edition: modules of levels 1 to 4",
+   "by": "NCCER",
+   "url": "https://www.nccer.org/craft-catalog/hvacr/",
+   "why": "Nobody here has opened it, and NCCER asks for written approval before its content is used."
+  },
+  {
+   "id": "dol-hvacr",
+   "title": "Apprenticeship work processes for HVACR (occupation code 0637), Bulletin 2011-14",
+   "by": "U.S. Department of Labor, Office of Apprenticeship",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/apprenticeship/pdfs/Bulletin_2011_14_Appendix_A_A159_214.pdf",
+   "why": "Nobody here has opened it. The program sponsors wrote the lists, so we may give a link."
+  },
+  {
+   "id": "nv-hvacr",
+   "title": "Nevada CTE standards: heating, ventilation, air conditioning and refrigeration",
+   "by": "Nevada Department of Education",
+   "url": "https://doe.nv.gov/cte/",
+   "why": "Nobody here has opened the adopted file. The codes in our notes came from a draft."
+  },
+  {
+   "id": "nv-hvacr-comp",
+   "title": "Nevada CTE standards: the HVACR complementary course",
+   "by": "Nevada Department of Education",
+   "url": "https://doe.nv.gov/cte/",
+   "why": "Nobody here has opened the adopted file. The codes in our notes came from a draft."
+  }
+ ]
+}

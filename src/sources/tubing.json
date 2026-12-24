@@ -1,0 +1,124 @@
+{
+ "ashrae15-2019-e": {
+  "title": "Addendum e to ANSI/ASHRAE Standard 15-2019, Safety Standard for Refrigeration Systems",
+  "short": "ASHRAE 15-2019, addendum e",
+  "by": "ASHRAE",
+  "year": 2022,
+  "kind": "standard",
+  "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/15_2019_e_20220127.pdf",
+  "opened": "2026-12-24",
+  "note": "Refrigerant pipe: how to cut and join it, how deep a swaged cup goes, where a single flare may not be used, and how to test it"
+ },
+ "ashrae152-2024-a": {
+  "title": "Addendum a to ANSI/ASHRAE Standard 15.2-2024, Safety Standard for Refrigeration Systems in Residential Applications",
+  "short": "ASHRAE 15.2-2024, addendum a",
+  "by": "ASHRAE",
+  "year": 2025,
+  "kind": "standard",
+  "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/15_2_2024_a_20250530.pdf",
+  "opened": "2026-12-24",
+  "note": "Which joints may be made indoors in a home: brazed, welded, or a listed mechanical joint"
+ },
+ "ufgs-232300": {
+  "title": "UFGS 23 23 00: Refrigerant piping",
+  "short": "UFGS 23 23 00",
+  "by": "U.S. Department of Defense",
+  "year": 2021,
+  "kind": "government",
+  "url": "https://nibs-s3-wbdg3-production.s3.us-east-1.amazonaws.com/FFC/DOD/UFGS/UFGS%2023%2023%2000.pdf",
+  "opened": "2026-12-24",
+  "note": "What the military asks for on its own buildings: ACR on the tube, soft tube for bends, no kinks, two-stage pressure test"
+ },
+ "greenchill-leaks-2011": {
+  "title": "GreenChill best practices guideline: commercial refrigeration leak prevention and repairs",
+  "short": "EPA GreenChill leak guide",
+  "by": "U.S. EPA, GreenChill",
+  "year": 2011,
+  "kind": "government",
+  "url": "https://www.epa.gov/sites/default/files/documents/leakpreventionrepairguidelines.pdf",
+  "opened": "2026-12-24",
+  "note": "Where store refrigeration leaks, and why flare nuts near ice come loose"
+ },
+ "lg-best-practices": {
+  "title": "Best practices for LG HVAC system installation",
+  "short": "LG installation best practices",
+  "by": "LG Electronics U.S.A.",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/LG-LMU240HHV-Install%20Instructions.pdf",
+  "copy": "supplyhouse.com files",
+  "opened": "2026-12-24",
+  "note": "Tube sizes and walls, smallest bends, how to flare, and how tight the nut goes"
+ },
+ "samsung-r32-wall": {
+  "title": "Air conditioner installation manual, AC***DNTDCG (DB68-12930A)",
+  "short": "Samsung R-32 wall unit",
+  "by": "Samsung",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/samsung-files/Tech_Files/CAC+R32/IDU+Manuals/High+Wall/DB68-12930A+SSEC_CAC_AA_R-32_MAX4_IM_EN.pdf",
+  "opened": "2026-12-24",
+  "note": "One flare, three heights: it depends on the tool. And do not wall up a flare"
+ },
+ "reftekk-hhc": {
+  "title": "ACR-L straight length bendable copper tubing: product submittal HHC",
+  "short": "Reftekk bendable tube",
+  "by": "Reftekk",
+  "year": 2022,
+  "kind": "maker",
+  "url": "https://s3-us-west-1.amazonaws.com/demo.pacesupply.com/DAMRoot/Original/10/RFTHHCspec.pdf",
+  "copy": "Pace Supply files",
+  "opened": "2026-12-24",
+  "note": "Straight tube that may be bent and swaged but not flared, and never bent back"
+ },
+ "loctite-lb8009": {
+  "title": "Technical data sheet: LOCTITE LB 8009",
+  "short": "Loctite LB 8009 data sheet",
+  "by": "Henkel",
+  "year": 2015,
+  "kind": "maker",
+  "url": "https://techsil.s3.eu-west-2.amazonaws.com/TE/TDS/HELU50002-tds.pdf",
+  "copy": "Techsil files",
+  "opened": "2026-12-24",
+  "note": "The same torque on a greased bolt and on a dry one"
+ },
+ "mitsubishi-hwe22060": {
+  "title": "Service handbook HWE22060",
+  "short": "Mitsubishi HWE22060",
+  "by": "Mitsubishi Electric",
+  "year": 2022,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/enter.mehvac.com/DAMRoot/Original/10006/SH_HWE22060_CMB-WP_NU-AA_AB.pdf",
+  "opened": "2026-12-24",
+  "note": "Soft and hard copper, and how to keep chips and grit out of the pipe"
+ },
+ "jb-catalog": {
+  "title": "JB Industries catalog",
+  "short": "JB Industries catalog",
+  "by": "JB Industries",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/fam.s3.2/damprod/Original/10146/JB_Industries_A31656_Catalog.pdf",
+  "copy": "FAMCO files",
+  "opened": "2026-12-24",
+  "note": "A flaring tool with a clutch inside, so it stops pushing in time"
+ },
+ "eeca-heat-pump-2013": {
+  "title": "Good practice guide: heat pump installation",
+  "short": "EECA heat pump guide",
+  "by": "Energy Efficiency and Conservation Authority, New Zealand",
+  "year": 2013,
+  "kind": "government",
+  "url": "https://consumer-nz-assets.s3.amazonaws.com/assets/2065/Good_practice_heat_pump_installation.pdf",
+  "copy": "Consumer NZ files",
+  "opened": "2026-12-24",
+  "note": "How to cut, bend, flare and braze the pipe of a home heat pump. A bender for anything over ⅜ in, and brazed joints in walls"
+ },
+ "ior-real-zero": {
+  "title": "Designing out refrigerant leaks: design standards and practices",
+  "short": "Real Zero leak guide",
+  "by": "Institute of Refrigeration and Carbon Trust",
+  "kind": "trade",
+  "url": "https://www.epa.gov/sites/default/files/documents/RealZeroDesigningOutLeaks.pdf",
+  "copy": "epa.gov files",
+  "opened": "2026-12-24",
+  "note": "Copper hardens as it is worked, and why to leave out joints you do not need"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "epa-greenchill-tight": {
+  "title": "GreenChill best practices guideline: ensuring leak-tight installations of commercial refrigeration equipment",
+  "short": "EPA GreenChill: leak-tight installations",
+  "by": "U.S. EPA, GreenChill",
+  "year": 2022,
+  "kind": "government",
+  "url": "https://www.epa.gov/sites/default/files/documents/leakguidelines.pdf",
+  "opened": "2026-12-23",
+  "note": "New supermarket systems: 24 hours under nitrogen with no more than 1 psi of change, then 24 hours under the last vacuum"
+ },
+ "cfr1065-644": {
+  "title": "40 CFR 1065.644: Vacuum-decay leak rate",
+  "short": "40 CFR 1065.644",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1065/subpart-G/section-1065.644",
+  "opened": "2026-12-23",
+  "note": "Written for engine test labs. How to turn the volume, the rise and the time into a leak rate"
+ },
+ "whirlpool-r112": {
+  "title": "Refrigerant recovery, evacuation and charging procedure (Job Aid R-112, W10393765)",
+  "short": "Whirlpool R-112",
+  "by": "Whirlpool",
+  "year": 2011,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/sm-backend-production-attachments/jobaid-w10393765-r112.pdf",
+  "opened": "2026-12-23",
+  "note": "How Whirlpool’s own techs open, empty and charge a refrigerator"
+ },
+ "whirlpool-w11105483": {
+  "title": "Service manual: R600A refrigerant (W11105483)",
+  "short": "Whirlpool W11105483",
+  "by": "Whirlpool",
+  "year": 2017,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/sm-backend-production-attachments/ServiceManual-W11105483.pdf",
+  "opened": "2026-12-23",
+  "note": "Refrigerators with a refrigerant that burns: check the tag, use tools made for it, keep sparks away"
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "cfr29-1926-352": {
+  "title": "29 CFR 1926.352: Fire prevention (construction)",
+  "short": "29 CFR 1926.352",
+  "by": "U.S. Department of Labor, OSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-J/section-1926.352",
+  "opened": "2026-12-23",
+  "note": "Open anything hollow before you heat it"
+ },
+ "cfr49-173-303": {
+  "title": "49 CFR 173.303: Filling cylinders with acetylene",
+  "short": "49 CFR 173.303",
+  "by": "U.S. Department of Transportation",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-G/section-173.303",
+  "opened": "2026-12-23",
+  "note": "A porous filling, a solvent, and no more than 250 psig at 70°F"
+ },
+ "harris-service-guide": {
+  "title": "Serviceman’s guide: brazing and soldering (9700016 rev. C)",
+  "short": "Harris serviceman’s guide",
+  "by": "Harris Products Group",
+  "year": 2015,
+  "kind": "maker",
+  "url": "https://s3.us-east-2.amazonaws.com/buildingcontrolsgroup.media/downloads_1/9700016-Brazing-Soldering-Guide.pdf",
+  "copy": "Building Controls Group files",
+  "opened": "2026-12-23",
+  "note": "How to heat a joint, what goes wrong, and where each filler starts and stops melting"
+ },
+ "victor-tips": {
+  "title": "Welding, cutting and heating equipment catalog",
+  "short": "Victor equipment catalog",
+  "by": "Victor Technologies",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/Riverview-Resources/Victor%20Technologies%20Catalog.pdf",
+  "copy": "Riverview files",
+  "opened": "2026-12-23",
+  "note": "Oxygen against acetylene in a neutral flame, and how fast a cylinder may be emptied"
+ },
+ "victor-training": {
+  "title": "Oxy-fuel safety training: participant’s guide",
+  "short": "Oxy-fuel safety training",
+  "by": "Thermadyne Holdings",
+  "year": 2011,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/scschoolfiles/480/student_notes_2.pdf",
+  "copy": "school files",
+  "opened": "2026-12-23",
+  "note": "Leak check, purging and the ways a flame runs backward"
+ },
+ "bcga-cp7": {
+  "title": "Code of practice 7: the safe use of oxy-fuel gas equipment, revision 7",
+  "short": "BCGA code CP 7",
+  "by": "British Compressed Gases Association",
+  "year": 2014,
+  "kind": "trade",
+  "url": "https://s3.eu-west-1.amazonaws.com/foster-imgix/downloads/resources/CP7.pdf",
+  "copy": "Foster files",
+  "opened": "2026-12-23",
+  "note": "Backflow, flashback, flame limits, and what to check afterward. A British code"
+ },
+ "ansi-z49-2012": {
+  "title": "ANSI Z49.1:2012, Safety in welding, cutting, and allied processes",
+  "short": "ANSI Z49.1:2012",
+  "by": "American Welding Society",
+  "year": 2012,
+  "kind": "standard",
+  "url": "https://campussuite-storage.s3.amazonaws.com/prod/1558933/ecbeffe8-ef90-11e9-9d39-12ae0ad320c0/2011562/13eef2be-0083-11ea-8fdc-0a590872ac2b/file/aws_z49.pdf",
+  "copy": "school files",
+  "opened": "2026-12-23",
+  "note": "Fire watch, purging hoses, and why acetylene stands up. Newer editions exist"
+ },
+ "buckeye-catalog": {
+  "title": "Fire protection equipment: product catalog",
+  "short": "Buckeye extinguisher catalog",
+  "by": "Buckeye Fire Equipment",
+  "year": 2013,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3-absupply-net/pdf/buckeye_catalog_2013.pdf",
+  "copy": "AB Supply files",
+  "opened": "2026-12-23",
+  "note": "How long an ABC extinguisher lasts, and how far it reaches"
+ },
+ "amerex-manual": {
+  "title": "Owner’s and service manuals for hand portable extinguishers",
+  "short": "Amerex extinguisher manual",
+  "by": "Amerex",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3-absupply-net/pdf/amerex_master_manual_index.pdf",
+  "copy": "AB Supply files",
+  "opened": "2026-12-23",
+  "note": "How to check one every month, and how to use it"
+ },
+ "aegl-phosgene": {
+  "title": "Acute exposure guideline levels for selected airborne chemicals, volume 2: phosgene",
+  "short": "Phosgene exposure levels",
+  "by": "National Research Council",
+  "year": 2002,
+  "kind": "government",
+  "url": "https://www.epa.gov/sites/default/files/2014-09/documents/tsd7.pdf",
+  "opened": "2026-12-23",
+  "note": "A mild smell, a nose that gets used to it, and harm up to a day later"
+ },
+ "nwcg-pms412": {
+  "title": "Guide to wildland fire origin and cause determination, PMS 412",
+  "short": "NWCG fire cause guide",
+  "by": "National Wildfire Coordinating Group",
+  "kind": "government",
+  "url": "https://fs-prod-nwcg.s3.us-gov-west-1.amazonaws.com/s3fs-public/publication/pms412.pdf",
+  "opened": "2026-12-23",
+  "note": "Sparks from hot work can smolder until the crew has left"
+ },
+ "welding-journal-cu": {
+  "title": "Blue laser welding of thick copper, Welding Journal, November 2022",
+  "short": "Welding Journal, copper data",
+  "by": "American Welding Society",
+  "year": 2022,
+  "kind": "research",
+  "url": "https://s3.amazonaws.com/WJ-www.aws.org/supplement/2022.101.021.pdf",
+  "opened": "2026-12-23",
+  "note": "The surface tension of melted copper"
+ },
+ "arc-welding-ch1": {
+  "title": "Modern Arc Welding Technology, chapter 1: Introduction to welding and allied processes",
+  "short": "Modern Arc Welding Technology",
+  "by": "CBS Publishers",
+  "kind": "book",
+  "url": "https://cbspd.s3.ap-south-1.amazonaws.com/assets/documents/0TC5Vsoxk9RiJicagsvb1fpGkWHIRcox.pdf",
+  "opened": "2026-12-23",
+  "note": "The two stages of an acetylene flame"
+ }
+}

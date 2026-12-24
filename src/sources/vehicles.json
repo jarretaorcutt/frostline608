@@ -1,0 +1,92 @@
+{
+ "epa-609-factsheet": {
+  "title": "Section 609 of the Clean Air Act: motor vehicle air conditioning, fact sheet EPA 430-F-13-004",
+  "short": "EPA: Section 609 fact sheet",
+  "by": "U.S. EPA",
+  "year": 2013,
+  "kind": "government",
+  "url": "https://www.epa.gov/system/files/documents/2025-10/section_609_of_the_clean_air_act_motor_vehicle_air_conditioning_0_0.pdf",
+  "note": "Which vehicles go under 609, which under 608, and which under either",
+  "opened": "2026-12-24"
+ },
+ "epa-mvac-recharge": {
+  "title": "Options for recharging your air conditioner",
+  "short": "EPA: recharging a car air conditioner",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/mvac/options-recharging-your-air-conditioner",
+  "note": "Topping off is a guess, both too little and too much hurt, and EPA does not make a shop fix the leak first",
+  "opened": "2026-12-24"
+ },
+ "epa-mvac-retrofit": {
+  "title": "Choosing and using a retrofit refrigerant for a CFC-12 motor vehicle air conditioner",
+  "short": "EPA: changing an R-12 vehicle over",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/mvac/choosing-and-using-retrofit-refrigerant-cfc-12-mvac",
+  "note": "New label, new fittings, and a switch that stops the compressor before refrigerant is let out",
+  "opened": "2026-12-24"
+ },
+ "epa-ldv-tar-2010": {
+  "title": "Interim joint technical assessment report: light-duty vehicle greenhouse gas standards, model years 2017 to 2025",
+  "short": "EPA and NHTSA report on cars, 2010",
+  "by": "U.S. EPA, NHTSA and California Air Resources Board",
+  "year": 2010,
+  "kind": "government",
+  "url": "https://www.epa.gov/sites/default/files/2016-10/documents/ldv-ghg-tar.pdf",
+  "note": "Appendix D: how much refrigerant vehicles hold, how much they lose in a year, and where it leaks",
+  "opened": "2026-12-24"
+ },
+ "epa-tru-2026": {
+  "title": "Transport refrigeration unit fact sheet, EPA-420-B-26-035",
+  "short": "EPA: what a truck cooling unit is",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/system/files/documents/2026-09/420b26035.pdf",
+  "note": "Most have a small diesel engine. Some can plug in while they are parked",
+  "opened": "2026-12-24"
+ },
+ "cfr82-g-appb": {
+  "title": "40 CFR part 82, subpart G, appendix B: substitutes subject to use restrictions",
+  "short": "40 CFR part 82, subpart G, appendix B",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-G/appendix-Appendix%20B%20to%20Subpart%20G%20of%20Part%2082",
+  "note": "What a vehicle has to have before it may use R-1234yf",
+  "opened": "2026-12-24"
+ },
+ "cfr82-b-appe": {
+  "title": "40 CFR part 82, subpart B, appendix E: machines for both R-12 and R-134a",
+  "short": "40 CFR part 82, subpart B, appendix E",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-B/appendix-Appendix%20E%20to%20Subpart%20B%20of%20Part%2082",
+  "note": "The machine has to warn when R-134a holds more than 50 parts of water in a million",
+  "opened": "2026-12-24"
+ },
+ "cfr21-1-908": {
+  "title": "21 CFR 1.908: what applies to moving food",
+  "short": "21 CFR 1.908",
+  "by": "U.S. FDA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-O/section-1.908",
+  "note": "Whoever loads cold food checks first that the box is ready and cold enough",
+  "opened": "2026-12-24"
+ },
+ "cfr21-1-904": {
+  "title": "21 CFR 1.904: words used in the food transport rules",
+  "short": "21 CFR 1.904",
+  "by": "U.S. FDA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-O/section-1.904",
+  "note": "Businesses under $500,000 a year, adjusted for inflation, are not covered",
+  "opened": "2026-12-24"
+ }
+}

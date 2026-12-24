@@ -1,0 +1,82 @@
+{
+ "cfr430-aa": {
+  "title": "10 CFR 430, subpart B, appendix AA: how furnace fans are tested",
+  "short": "10 CFR 430, app. AA",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-430/subpart-B/appendix-Appendix%20AA%20to%20Subpart%20B%20of%20Part%20430",
+  "opened": "2026-12-23",
+  "note": "What external static pressure means in the federal fan test, and how much of it each kind of unit has to face"
+ },
+ "acca-manual-d-2025": {
+  "title": "Manual D, residential duct systems: proposed changes, January 30, 2025",
+  "short": "ACCA Manual D changes, 2025",
+  "by": "ACCA",
+  "year": 2025,
+  "kind": "standard",
+  "url": "https://higherlogicdownload.s3.amazonaws.com/ACCA/c6b38bda-2e04-4f93-bd51-7a80525ad936/UploadedImages/Manual_D_2nd_PR-Draft__1__2_3.pdf",
+  "opened": "2026-12-23",
+  "note": "Every room that gets air needs a way to send it back, how each kind of blower motor behaves, and how much slack flexible duct may have. It is a draft"
+ },
+ "epa-moisture-2013": {
+  "title": "Moisture control guidance for building design, construction and maintenance",
+  "short": "EPA: moisture control, 2013",
+  "by": "U.S. EPA",
+  "year": 2013,
+  "kind": "government",
+  "url": "https://www.epa.gov/sites/default/files/2014-08/documents/moisture-control.pdf",
+  "opened": "2026-12-23",
+  "note": "A closed room with a supply and no return is under pressure"
+ },
+ "epa-co-protect": {
+  "title": "Protect your family and yourself from carbon monoxide poisoning",
+  "short": "EPA: carbon monoxide poisoning",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/indoor-air-quality-iaq/protect-your-family-and-yourself-carbon-monoxide-poisoning",
+  "opened": "2026-12-23",
+  "note": "What carbon monoxide does to people, and to leave the house and see a doctor"
+ },
+ "lbnl-duct-tape-2000": {
+  "title": "Assessing the longevity of residential duct sealants (LBNL-43381)",
+  "short": "LBNL: duct sealants, 2000",
+  "by": "Walker and Sherman, Lawrence Berkeley National Laboratory",
+  "year": 2000,
+  "kind": "research",
+  "url": "https://eta-publications.lbl.gov/sites/default/files/assessing_the_longevity_of_residential_duct_sealants_2000_lbnl-43381.pdf",
+  "opened": "2026-12-23",
+  "note": "Cloth duct tape failed faster than every other sealant, and how much air homes lost from their ducts"
+ },
+ "lbnl-coil-dust-2002": {
+  "title": "Modeling particle deposition on HVAC heat exchangers (LBNL-49339)",
+  "short": "LBNL: dust on coils, 2002",
+  "by": "Siegel and Nazaroff, Lawrence Berkeley National Laboratory",
+  "year": 2002,
+  "kind": "research",
+  "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-49339.pdf",
+  "opened": "2026-12-23",
+  "note": "Where dust lands on a coil: fine dust mostly on the front edge of the fins"
+ },
+ "lbnl-dirty-coils-2002": {
+  "title": "Dirty air conditioners: energy implications of coil fouling (LBNL-49757)",
+  "short": "LBNL: dirty coils, 2002",
+  "by": "Siegel, Walker and Sherman, Lawrence Berkeley National Laboratory",
+  "year": 2002,
+  "kind": "research",
+  "url": "https://eta-publications.lbl.gov/publications/dirty-air-conditioners-energy",
+  "opened": "2026-12-23",
+  "note": "How many years it takes a home coil to clog enough to double its pressure drop"
+ },
+ "lbnl-flex-2004": {
+  "title": "Compression effects on pressure loss in flexible HVAC ducts",
+  "short": "LBNL: squeezed flexible duct, 2004",
+  "by": "Abushakra, Walker and Sherman, Lawrence Berkeley National Laboratory",
+  "year": 2004,
+  "kind": "research",
+  "url": "https://eta-publications.lbl.gov/publications/compression-effects-pressure-loss",
+  "opened": "2026-12-23",
+  "note": "Flexible duct pushed together lengthwise, as it often is on the job, can take four times the pressure"
+ }
+}

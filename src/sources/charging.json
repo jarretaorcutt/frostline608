@@ -1,0 +1,12 @@
+{
+ "lbnl-superheat-2002": {
+  "title": "An Evaluation of Superheat-Based Refrigerant Charge Diagnostics for Residential Cooling Systems",
+  "short": "Berkeley Lab: charging by superheat",
+  "by": "J. Siegel and C. Wray, Lawrence Berkeley National Laboratory",
+  "year": 2002,
+  "kind": "research",
+  "url": "https://eta-publications.lbl.gov/publications/evaluation-superheat-based",
+  "opened": "2026-12-23",
+  "note": "Three superheat methods for fixed-orifice systems, compared. Two could find a wrong charge. The outdoor air temperature has to be measured very accurately"
+ }
+}

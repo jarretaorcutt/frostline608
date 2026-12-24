@@ -1,0 +1,31 @@
+{
+ "ul-release-2021": {
+  "title": "Sensor response in HVAC systems: full-scale refrigerant release testing results",
+  "short": "UL release tests, 2021",
+  "by": "UL",
+  "year": 2021,
+  "kind": "research",
+  "url": "https://collateral-library-production.s3.amazonaws.com/uploads/asset_file/attachment/37137/CS67603-Sensor_response_TechReport-Digital.pdf",
+  "opened": "2026-12-23",
+  "note": "R-32 let out of an air handler in a mock apartment, fast and slow, with and without the fan"
+ },
+ "aspen-a2l-rds": {
+  "title": "A2L mitigation control system kits: installation guide and field mounting instructions (IO-A2L-001-REV3)",
+  "short": "Aspen A2L sensor kit",
+  "by": "Aspen Manufacturing",
+  "year": 2025,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/fam.s3.2/damprod/Original/10159/aspen_a2l4rb_3617664_install.pdf",
+  "opened": "2026-12-23",
+  "note": "How to test a leak sensor and its board by pulling the plug, one mode at a time"
+ },
+ "breeze33-r454b": {
+  "title": "Air conditioner, 1.5 to 5 tons, R-454B, 13.4 SEER2: installation and operation manual",
+  "short": "Breeze33 R-454B manual",
+  "by": "Breeze33",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/fam.s3.2/damprod/Original/10158/Breeze33_Breeze33-BZ33-AC134-454B_InstallationGuide.pdf",
+  "opened": "2026-12-23",
+  "note": "Floor area and airflow for each charge, purging a system that can burn, and the pressure and vacuum tests"
+ }
+}

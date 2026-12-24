@@ -1,0 +1,32 @@
+{
+ "cfr29-1910-169": {
+  "title": "29 CFR 1910.169: Air receivers",
+  "short": "29 CFR 1910.169",
+  "by": "U.S. Department of Labor, OSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-M/section-1910.169",
+  "opened": "2026-12-23",
+  "note": "No valve between a compressed air tank and its safety valve"
+ },
+ "cfr24-3280-609": {
+  "title": "24 CFR 3280.609: Water distribution systems in manufactured homes",
+  "short": "24 CFR 3280.609",
+  "by": "U.S. Department of Housing and Urban Development",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-24/subtitle-B/chapter-XX/part-3280/subpart-G/section-3280.609",
+  "opened": "2026-12-24",
+  "note": "Where a water heater’s relief valve is set, and how its pipe has to end"
+ },
+ "cfr10-431-302": {
+  "title": "10 CFR 431.302: Walk-in coolers and freezers: definitions",
+  "short": "10 CFR 431.302",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-431/subpart-R/section-431.302",
+  "opened": "2026-12-24",
+  "note": "A walk-in is a cold room you can walk into, under 3,000 square feet"
+ }
+}

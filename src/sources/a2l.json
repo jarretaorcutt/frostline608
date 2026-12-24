@@ -1,0 +1,92 @@
+{
+ "ashrae34-2022-a": {
+  "title": "Addendum a to ASHRAE Standard 34-2022, Designation and Safety Classification of Refrigerants",
+  "short": "ASHRAE 34-2022, addendum a",
+  "by": "ASHRAE",
+  "year": 2022,
+  "kind": "standard",
+  "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/34_2022_a_20221230.pdf",
+  "opened": "2026-12-23",
+  "note": "The flame limit and the flame speed of R-32, R-454B, R-1234yf and propane"
+ },
+ "ashrae-journal-a2l-2021": {
+  "title": "Applying Safety: flammable refrigerant standards update (roundtable), ASHRAE Journal, November 2021",
+  "short": "ASHRAE Journal, A2L roundtable",
+  "by": "ASHRAE Journal",
+  "year": 2021,
+  "kind": "trade",
+  "url": "https://www.ashrae.org/File%20Library/Technical%20Resources/ASHRAE%20Journal/2021JournalDocuments/Nov2021_28-37_Flammable_Refrigerant_Standards_Update_Roundtable.pdf",
+  "opened": "2026-12-23",
+  "note": "Left-hand threads on A2L cylinders, and why both halves of a system have to be made for the gas"
+ },
+ "epa-hfc-ria-2022": {
+  "title": "Regulatory impact analysis for phasing down production and consumption of hydrofluorocarbons (HFCs)",
+  "short": "EPA: HFC impact analysis",
+  "by": "U.S. EPA",
+  "year": 2022,
+  "kind": "government",
+  "url": "https://www.epa.gov/system/files/documents/2022-07/RIA%20for%20Phasing%20Down%20Production%20and%20Consumption%20of%20Hydrofluorocarbons%20(HFCs).pdf",
+  "opened": "2026-12-23",
+  "note": "How cylinders lose refrigerant: a burst disc empties one, a relief valve closes again"
+ },
+ "epa-tt-reconsideration-2026": {
+  "title": "Technology Transitions reconsideration, final rule, prepublication copy (May 2026)",
+  "short": "EPA: May 2026 final rule",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/system/files/documents/2026-05/12166-02-oar_ttrr_pre-pub-version.pdf",
+  "opened": "2026-12-23",
+  "note": "A new condenser alone is a repair, and a coil after it makes a new system. EPA’s question page on HFCs still says systems may be repaired over time"
+ },
+ "epa-snap-flooding": {
+  "title": "Substitutes in total flooding agents",
+  "short": "EPA: gases that put out fires",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/snap/substitutes-total-flooding-agents",
+  "opened": "2026-12-23",
+  "note": "HFC-125 is listed as a gas for putting out fires"
+ },
+ "cfr49-173-115": {
+  "title": "49 CFR 173.115: Class 2, divisions 2.1, 2.2 and 2.3, definitions",
+  "short": "49 CFR 173.115",
+  "by": "U.S. Department of Transportation",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-D/section-173.115",
+  "opened": "2026-12-23",
+  "note": "What makes a gas flammable on the road: it lights at 13 percent or less in air, or over a wide enough range"
+ },
+ "epa-a2l-webinar-2022": {
+  "title": "Deconstructing flammable refrigerants (GreenChill webinar, May 3, 2022)",
+  "short": "EPA webinar: flammable refrigerants",
+  "by": "U.S. EPA",
+  "year": 2022,
+  "kind": "government",
+  "url": "https://www.epa.gov/system/files/documents/2022-10/Webinar-Flammable.Refrigerants_2022-05-03.pdf",
+  "opened": "2026-12-23",
+  "note": "A2L against propane: flame limit, spark needed, flame speed and heat"
+ },
+ "cfr29-1910-146": {
+  "title": "29 CFR 1910.146: Permit-required confined spaces",
+  "short": "29 CFR 1910.146",
+  "by": "U.S. Department of Labor, OSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-J/section-1910.146",
+  "opened": "2026-12-23",
+  "note": "Plan the rescue ahead of time, and keep everybody else from trying one"
+ },
+ "cfr84-52": {
+  "title": "40 CFR 84.52: Definitions",
+  "short": "40 CFR 84.52",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-84/subpart-B/section-84.52",
+  "opened": "2026-12-23",
+  "note": "Which parts count as specified components: condensing units, condensers, compressors, evaporator units and evaporators"
+ }
+}

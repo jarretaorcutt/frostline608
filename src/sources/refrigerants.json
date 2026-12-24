@@ -1,0 +1,92 @@
+{
+ "epa-gwp-explained": {
+  "title": "Understanding global warming potentials",
+  "short": "EPA: warming numbers explained",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/ghgemissions/understanding-global-warming-potentials",
+  "opened": "2026-12-23",
+  "note": "Why the number depends on how many years you count"
+ },
+ "epa-ghg-annex6": {
+  "title": "Inventory of U.S. greenhouse gas emissions and sinks, 1990 to 2022, annex 6",
+  "short": "EPA greenhouse gas inventory, annex 6",
+  "by": "U.S. EPA",
+  "year": 2024,
+  "kind": "government",
+  "url": "https://www.epa.gov/system/files/documents/2024-04/us-ghg-inventory-2024-annex-6-additional-information.pdf",
+  "opened": "2026-12-23",
+  "note": "How long each HFC lasts in the air, and its warming number over 20 and 100 years"
+ },
+ "epa-ozone-now": {
+  "title": "Current state of the ozone layer",
+  "short": "EPA: ozone layer today",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/ozone-layer-protection/current-state-ozone-layer",
+  "opened": "2026-12-23",
+  "note": "Near complete recovery is expected near the middle of this century"
+ },
+ "epa-fgas": {
+  "title": "Fluorinated gas emissions",
+  "short": "EPA: fluorinated gases",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/ghgemissions/fluorinated-gas-emissions",
+  "opened": "2026-12-23",
+  "note": "Gases of only carbon and fluorine last very long and have warming numbers near 10,000"
+ },
+ "epa-hfc-ria-2022": {
+  "title": "Regulatory impact analysis for phasing down production and consumption of hydrofluorocarbons (HFCs)",
+  "short": "EPA: HFC impact analysis",
+  "by": "U.S. EPA",
+  "year": 2022,
+  "kind": "government",
+  "url": "https://www.epa.gov/system/files/documents/2022-07/RIA%20for%20Phasing%20Down%20Production%20and%20Consumption%20of%20Hydrofluorocarbons%20(HFCs).pdf",
+  "opened": "2026-12-23",
+  "note": "How cylinders lose refrigerant: a burst disc empties one, a relief valve closes again"
+ },
+ "cfr49-172-301": {
+  "title": "49 CFR 172.301: General marking requirements for non-bulk packagings",
+  "short": "49 CFR 172.301",
+  "by": "U.S. Department of Transportation",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-172/subpart-D/section-172.301",
+  "opened": "2026-12-23",
+  "note": "The shipping name and the UN number go on the package"
+ },
+ "cfr49-178-65": {
+  "title": "49 CFR 178.65: Specification 39 non-reusable cylinders",
+  "short": "49 CFR 178.65",
+  "by": "U.S. Department of Transportation",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-178/subpart-C/section-178.65",
+  "opened": "2026-12-23",
+  "note": "How a disposable cylinder is tested, and the two pressures stamped on it"
+ },
+ "epa-blends": {
+  "title": "Compositions of refrigerant blends",
+  "short": "EPA: what is in each blend",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/snap/compositions-refrigerant-blends",
+  "opened": "2026-12-24",
+  "note": "The share of each gas in blends such as R-407A and R-407C"
+ },
+ "cfr84-52": {
+  "title": "40 CFR 84.52: Definitions",
+  "short": "40 CFR 84.52",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-84/subpart-B/section-84.52",
+  "opened": "2026-12-24",
+  "note": "Specified components are condensing units, condensers, compressors, evaporator units and evaporators"
+ }
+}

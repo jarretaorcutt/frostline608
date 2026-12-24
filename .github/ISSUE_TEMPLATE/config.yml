@@ -1,0 +1,9 @@
+# People can still open an empty issue. The mistake form comes first.
+blank_issues_enabled: true
+contact_links:
+  - name: See every source
+    url: https://jarretaorcutt.github.io/frostline608/sources.html
+    about: The laws, standards, manuals and books behind the site, what each one backs, and which ones we have read ourselves.
+  - name: See what we corrected
+    url: https://github.com/jarretaorcutt/frostline608/blob/main/CORRECTIONS.md
+    about: It may be fixed already.

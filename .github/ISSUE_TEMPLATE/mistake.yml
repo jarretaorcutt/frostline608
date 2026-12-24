@@ -1,0 +1,57 @@
+name: Something is wrong
+description: A number, a rule, a picture or a word that is not right.
+title: "Mistake: "
+labels: ["mistake"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. People learn a trade from this site, so a mistake matters.
+        If you came from a "Tell us" link, the first two boxes are filled in already.
+        We write down what we change in [CORRECTIONS.md](https://github.com/jarretaorcutt/frostline608/blob/main/CORRECTIONS.md).
+        This page is public. Please leave out anything private.
+  - type: input
+    id: where
+    attributes:
+      label: Which page, and where on it?
+      description: The address of the page and the step or question.
+      placeholder: "The refrigeration cycle, step 6"
+    validations:
+      required: true
+  - type: textarea
+    id: says
+    attributes:
+      label: What does it say now?
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What is right?
+      description: One line is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where did you see that?
+      description: A rule, a data plate, a manual, a book and page, or a reading you took yourself. A link is best.
+    validations:
+      required: true
+  - type: dropdown
+    id: hurt
+    attributes:
+      label: Could somebody get hurt by following what it says?
+      options:
+        - "No"
+        - "Yes"
+        - "Not sure"
+    validations:
+      required: false
+  - type: input
+    id: name
+    attributes:
+      label: Your name, if you want credit
+      description: You can leave this empty.
+    validations:
+      required: false
