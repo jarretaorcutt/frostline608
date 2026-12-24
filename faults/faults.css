@@ -1,0 +1,27 @@
+/* Find the fault. The picture and the card come from rig/play.css. This adds the clock, the tool tray, the evidence and the debrief. */
+.faultsPage{margin:0;background:var(--night);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);color-scheme:dark}.faultsText :is(h1,h2){color:#fff;font-family:var(--head)}.faultsText a{color:var(--teal)}
+.faults .play-card{top:24px;max-height:calc(100% - 48px)}.faults .play-head .where{display:flex;justify-content:space-between;gap:12px}.faults .clock{color:#c6d8e2;font-variant-numeric:tabular-nums}.faults .clock b{color:#fff;font-size:1.05rem}
+.faults .play-head h2{font-size:1.32rem;line-height:1.22}.faults h3:focus{outline:0}.faults h3{margin:0;font-size:.88rem;font-weight:700;color:#a9c0cf}
+.faults .tray{margin-top:14px}.faults .kit{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.faults .kit button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:50px;padding:7px 12px;border-radius:10px;border:1px solid #3a586a;background:#122a3b;text-align:left;font-weight:600;font-size:.95rem;line-height:1.25}
+.faults .kit button:hover:not(:disabled){background:#1a3b50;border-color:#55eafa}.faults .kit button:disabled{opacity:.55;cursor:default}.faults .kit small{color:#a9c0cf;font-weight:500;font-size:.82rem}
+.faults .proof{margin-top:4px}.faults .proof dl{margin-top:6px}.faults .proof dl>div{display:grid;grid-template-columns:minmax(96px,34%) 1fr;gap:12px;padding:6px 0;border-top:1px solid #1f3a4b;line-height:1.35}.faults .proof dt{color:#b9cedb;font-size:.92rem}.faults .proof dd b{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}.faults .proof dd small{color:#a9c0cf;margin-left:10px;font-size:.86rem;white-space:nowrap}
+.faults .names8{grid-template-columns:1fr 1fr}.faults .names8 button{font-size:.95rem;min-height:52px}
+.faults .stars{font-weight:600}.faults .stars span{color:#ffc759;letter-spacing:2px;font-size:1.25rem;margin-right:4px}.faults .stars i{color:#7f99a8;font-style:normal}
+.faults .debrief{display:grid;gap:12px;margin-top:14px}.faults .debrief p{margin-top:2px;color:#c6d8e2}.faults .debrief li+li{margin-top:3px}.faults .debrief ul{margin:4px 0 0;padding-left:18px}.faults .debrief .yes h3{color:#8ff5c8;font-size:.95rem}.faults .debrief .spare h3{font-size:.95rem}
+.faults .rule{margin-top:14px;padding:12px 16px;border-radius:12px;background:#17304a;border:1px solid #35597a}.faults .rule h3{color:#bfe3ff;font-size:.98rem}.faults .rule p{margin-top:4px}.faults .rule a{color:#8fe6f5;font-weight:600;white-space:nowrap}
+.faults .play-body>h3{margin-top:16px}.faults .eight{display:grid;grid-template-columns:1fr 1fr;gap:6px;list-style:none;margin:7px 0 4px;padding:0;font-size:.88rem}.faults .eight li{padding:6px 10px;border-radius:8px;border:1px dashed #3a586a;color:#a9c0cf;line-height:1.3}.faults .eight .got{border:1px solid #2c7a68;background:#0f3a35;color:#d8f3ea}.faults .eight span{color:#ffc759;letter-spacing:1px}
+.faults .play-foot .onward{margin-left:auto}
+.faultsText{max-width:1080px;margin:0 auto;padding:40px 24px 64px}.faultsText h1{margin:0 0 .4em}.faultsText h2{margin:1.6em 0 .4em}.faultsText p{max-width:72ch}
+.faultsText .tableWrap{overflow-x:auto;margin:18px 0}.faultsText table{border-collapse:collapse;width:100%;min-width:720px;font-size:.96rem}.faultsText th,.faultsText td{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent)}.faultsText thead th{border-top:0;white-space:nowrap}.faultsText tbody th{font-weight:650}
+@media (min-width:900px){.faultsMain>.play{height:min(calc(100svh - var(--bar)),960px)}}   /* as high as in a lesson */
+@media (max-width:899px){.faults .play-card{top:0;max-height:none}.faultsText{padding:28px 16px 48px}}
+@media (max-width:380px){.faults .kit,.faults .names8,.faults .eight{grid-template-columns:1fr}}
+/* A call that was left halfway says so, once. */
+.faults .went{padding:12px 14px;margin-bottom:14px;border-radius:10px;background:#12303f;color:#dcebf3}.faults .went button{background:none;border:0;padding:0 18px 0 0;min-height:44px;color:#55eafa;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.faults .went button:focus-visible{outline:3px solid #ffc759;outline-offset:2px;border-radius:4px}
+/* Name and minutes share a line, so all eleven checks fit. When they do not, the list fades. */
+.faults .kit button{flex-direction:row;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:5px 10px;font-size:.9rem;line-height:1.18}.faults .kit small{white-space:nowrap}.faults .kit [data-k=settle]{grid-column:1/-1}
+@media (min-width:900px){.faults .kit{gap:5px;margin-top:5px}.faults .kit button{min-height:36px}.faults .tray{margin-top:9px}.faults .play-body.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}}
+/* No picture to show: the stage is as high as its note, and the written part follows right under it. */
+.faultsMain>.play.off{height:auto;min-height:0}
+@media(scripting:none){.faultsMain>.play[data-faults]{height:auto;min-height:0}.faultsMain>.play noscript{position:static}}
