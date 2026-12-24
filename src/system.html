@@ -1,0 +1,40 @@
+<main id="main" class="app">
+<section class="stage" aria-labelledby="title">
+ <div class="glass"><div id="view" data-still="all"></div><div id="pins"></div>
+  <div class="look" role="group" aria-label="Camera and motion"><button type="button" data-look="hold" aria-pressed="false" aria-label="Pause the motion"></button><button type="button" data-look="in" aria-label="Zoom in">+</button><button type="button" data-look="out" aria-label="Zoom out">&minus;</button><button type="button" data-look="fit" aria-label="Show the whole building">Fit</button></div>
+ </div>
+ <div class="step"><button type="button" class="go-deep" hidden>Go deeper</button><button type="button" class="in-door" hidden>Step inside</button></div>
+ <div class="top">
+  <h1 id="title">Design the System</h1>
+  <div class="sites" role="group" aria-label="Building">
+   <button type="button" data-go="house"><b>House</b><span></span></button>
+   <button type="button" data-go="school"><b>School</b><span></span></button>
+   <button type="button" data-go="data"><b>Data center</b><span></span></button>
+   <button type="button" data-go="all"><b>Main Street</b><span>Zoom out</span></button>
+  </div>
+ </div>
+ <div class="layers" role="group" aria-label="Show one layer"></div>
+ <p class="caption" aria-live="polite"></p>
+ <div class="card" role="region" aria-label="Part" hidden></div>
+ <div class="weather">
+  <label for="temp">Outside</label><input id="temp" type="range" min="0" max="110" step="1" value="95"><output for="temp">95°F</output>
+  <button type="button" class="year">Run a year</button>
+ </div>
+</section>
+<section class="panel" aria-label="Your design">
+ <div class="tabs" role="tablist" aria-label="Work on this building">
+  <button type="button" role="tab" id="tab-design" aria-controls="p-design" data-tab="design">Design</button>
+  <button type="button" role="tab" id="tab-test" aria-controls="p-test" data-tab="test">Test<i class="score"></i></button>
+  <button type="button" role="tab" id="tab-calls" aria-controls="p-calls" data-tab="calls">Building calls</button>
+ </div>
+ <div class="task" role="region" aria-label="From the lesson" hidden></div>
+ <div class="pages">
+  <div id="p-all" hidden></div>
+  <div id="p-design" role="tabpanel" aria-labelledby="tab-design"></div>
+  <div id="p-test" role="tabpanel" aria-labelledby="tab-test" hidden></div>
+  <div id="p-calls" role="tabpanel" aria-labelledby="tab-calls" hidden></div>
+  <p class="made">Created by <a href="https://jarretaorcutt.github.io/" rel="author me">Jarret Orcutt</a>, instructional designer. <a href="instructor.html#cite">How to cite</a><br>Frostline does not issue credentials, and no agency, college or publisher endorses it.</p>
+ </div>
+ <noscript><p style="padding:20px">Design the System needs JavaScript. The <a href="course.html">course</a> works without it.</p></noscript>
+</section>
+</main>

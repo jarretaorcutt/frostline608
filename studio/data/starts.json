@@ -1,0 +1,13 @@
+{
+ "tour":{"id":"tour","title":"Finished lab","level":"Ready to explore","time":"Take your time","brief":"This lab passes every rule. Move something and watch what breaks. Start a class, or walk in and look around.","objective":"See how one change touches safety, space and access at once.","layout":"hero","goals":[],"packs":["safety-hvac","access"],"hints":["Drag a bench toward the panel and watch the clear space turn red.","Press a red pin to see the rule, the source and a way to fix it."]},
+ "quick":{"id":"quick","title":"My first lab","level":"Quick build","time":"About a minute","brief":"You built this lab in six presses. It is yours now. Move anything and the rules keep checking.","objective":"Know what each part of a lab is for, and what it needs around it.","layout":"hero","goals":[],"packs":["safety-hvac","access"],"hints":["Try fitting in one more bench without breaking a rule."],
+  "base":[3,25,7],
+  "kits":[
+   {"name":"Team benches","piece":"station","items":[13,14,15,16],"say":"Four benches for 16 students. One has a lower top and knee space, so a student in a wheelchair works with everyone else."},
+   {"name":"Brazing line","piece":"brazing","items":[0,1,2],"say":"A hood over every torch. Without hoods, OSHA would want a fan moving 2,000 cubic feet of air a minute for each one."},
+   {"name":"Machines","piece":"rooftop","items":[17,18,19,32,33,20,21],"say":"A rooftop unit, a mini-split, a cooler and a furnace to work on. The recovery machines catch refrigerant so none is let into the air."},
+   {"name":"Emergency gear","piece":"eyewash","items":[4,5,6,10,28,11,30],"say":"Eyewash within ten seconds of the work, extinguishers on three walls, and an alarm that flashes as well as sounds."},
+   {"name":"Gas and storage","piece":"oxygen","items":[8,9,12,26,27],"say":"Oxygen and fuel gas stand more than 20 ft apart. Any closer and OSHA wants a fire-rated wall between them."},
+   {"name":"Teaching corner","piece":"table","items":[22,23,24,31,29],"say":"A desk for the teacher, two tables and a whiteboard for talking it through, and a sink to wash up."}
+  ]}
+}
