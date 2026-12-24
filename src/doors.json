@@ -1,0 +1,70 @@
+{
+"practice": {
+ "title": "Practice | EPA 608 exam, service calls and drills | Frostline",
+ "desc": "Free HVAC/R practice. EPA Section 608 exam questions with reasons, service calls, gauges and wiring drills on machines that answer back. No account.",
+ "h1": "Practice",
+ "say": "Work on a machine that answers back. You cannot break anything here, and you can start over any time.",
+ "pic": ["assets/play/bench-wide.webp", "assets/garage.webp"],
+ "bays": [
+  {"name": "The 608 exam", "say": "Technicians need this certification before they work on equipment that could release refrigerant.", "tiles": [
+   {"name": "Section 608 practice exam", "href": "exam.html", "needs": "src/exam.html", "pic": ["assets/play/exam.webp", "assets/chiller.webp"], "say": "Answer a question and the machine shows you why.", "p": "exam:{questions}", "meta": "{questions} questions. Core, Type I, Type II and Type III"},
+   {"name": "Section 608 practice questions", "href": "simulator.html#exam", "unless": "src/exam.html", "pic": ["assets/chiller.webp"], "say": "Miss one and you see the reason, with a link to the rule.", "meta": "{simquestions} questions. Core, Type I, Type II and Type III"}
+  ]},
+  {"name": "Do the job", "say": "Each one hands you a machine and a problem.", "tiles": [
+   {"name": "Find the fault", "href": "faults.html", "needs": "src/faults.html", "pic": ["assets/play/faults.webp", "assets/window.webp"], "say": "A sick system is waiting. Read it, then say what is wrong."},
+   {"name": "Recovery calls", "href": "simulator.html#calls", "pic": ["assets/garage.webp"], "p": "sim", "say": "Recover the refrigerant from a split system, a window unit or a chiller. The conditions change each time."},
+   {"name": "Recovery and evacuation bench", "href": "bench.html", "needs": "src/bench.html", "pic": ["assets/play/bench.webp", "assets/machine.webp"], "p": "bench", "say": "Hook up the hoses, recover the charge, pull a vacuum and prove the system is tight."},
+   {"name": "Guided labs", "href": "simulator.html#guided", "pic": ["assets/machine.webp"], "say": "Short missions that walk you through recovery and leak repair."}
+  ]},
+  {"name": "Quick drills", "say": "A few minutes each. Good between classes.", "tiles": [
+   {"name": "P–T bench", "href": "simulator.html#pt", "pic": ["assets/manifold.webp"], "say": "Clamp the lines, read the chart, and work out superheat and subcooling."},
+   {"name": "24 V controls", "href": "simulator.html#controls", "pic": ["assets/play/electricity.webp", "assets/probe.webp"], "say": "Move a meter along a dead circuit until you find the break."},
+   {"name": "Inside 3D", "href": "simulator.html#inside", "pic": ["assets/play/cycle.webp", "assets/window.webp"], "say": "Open the cabinet and follow the refrigerant around the loop."},
+   {"name": "Check the AI", "href": "simulator.html#ai", "pic": ["assets/light.webp"], "say": "Read a confident answer. Find the mistake in it."}
+  ]}
+ ]},
+"build": {
+ "title": "Build | Design HVAC for a building or a training lab | Frostline",
+ "desc": "Design the heating and cooling for a house, a school or a data center in 3D, or set out a training lab and check it against real rules. Free, no account.",
+ "h1": "Build",
+ "say": "Pick the equipment, run the tests an engineer would run, and fix what fails.",
+ "pic": ["assets/system-data.webp"],
+ "bays": [
+  {"name": "Heat and cool a building", "say": "Take the roof off, choose what goes inside, and see if it passes.", "tiles": [
+   {"name": "Data center", "href": "system.html#data?climate=reno&grid=local", "pic": ["assets/system-data.webp"], "say": "The first design is loud and drinks water. Make it one you could live next to."},
+   {"name": "House", "href": "system.html#house", "pic": ["assets/system-house.webp"], "say": "Furnaces, heat pumps and ducts for one family."},
+   {"name": "School", "href": "system.html#school", "pic": ["assets/system-school.webp"], "say": "Chillers, cooling towers and fresh air for every classroom."},
+   {"name": "Main Street", "href": "system.html#all", "pic": ["assets/system-all.webp"], "say": "All three at real size on the same street."}
+  ]},
+  {"name": "The industrial park", "say": "Places where the air is part of the job.", "tiles": [
+   {"name": "Hospital", "href": "system.html#hospital", "pic": ["assets/play/hospital.webp", "assets/home-park.webp"], "say": "Keep germs away from the operating table."},
+   {"name": "Gold mine", "href": "system.html#mine", "pic": ["assets/play/mine.webp", "assets/home-mine.webp"], "say": "Push fresh air and cooling down to people working in hot rock."},
+   {"name": "Restaurant kitchen", "href": "system.html#kitchen", "pic": ["assets/play/kitchen.webp", "assets/home-park.webp"], "say": "Pull out the smoke and grease, then bring in as much fresh air as you took out."},
+   {"name": "Cold storage", "href": "system.html#cold", "pic": ["assets/play/cold.webp", "assets/home-park.webp"], "say": "Hold the freezer steady while trucks load at the dock."},
+   {"name": "Welding shop", "href": "system.html#shop", "pic": ["assets/play/shop.webp", "assets/home-park.webp"], "say": "Clear the fume without freezing the crew."}
+  ]},
+  {"name": "Design a training lab", "say": "Set out a real shop, then check it against {labrules} OSHA, ADA and lab design rules.", "labs": {
+   "inspect": "Walk the room before the fire marshal does.",
+   "accommodate": "Two new students are joining. Fix what keeps them out.",
+   "budget": "Half the floor is gone. Decide what to trade.",
+   "build": "Start with an empty room. Finish with a lab that passes.",
+   "sandbox": "Change anything and see which rules still hold."
+  }}
+ ]},
+"inside": {
+ "title": "Go inside | Walk through the buildings HVAC keeps running | Frostline",
+ "desc": "Walk through real-size buildings in 3D and see the machines that keep them running. Open the doors, read the screens and follow the heat. Free, no account.",
+ "h1": "Go inside",
+ "say": "Walk through rooms most people never get to see. Open the doors, read the screens and follow the heat.",
+ "pic": ["assets/play/inside-data-wide.webp", "assets/home-hall.webp"],
+ "bays": [
+  {"name": "Pick a door", "say": "Walk with the arrow keys, or press a spot to go there.", "tiles": [
+   {"name": "The data center", "href": "system.html#data?climate=reno&grid=local&inside=1", "needs": "system/inside/data.js", "pic": ["assets/play/inside-data.webp", "assets/home-hall.webp"], "say": "Stand in the cold aisle, follow the heat out to the cooling yard, then find out what the nearest home hears."},
+   {"name": "The hospital", "href": "system.html#hospital?inside=1", "needs": "system/inside/hospital.js", "pic": ["assets/play/inside-hospital.webp", "assets/home-park.webp"], "say": "See how air keeps germs out of an operating room and inside an isolation room."},
+   {"name": "The gold mine", "href": "system.html#mine?inside=1", "needs": "system/inside/mine.js", "pic": ["assets/play/inside-mine.webp", "assets/home-mine.webp"], "say": "Ride down to the working face and see what the fans and coolers do for the crew."}
+  ]},
+  {"name": "Before one is built near you", "say": "The questions neighbors ask, with what the research says.", "tiles": [
+   {"name": "Can a data center be a good neighbor?", "href": "data-center.html", "needs": "src/deeper/data-center.json", "pic": ["assets/play/inside-yard-wide.webp", "assets/home-yard.webp"], "say": "Noise, water, power, air and jobs. The case for building one, the case against, and what good designs do about it.", "meta": "Every claim links to its source"}
+  ]}
+ ]}
+}

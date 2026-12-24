@@ -1,0 +1,157 @@
+/* The menu, open: what stands under the bar. menu.js brings this file in when somebody reaches for the menu, so no page waits for it.
+   It lives in a shadow root of its own: no page's rules reach in here, and none of these reach out. The colors come from :root in menu.css.
+   The metal is real: src/metal.py draws it with the site's own 3D copper and brass, one inch to 24 pixels, light from the upper left. Everything that carries a pipe keeps to that scale. */
+.mnPanel{position:fixed;inset:var(--bar) 0 0;z-index:var(--mn-z);background:var(--mn-deep);color:var(--mn-ink);font:400 .97rem/1.42 var(--mn-sans);text-align:left;-webkit-text-size-adjust:100%}
+.mnPanel[hidden]{display:none}
+.mnPanel *,.mnPanel ::before,.mnPanel ::after{box-sizing:border-box}
+.mnPanel :is(h2,h3,p,ul,ol){margin:0;padding:0;list-style:none}.mnPanel :is(button,select){margin:0;letter-spacing:inherit}.mnI{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mnPanel :is(h2,h3){color:#fff;font-family:var(--mn-head);font-weight:750;letter-spacing:-.012em}
+.mnPanel a{color:inherit;text-decoration:none;font-weight:inherit}.mnPanel :is(small,em){font-weight:400;letter-spacing:0}.mnPanel button,.mnPanel select{font:inherit;color:inherit}
+.mnPanel .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mnPanel :is(a,button,select,summary):focus-visible{outline:3px solid var(--mn-focus);outline-offset:2px;border-radius:8px}.mnScroll:focus{outline:0}
+.mnScroll{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;scroll-padding:14px 0;scrollbar-color:#2c4a5b transparent}
+.mnIn{position:relative;display:grid;grid-template:auto minmax(170px,1fr) auto auto/minmax(0,1fr) 336px;gap:0 28px;min-height:100%;padding:12px var(--side) 10px}
+.mnIn>*{min-width:0}
+/* While there is more below, the lower edge fades out and says so. */
+.mnPanel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;pointer-events:none;background:linear-gradient(#060e1700,#060e17f2);opacity:0;transition:opacity .2s}.mnPanel.mnRest::after{opacity:1}
+
+/* ---------- the picture behind: one of the site's own machines, running out into the dark on the left and below ---------- */
+.mnScene{position:absolute;left:0;right:0;top:0;height:min(66vh,640px);overflow:hidden;background:#07121b}
+.mnPic{position:absolute;inset:0;background:50%/cover no-repeat;opacity:0;transition:opacity .45s}.mnPic.on{opacity:1}
+.mnPic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 42%;opacity:0;transition:opacity .35s}.mnPic img.in{opacity:1}
+.mnPic.plain{left:26%;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}
+.mnPic.on img{animation:mnDrift 26s ease-in-out infinite alternate}
+@keyframes mnDrift{from{transform:scale(1.015)}to{transform:scale(1.075) translate(-.9%,-.7%)}}
+.mnScene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060e17 4%,#060e17e8 25%,#060e1766 45%,#060e1700 62%),linear-gradient(#060e1700 46%,#060e17d9 78%,#060e17 97%),linear-gradient(#060e17a8,#060e1700 20%)}
+
+/* ---------- where you are ---------- */
+.mnName h2{color:#b9ccd8;font:400 .97rem/1.42 var(--mn-sans);letter-spacing:0}.mnName h2:focus{outline:0}.mnName h2:focus-visible{outline:3px solid var(--mn-focus);outline-offset:4px;border-radius:6px}
+.mnAside{display:flex;align-items:center;gap:20px;margin:0 6px 0 auto!important;color:#cfe0ea;font-size:.93rem}.mnAside a{display:flex;align-items:center;gap:7px;min-height:40px;margin:-9px 0 -7px;white-space:nowrap}.mnAside a b{margin:0!important;font-weight:600!important}.mnAside a span{color:var(--mn-mist)}.mnAside .mnI{color:var(--mn-copper)}.mnAside a:hover b{text-decoration:underline;text-underline-offset:.2em}
+.mnName{grid-column:1/-1;position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#b9ccd8;font-size:.97rem;text-shadow:0 1px 6px #060e17}.mnName b{margin-right:5px;color:#fff;font-family:var(--mn-head);font-weight:700}
+.mnName button{display:flex;align-items:center;gap:8px;min-height:40px;margin:-9px -10px -7px 0;padding:0 10px;border:0;border-radius:9px;background:#060e1799;color:#dcebf3;font:600 .93rem/1 var(--mn-head);cursor:pointer}.mnName button:hover{background:#16293a;color:#fff}
+.mnHead{position:relative;max-width:500px;padding:8px 0 16px}
+/* What the pointer is on shows here, over the resting words, so nothing below it moves. */
+.mnMain{transition:opacity .16s}.peek .mnMain{opacity:0}.mnPeek{position:absolute;left:0;right:0;top:8px;opacity:0;pointer-events:none;transition:opacity .16s}.peek .mnPeek{opacity:1}.mnPeek .mnSay{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.mnK{display:flex;align-items:center;gap:9px;color:var(--mn-cold);font:650 .93rem/1.3 var(--mn-head)}.mnK.cold{color:var(--mn-mist)}.mnK span{font:400 .93rem/1.3 var(--mn-sans)}
+.mnDot{width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #0d3c4a,0 0 14px 4px #55eafa99}
+.mnPanel .mnT{margin:5px 0 0;font-size:clamp(1.55rem,2.5vw,2.15rem);line-height:1.06;font-weight:800;letter-spacing:-.024em;text-wrap:balance;text-shadow:0 2px 16px #060e17}
+.mnSay{margin-top:8px!important;max-width:44ch;text-wrap:balance;color:#d2e1ea;text-shadow:0 1px 8px #060e17}
+.mnFar{display:flex;align-items:center;gap:14px;margin-top:11px!important;color:#c3d5e0}.mnTrack{position:relative;flex:0 1 210px;height:8px;border-radius:8px;background:#1a3344;box-shadow:inset 0 1px 3px #000a}
+.mnTrack::after{content:"";position:absolute;inset:0;border-radius:8px;background:var(--mn-pipe);clip-path:inset(0 calc(100% - max(4%,var(--at))) 0 0 round 8px)}
+.mnDo{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px!important}
+.mnBtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 20px;border:0;border-radius:11px;background:var(--mn-press);box-shadow:inset 0 1px 0 #ffffffb0,0 12px 26px -12px #35d6ef;color:#04141d!important;font:700 1rem/1.15 var(--mn-head)!important;cursor:pointer}
+.mnBtn:hover{filter:brightness(1.07)}.mnBtn.quiet{background:#0b1f2dd9;box-shadow:inset 0 0 0 1px var(--mn-edge);color:#eaf7fc!important}.mnBtn.quiet:hover{box-shadow:inset 0 0 0 1px var(--mn-cold)}
+
+/* ---------- next, weak spots, and the other cards on the right ---------- */
+.mnSide{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start;padding:18px 0 14px}.mnPanel[data-view=learn] .mnSide{padding-top:8px}/* the path needs the height */
+.mnCard{padding:10px 14px 11px;border-radius:14px;background:linear-gradient(#0d2230ee,#081823f2);box-shadow:inset 0 0 0 1px #ffffff17,0 20px 40px -22px #000}
+.mnCard h3{font-size:.9rem;color:var(--mn-mist)!important;font-weight:650!important;letter-spacing:0!important}.mnCard p{margin-top:6px;color:#cddde7;font-size:.94rem}.mnCard p a,.mnCard li span a{color:var(--mn-teal);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#7be3f180}
+.mnThen{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 11px;min-height:46px;max-width:340px;margin-left:6px;padding-right:18px;border-radius:26px;background:#060e17b8}.mnThen .mnRound{grid-row:1/3;width:56px;height:56px;margin:-5px 0}.mnThen small{align-self:end;color:#b9ccd8;font-size:.86rem;line-height:1.2}.mnThen b{align-self:start;overflow:hidden;color:#fff;font:700 1rem/1.2 var(--mn-head);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.mnThen:hover b{text-decoration:underline;text-underline-offset:.2em}
+/* A look through a brass ring. */
+.mnRound{position:relative;display:block;width:68px;height:68px;flex:none}.mnRound img{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%;object-fit:cover}.mnRound::after{content:"";position:absolute;inset:-3%;background:url(assets/menu/ring.webp) 50%/contain no-repeat;filter:drop-shadow(0 4px 6px #000a)}
+.weak ul{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:5px}.weak li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;padding-left:42px}.weak li b{flex:1 1 100%;color:#fff;font-weight:650;line-height:1.25}.weak li small{color:var(--mn-amber);font-size:.9rem}.weak li>span{display:flex;gap:0 14px;font-size:.9rem}
+.mnBub{position:absolute;left:-6px;top:-2px;width:44px;height:44px;background:url(assets/menu/glass.webp) -176px 0/220px 44px no-repeat}
+.mnRounds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.mnRounds a{display:grid;justify-items:center;gap:7px;text-align:center}.mnRounds .mnRound{width:82px;height:82px}.mnRounds b{font-weight:600;font-size:.9rem;line-height:1.2}.mnRounds a:hover b{color:#fff;text-decoration:underline}
+.mnPick{display:grid;gap:6px;margin:8px 0 10px}.mnPick span{color:#cddde7}.mnPick select{width:100%;min-height:46px;padding:0 12px;border:0;border-radius:10px;background:#06121c;box-shadow:inset 0 0 0 1px var(--mn-edge);color-scheme:dark}
+
+/* ---------- the path: a copper main, six risers with sight glasses, and the insulated line where you do the work ---------- */
+.mnPath{--g:44px;--x:22px;--work:104px;grid-column:1/-1;position:relative;display:grid;margin:0 calc(var(--side)*-1);background:linear-gradient(#060e1700 14px,#060e17a6 70px,#060e17ee 210px,#060e17);grid-template-columns:.95fr .92fr 1.38fr .85fr .89fr 1.57fr;gap:0 8px;padding:40px var(--side) 0}
+.mnPath::before,.mnPath::after{content:"";position:absolute;left:0;right:0;top:0;height:40px;background:url(assets/menu/main.webp) 0 0/320px 40px repeat-x;filter:drop-shadow(0 12px 9px #0009)}
+.mnPath::after{top:auto;bottom:calc(var(--work) - 22px);background-image:url(assets/menu/suction.webp)}
+/* Where the lessons are done, the copper has a window in it and you see the refrigerant run. */
+.mnFlow{position:absolute;left:0;top:12px;height:16px;width:var(--lit,0px);overflow:hidden;border-radius:0 8px 8px 0;background:linear-gradient(#1a0a04d9,#1a0a0400 26%,#fff0 30%,#ffffffa6 37%,#ffffff1f 46%,#fff0 60%,#1a0a0499),linear-gradient(90deg,#ff8f78,#ffc759 30vw,#cdeefa 50vw,#55eafa 78vw,#2a9fc0 100vw);box-shadow:0 0 0 1px #2b1209,0 1px 0 1px #ffc9a066,0 0 26px 3px #ffab7a66}
+.mnFlow::after{content:"";position:absolute;inset:6px 0 3px;background:repeating-linear-gradient(90deg,#fff0 0 40px,#ffffff73 100px,#fff0 130px 260px);animation:mnRun 4s linear infinite}
+@keyframes mnRun{from{transform:translateX(-260px)}to{transform:none}}
+.mnRiser{position:relative;display:flex;flex-direction:column;z-index:1}
+.mnTee{position:absolute;left:calc(var(--x) - 36px);top:-41.6px;width:72px;height:60px;background:url(assets/menu/tee.webp) 0 0/100% 100%;pointer-events:none}
+.mnRiser::before{content:"";position:absolute;left:calc(var(--x) - 12px);top:8px;bottom:calc(var(--work) - 12px);width:24px;background:url(assets/menu/riser.webp) 0 0/24px 160px repeat-y;filter:drop-shadow(5px 4px 4px #0008)}
+.mnFill{position:absolute;left:calc(var(--x) - 3px);top:14px;height:var(--fill,0px);width:6px;background:linear-gradient(90deg,#1a0a0480,#ffffff8c 38%,#fff0 60%,#1a0a0473),linear-gradient(var(--from),var(--to));box-shadow:-1px 0 #2b1209,1px 0 #2b1209,0 0 12px 1px var(--from)}/* dark at its sides only, so the glass has no frame at its ends */
+.mnRiser h3{min-height:32px;padding:6px 4px 0 calc(var(--x) + 24px);font-size:1.06rem;line-height:1.15}.mnRiser h3 a:hover{text-decoration:underline;text-underline-offset:.2em}.mnRiser h3 small{color:var(--mn-mist);font:500 .86rem/1 var(--mn-sans);letter-spacing:0;white-space:nowrap}
+.mnBay{flex:1;display:flex;flex-direction:column}.mnBay[hidden]{display:none}.mnRiser ol{flex:1;padding-bottom:22px}
+.mnStop{position:relative}.mnStop a{display:block;min-height:35px;padding:7px 4px 5px calc(var(--x) + 23px);border-radius:10px;line-height:1.2;text-wrap:balance}
+.mnStop b{font-weight:500;color:#d4e3ec}.mnStop small{display:block;margin-top:1px;font-size:.87rem;color:var(--mn-mist)}
+.mnGlass{position:absolute;left:calc(var(--x) - var(--g)/2);top:calc(17px - var(--g)/2);width:var(--g);height:var(--g);background:url(assets/menu/glass.webp) calc(var(--g)*var(--s,0)*-1) 0/calc(var(--g)*5) 100% no-repeat;display:grid;place-items:center;transition:transform .2s}
+.mnGlass u{color:#e6f3fa;font:700 .76rem/1 var(--mn-head);text-decoration:none;text-shadow:0 0 4px #000,0 1px 2px #000}
+.mnStop.done .mnGlass{--s:3}.mnStop.done .mnGlass u{width:11px;height:6px;margin-top:-3px;border:solid #04251a;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.mnStop.half .mnGlass,.mnStop.nx .mnGlass{--s:1}.mnStop.weak .mnGlass{--s:4}.mnStop.weak .mnGlass u{visibility:hidden}
+.mnStop.here .mnGlass{--s:2;transform:scale(1.16);filter:drop-shadow(0 0 9px #55eafacc)}.mnStop.here .mnGlass u{color:#04303b;text-shadow:none;font-size:.82rem}
+.mnStop.here b,.mnStop.nx b{color:#fff;font-weight:700}.mnStop.here small{color:var(--mn-cold);font-weight:600}.mnStop.weak small{color:var(--mn-amber)}.mnStop.nx small{color:#fff}
+.mnStop.done b{color:#eaf6fb}
+.mnStop a:hover b{color:#fff}.mnStop a:hover,.mnWork a:hover{background:#ffffff0f}.mnStop a:hover .mnGlass{transform:scale(1.14)}
+.mnWork{position:relative;min-height:var(--work);padding-top:23px}.mnPath .mnWork p{position:absolute;left:calc(var(--x) + 24px);top:-27px;color:var(--mn-copper);font:650 .9rem/1.2 var(--mn-head)}.mnPath .mnRiser:not(:first-of-type) .mnWork p{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.mnWork a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px;align-items:center;min-height:27px;padding:3px 6px 3px 13px;border-radius:8px;color:#d4e3ec;line-height:1.2}.mnWork b{font-weight:500}.mnWork small{grid-column:2;color:var(--mn-mist);font-size:.86rem}.mnWork .mnI{color:var(--mn-copper)}.mnWork .ok .mnI,.mnWork .ok small{color:var(--mn-good)}.mnWork a:hover b{color:#fff}
+
+/* ---------- the four gauges of the 608 ---------- */
+.mnGauges{grid-column:1/-1;position:relative;padding-top:6px}
+.mnGauges ol{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0 18px;padding-bottom:22px}
+.mnGauges ol::before{content:"";position:absolute;left:calc(var(--side)*-1);right:calc(var(--side)*-1);top:176px;height:40px;background:url(assets/menu/main.webp) 0 0/320px 40px repeat-x;filter:drop-shadow(0 12px 9px #0009)}
+.mnGauge a{position:relative;display:grid;justify-items:center;text-align:center;padding-bottom:8px;border-radius:14px}
+.mnGauge a::before{content:"";position:absolute;left:50%;top:172px;width:24px;height:26px;margin-left:-12px;background:url(assets/menu/riser.webp) 0 0/24px 160px}
+.mnDial{position:relative;display:block;overflow:clip;width:188px;height:188px;margin-bottom:40px;background:url(assets/menu/dial.webp) 0 0/100% 100%;filter:drop-shadow(0 14px 14px #000a);transition:transform .25s}
+.mnDial i{position:absolute;inset:0;background:url(assets/menu/needle.webp) 0 0/100% 100%;transform:rotate(var(--turn));animation:mnSwing .9s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes mnSwing{from{transform:rotate(-135deg)}}
+.mnDial::after{content:"";position:absolute;inset:0;background:url(assets/menu/shine.webp) 0 0/100% 100%}
+.mnGauge b{color:#fff;font:700 1.12rem/1.2 var(--mn-head)}.mnGauge small{color:#cfe0ea;font-size:.95rem;margin-top:3px}.mnGauge em{color:var(--mn-mist);font-style:normal;font-size:.89rem}.mnGauge a:hover .mnDial{transform:translateY(-3px)}.mnGauge a:hover b{text-decoration:underline;text-underline-offset:.2em}
+.mnAlso{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:0 26px;align-items:start;min-height:0;padding:12px 0 4px;border-top:1px solid #1b3645}.mnPanel .mnAlso h3{padding-top:9px;letter-spacing:0;color:var(--mn-copper);font:650 .95rem/1.2 var(--mn-head)}
+.mnAlso ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:2px 14px}.mnAlso a{min-height:44px;padding:7px 10px}.mnAlso b{color:#fff;font-weight:650}.mnAlso .mnI{align-self:start;margin-top:1px}
+
+/* ---------- a class, and the buildings ---------- */
+.mnShot{position:relative;display:block;overflow:hidden;border-radius:12px;background:#0d1f2d;aspect-ratio:8/5;box-shadow:0 0 0 1px #ffffff1a,0 18px 30px -18px #000}.mnShot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}a:hover>.mnShot img{transform:scale(1.05)}
+.mnJobs{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 20px;padding:6px 0 14px}
+.mnJobs::before{content:"";position:absolute;left:calc(var(--side)*-1);right:calc(var(--side)*-1);top:var(--y,176px);height:40px;background:url(assets/menu/main.webp) 0 0/320px 40px repeat-x;filter:drop-shadow(0 12px 9px #0009)}
+.mnJobs a{position:relative;display:block;padding-bottom:8px;border-radius:12px}.mnJobs .mnGlass{--g:62px;--s:2;position:relative;left:auto;top:auto;margin:-1px auto 6px;filter:drop-shadow(0 6px 6px #000a)}.mnJobs .mnGlass u{color:#04303b;font-size:1.12rem;text-shadow:none}.mnJobs b{display:block;color:#fff;font:700 1.08rem/1.2 var(--mn-head)}.mnJobs small{display:block;margin-top:5px;color:#c3d5e0;font-size:.93rem}.mnJobs a:hover b,.mnStreet ol a:hover b{text-decoration:underline;text-underline-offset:.2em}
+.mnStreet{grid-column:1/-1;position:relative}.mnStreet ol{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;padding:4px 0 18px}.mnStreet ol b{display:block;margin-top:9px;color:#fff;font:700 1rem/1.2 var(--mn-head)}.mnStreet ol small{display:block;margin-top:3px;color:#c3d5e0;font-size:.88rem;line-height:1.35}
+
+/* ---------- the whole site: the town on top, every page below ---------- */
+.mnPanel[data-view=site] .mnIn{display:block}.mnPanel[data-view=site] .mnScene{display:none}
+.mnTown{position:relative;height:clamp(320px,min(100vh - 226px,56vw),900px);margin:12px calc(var(--side)*-1) 0;overflow:hidden;background:#07121b}::slotted(*){position:absolute;inset:0;display:block}.mnTown>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}.mnTown::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#060e1700 calc(100% - 78px),#060e17),linear-gradient(#060e17,#060e1700 22px)}
+/* "Keep going" and the four ways stand here on a phone. A wide screen has both on the bar. */
+.mnSiteTop{display:none}
+.mnStrip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px;align-items:center;max-width:520px;min-height:74px;padding:8px 18px 8px 10px;margin-bottom:14px;border-radius:16px;background:linear-gradient(#143347,#0b2030);box-shadow:inset 0 0 0 1px #3a7288,0 22px 40px -20px #000}.mnStrip .mnRound{grid-row:1/3;width:58px;height:58px}.mnStrip small{align-self:end;color:var(--mn-teal);font-weight:600;font-size:.9rem}.mnStrip b{align-self:start;overflow:hidden;color:#fff;font:700 1.12rem/1.2 var(--mn-head);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance}.mnStrip .mnI{grid-area:1/3/3/4;color:var(--mn-cold)}.mnStrip:hover{filter:brightness(1.12)}
+.mnWays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.mnWays a{position:relative;display:block;min-height:118px;padding:16px 118px 14px 17px;overflow:hidden;border-radius:15px;background:#0c1f2c;box-shadow:inset 0 0 0 1px #ffffff1c,0 18px 34px -22px #000}.mnWays img{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(90deg,#0000,#000 62%);mask:linear-gradient(90deg,#0000,#000 62%)}.mnWays b{position:relative;display:block;color:#fff;font:750 1.14rem/1.15 var(--mn-head)}.mnWays small{position:relative;display:block;margin-top:5px;color:#d2e1ea;font-size:.9rem;line-height:1.35;text-shadow:0 1px 5px #0c1f2c,0 0 9px #0c1f2c}.mnWays a:hover{box-shadow:inset 0 0 0 1px var(--mn-cold)}
+.mnAll{padding-top:20px}.mnShelf{border-top:1px solid #1b3645;padding:14px 0 20px}.mnShelf summary{display:flex;align-items:baseline;gap:10px;min-height:32px;cursor:pointer;list-style:none}.mnShelf summary::-webkit-details-marker{display:none}.mnShelf summary::after{content:"";width:9px;height:9px;margin-left:auto;border:solid var(--mn-mist);border-width:0 2px 2px 0;transform:rotate(45deg);align-self:center}.mnShelf[open] summary::after{transform:rotate(-135deg)}.mnShelf h3{font-size:1.24rem}.mnShelf summary small{color:var(--mn-mist)}
+.mnGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:16px 34px}.mnShelf h4{margin:0 0 4px;color:var(--mn-copper);font:650 .98rem/1.3 var(--mn-head)}
+.mnShelf>p{color:#b9ccd8;margin-bottom:12px}.mnShelf>p a{color:var(--mn-teal);text-decoration:underline;text-underline-offset:.2em}
+.mnShelf ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 18px}.mnShelf li a{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 13px;align-items:center;padding:5px;border-radius:12px}.mnShelf .mnShot{grid-row:1/3;border-radius:9px}.mnShelf li b{align-self:end;color:#fff;font-weight:600;line-height:1.22}.mnShelf li small{align-self:start;margin-top:2px;overflow:hidden;color:#afc3cf;font-size:.87rem;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}.mnShelf li small.ok{color:var(--mn-good)}.mnShelf li a:hover{background:#ffffff0f}.mnShelf [aria-current]{background:#0e3442}
+.mnIn a[aria-current=page] :is(.mnShot,.mnRound){box-shadow:0 0 0 2px var(--mn-cold),0 0 26px -4px var(--mn-cold)}.mnIn a[aria-current=page]>:is(small:last-child,em){color:var(--mn-cold);font-weight:600}
+/* The white light, wherever a list says "You are here". */
+.mnIn a[aria-current=page]>small:last-child{display:flex;align-items:center;gap:9px;padding:2px;overflow:visible}.mnIn a[aria-current=page]>small:last-child::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0d3c4a,0 0 10px 3px #55eafa99}
+
+/* ---------- the last row, and the tabs of a phone ---------- */
+.mnMore{grid-column:1/-1;position:relative;display:none;gap:8px}.mnTabs{display:none}
+.mnTabs svg,.mnStrip>svg{width:22px;height:22px}.mnMore :is(a,button){display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 15px;border:0;border-radius:11px;background:#0b1f2d;box-shadow:inset 0 0 0 1px #2b4a5c;cursor:pointer}.mnMore b{font-weight:600}
+
+@media (min-width:70em){.mnDo{margin-right:-200px!important}}/* room beside two buttons for what comes next */
+
+/* ---------- smaller screens ---------- */
+@media (min-width:47.5625em) and (max-height:50em){.mnPath{--g:36px;--work:100px}.mnIn{padding-top:11px}.mnPanel[data-view=learn] .mnIn{grid-template-rows:auto minmax(172px,auto) 1fr auto}.mnStop a{min-height:30px;padding-block:5px 4px}.mnGlass{top:calc(15px - var(--g)/2)}.mnStop{font-size:.93rem}.mnWork{font-size:.93rem}.mnWork a{min-height:24px;padding-block:2px}.mnHead{padding:7px 0 10px}.mnDo{margin-top:12px!important}.mnSay{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .mnDial{width:150px;height:150px;margin-bottom:32px}.mnGauges ol::before{top:138px}.mnGauge a::before{top:136px}}
+@media (min-width:47.5625em) and (max-width:69.9375em){.mnIn{grid-template-columns:minmax(0,1fr) 290px}.mnPath{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;--work:auto}.mnPath::after{display:none}.mnRiser::before{bottom:8px}.mnRiser:nth-of-type(n+4){margin-top:62px}.mnPath .mnRiser:not(:first-of-type) .mnWork p,.mnPath .mnWork p{position:static;clip-path:none;width:auto;height:auto;padding:0 0 4px calc(var(--x) + 24px)}.mnWork{padding:2px 0 14px calc(var(--x) + 11px);min-height:0}.mnPath .mnWork p{padding-left:13px!important}
+ .mnMid{display:block!important}.mnStreet ol{grid-template-columns:repeat(4,minmax(0,1fr))}.mnJobs{gap:0 12px}.mnDial{width:150px;height:150px;margin-bottom:32px}.mnGauges ol::before{top:138px}.mnGauge a::before{top:136px}}
+.mnMid{display:none;position:absolute;left:0;right:0;height:40px;background:url(assets/menu/main.webp) 0 0/320px 40px repeat-x;filter:drop-shadow(0 12px 9px #0009)}
+
+@media (max-width:47.5em){
+ .mnPanel{inset:var(--bar) 0 0;font-size:1rem}.mnPanel::after{bottom:calc(60px + env(safe-area-inset-bottom))}.mnScroll{bottom:calc(60px + env(safe-area-inset-bottom))}.mnIn{display:block;padding:14px 16px 26px}.mnScene{height:300px}.mnPic.plain{left:0;-webkit-mask:none;mask:none}.mnPic img{object-position:70% 50%}
+ .mnScene::after{background:linear-gradient(#060e17f2 7%,#060e17d9 14%,#060e1740 38%,#060e17e0 74%,#060e17 96%)}
+ .mnName button,.mnAside .mnFacts{display:none}.mnName{align-items:flex-start}.mnName h2 b{display:block;margin:0}.mnAside{margin-right:0!important;min-width:0;max-width:56%}.mnAside a{display:grid;grid-template-columns:auto auto;gap:0 8px;min-height:44px;margin:-4px 0 0;padding:4px 12px;white-space:normal;border-radius:11px;background:#0b1f2dd9;box-shadow:inset 0 0 0 1px #2b4a5c;font-size:.9rem;line-height:1.2;align-items:center}.mnAside .mnI{grid-row:1/3}.mnAside a b:last-child{grid-row:1/3}.mnAside a span{font-size:.8rem}.mnHead{max-width:none;padding:90px 0 12px}.mnThen{grid-column:1/-1;max-width:none;margin:2px 0 0}.mnThen .mnRound{width:52px;height:52px;margin:0}.mnDo>.mnBtn:nth-last-child(2):first-child:not(:has(+.mnBtn)){grid-column:1/-1}.mnPanel .mnT{font-size:min(1.72rem,11vw)}.mnDo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mnDo :only-child{grid-column:1/-1}.mnBtn{min-height:50px;padding:9px 12px;text-align:center}.mnTrack{flex:1 1 auto}
+ .mnSide{padding:4px 0 18px}.mnCard{padding:14px 16px 15px}
+ .mnPath{display:block;margin:0;padding:0;background:none;--x:16px;--work:0px}.mnPath::before,.mnPath::after,.mnFlow,.mnTee{display:none}
+ .mnRiser{padding-bottom:0}.mnRiser::before{display:block;left:calc(var(--x) - 12px);top:0;bottom:0}.mnRiser:last-of-type::before{bottom:26px}.mnFill{top:0;left:calc(var(--x) - 2px)}
+ .mnRiser h3{min-height:0;padding:0;font-size:1.12rem}.mnFold{position:relative;z-index:1;display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:0 4px 0 46px;border:0;border-top:1px solid #1b364580;background:none;color:#fff;font:750 1.12rem/1.2 var(--mn-head)!important;text-align:left;cursor:pointer}.mnFold small{margin-left:auto}.mnFold::before{content:"";position:absolute;left:calc(var(--x) - 17px);top:50%;width:34px;height:30px;margin-top:-15px;background:url(assets/menu/union.webp) 50%/contain no-repeat}
+ .mnFold::after{content:"";width:9px;height:9px;margin:-4px 4px 0 4px;border:solid var(--mn-mist);border-width:0 2px 2px 0;transform:rotate(45deg)}.mnFold[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}
+ .mnRiser ol{padding-bottom:6px}.mnStop a{min-height:46px;padding:12px 6px 10px 46px}.mnGlass{top:calc(23px - var(--g)/2)}
+ .mnWork{min-height:0;margin:0 0 12px 46px;padding:8px 0 4px;border-radius:12px;background:#0a1b27}.mnPath .mnWork p,.mnPath .mnRiser:not(:first-of-type) .mnWork p{position:static;clip-path:none;width:auto;height:auto;padding:2px 14px 4px}.mnWork a{min-height:44px;padding:6px 14px}
+ .mnGauges ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.mnDial{width:148px;height:148px;margin-bottom:10px}.mnGauges ol::before,.mnGauge a::before{display:none}.mnAlso{display:block;margin:14px 0 0;padding:12px 4px;border:0}.mnPanel .mnAlso h3{padding:0 14px 6px}.mnAlso ul{grid-template-columns:1fr}
+ .mnJobs{display:block;padding:0}.mnJobs::before{display:none}.mnJobs li+li{margin-top:6px}.mnJobs a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:start;padding:8px 0;min-height:84px}.mnJobs .mnShot{grid-row:1/3}.mnJobs .mnGlass{--g:42px;position:absolute;left:-8px;top:-4px;margin:0}.mnJobs .mnGlass u{font-size:.86rem}.mnJobs b{align-self:end;padding-top:4px}
+ .mnStreet ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .mnTown{height:clamp(220px,40vh,300px);margin:12px -16px 0}.mnSiteTop{position:relative;display:block;margin-top:-30px;z-index:1}.mnStrip{max-width:none}.mnWays{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mnWays a{display:flex;align-items:flex-end;min-height:124px;padding:12px 13px}.mnWays img{width:100%;height:100%;-webkit-mask:linear-gradient(#000 40%,#0003 84%);mask:linear-gradient(#000 40%,#0003 84%)}.mnWays b{font-size:1.1rem;text-shadow:0 1px 6px #060e17,0 0 14px #060e17}.mnWays small{display:none}
+ .mnShelf ul{grid-template-columns:1fr;gap:2px}.mnShelf summary{min-height:44px;align-items:center}.mnShelf{padding:6px 0 10px}.mnShelf li a{min-height:66px}
+ .mnMore{display:flex;flex-wrap:wrap;margin-top:22px}.mnMore :is(a,button){flex:1 1 40%;justify-content:center}.mnMore a[href$="library.html"]{flex-basis:100%}
+ .mnTabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#081722;box-shadow:0 -1px 0 #ffffff1a,0 -14px 24px -10px #000}
+ .mnTabs a{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;color:#a9c0cf}.mnTabs b{color:inherit;font:600 min(.76rem,max(12.2px,3.5vw))/1 var(--mn-head)}.mnTabs [aria-current]{color:var(--mn-cold)}.mnTabs [aria-current]::before{content:"";position:absolute;left:18%;right:18%;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--mn-cold)}
+}
+@media (max-width:22.4375em){.mnWays{grid-template-columns:1fr}.mnWays a{min-height:96px}.mnDial{width:128px;height:128px}.mnRounds .mnRound{width:70px;height:70px}}
+/* Large letters on a phone: one thing beside the other finds no room any more. */
+@media (max-width:17em){.mnGauges ol,.mnStreet ol,.mnWays,.mnDo,.mnRounds{grid-template-columns:minmax(0,1fr)}.mnRounds a{grid-template-columns:auto 1fr;justify-items:start;align-items:center;text-align:left}.mnShelf li a{grid-template-columns:minmax(0,1fr)}.mnShelf li a .mnShot{display:none}.mnPanel,.mnBtn,.mnStop b,.mnPanel h3{overflow-wrap:anywhere}}
+@media (prefers-reduced-motion:reduce){.mnPanel::after,.mnPanel *,.mnPanel ::before,.mnPanel ::after{animation:none!important;transition:none!important}}
+@media print{.mnPanel{display:none!important}}
+.mnMade{margin:22px 0 8px;color:#b7cbd8;font-size:.92rem}.mnMade a{color:#fff;font-weight:650;text-underline-offset:.2em}

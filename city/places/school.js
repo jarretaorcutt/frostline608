@@ -1,0 +1,52 @@
+/* The children's school, as in our School design. Center (-640, 95), faces south, 204 x 100 x 28. Plant building at its east end, one cooling tower in a walled yard beyond it.
+   Opens: system.html#school. Roof pieces come from City.deck in hospital.js, the swing from City.yard in homes.js. */
+(function(){
+'use strict';
+const C=window.City,{T,PI,V,mix,clamp,smooth,rng,fbm,vn,high,K,WI,Pen,along,CUT,DUMP,rgb}=C.parts,{STEEL,DARK,PALE,CONC,WARM,LED,COOL}=C.tone,{home,fine,parking,SKIN,TILE,HP,GRASS,LAWN,PAVE,ASPH,WALK,YARD,EARTH}=C.kit;
+const NO={U:0,W:0},JACKET='#c3cac9',STONE='#c4baa2';
+/** A school bus, nose along local x. The door is on its right, local +z when the nose looks along +x. */
+function bus(p,x,z,rot,n){p.at(x,z,rot,()=>{const y='#d9971f',k='#15191b',D=C.deck;
+ p.box(-3,1.7,0,30,1.2,8,k,{skip:'t'});p.box(-3,2.4,0,30,6.3,8,y,{topc:'#e8e2cf'});p.box(-3,8.7,0,29.4,.7,6.8,'#e8e2cf');p.prof([[12,1.8],[18.6,1.8],[18.8,3.4],[18.2,4.9],[13.4,5.5],[12,5.5]],6.9,y,{edge:{1:'#23292c'}});p.box(19,1.7,0,.6,.9,7.6,k);p.box(-18.3,1.7,0,.5,.9,7.8,k);
+ for(const s of [1,-1]){for(let i=0;i<10;i++)D.pane(p,-16.2+i*2.62,5.6,2.1,2.2,s*4.03,s,'#ffdca8',K.glass,{...NO,seed:0,g:(i*7+n*5)%3?150:60});for(const q of [3.4,4.9])D.pane(p,-3,q,30,.22,s*4.02,s,k);for(const a of [-11.4,14.8])p.wheel(a,s*3.4,1.65,1.1);D.pane(p,16.6,3.9,.9,.6,s*3.5,s,'#e8641f')}
+ D.side(p,12.05,5.7,7,2.8,0,1,'#141c22',K.glass);D.side(p,-18.05,5.4,5.4,2.4,0,-1,'#141c22',K.glass);for(const b of [-2.6,2.6]){D.side(p,18.9,2.7,1.1,.8,b,1,'#fff0d8',K.glow,{...NO,g:200});D.side(p,12.08,8,.8,.5,b,1,'#ff8c1a',K.glow,{...NO,g:120});D.side(p,-18.1,3.2,.8,.8,b,-1,'#ff3b22',K.glow,{...NO,g:70})}
+ // The door stands open, the step light is on.
+ D.pane(p,9.7,1.9,2.9,6,4.05,1,'#ffe6bd',K.glow,{...NO,g:70});for(const q of [8.2,11.2])p.box(q,1.9,4.6,.16,6,1.2,k);for(const a of [-11,2])p.box(a,9.4,0,2.4,.3,2.2,'#cfc9b6');D.pane(p,6.2,3.6,1.5,1.5,-4.16,-1,'#c22a22')});p.shadeBox(x,z,37,8,9)}
+/** A child with a school bag. */
+const kid=(p,x,z,c,b)=>p.at(x,z,(x*3+z)%6,()=>{for(const q of [-.22,.22])p.box(q,0,0,.3,1.7,.34,'#2b3a4c',{skip:'t'});p.cyl(0,1.6,0,.36,1.5,c,{seg:6,r2:.46});p.box(0,1.9,-.5,.75,1.1,.4,b);p.cyl(0,3.15,0,.36,.6,'#c79a7a',{seg:7,r2:.34});p.cyl(0,3.6,0,.4,.3,'#3a2c22',{seg:7,r2:.2})});
+function school(p){const D=C.deck;p.at(-640,95,0,()=>{
+ p.flat(-116,-66,222,64,.05,'#444c4d',K.lot,{seed:3});p.flat(-126,51,126,75,.09,'#35472f',K.lot,{seed:1});p.shadeBox(0,0,204,100,30);
+ /* ---- two floors of brick: piers between the windows, a stone foot, a stone band, a metal cap ---- */
+ p.block(0,0,0,204,28,100,'#a8866a',{wall:WI.school,seed:10,capc:'#c9c5b8',roofc:'#666e70'});p.box(0,0,0,205,2.7,101,STONE,{skip:'t'});for(const [a,b,w,d] of [[0,50.2,205.4,1.6],[0,-50.2,205.4,1.6],[-102.2,0,1.6,100],[102.2,0,1.6,100]])p.box(a,30.5,b,w,.5,d,'#d8d2c1');
+ for(let i=0;i<12;i++){const x=-93.5+i*17;if(Math.abs(x)>17)p.box(x,2.7,50.4,2,25.6,.9,'#9a7860',{wall:WI.brick,skip:'tn'});else p.box(x,13.4,50.4,2,14.9,.9,'#9a7860',{wall:WI.brick,skip:'tn'})}for(let i=0;i<6;i++)p.box(-102.4,2.7,-42.5+i*17,.9,25.6,2,'#9a7860',{wall:WI.brick,skip:'te'});
+ p.box(0,14,50.5,205,.8,.9,STONE);p.box(-102.6,14,0,.9,.8,101,STONE);p.box(0,28,50.5,205,.9,1.1,STONE);p.box(-102.6,28,0,1.1,.9,101,STONE);for(const x of [-99.4,-59.5,59.5,99.4])D.scupper(p,x,50.2,0,30);
+ /* ---- the way in: a glass hall under a deep canopy with a band of colored tiles ---- */
+ p.box(0,0,54,30,11.2,9,'#c6bda6',{wall:WI.hall,seed:2,topc:'#8a9193'});p.box(0,11.2,57.5,37,1.5,17,'#d8d2c1',{under:1});p.box(0,12.7,57.5,36,.3,16,'#7f888a');for(let i=0;i<12;i++)D.pane(p,-16.5+i*3,11.4,2.5,1.1,66.05,1,['#e0a02a','#3f8fc2','#c8452f','#5b9a56'][i%4],K.glow,{...NO,g:44});
+ for(const x of [-16.6,16.6]){p.cyl(x,2,64.4,.75,9.3,'#d8d2c1',{seg:10,cap:false});p.box(x,0,64.4,2.6,2,2.6,'#9a7860',{wall:WI.brick})}D.pane(p,0,.3,11,8.2,58.6,1,'#ffd9a6',K.glow,{...NO,g:60});for(const q of [-5.6,-2.8,0,2.8,5.6])p.box(q,.2,58.7,.3,8.6,.3,'#33403f');p.box(0,8.6,58.8,12,.7,.5,'#33403f');for(const x of [-10,0,10])p.box(x,10.95,61.5,3,.3,2,'#fff1da',{under:1,wall:K.glow,g:200});p.glowAt(0,68,26,WARM,1.25,{w:30,d:8});
+ p.flat(-8,58,8,78,.13,'#7f827b',K.lot,{seed:3});p.flat(-126,74.6,126,77.6,.13,'#7f827b',K.lot,{seed:3});
+ /* ---- the front lawn: flag, bench, bike rack, a small play yard at the west end ---- */
+ p.flag(27,66,33.5,5.2);
+ p.flat(-98,53.4,-50,73,.13,'#6b4a3a',K.lot,{seed:0});p.fence([[-98,53.4],[-98,73],[-50,73],[-50,53.4]],3.6);C.yard?.swing(p,-88,62,HP);
+ p.at(-68,63,0,()=>{for(const a of [-3,3])for(const b of [-3,3])p.bar([a,0,b],[a,9.5,b],.4,'#3f8fc2');p.box(0,4.6,0,6.4,.3,6.4,'#d9971f',{under:1});p.box(-3,4.9,0,.2,2.2,6,'#c8452f');p.box(0,4.9,-3,6,2.2,.2,'#c8452f');p.gable(0,9.4,0,6.8,6.8,2.6,'#c8452f',{gc:'#c8452f',over:.5,end:.4,k:0});p.quad([3.2,4.8,-1.2],[3.2,4.8,1.2],[11,.7,1.2],[11,.7,-1.2],[.46,.89,0],'#e0a02a',0,NO);for(const b of [-1.2,1.2])p.bar([3.2,5.2,b],[11,1.1,b],.35,'#c8811a');p.bar([11,0,0],[11,.8,0],.4,'#7b868a');for(let i=0;i<4;i++)p.bar([-1.2,1+i*1.1,3.1],[1.2,1+i*1.1,3.1],.2,'#5b9a56');for(const q of [-1.2,1.2])p.bar([q,0,3.1],[q,4.8,3.1],.25,'#5b9a56')});p.lamp(-54,71,PI,{h:13,arm:0,k:.6,r:34});
+ for(let i=0;i<5;i++){p.bars([[42+i*3,0,68],[42+i*3,2.8,68],[42+i*3,2.8,70.4],[42+i*3,0,70.4]],.22,'#c4cacb')}for(const x of [-26,62])p.box(x,0,69,7,1.5,1.7,'#6b5138');for(const [x,z,s] of [[-112,62,.9],[-34,63,.8],[74,62,.85],[92,60,.7],[112,64,.95]])p.tree(x,z,s);
+ for(const [x,z,c,b] of [[-3,72,'#c8452f','#2f4a5f'],[1.6,74,'#3f8fc2','#c9a24a'],[4,71,'#5b9a56','#8a3b34'],[-14,80,'#d9971f','#2f4a5f'],[-17,78.6,'#8a5a8a','#2b323b'],[-71,58,'#c8452f','#2f4a5f'],[-79,66,'#e0a02a','#3f8fc2']])kid(p,x,z,c,b);p.person(7,75,'#d2c05a');p.person(-60,70,'#5b88a0');
+ /* ---- the roof: two air handlers, their fresh air hoods to the west, room air comes back into the first section and mixes there, four small exhaust fans far behind them ---- */
+ for(const x of [-50,50]){D.ahu(p,x,28,2,{l:35,d:10,h:9,dir:-1,kinds:['mix','filter','heat','cool','fan','out'],trap:7});p.box(x+21.4,28,2,6,1.3,6,'#4f595c');D.duct(p,[[x+17.5,33,2],[x+21.4,33,2],[x+21.4,29.3,2]],4,4);p.box(x-14.6,28,-7,5,1.3,5,'#4f595c');D.duct(p,[[x-14.6,29.3,-7],[x-14.6,33,-7],[x-14.6,33,-3]],3.6,3.6);D.pads(p,x-20,11,x+24,11,28);D.drain(p,x-3,28,14.4)}
+ for(const x of [-84,-12,12,84])D.mushroom(p,x,28,-30,.95);D.pads(p,0,11,-26,11,28);D.pads(p,0,26,0,-34,28);D.hatch(p,6,28,30);for(const [x,z] of [[-20,28],[88,20],[-90,-8]])D.vent(p,x,28,z);for(const [x,z] of [[-92,40],[-30,40],[40,40],[94,40],[94,-40]])D.drain(p,x,28,z);p.person(-34,14,'#c97a4a',28);
+ /* ---- the plant building: louvered doors, the boiler's stack, the gas set, pipes to the tower ---- */
+ p.shadeBox(150,0,46,76,17);p.block(150,0,0,46,15,76,'#8f7360',{wall:{all:WI.brick},seed:3,par:1.6});p.box(150,0,0,46.8,2.4,76.8,STONE,{skip:'t'});for(const [a,b,w,d] of [[150,38.2,47.2,1.5],[150,-38.2,47.2,1.5],[126.9,0,1.5,76],[173.1,0,1.5,76]])p.box(a,16.4,b,w,.5,d,'#d8d2c1');
+ p.box(154,0,38.3,15.4,12,1,'#5d696c');for(const q of [-3.55,3.55])D.pane(p,154+q,.5,6.8,10.9,38.86,1,'#a9b2b2',K.louver,{seed:8});p.box(154,.4,38.9,.3,11,.2,'#3a4448');for(const q of [-.7,.7])p.box(154+q,4.6,38.95,.25,1.2,.25,'#d6dada');D.door(p,137,38.3,0,{h:7.2,c:'#54707c'});p.box(154,12.6,38.8,1.4,.6,.8,'#ffe6c4',{wall:K.glow,top:K.glow,g:230});p.halo(154,12.6,40,7,WARM,.6);p.glowAt(154,46,20,WARM,1.05,{w:12,d:2});
+ p.pipe([[129,0,40.4],[129,3,40.4],[133,3,40.4],[133,3,38.3]],.24,'#d0a51e',{seg:6});p.cyl(130.4,2.6,40.4,.8,.8,'#a9b2b3',{seg:9});p.box(131.9,2.2,40.4,1.5,1.6,1.1,'#a4aeb0');p.cyl(128,0,42.4,.35,3.4,'#d3a72c',{seg:7});p.cyl(134,0,42.4,.35,3.4,'#d3a72c',{seg:7});
+ p.cyl(168,15,-31,2,1,'#6c7679',{seg:12,r2:1.5});p.cyl(168,15,-31,1.15,17,'#b2babb',{seg:12,cap:false});for(const y of [21,27])p.cyl(168,y,-31,1.26,.3,'#7d888a',{seg:12,cap:false});p.cyl(168,31.8,-31,1.5,1,'#8d979a',{seg:12,r2:.5});p.plume(168,33.4,-31,4,.45);for(let i=0;i<3;i++){const t=i*2*PI/3+.4;p.wire([168,27,-31],[168+Math.sin(t)*6,15.8,-31+Math.cos(t)*5],0,1)}
+ p.box(140,15,8,8,1,8,'#59636a');p.box(140,16,8,7,3.2,7,'#99a4a5',{wall:K.louver,seed:4,topc:'#b4bdbc'});D.mushroom(p,158,15,14,1);D.hatch(p,136,15,-22);D.ladder(p,150,-38.9,.3,15.6,PI);
+ /* ---- the walled yard: one tower, louvers in the brick so it can breathe, a steel gate, two pipes through the wall ---- */
+ p.flat(178,-39,208,39,.12,'#8b9190',K.lot,{seed:3});for(const [x,z,w,d] of [[178.5,0,1,76],[207.5,0,1,76]]){p.box(x,0,z,w,9,d,'#8f7360',{wall:WI.brick});p.box(x,9,z,w+.7,.45,d+.7,'#d8d2c1')}p.box(193,0,-37.5,28,9,1,'#8f7360',{wall:WI.brick});p.box(193,9,-37.5,29,.45,1.7,'#d8d2c1');
+ for(const s of [-1,1]){p.box(193+s*10.4,0,37.5,7.2,9,1,'#8f7360',{wall:WI.brick});p.box(193+s*10.4,9,37.5,7.9,.45,1.7,'#d8d2c1');p.box(193+s*3.4,.4,37.6,6.6,7.8,.3,'#5f6f74',{wall:1,top:0})}for(const z of [-24,-8,8,24])D.side(p,177.93,1.6,9,5,z,-1,'#8f9998',K.louver,{seed:8});for(const s of [-1,1])D.pane(p,193+s*10.4,1.6,4.6,5,38.05,1,'#8f9998',K.louver,{seed:8});
+ p.tower(193,.2,0,11,{h:12,plume:.8});for(const [z,y] of [[-3,2.2],[3,5.6]]){p.pipe([[173,y,z],[y>4?185.6:187.6,y,z],...(y>4?[[185.6,9.4,z],[187.6,9.4,z]]:[])],.6,JACKET,{seg:8});p.cyl(182,y-.7,z,.9,1.4,y>4?'#c96a3a':'#3f8fc2',{seg:8});p.box(182,0,z,.6,y-.6,.6,'#59646a')}p.glowAt(193,46,14,WARM,.6);
+});
+ /* ---- the field: two goals, lines, no light poles ---- */
+ p.flat(-776,-168,-448,18,.05,'#2f4030',K.lot,{seed:1});p.ring(-740,-150,-486,2,1.4,.09,'#9aa59c',K.paint);p.flat(-613.6,-150,-612.4,2,.09,'#9aa59c',K.paint);for(let i=0;i<24;i++){const a=i/24*2*PI,b=(i+1)/24*2*PI,g=(t,r)=>[-613+Math.sin(t)*r,.09,-74+Math.cos(t)*r];p.quad(g(a,21),g(b,21),g(b,19.8),g(a,19.8),[0,1,0],'#9aa59c',K.paint,NO)}
+ for(const s of [-1,1]){const x=s<0?-740:-486;p.ring(Math.min(x,x-s*42),-108,Math.max(x,x-s*42),-40,1,.09,'#9aa59c',K.paint);p.bars([[x,0,-86],[x,8,-86],[x,8,-62],[x,0,-62]],.5,'#eef0ec');for(const z of [-86,-62])p.bar([x,8,z],[x+s*5,0,z],.25,'#c4cacb')}
+ /* ---- the loop: four buses, noses to the west, so the doors on their right open toward the school ---- */
+ p.flat(-776,170,-448,204,.07,'#2d3439',K.lot,{seed:0});p.box(-612,0,201.6,250,.5,1,'#7f827b');for(let i=0;i<4;i++)bus(p,-722+i*42,184,PI,i);for(let i=0;i<5;i++)p.flat(-560+i*3.4,172,-558+i*3.4,202,.1,'#b9bdb6',K.paint);for(let i=0;i<12;i++)p.tree(-770+i*28,28,.62)}
+C.place.school=p=>school(p);
+})();

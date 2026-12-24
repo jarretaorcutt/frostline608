@@ -1,0 +1,20 @@
+/* The whole site on one page (map.html): where Menu and Find go without a script. A plain, sorted list with pictures, under a picture of the town. */
+.mapPage main{padding:0 var(--side) 64px}
+.mapTop{position:relative;isolation:isolate;overflow:hidden;margin:0 calc(var(--side)*-1);padding:clamp(150px,21vw,300px) var(--side) 30px}
+.mapTown{position:absolute;inset:0;z-index:-1;background:var(--deep)}.mapTown img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.mapTown::after{content:"";position:absolute;inset:0;background:linear-gradient(#08131d00 38%,#08131dd9 74%,#08131d),linear-gradient(90deg,#08131dcc,#08131d00 50%)}
+.mapTop .say{margin-top:12px;max-width:46ch;color:#d5e4ed;font-size:1.15rem;line-height:1.5}
+.mapPage section>header{margin-bottom:14px}.mapPage h2 a{color:#fff;text-decoration:none}.mapPage h2 a:hover{text-decoration:underline}.mapPage section>header p{margin-top:5px;color:#b9cdd9;font-size:1.02rem}
+.mapPage main>section{padding:28px 0 30px;border-top:1px solid var(--line)}.mapPage main>section:first-of-type{border:0}
+.mapPage li{position:relative;display:grid;grid-template-columns:100px minmax(0,1fr);gap:0 14px;align-content:start;padding:7px 0}
+.mapPage li a{display:contents;color:#fff;font-weight:650;font-size:1.02rem;line-height:1.25;text-decoration:none}.mapPage li a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.mapPage li img{grid-row:1/3;width:100px;height:62px;border-radius:9px;object-fit:cover;box-shadow:0 0 0 1px #ffffff1f}.mapPage li b{grid-column:2;align-self:end;font-weight:650}.mapPage li p{grid-column:2;margin-top:2px;color:#b3c7d3;font-size:.93rem;line-height:1.4}
+.mapPage li a:hover b{text-decoration:underline;text-underline-offset:.2em}.mapPage li a:focus-visible{outline:0}.mapPage li a:focus-visible::after{outline:3px solid #ffb648;outline-offset:2px}
+.mapPage main>section>:is(ul,ol){display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 26px}
+/* The lessons hang on six pipes, hot to cold, as they do in the menu. */
+.mapLessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px}.mapLessons>header{grid-column:1/-1;margin:0!important}
+.mapLessons section{position:relative;padding-left:20px}.mapLessons section::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:5px;background:linear-gradient(90deg,#0006,#fff5 40%,#0006),linear-gradient(var(--from),var(--to))}
+.mapLessons h3{font-size:1.25rem;font-weight:750;margin-bottom:4px}
+@media (max-width:1000px){.mapLessons{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.mapLessons{grid-template-columns:1fr}.mapPage main>section>:is(ul,ol){grid-template-columns:1fr}.mapPage li{min-height:48px}}
+@media print{.mapTown,.mapPage li img{display:none}.mapPage li{grid-template-columns:1fr;break-inside:avoid}.mapPage li :is(b,p){grid-column:1}}

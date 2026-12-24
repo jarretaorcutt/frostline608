@@ -1,0 +1,66 @@
+/* The menu, closed: the bar at the top of every page, and the names of color and size the whole menu uses. It loads before the first picture of every page, so it stays small.
+   What opens under the bar is in menu.panel.css, which menu.js brings in when somebody reaches for the menu. make_site.py writes the bar. */
+/* Schibsted Grotesk is for headings, the menu and buttons only. Everything you read is in the system font, and so is the rest if the file does not load. */
+@font-face{font-family:'Schibsted Grotesk';src:url(vendor/schibsted-grotesk.woff2) format('woff2');font-weight:600 900;font-display:swap}
+:root{--head:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;--hotcold:linear-gradient(90deg,#ff8f78,#ffc759 30%,#cdeefa 50%,#55eafa 78%,#2a9fc0);--bar:max(64px,4rem);--side:max(24px,calc((100vw - 1360px)/2));
+ --mn-ink:#dfeaf1;--mn-white:#fff;--mn-mist:#a9c0cf;--mn-line:#21404f;--mn-edge:#41667c;--mn-night:#08131d;--mn-deep:#060e17;--mn-glass:#0b1c29;--mn-raise:#122a39;
+ --mn-warm:#ff8f78;--mn-amber:#ffc759;--mn-cold:#55eafa;--mn-teal:#7be3f1;--mn-good:#68edb0;--mn-copper:#e39a68;--mn-brass:#c9973f;--mn-pipe:var(--hotcold);--mn-press:linear-gradient(180deg,#9af7ff,#3fdcf3);--mn-focus:#ffb648;
+ --mn-head:var(--head);--mn-sans:'Segoe UI',system-ui,sans-serif;--mn-bar:var(--bar);--mn-side:var(--side);--mn-z:900;
+ --mn-tube:linear-gradient(#5d3521,#c07a4e 22%,#ffd9b8 36%,#d98f5f 50%,#8a4e30 74%,#3a2015)}
+@media (max-width:47.5em){:root{--bar:clamp(54px,3.375rem,84px);--side:14px}}
+html{scroll-padding-top:var(--bar)}
+
+.mn{position:sticky;top:0;z-index:30;box-sizing:border-box;display:flex;align-items:center;gap:0 6px;height:var(--bar);width:100%;min-width:0;margin:0;padding:0 var(--side) 5px;border:0;box-shadow:none;background:linear-gradient(#0a1722,#08131d);color:var(--mn-ink);font:600 .97rem/1.15 var(--head);text-align:left;flex-wrap:nowrap;justify-content:flex-start;transition:transform .22s ease-out}
+.mn *{box-sizing:border-box}
+.mn a{color:inherit;font-weight:inherit;text-decoration:none}.mn :is(b,small,p){letter-spacing:normal;text-transform:none}.mn .mnSite,.mn .mnRec{color:#dcebf3}.mn .mnI{width:20px;height:20px}
+.mnI{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mn :is(.mnLogo,.mnGo,.mnLang){color:#dfeaf1}.mn .soundBtn svg{width:20px;height:20px}
+.mnLogo{display:flex;align-items:center;gap:10px;flex:none;min-width:44px;min-height:44px;margin-right:14px}.mnLogo b{color:#fff;font-weight:900;font-size:1.24rem;letter-spacing:-.015em}.mnLogo img{display:block;width:30px;height:30px}
+.mn nav{display:flex;align-self:stretch;margin-right:auto;gap:0;height:auto;width:auto}
+.mn nav a{position:relative;display:flex;align-items:center;padding:0 10px;white-space:nowrap;color:#d3e3ed}.mn nav b{font-weight:600}
+/* A brass fitting on the pipe says which of the four you are in. */
+.mn nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:-5px;height:7px;z-index:1;border-radius:2px;background:linear-gradient(#fff6d8,#e6bd66 30%,#a97a2c 68%,#5a3d12);box-shadow:0 1px 4px #000a;transform:scaleX(0);opacity:0;transition:transform .2s,opacity .2s}
+.mn nav a:hover,.mn nav a[aria-current],.mn nav a[aria-expanded=true]{color:#fff}.mn nav a[aria-current]::after,.mn nav a[aria-expanded=true]::after,.mn nav a:hover::after{transform:none;opacity:1}
+.mnFind,.mnRec,.mnSite,.mn .soundBtn,.mnLang{display:flex;align-items:center;justify-content:center;gap:9px;flex:none;min-width:44px;height:44px;padding:0;border:0;border-radius:11px;background:none;color:#cfe0ea;font:inherit;cursor:pointer}
+.mn .mnFind{width:98px;justify-content:flex-start;padding:0 13px;background:#050d15;box-shadow:inset 0 0 0 1px #2b4a5c,inset 0 2px 5px #0008;color:var(--mn-mist);font-weight:500;font-family:var(--mn-sans);font-size:.95rem}
+/* This one gives way when the words around it are long. */
+.mnGo{display:flex;align-items:center;gap:11px;flex:0 1 284px;min-width:132px;height:calc(var(--bar) - 18px);margin:0 4px 0 6px;padding:0 14px 0 6px;border-radius:12px;background:linear-gradient(#123243,#0c2130);box-shadow:inset 0 0 0 1px #2f6175,0 8px 18px -12px #000}
+.mn .mnGo>.mnI{width:34px;height:34px;padding:8px;border-radius:50%;color:#04141d;background:var(--mn-press);stroke-width:2.4}
+.mnGo span{min-width:0}.mnGo small{display:block;overflow:hidden;color:var(--mn-teal);font:600 .76rem/1.12 var(--mn-sans);white-space:nowrap;text-overflow:ellipsis}.mnGo b{display:block;overflow:hidden;color:#fff;font-weight:700;font-size:.88rem;line-height:1.2;white-space:nowrap;text-overflow:ellipsis}/* one line, always: the short names are in src/menu.json under brief */
+.mnSite{padding:0 14px;margin-left:4px;box-shadow:inset 0 0 0 1px var(--mn-edge);color:#eaf6fc}.mnSite .mnI+.mnI,.mnSite .mnSlim,.mn nav .mnSlim{display:none}
+.mn .soundBtn .x,.mn .soundBtn.off .w{display:none}.mn .soundBtn.off .x{display:inline}.mn .soundBtn.off{color:#8aa3b3}.mn [hidden]{display:none}
+.mnWait .mnGo span{animation:mnShow .01s 1.5s both}@keyframes mnShow{from{opacity:0}}
+.mnFind:hover,.mnGo:hover{color:#fff;filter:brightness(1.18)}.mnRec:hover,.mnSite:hover,.mn .soundBtn:hover,.mnLang:hover{color:#fff;background:#16293a}
+/* The press was heard, and what it opens is on its way. */
+.mnSoon{animation:mnSoon .5s ease-in-out .12s infinite alternate}@keyframes mnSoon{to{filter:brightness(1.7);background-color:#1b3b4f}}
+.mn :is(a,button):focus-visible{outline:3px solid var(--mn-focus);outline-offset:2px}.mn nav a:focus-visible{outline-offset:-4px;border-radius:10px}
+.mnAt,.mnRec b{display:none}
+/* The copper pipe along the bottom edge. menu.js lights the lessons that are done and marks where you are. */
+.mnPipe{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--mn-lit,none),var(--mn-tube);box-shadow:0 3px 9px -1px #000b;pointer-events:none}
+.mnPipe::after{content:"";position:absolute;left:min(var(--mn-at,-20px),calc(100% - 8px));top:-3px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0a2a36,0 0 12px 3px #55eafa}
+
+/* Where the bar gets shorter. tests/menu.py looks at it at every width. The widths are in em, so somebody who reads with large letters gets the short words, and then the bar of a phone. */
+:lang(es) .mn nav .mnWide{display:none}:lang(es) .mn nav .mnSlim{display:block}
+@media (max-width:88.6875em){.mnGo{flex-basis:250px}}
+@media (min-width:79.75em) and (max-width:84.4375em),(max-width:66.8125em){.mn .mnFind{width:44px;padding:0;justify-content:center;background:none;box-shadow:none;color:#cfe0ea}.mnFind span{display:none}.mnLogo{margin-right:8px}}
+@media (max-width:79.6875em){.mn nav .mnWide{display:none}.mn nav .mnSlim{display:block}}
+@media (max-width:63.6875em){:lang(es) .mnLogo b{display:none}}
+@media (max-width:61.1875em){.mnLogo b{display:none}.mnSite{padding:0}.mnSite .mnWide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mnGo{margin:0 2px;gap:8px}}
+@media (max-width:51.1875em){:lang(es) .mnRec{display:none}}
+@media (max-width:47.5em){.mn{gap:0 2px;padding:0 6px 4px 12px}.mn nav,.mnGo,.mnRec,.mn .soundBtn,.mnLang,.mnSite .mnWide,.mnSite .mnI{display:none}.mnPipe{height:4px}
+ .mnLogo{justify-content:center;min-width:44px;margin:0 5px 0 -8px}.mnLogo img{width:28px;height:28px}.mnBare .mnLogo b{display:block;font-size:1.06rem}.mnBare .mnLogo{margin-right:auto}
+ .mnAt{display:block;flex:1 1 0;min-width:0;margin:0}.mnAt small{display:block;overflow:hidden;color:var(--mn-mist);font:500 .78rem/1.25 var(--mn-sans);white-space:nowrap;text-overflow:ellipsis}.mnAt b{display:block;overflow:hidden;color:#fff;font-weight:700;font-size:.94rem;line-height:1.25;white-space:nowrap;text-overflow:ellipsis}
+ .mnSite{padding:0 9px;box-shadow:none;gap:7px}.mnSite .mnI+.mnI,.mnSite .mnSlim{display:block}
+ /* In a lesson the strip right under the bar names the lesson and the step. So the bar says whose site this is, and its marker stands on the pipe, clear of the strip. */
+ :root:has(.play.framed) .mnAt{display:none}:root:has(.play.framed) .mnLogo{margin-right:auto}:root:has(.play.framed) .mnLogo b{display:block;font-size:1.06rem}:root:has(.play.framed) .mnPipe::after{top:-9px}
+ .mn.mnAway{transform:translateY(-102%)}}
+@media (max-width:17em){.mnAt small{display:none!important}.mnAt b{font-size:min(.94rem,24px)!important}.mnSite .mnSlim{font-size:min(1em,22px)}}
+@media (min-width:94em){.mn nav a{padding:0 9px}.mn nav a::after{left:9px;right:9px}.mnRec{gap:8px;padding:0 7px}.mnRec b{display:block;font-weight:600}}
+@media (max-width:21.1875em){.mnSite .mnSlim{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (prefers-reduced-motion:reduce){.mn,.mn nav a::after{transition:none}.mnSoon{animation:none;filter:brightness(1.5)}}
+@media print{.mn{display:none!important}}
+/* The menu or the search is open. The page behind is moved out of sight, so its 3D picture stops and an old Chromebook has its hands free. Clipping it away does not stop it. */
+.mnOpen{overflow:hidden;padding-right:var(--mn-gap,0)}.mn.mnUp{z-index:var(--mn-z);transform:none}.mn.mnUp.mnHid{position:fixed;left:0;right:0;top:0;width:auto}
+@media screen{.mnGone{transform:translateX(-300vw)!important;transition:none!important}}
+/* A page with a bar of its own, such as the lab design: this one waits out of sight until that page's Menu link opens it. */
+.mn.mnHid:not(.mnUp){display:none}.mnDock{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 12px 0 4px;color:#eaf6fc;font:700 .97rem/1 var(--head);text-decoration:none;cursor:pointer}.mnDock img{display:block;width:28px;height:28px}
