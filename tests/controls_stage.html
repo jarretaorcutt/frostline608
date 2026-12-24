@@ -1,0 +1,8 @@
+<!doctype html><html lang="en-US"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control compartment bench</title>
+<!-- A bench for the electrical machines. ?gear=controls, ?set={"call":true}, ?view=yaw,pitch,dist,x,y,z in feet, ?rigq=3 -->
+<link rel="stylesheet" href="../rig/rig.css"><style>html,body{margin:0;height:100%;background:#08131d;overflow:hidden}#s{position:fixed;inset:0}</style></head><body><div id="s"></div>
+<script src="../vendor/three.js"></script><script src="../rig/skin.js"></script><script src="../rig/form.js"></script><script src="../rig/post.js"></script><script src="../rig/pace.js"></script><script src="../rig/stage.js"></script><script src="../rig/parts.js"></script><script src="../rig/circuit.js"></script><script src="../rig/gear/outdoor.js"></script><script src="../rig/gear/tools.js"></script><script src="../rig/gear/controls.js"></script>
+<script>
+const Q=new URLSearchParams(location.search),rig=window.rig=Rig.open(document.getElementById('s'),{look:Q.get('look')||'studio'}),b=window.b=Rig.Gear.controls();rig.add(b.group);b.attach(rig);b.set(JSON.parse(Q.get('set')||'{}'),true);
+const v=(Q.get('view')||'-14,10,8.6,-.35,1.45,0').split(',').map(Number);rig.jump({yaw:v[0],pitch:v[1],dist:v[2],at:v.slice(3)});window.ready=true;
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="en-US"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chart bench</title>
+<!-- Every live chart at the size of a phone and of the deeper page, on the numbers of the running split system. ?outdoor=115 or ?set={"charge":0.7} pushes the machine, ?w=300 sets the width. -->
+<link rel="stylesheet" href="../rig/chart.css"><style>body{margin:0;padding:20px;background:#0c1c28;color:#edf6fb;font:16px/1.5 'Segoe UI',system-ui,sans-serif}label{display:flex;gap:12px;align-items:center;margin:0 0 16px}input{flex:1;max-width:420px}
+#wall{display:flex;flex-wrap:wrap;gap:18px;align-items:start}#wall>div{box-sizing:border-box;width:var(--w,340px);padding:14px 14px 10px;border-radius:14px;background:#07131d;box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.07)}</style></head><body>
+<label>Outdoor air <input type="range" min="60" max="120" value="95"> <output>95</output></label><div id="wall"></div>
+<script src="../words.js"></script><script src="../rig/cycle.js"></script><script src="../rig/air.js"></script><script src="../rig/fluid.js"></script><script src="../rig/chart.js"></script>
+<script>
+const Q=new URLSearchParams(location.search),state={outdoor:+(Q.get('outdoor')||95),indoor:75,wet:63,...JSON.parse(Q.get('set')||'{}')},wall=document.getElementById('wall'),all=[];let now=Rig.cycle.run(state);if(Q.get('w'))wall.style.setProperty('--w',Q.get('w')+'px');
+const by=k=>({...now,watts:now.watts})[k],show=[['ph',{leg:Q.get('leg')||'compressor'}],['pt'],['psych'],['ph:R-134a'],[{kind:'ph',fluid:'R-134a',at:{suction:35,head:185,suctionT:52,discharge:165,liquidT:112}}],[{kind:'pt',fluid:'R-134a',at:{suction:35,head:185,suctionT:52,liquidT:112}}],
+ [{title:'A blower and its ducts',note:'They settle where the two lines cross.',x:['Airflow','cfm',0,1200],y:['Pressure','in. wc',0,1.2],smooth:true,lines:[{name:'Blower',pts:[[0,1.15],[400,1.11],[600,.95],[800,.5],[900,.1]]},{name:'Ducts',pts:[[0,0],[400,.13],[800,.5],[1000,.77],[1200,1.1]]}],dot:[800,.5]}],
+ [{title:'Cooling on a hot day',note:'Worked out by the machine in this lesson.',x:['Outdoor air','°F',70,115],y:['Cooling','tons',0,4],lines:[{name:'Cooling',pts:[70,80,90,100,110,115].map(t=>[t,Rig.cycle.run({outdoor:t}).tons])}],dot:['outdoor','tons'],limits:[{y:3,name:'Rated'}]}],
+ [{title:'Three filters',x:['Airflow','cfm',0,1000],y:['Pressure drop','in. wc',0,.4],lines:['m8','m11','m13'].map(k=>({name:Rig.air.FILTERS[k].name+' MERV '+Rig.air.FILTERS[k].merv,pts:[0,200,400,600,800,1000].map(q=>[q,q?Rig.air.filter({kind:k,cfm:q}).drop:0])}))}]];
+for(const [spec,o] of show){const d=document.createElement('div');wall.append(d);all.push(Rig.chart(d,spec,{now:()=>now,val:by,...o}))}
+const r=document.querySelector('input'),out=document.querySelector('output');r.value=state.outdoor;out.value=r.value;r.oninput=()=>{out.value=r.value;now=Rig.cycle.run({...state,outdoor:+r.value});all.forEach(c=>c.update())};window.charts=all;
+if(Q.has('push')){now=Rig.cycle.run({...state,outdoor:+Q.get('push')});r.value=out.value=Q.get('push');all.forEach(c=>c.draw())}let t=performance.now();requestAnimationFrame(function go(n){for(const c of all)c.tick(Math.min(.05,(n-t)/1000));t=n;requestAnimationFrame(go)});window.ready=true;
+</script></body></html>

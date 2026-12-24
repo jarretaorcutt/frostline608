@@ -1,0 +1,12 @@
+<!doctype html><html lang="en-US"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exam stage</title>
+<!-- A bench for one exam scene. Open with ?scene=loop&see={"focus":"compressor"}&told=1 and ?rigq=3. &q= sets the question's words. -->
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../rig/rig.css"><link rel="stylesheet" href="../exam/exam.css"><style>html,body{margin:0;height:100%;background:#08131d;overflow:hidden;font-family:Inter,system-ui,sans-serif}#s{position:fixed;inset:0}</style></head><body><div id="s"></div>
+<script>
+const Q=new URLSearchParams(location.search);
+addEventListener('error',()=>{window.ready='error'});addEventListener('unhandledrejection',e=>{console.error(e.reason?.stack||e.reason);window.ready='error'});
+// The page itself says which scripts the scenes need.
+fetch('../exam.html').then(r=>r.text()).then(t=>{(function load(list){if(!list.length)return begin();const s=document.createElement('script');s.src='../'+list[0];s.onload=s.onerror=()=>load(list.slice(1));document.body.append(s)})([...t.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]).filter(s=>!/exam\/exam|sound/.test(s)))});
+async function begin(){
+ const st=window.st=ExamScenes.open(document.getElementById('s')),q=window.q={id:'x',q:Q.get('q')||'',a:[],see:{scene:Q.get('scene')||'loop',...JSON.parse(Q.get('see')||'{}')}};window.rig=st.rig;
+ await st.ask(q);if(Q.get('told'))await st.tell(q,true);if(Q.get('chips'))st.chips(JSON.parse(Q.get('chips')).map((s,i)=>({n:i+1,q:{see:{scene:q.see.scene,...s}},act(){}})));window.ready=true}
+</script></body></html>

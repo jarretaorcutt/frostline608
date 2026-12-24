@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Motor bench test page</title><style>html,body{margin:0;height:100%;background:#0b1116}#s{position:fixed;inset:0}</style><div id="s"></div>
+<!-- A bare page for looking at the motors. ?rigq=1&set={"pose":"face","power":true}&view=yaw,pitch,dist,x,y,z -->
+<script src="../vendor/three.js"></script><script src="../rig/skin.js"></script><script src="../rig/form.js"></script><script src="../rig/post.js"></script><script src="../rig/pace.js"></script><script src="../rig/stage.js"></script><script src="../rig/hands.js"></script><script src="../rig/parts.js"></script><script src="../rig/flow.js"></script><script src="../rig/circuit.js"></script><script src="../rig/gear/outdoor.js"></script><script src="../rig/gear/tools.js"></script><script src="../rig/gear/controls.js"></script><script src="../rig/gear/motors.js"></script>
+<script>
+const Q=new URLSearchParams(location.search),rig=window.rig=Rig.open(document.getElementById('s'),{look:Q.get('look')||'studio'}),b=window.b=Rig.Gear.motors();rig.add(b.group);b.attach(rig);b.set(JSON.parse(Q.get('set')||'{}'),0);
+const v=(Q.get('view')||'-8,12,5.4,-.1,3,0').split(',').map(Number);rig.jump({yaw:v[0],pitch:v[1],dist:v[2],at:v.slice(3)});window.ready=true;
+</script>

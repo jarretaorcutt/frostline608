@@ -1,0 +1,43 @@
+<!doctype html><html lang="en-US"><head><meta charset="UTF-8"><title>How fast does it draw?</title>
+<!-- Opens lessons one after the other in a frame, turns the camera on a fixed path and times what the graphics chip does. tests/speed.py runs it and writes the csv.
+     By hand: ?go=cycle,heat&q=3   q holds a quality level, and without q the page picks its own, the way a visitor has it. parts=1 times each pass, warm is how many seconds it turns before the clock starts. -->
+<style>html,body{margin:0;height:100%;background:#08131d;color:#dfe9f0;font:14px system-ui;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}table{border-collapse:collapse;margin:20px}td,th{padding:4px 10px;text-align:right;border-bottom:1px solid #234}#out{overflow:auto;height:100%}</style></head><body><div id="out"></div>
+<script>
+'use strict';
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),mid=l=>{const s=[...l].sort((a,b)=>a-b);return s.length?s[s.length>>1]:0},r1=v=>Math.round(v*100)/100;
+/** Times the passes of one stage. One clock runs at a time, so each switch ends the one before. */
+function clocks(rig){
+ const R=rig.renderer,gl=R.getContext(),X=gl.getExtension('EXT_disjoint_timer_query_webgl2');if(!X)return null;
+ let cur=null,label=null,frame=null,on=false;const open=[],frames=[],stop=()=>{if(cur){gl.endQuery(X.TIME_ELAPSED_EXT);frame.push([label,cur]);cur=null}},to=l=>{if(!frame)return;stop();label=l;cur=gl.createQuery();gl.beginQuery(X.TIME_ELAPSED_EXT,cur)};
+ const sm=R.shadowMap,sr=sm.render,rr=R.render,fs=gl.fenceSync;
+ sm.render=function(a,...b){if(!frame||!sm.needsUpdate||!a.length)return sr.call(this,a,...b);const was=label;to('shadow');sr.call(this,a,...b);to(was)};
+ R.render=function(s,c){if(frame){const u=s.children[0]?.material?.uniforms;to(s===rig.scene?s.overrideMaterial?'outline':c===rig.cam?'main':'mirror':!R.getRenderTarget()?'last':u?.inv||u?.deep||s.children[0].material.fragmentShader.includes('exp(-abs')?'shade':u?.edge?'edge':'glow')}return rr.call(this,s,c)};
+ rig.on('frame',()=>{if(on&&open.length<6)frame=[]});
+ gl.fenceSync=function(...a){if(frame){stop();open.push(frame);frame=null}
+  while(open.length&&open[0].every(([,q])=>gl.getQueryParameter(q,gl.QUERY_RESULT_AVAILABLE))){const f={};for(const [l,q] of open.shift()){f[l]=(f[l]||0)+gl.getQueryParameter(q,gl.QUERY_RESULT)/1e6;gl.deleteQuery(q)}if(!gl.getParameter(X.GPU_DISJOINT_EXT))frames.push(f)}
+  return fs.apply(gl,a)};
+ return{start(){frames.length=0;on=true},end(){on=false;const o={};let sum=0;
+  // The middle value of each pass, because one hiccup of the computer would spoil an average. Shadows are not drawn in every frame, so theirs is the middle one times how often.
+  for(const k of new Set(frames.flatMap(f=>Object.keys(f)))){const l=frames.filter(f=>k in f).map(f=>f[k]),v=mid(l)*l.length/frames.length;o[k]=r1(v);sum+=v}o.gpu=r1(sum);o.timed=frames.length;return o}}}
+/** o: {url, q, parts, warm, secs}. Gives back one row. */
+window.measure=async o=>{
+ document.querySelector('iframe')?.remove();const f=document.createElement('iframe'),row={page:o.name||o.url,q:o.q??'auto'};document.body.append(f);
+ const [path,hash]=o.url.split('#'),t0=performance.now();f.src=path+(o.q===undefined?'':(path.includes('?')?'&':'?')+'rigq='+o.q)+(hash?'#'+hash:'');
+ let w,rig;const js=[],drawn=[];
+ while(!rig){await nap(20);if(performance.now()-t0>45000){row.error='no 3D after 45 s';return row}w=f.contentWindow;if(w&&!w.__raf&&w.location.href!=='about:blank'){w.__raf=w.requestAnimationFrame;let n=0;w.__drew=()=>n++;w.requestAnimationFrame=cb=>w.__raf.call(w,t=>{const a=n,s=performance.now();cb(t);if(n>a){js.push(performance.now()-s);drawn.push(t)}})}
+  try{rig=w.Rig?.current?.rig||w.rig||null}catch{}}
+ // Everything the page itself moves has to come to rest first, but turning starts at once, as an eager visitor would.
+ rig.on('frame',()=>w.__drew());row.start_s=r1((performance.now()-t0)/1000);const steps=[];let last='';const look=setInterval(()=>{const s=rig.stats(),k=s.level+'@'+r1(s.ratio);if(k!==last){steps.push(((performance.now()-t1)/1000).toFixed(1)+'s '+k);last=k}},100);
+ const t1=performance.now();let base=null,away=0;
+ // The path: a swing of 35 degrees each way and a small nod, once in five seconds.
+ const off=rig.on('frame',()=>{const s=(performance.now()-t1)/1000;if(rig.flying){base=null;return}if(!base)base={...rig.view(),t:s};const a=(s-base.t)/5*Math.PI*2,v={...base,yaw:base.yaw+Math.sin(a)*35,pitch:Math.max(3,base.pitch+Math.sin(a*2)*5)};rig.turn(v.yaw-rig.view(true).yaw,v.pitch-rig.view(true).pitch)});
+ await nap((o.warm??3)*1000);const A=drawn.length,ja=js.length,ta=performance.now();await nap((o.secs??5)*1000);
+ const g=drawn.slice(A).map((t,i,l)=>i?t-l[i-1]:0).slice(1),early=drawn.slice(3,A).map((t,i,l)=>i?t-l[i-1]:0),s=rig.stats();
+ row.fps=r1(1000*g.length/g.reduce((a,b)=>a+b,0));row.slowest_ms=Math.round(Math.max(...g));row.early_slowest_ms=Math.round(Math.max(0,...early));row.p95_ms=r1([...g].sort((a,b)=>a-b)[Math.floor(g.length*.95)]);row.js_ms=r1(mid(js.slice(ja)));row.level=s.level;row.sharp=r1(s.ratio);row.size=rig.canvas.width+'x'+rig.canvas.height;row.meshes=s.meshes;row.triangles=s.triangles;
+ if(o.parts){const c=clocks(rig);if(c){c.start();await nap(o.parts*1000);Object.assign(row,c.end());await nap(60)}else row.error='no timer'}
+ row.path=steps.join(' > ');clearInterval(look);off();window.last={rig,w,f};return row};
+window.chip=()=>{const g=document.createElement('canvas').getContext('webgl2'),e=g.getExtension('WEBGL_debug_renderer_info');return String(g.getParameter(e.UNMASKED_RENDERER_WEBGL))};
+const Q=new URLSearchParams(location.search);
+if(Q.get('go'))(async()=>{const rows=[];for(const s of Q.get('go').split(','))rows.push(await measure({name:s,url:s==='bench'?'../bench.html':`../course/${s}.html`,q:Q.get('q')??undefined,parts:+(Q.get('parts')??2),warm:+(Q.get('warm')??3)}));document.querySelector('iframe').remove();
+ const k=[...new Set(rows.flatMap(r=>Object.keys(r)))];out.innerHTML=`<p>${chip()}</p><table><tr>${k.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${k.map(x=>`<td>${r[x]??''}</td>`).join('')}</tr>`).join('')}</table>`})();
+</script></body></html>

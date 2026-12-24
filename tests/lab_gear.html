@@ -1,0 +1,15 @@
+<!doctype html><html lang="en-US"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab gear</title>
+<!-- A bench for looking at lab pieces, and the photo booth for tests/studio_pictures.py (?booth=1, then pose('station')). ?show=station,brazing  &o={"station":{"bench":"accessible"}}  &view=yaw,pitch,dist,x,y,z  &rigq=3 -->
+<link rel="stylesheet" href="../rig/rig.css"><style>html,body{margin:0;height:100%;background:#08131d;overflow:hidden}#s{position:fixed;inset:0}</style></head><body><div id="s"></div>
+<script src="../vendor/three.js"></script><script src="../rig/skin.js"></script><script src="../rig/form.js"></script><script src="../rig/post.js"></script><script src="../rig/pace.js"></script><script src="../rig/stage.js"></script>
+<script src="../rig/gear/lab.js"></script><script src="../rig/gear/lab-work.js"></script><script src="../rig/gear/lab-store.js"></script><script src="../rig/gear/lab-more.js"></script><script src="../rig/gear/lab-people.js"></script>
+<script>
+const Q=new URLSearchParams(location.search),o=JSON.parse(Q.get('o')||'{}'),booth=Q.has('booth'),rig=window.rig=Rig.open(document.getElementById('s'),booth?{look:'shop',fov:24,light:{sky:'#0f2230',haze:'#1c3a4c',floor:'#33505f',mirror:.35,env:.95,exposure:1.1}}:{look:Q.get('look')||'shop'}),set=window.set=Rig.Lab.batch(rig.world);
+let shown=null,frame=null;window.pose=(t,o={},v={})=>{shown?.drop();if(frame){rig.remove(frame)}const b=new THREE.Box3();for(const s of Rig.Lab.list(t,o)){s.geo.computeBoundingBox();const g=s.geo.boundingBox.clone();if(s.spin)g.translate(new THREE.Vector3(...s.spin.at).multiplyScalar(1/12));b.union(g)}
+ if(v.y){b.min.y=v.y[0];b.max.y=v.y[1]}// a close look at one part of a tall piece
+ const z=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());shown=set.add(t,o);frame=new THREE.Mesh(new THREE.BoxGeometry(z.x,z.y,z.z),new THREE.MeshBasicMaterial({visible:false}));frame.position.copy(c);rig.add(frame);rig.jump({part:frame,yaw:v.yaw??-32,pitch:v.pitch??15,fill:v.fill??1.12});rig.wake(400)};
+const names=booth?[]:Q.get('show')?Q.get('show').split(','):Object.keys(Rig.Lab.make),cols=+Q.get('cols')||Math.ceil(Math.sqrt(names.length*1.6)),gx=+Q.get('gap')||12,gz=+Q.get('gapz')||11;
+names.forEach((n,i)=>{const [t,v]=n.split(':');set.add(t,o[n]||o[t]||{}).place((i%cols-(Math.min(cols,names.length)-1)/2)*gx,0,(Math.floor(i/cols)-(Math.ceil(names.length/cols)-1)/2)*gz,0)});
+if(!booth){const n=names.length,W=Math.min(cols,n)*gx,D=Math.ceil(n/cols)*gz,box=new THREE.Mesh(new THREE.BoxGeometry(W,8,D),new THREE.MeshBasicMaterial({visible:false}));box.position.y=4;rig.add(box);
+const v=(Q.get('view')||'').split(',').map(Number);rig.jump(v.length>5?{yaw:v[0],pitch:v[1],dist:v[2],at:[v[3],v[4],v[5]]}:{part:box,yaw:-24,pitch:22,fill:1.25})}window.stats=()=>set.stats();window.ready=true;
+</script></body></html>

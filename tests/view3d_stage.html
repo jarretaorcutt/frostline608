@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Lab 3D stage</title>
+<link rel="stylesheet" href="../rig/rig.css"><link rel="stylesheet" href="../studio/studio.css"><style>html,body{margin:0;height:100%;background:#0a131b;overflow:hidden}#h{position:fixed;inset:0}</style></head><body><div id="h"></div>
+<script src="../vendor/three.js"></script><script src="../rig/skin.js"></script><script src="../rig/form.js"></script><script src="../rig/post.js"></script><script src="../rig/pace.js"></script><script src="../rig/stage.js"></script>
+<script src="../rig/gear/lab.js"></script><script src="../rig/gear/lab-work.js"></script><script src="../rig/gear/lab-store.js"></script><script src="../rig/gear/lab-more.js"></script>
+<script src="../studio/engine.js"></script><script src="../studio/data.js"></script><script src="../studio/plan.js"></script><script src="../studio/room.js"></script><script src="../studio/view3d.js"></script>
+<script>
+/* Renders one layout without the studio around it. Used for checking the picture and for the pictures on other pages.
+   ?l=model  &view=yaw,pitch,dist,x,y,z  or ?eye=instructor&h=5.3&turn=20 for a person's view (a piece's type, or its id such as i25).  &sel=3 selects a piece.  &rigq=3 holds the best picture. */
+StudioEngine.setCatalog(STUDIO_DATA.catalog);
+const q=new URLSearchParams(location.search),l=STUDIO_DATA.layouts[q.get('l')||'hero'];
+const L=window.L={room:l.room,items:l.items.map(([t,x,y,r,o],i)=>StudioEngine.settle({id:'i'+i,t,x,y,r,o:o||{}},l.room))},st={sel:q.has('sel')?'i'+q.get('sel'):null,marks:[],bad:[]};
+const names=()=>StudioEngine.context(L).name,app={layout:()=>L,item:id=>L.items.find(i=>i.id===id),names,can:()=>true,state:()=>st,select(id){st.sel=id;v.mark()},dragging(){},moved(){v.refresh()},key:()=>false};
+const v=window.view=StudioView3D(document.getElementById('h'),app);v.show(true);window.R=StudioEngine;
+if(q.get('eye')){const it=L.items.find(i=>i.id===q.get('eye')||i.t===q.get('eye')),[fx,fy]=StudioEngine.FACE[it.r],k=StudioEngine.props(it).d/2+1.8,x=it.x+fx*k-L.room.w/2,z=it.y+fy*k-L.room.d/2;v.enter();v.look({x,y:+q.get('h')||5.3,z,yaw:(['door','instructor'].includes(it.t)?Math.atan2(-fx,-fy):Math.atan2(x,z))+(+q.get('turn')||0)*Math.PI/180,pitch:-.08})}
+if(q.get('view')){const [y,p,d,a,b,c]=q.get('view').split(',').map(Number);v.rig.jump({yaw:y,pitch:p,dist:d,at:[a||0,b||1.5,c||0]})}
+window.ready=true;
+</script></body></html>

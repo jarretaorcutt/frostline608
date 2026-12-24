@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>A plain place to try the walk engine</title>
+<style>body{margin:0;background:#08131d;font:15px/1.4 system-ui,sans-serif}#h{position:fixed;inset:0}#h>canvas{width:100%;height:100%;display:block}</style></head><body><div id="h"></div>
+<script src="../vendor/three.js"></script><script src="../rig/walk.js"></script>
+<script>
+/* Draws a place from its own data with plain boxes: no materials, no building. Used by tests/walk.py.
+   Two rooms, a ramp, a mantrap and a lift. window.w is the walk, window.said is what a screen reader hears. */
+const T=THREE,R=new T.WebGLRenderer({antialias:true}),h=document.getElementById('h');h.append(R.domElement);
+const S=new T.Scene();S.background=new T.Color('#0d1f2d');S.add(new T.HemisphereLight('#dfefff','#4b5a63',2.2));const sun=new T.DirectionalLight('#fff',1.6);sun.position.set(20,40,10);S.add(sun);
+let used=0;const world={
+ rooms:[{id:'a',name:'First room',box:[0,24,0,24]},{id:'trap',name:'Mantrap',box:[24,32,8,16]},{id:'b',name:'Second room',box:[32,60,0,24]},{id:'ledge',name:'Ledge',box:[0,14,24,56],y:0},{id:'up',name:'Upstairs',box:[36,60,24,50],y:14,deck:'top'}],
+ floors:[{box:[0,60,0,24],y:0},{box:[2,12,24,43],y:[0,1.6],along:'z'},{box:[0,14,43,56],y:1.6},{box:[36,60,24,50],y:14,deck:'top'}],
+ walls:[[0,0,60,0],[0,0,0,56],[60,0,60,24],[24,0,24,24],[32,0,32,24],[24,8,32,8],[24,16,32,16],[14,24,60,24],[14,24,14,56],[0,56,14,56],[36,24,36,50,{y:14}],[60,24,60,50,{y:14}],[36,50,60,50,{y:14}]],
+ solids:[{box:[8,14,9,13],y:[0,6]},{at:[46,12],r:2,y:[0,7]},{box:[18,22,2,5],y:[0,3]}],
+ doors:[{id:'p',name:'First door',at:[24,12],along:'z',near:3,with:['q']},{id:'q',name:'Second door',at:[32,12],along:'z',near:3,with:['p']}],
+ lifts:[{id:'lift',name:'Lift',box:[50,58,16,23.5],sec:3,stops:[{name:'Ground',y:0},{name:'Top',y:14,deck:'top'}]}],
+ stops:[{id:'start',name:'Start',at:[4,20],look:[11,3,11],say:'The first room.'},{id:'desk',name:'Desk',at:[20,8],look:[20,2.8,3],say:'A desk with a button on it.'},{id:'post',name:'Post',at:[42,8],look:[46,4,12],say:'A round post.'},{id:'up',name:'Upstairs',at:[44,40],y:14,look:[50,19,49],say:'Up here you came by lift.'},{id:'ledge',name:'Ledge',at:[7,50],look:[7,6,56],say:'The end of the ramp.'}],
+ things:[{id:'button',name:'Button',verb:'Press the button',at:[20,3.2,3.5],stand:[20,6.6],use(){used++;return`You pressed it ${used} time${used>1?'s':''}.`}},{id:'post',name:'Post',verb:'Knock on the post',at:[46,4,10],stand:[46,7.5],use:()=>'It is solid.'}]};
+world.things[1].id='knock';
+const P=Rig.walk.core.place(world),box=(q,c)=>{const m=new T.Mesh(new T.BoxGeometry(q.x1-q.x0,q.y1-q.y0,q.z1-q.z0),new T.MeshStandardMaterial({color:c,roughness:.8}));m.position.set((q.x0+q.x1)/2,(q.y0+q.y1)/2,(q.z0+q.z1)/2);S.add(m);return m};
+for(const q of P.bits)box(q,'#9fb2bd');for(const f of P.floors){const [x0,x1,z0,z1]=f.box;if(Array.isArray(f.y)){const l=z1-z0,m=box({x0,x1,y0:-.2,y1:0,z0:0,z1:Math.hypot(l,f.y[1]-f.y[0])},'#c9a15a');m.position.set((x0+x1)/2,(f.y[0]+f.y[1])/2-.1,(z0+z1)/2);m.rotation.x=-Math.atan2(f.y[1]-f.y[0],l)}else box({x0,x1,z0,z1,y0:f.y-.3,y1:f.y},f.deck?'#5b7c8d':'#456173')}
+for(const s of world.solids)s.at?(()=>{const m=new T.Mesh(new T.CylinderGeometry(s.r,s.r,s.y[1],28),new T.MeshStandardMaterial({color:'#e2a33b'}));m.position.set(s.at[0],s.y[1]/2,s.at[1]);S.add(m)})():box({x0:s.box[0],x1:s.box[1],z0:s.box[2],z1:s.box[3],y0:s.y[0],y1:s.y[1]},'#c2643f');
+const knob=new T.Mesh(new T.SphereGeometry(.35,20,12),new T.MeshStandardMaterial({color:'#4dffb0'}));knob.position.set(20,3.2,3.5);S.add(knob);
+const C=new T.PerspectiveCamera(64,1,.1,400);C.rotation.order='YXZ';window.said=[];
+const w=window.w=Rig.walk({el:h,world,label:'Test place',calm:()=>matchMedia('(prefers-reduced-motion:reduce)').matches,wake(){},pose(p){C.position.set(p.x,p.y,p.z);C.rotation.set(p.pitch,p.yaw,0);C.fov=p.fov*(C.aspect<1?1.2:1);C.updateProjectionMatrix()},on:{say:t=>said.push(t)}});
+const leaf=w.place.doors.map(d=>{const g=new T.Group(),m=new T.Mesh(new T.BoxGeometry(.18,d.h,d.w),new T.MeshStandardMaterial({color:'#2f7f9a'}));m.position.set(0,d.h/2,d.w/2);g.add(m);g.position.set(d.at[0],d.y,d.at[1]-d.w/2);S.add(g);return[d,g]}),cab=box({x0:50,x1:58,z0:16,z1:23.5,y0:-.2,y1:.05},'#d7f36a');
+const size=()=>{const a=h.clientWidth,b=h.clientHeight;R.setSize(a,b,false);C.aspect=a/b;C.updateProjectionMatrix()};size();addEventListener('resize',size);
+let last=performance.now();(function loop(t){const dt=(t-last)/1000||0;last=t;w.tick(dt);for(const [d,g] of leaf)g.rotation.y=d.open*1.7;cab.position.y=w.place.lifts[0].y-.07;R.render(S,C);requestAnimationFrame(loop)})(last);
+</script></body></html>

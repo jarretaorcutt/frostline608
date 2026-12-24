@@ -1,0 +1,25 @@
+<!doctype html><html lang="en-US"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moving things</title>
+<!-- A bench for everything that moves: refrigerant in glass pipes, air, flames, water, steam. ?scene=pipes, air, fire, wet, or a machine: split, furnace, heater, boiler, chiller, evaporative. ?rigq=-2 and rig.frame(3) for one good picture. -->
+<link rel="stylesheet" href="../rig/rig.css"><style>html,body{margin:0;height:100%;background:#08131d;overflow:hidden}#s{position:fixed;inset:0}</style></head><body><div id="s"></div>
+<script src="../vendor/three.js"></script><script src="../rig/skin.js"></script><script src="../rig/form.js"></script><script src="../rig/post.js"></script><script src="../rig/pace.js"></script><script src="../rig/stage.js"></script>
+<script>
+const Q=new URLSearchParams(location.search),scene=Q.get('scene')||'pipes';
+const LOAD={pipes:'flow',air:'flow',fire:'fire,flow,gear/plumbing',wet:'fire,flow,gear/wet,gear/plumbing',split:'parts,cycle,flow,gear/outdoor,gear/indoor,gear/tools,gear/split,place',furnace:'parts,cycle,ignition,heatpump,fire,flow,gear/indoor,gear/furnace',heater:'parts,tank,fire,flow,gear/plumbing,gear/waterheater,gear/heatpumpheater,gear/waterroom',boiler:'parts,tank,loop,fire,flow,gear/wet,gear/plumbing,gear/boiler,gear/boilerroom',chiller:'parts,chiller,flow,gear/outdoor,gear/indoor,gear/service,gear/wet,gear/chiller',evaporative:'parts,evap,flow,gear/outdoor,gear/indoor,gear/wet,gear/evaporative'};
+const MACHINE={split:()=>Rig.Gear.split(),furnace:()=>Rig.Gear.furnace(),heater:()=>Rig.Gear.waterRoom(),boiler:()=>Rig.Gear.boilerRoom(),chiller:()=>Rig.Gear.chiller({state:{load:200}}),evaporative:()=>Rig.Gear.evaporative()};
+function load(l,done){if(!l.length)return done();const s=document.createElement('script');s.src='../rig/'+l[0]+'.js';s.onload=()=>load(l.slice(1),done);s.onerror=()=>{throw Error('no '+l[0])};document.body.append(s)}
+/* Glass pipes, one state in each: liquid, a little flash gas, half and half, nearly dry, vapor. Then a coil that boils dry before its end, and one that condenses. */
+const S={
+ pipes(){const T=THREE,g=new T.Group(),glass=new T.MeshPhysicalMaterial({color:'#dff2f8',roughness:.04,transparent:true,opacity:.14,depthWrite:false}),{form}=Rig;
+  const run=(pts,r,v,o={})=>{const geo=form.tube(pts,r*.9,{bend:o.bend??.4,seg:18,caps:false}),f=Rig.flow(geo,{r,length:geo.userData.length,coil:o.coil,speed:.5,...v});g.add(f,new T.Mesh(form.tube(pts,r,{bend:o.bend??.4,seg:18,caps:false}),glass))};
+  [[0,95],[.06,45],[.35,45],[.8,45],[1,62],[1,170]].forEach(([q,t],i)=>run([[-3.4,3.7-i*.42,0],[3.4,3.7-i*.42,0]],.13,{q0:q,q1:q,t0:t,t1:t}));
+  const snake=(y,z)=>{const p=[];for(let i=0;i<5;i++){const l=i%2?1:-1;p.push([l*3.2,y-i*.34,z],[-l*3.2,y-i*.34,z])}return p};
+  run(snake(3.7,-1.6),.12,{tm:45,t0:45,t1:66,sa:0,sb:.78,q0:.2,q1:1},{bend:.16,coil:true});run(snake(1.25,0),.12,{tm:115,t0:170,t1:98,sa:.14,sb:.84,q0:1,q1:0},{bend:.16,coil:true});return[g,{at:[0,1.95,0],yaw:0,pitch:8,dist:12.6}]},
+ air(){const g=new THREE.Group(),k=Rig.gear(k=>k.box('galv',24,30,24,0,15,0,{r:.6}));g.add(k,Rig.breeze({from:[-4,1.2,1.6],via:[[-1.4,1.2,1.7],[1.4,1.2,1.7]],to:[4,1.2,1.4],wide:1.2,high:1.4,n:12,t0:95,t1:95,speed:1}),Rig.breeze({from:[0,2.4,0],to:[0,6,0],wide:1.4,high:1.4,n:12,t0:95,t1:120,speed:1}),Rig.breeze({from:[-4,3.4,-1.6],to:[4,3.4,-1.6],wide:1,high:1,n:12,t0:75,t1:52,speed:1}));return[g,{at:[0,2.4,0],yaw:-18,pitch:14,dist:15}]},
+ fire(){const g=new THREE.Group(),L=x=>Array.from({length:5},(_,i)=>({at:[x+i*.42,.6,0],dir:[0,1,0],len:1.5,wide:.36,delay:0})),W=Rig.Plumb||Rig.Wet;[[0,0],[.35,0],[1,0]].forEach(([rich],i)=>{const f=Rig.flames(L(-4+i*3));f.set({on:1,rich});g.add(f)});return[g,{at:[-.2,1.4,0],yaw:0,pitch:6,dist:12.4}]},
+ wet(){const g=new THREE.Group(),W=Rig.Wet;const pool=W.pool(new THREE.CircleGeometry(1.7,64).rotateX(-Math.PI/2),{scale:1});pool.position.set(-2.4,.2,0);const film=W.film(new THREE.PlaneGeometry(2.2,2.6),{wet:.9});film.position.set(1,1.6,0);const sp=W.drops({at:[[3.6,3,0]],fall:2.8,spread:24,speed:3,n:260,g:14,size:.07,tail:.04}),dr=W.drops({at:{box:[-3.4,-1.4,3,-.6,.6]},fall:2.8,n:60,g:14,size:.09,dots:true});g.add(pool,film,sp,dr);return[g,{at:[.4,1.5,0],yaw:0,pitch:12,dist:12}]}};
+load(LOAD[scene].split(','),()=>{const rig=window.rig=Rig.open(document.getElementById('s'),{look:Q.get('look')||'studio'});
+ if(MACHINE[scene]){const s=window.sys=MACHINE[scene]();rig.add(s.group);s.attach(rig);if(Q.get('place'))Rig.place(rig,Q.get('place'));rig.jump({part:s.group,yaw:-24,pitch:14})}
+ else{const [g,v]=S[scene]();rig.add(g);rig.jump(v)}
+ if(Q.get('view')){const [y,p,d,a,b,c]=Q.get('view').split(',').map(Number);rig.jump({yaw:y,pitch:p,dist:d,at:[a,b,c]})}
+ if(Q.get('t'))Rig.clock.value=+Q.get('t');window.ready=true});
+</script></body></html>

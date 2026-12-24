@@ -1,0 +1,11 @@
+<!doctype html><html lang="en-US"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vessel, furnace and valve stage</title>
+<!-- A bench for the heat machines. ?m=vessel|furnace|reversing, ?set={"heat":90}, ?view=yaw,pitch,dist,x,y,z (feet), ?rigq=3. -->
+<link rel="stylesheet" href="../rig/rig.css"><style>html,body{margin:0;height:100%;background:#08131d;overflow:hidden}#s{position:fixed;inset:0}</style></head><body><div id="s"></div>
+<script src="../vendor/three.js"></script>
+<script>
+const Q=new URLSearchParams(location.search),M=Q.get('m')||'vessel',NEED={vessel:['cycle','water','fire','flow','gear/tools','gear/service','gear/vessel'],furnace:['ignition','fire','flow','gear/indoor','gear/furnace'],reversing:['cycle','heatpump','fire','flow','gear/indoor','gear/reversing']};
+const load=(list,done)=>{if(!list.length)return done();const s=document.createElement('script');s.src='../rig/'+list[0]+'.js?'+Date.now();s.onload=s.onerror=()=>load(list.slice(1),done);document.body.append(s)};
+load(['skin','form','post','stage','parts',...(Q.get('load')||'').split(',').filter(Boolean),...NEED[M]],()=>{
+ const rig=window.rig=Rig.open(document.getElementById('s'),{look:Q.get('look')||'studio'}),s=window.sys=Rig.Gear[M](JSON.parse(Q.get('o')||'{}'));rig.add(s.group);s.attach(rig);s.set(JSON.parse(Q.get('set')||'{}'),0);
+ if(Q.get('view')){const [y,p,d,a,b,c]=Q.get('view').split(',').map(Number);rig.jump({yaw:y,pitch:p,dist:d,at:[a,b,c]})}else rig.jump({part:s.group,yaw:-14,pitch:12,fill:1.05});window.ready=true});
+</script></body></html>

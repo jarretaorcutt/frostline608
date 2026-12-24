@@ -1,0 +1,18 @@
+<!doctype html><html lang="en-US"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rig stage</title>
+<!-- A bench for looking at one machine or every material. Open with ?gear=NAME, ?show=wood,steel, ?look=shop, ?view=yaw,pitch,dist,x,y,z and ?rigq=3. -->
+<link rel="stylesheet" href="../rig/rig.css"><style>html,body{margin:0;height:100%;background:#08131d;overflow:hidden}#s{position:fixed;inset:0}</style></head><body><div id="s"></div>
+<script src="../vendor/three.js"></script><script src="../rig/skin.js"></script><script src="../rig/form.js"></script><script src="../rig/post.js"></script><script src="../rig/pace.js"></script><script src="../rig/stage.js"></script>
+<script>
+const Q=new URLSearchParams(location.search);
+function load(list,done){if(!list.length)return done();const s=document.createElement('script');s.src='../rig/'+list[0]+'.js';s.onload=s.onerror=()=>load(list.slice(1),done);document.body.append(s)}
+/* ?place=yard puts scenery around it, and &pad=400 leaves room for a card on the left. */
+function stand(rig){if(Q.get('pad'))rig.pad({left:+Q.get('pad')});if(Q.get('place'))window.place=Rig.place(rig,Q.get('place'),JSON.parse(Q.get('at')||'{}'));if(Q.get('view')){const [y,p,d,a,b,c]=Q.get('view').split(',').map(Number);rig.jump(a===undefined?{yaw:y,pitch:p,dist:d}:{yaw:y,pitch:p,dist:d,at:[a,b,c]})}}
+load((Q.get('load')||'').split(',').filter(Boolean),()=>{
+ if(Q.get('split')){const rig=window.rig=Rig.open(document.getElementById('s'),{look:Q.get('look')||'studio'}),s=window.sys=Rig.Gear.split();rig.add(s.group);s.attach(rig);rig.jump({part:s.group,yaw:-14,pitch:12,fill:1.12});stand(rig);window.ready=true;return}
+ const rig=window.rig=Rig.open(document.getElementById('s'),{look:Q.get('look')||'studio'});
+ if(Q.get('gear')){const o=JSON.parse(Q.get('o')||'{}'),g=window.gear=Rig.Gear[Q.get('gear')](o);rig.add(g);rig.jump({part:g,yaw:-34,pitch:16})}
+ /* ?show=wood,steel puts a few materials on an upright board, a plank, a panel, a rod and a ball. */
+ else if(Q.get('show')){const L=Q.get('show').split(','),g=Rig.gear(k=>L.forEach((n,i)=>{const x=(i-(L.length-1)/2)*30,m=JSON.parse(Q.get('o')||'null')?.[n]?[n,JSON.parse(Q.get('o'))[n]]:n;k.box(m,3.5,20,1.5,x-10,10,-4,{r:.1});k.box(m,1.5,14,5.5,x-5,7,-4,{r:.1});k.box(m,24,1.5,5.5,x,.75,8,{r:.12});k.box(m,14,12,.75,x+5,6,-6,{r:.05});k.cyl(m,1.4,9,x+4,4.5,1);k.ball(m,2.6,x+9,2.6,1.4)}));rig.add(g);rig.jump({part:g,yaw:-24,pitch:20,fill:1.1})}
+ else{const g=Rig.gear(k=>{Object.keys(Rig.skins).forEach((n,i)=>{const x=(i%9-4)*11,z=(Math.floor(i/9)-2)*13;const fin=/ins$/.test(n)&&n!=='insulation';k.box(n,7,7,7,x,3.6,z,{r:.5,rot:[0,.5,0]});if(!fin)k.ball(n,2.6,x+4.6,2.6,z+4)})});rig.add(g);rig.jump({at:[0,.2,0],yaw:0,pitch:38,dist:17})}
+ stand(rig);window.ready=true});
+</script></body></html>
