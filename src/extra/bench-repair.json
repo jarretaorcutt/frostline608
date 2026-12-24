@@ -1,0 +1,611 @@
+{
+ "slug": "bench-repair",
+ "title": "Open it and test it",
+ "stops": {
+  "Pick your gas": {
+   "skill": "vac-01",
+   "src": [
+    [
+     "cfr29-1910-253",
+     "paragraph (b)(5)(i)"
+    ],
+    [
+     "epatopics",
+     "Core, Safety"
+    ]
+   ],
+   "deep": {
+    "title": "Why oxygen and oil explode",
+    "say": "<p>Fire needs fuel, oxygen and heat. There is oil in every compressor, so the fuel is already there. Fill the system with oxygen under pressure and oil can catch fire at a much lower temperature than in air. The heat can come from the gas itself, since squeezing it fast makes it hot.</p><p>Nitrogen is an <b>inert</b> gas. It does not burn and does not feed a fire. In a cylinder marked dry, it brings almost no water. That is why the trade uses it for everything: to break a vacuum, to test for leaks and to flow through a pipe while you braze.</p>",
+    "view": {
+     "part": "n2Body",
+     "yaw": -4,
+     "pitch": 9,
+     "fill": 0.5
+    },
+    "job": "Keep oxygen and nitrogen regulators apart. The fittings differ on purpose. If a regulator does not fit, you have the wrong cylinder or the wrong regulator.",
+    "rule": "OSHA says a jet of oxygen must never strike an oily surface. A compressor is full of oily surfaces.",
+    "src": [
+     [
+      "cfr29-1910-253",
+      "paragraph (b)(5)(i)"
+     ],
+     [
+      "epatopics",
+      "Core, Safety"
+     ],
+     [
+      "r154n",
+      "paragraph (a)(1)(ii)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The nitrogen is empty. A helper offers the shop compressor, set at 150 psi. Why do you say no?",
+     "a": [
+      "Shop air is too weak",
+      "Shop air brings water and oxygen",
+      "Shop air costs more per foot"
+     ],
+     "c": 1,
+     "not": [
+      "150 psi would find a large leak. Pressure is not the main problem with it.",
+      "",
+      "Air is free. That is why people are tempted."
+     ],
+     "why": "Air carries water into a system you are trying to dry. It is also one fifth oxygen, and under pressure with oil that can explode.",
+     "src": [
+      [
+       "epatopics",
+       "Core, Safety"
+      ],
+      [
+       "cfr29-1910-253",
+       "paragraph (b)(5)(i)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Open the tank the safe way": {
+   "skill": "vac-01",
+   "src": [
+    [
+     "cfr29-1910-253",
+     "paragraphs (b)(5)(ii)(P) and (b)(5)(iii)(J)"
+    ],
+    [
+     "carrier-service",
+     "p. 35, Compressor Removal and Replacement, step 2"
+    ]
+   ],
+   "deep": {
+    "title": "What the screw does",
+    "say": "<p>The screw presses on a spring, and the spring holds a small valve open. As the pressure on the outlet side builds, it pushes back and closes the valve. Turn the screw in and it takes more pressure to close it. That is how a <b>regulator</b> turns 2,000 psi into the number you set.</p><p>Back the screw out and the spring lets go, so the valve stays shut. Now you can open the tank and nothing gets past. Leave the screw in, and tank pressure hits an open valve all at once. It can break the regulator, and it can throw the gauge glass at you.</p>",
+    "view": {
+     "part": [
+      "n2Screw",
+      "n2Valve"
+     ],
+     "yaw": 14,
+     "pitch": 10,
+     "fill": 0.5
+    },
+    "mark": [
+     "n2Screw"
+    ],
+    "job": "Screw out, stand to one side, open the tank slowly, then turn the screw in. When you are done, shut the tank and let the pressure out of the regulator before it comes off.",
+    "rule": "For gas cylinders used in welding, OSHA says to open the valve slowly and to stand to one side of the outlet, never in front of it. It is good practice with nitrogen too.",
+    "src": [
+     [
+      "cfr29-1910-253",
+      "paragraphs (b)(5)(ii)(P) and (b)(5)(iii)(J)"
+     ],
+     [
+      "carrier-service",
+      "p. 35, Compressor Removal and Replacement, step 2"
+     ],
+     [
+      "mitsubishi-ocd940",
+      "p. 25, section 8-2"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The system is at 8 inches of vacuum. You want 0 psig, and the regulator is at 100 psig. You open the blue valve all the way. What is the risk?",
+     "a": [
+      "The nitrogen turns to liquid",
+      "The vacuum pulls the regulator apart",
+      "You shoot far past 0 before you can shut it"
+     ],
+     "c": 2,
+     "not": [
+      "Nitrogen only turns to liquid hundreds of degrees below zero.",
+      "A vacuum of a few psi is nothing to a regulator built for 2,000.",
+      ""
+     ],
+     "why": "A small system fills in seconds. Set the regulator to about 2 psig first, and crack the valve. Then it cannot go far past 0.",
+     "src": [
+      [
+       "cfr29-1910-253",
+       "paragraph (b)(5)(iii)(J)"
+      ],
+      [
+       "carrier-service",
+       "p. 35"
+      ]
+     ]
+    }
+   ]
+  },
+  "Open the liquid line": {
+   "skill": "vac-07",
+   "src": [
+    [
+     "carrier-service",
+     "p. 35, System Clean-Up After Burnout"
+    ],
+    [
+     "rheem-ra15",
+     "p. 22, section 4.7: acid attacks the motor windings"
+    ]
+   ],
+   "deep": {
+    "title": "How bad was the burnout?",
+    "say": "<p>When a motor burns inside a sealed system, the heat breaks down oil and refrigerant. That leaves acid, and sometimes soot and sludge. So before you choose parts, test the old oil with an <b>acid test kit</b>. It sorts burnouts into mild and bad.</p><p>A mild one needs a new liquid line drier and a good vacuum. A bad one needs more. The maker has you fit a second drier in the suction line, right before the new compressor, to catch what is still on its way back. After about 10 hours of running it comes out.</p>",
+    "view": {
+     "part": [
+      "drier",
+      "nutUnit",
+      "nutHouse"
+     ],
+     "yaw": -12,
+     "pitch": 18,
+     "fill": 0.45
+    },
+    "mark": [
+     "drier"
+    ],
+    "job": "Do not touch the oil from a burnout with bare hands. The acid can burn skin. Put it in a closed container and label it.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 35, System Clean-Up After Burnout"
+     ],
+     [
+      "rheem-ra15",
+      "p. 22, section 4.7: acid attacks the motor windings"
+     ],
+     [
+      "htpg-systems",
+      "p. 12: the drier catches what a vacuum cannot"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The oil from the dead compressor is black, smells burned and fails the acid test. What does this job need besides a new liquid line drier?",
+     "a": [
+      "A drier in the suction line, for a while",
+      "A bigger charge, to thin the acid",
+      "Nothing more, if the vacuum is deep"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Refrigerant does not remove acid. It carries it to the new windings.",
+      "A vacuum takes out water and air. Acid and soot stay behind."
+     ],
+     "why": "It stands guard for the new compressor. Check the pressure drop across it, and take it out after about 10 hours of running.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 35, System Clean-Up After Burnout"
+      ]
+     ]
+    }
+   ]
+  },
+  "Which way does it go?": {
+   "skill": "vac-07",
+   "src": [
+    [
+     "carrier-service",
+     "p. 33 and p. 35"
+    ],
+    [
+     "htpg-systems",
+     "p. 12: the drier"
+    ]
+   ],
+   "deep": {
+    "title": "What is inside the can",
+    "say": "<p>A drier does two jobs. It holds <b>desiccant</b>, a dry material with countless tiny holes that grab water and acid. It also has a screen that stops dirt. The liquid meets the desiccant first and the screen last, so nothing that breaks loose goes on to the metering device.</p><p>That is why there is an arrow. Backward, the flow pushes dirt out of the bed the way it came in. The desiccant can only hold so much. R-410A systems use POE oil, which soaks up water fast, so an open drier is half used up before it starts.</p>",
+    "view": {
+     "part": [
+      "drierNew"
+     ],
+     "yaw": -12,
+     "pitch": 22,
+     "fill": 0.5
+    },
+    "job": "Have everything ready before the caps come off: nuts, wrenches and a drop of oil for the flares. Then the new drier is open for a minute, not for an hour.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 33 and p. 35"
+     ],
+     [
+      "htpg-systems",
+      "p. 12: the drier"
+     ],
+     [
+      "carrier-24acb7",
+      "p. 9: POE oil"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You find a new drier on the truck with one cap missing. Nobody knows since when. Can you use it?",
+     "a": [
+      "Yes, after an hour in the sun",
+      "No, it has been soaking up water",
+      "Yes, since the vacuum will dry it"
+     ],
+     "c": 1,
+     "not": [
+      "The sun is not nearly hot enough to drive the water out again.",
+      "",
+      "A vacuum pump cannot bring a soaked drier back in the time you have."
+     ],
+     "why": "It pulls water out of the air day and night. By now it may be full, and then it does nothing for the system. Use a sealed one.",
+     "src": [
+      [
+       "htpg-systems",
+       "p. 12"
+      ],
+      [
+       "carrier-service",
+       "p. 35"
+      ]
+     ]
+    }
+   ]
+  },
+  "Bring it up to test pressure": {
+   "skill": "vac-01",
+   "src": [
+    [
+     "mitsubishi-ocd940",
+     "p. 25, section 8-2, steps (2) and (3)"
+    ],
+    [
+     "rheem-ra15",
+     "p. 22, section 4.6"
+    ]
+   ],
+   "deep": {
+    "title": "Which number is the limit?",
+    "say": "<p>The plate has two design pressures, 450 psig for the high side and 250 for the low side. Your nitrogen fills both sides at once, because nothing keeps them apart while the unit is off. So the weaker side sets the limit. Here that is 250. If the maker’s manual gives a lower number, stop there.</p><p><b>Design pressure</b> is what the maker built that side to hold. Going up in steps is part of the method too. One maker stops at 73 psig, then at 218, and waits five minutes each time. A big leak shows itself low, where it can do less harm.</p>",
+    "view": {
+     "part": [
+      "n2Screw",
+      "n2Reg"
+     ],
+     "yaw": 14,
+     "pitch": 10,
+     "fill": 0.5
+    },
+    "mark": [
+     "n2Screw"
+    ],
+    "sum": {
+     "title": "What 250 psig does to a panel",
+     "rows": [
+      [
+       "A patch 4 by 4 inches",
+       16,
+       "sq in",
+       "a"
+      ],
+      [
+       "Test pressure",
+       250,
+       "psig",
+       "p"
+      ]
+     ],
+     "eq": "a*p",
+     "out": [
+      "Push on that patch",
+      "lb",
+      0
+     ]
+    },
+    "job": "Turn the regulator slowly for the last 50 psi. It lags a little behind your hand, and it is easy to run past the number.",
+    "src": [
+     [
+      "mitsubishi-ocd940",
+      "p. 25, section 8-2, steps (2) and (3)"
+     ],
+     [
+      "rheem-ra15",
+      "p. 22, section 4.6"
+     ],
+     [
+      "carrier-service",
+      "p. 33"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A wall unit says 550 psig high side and 320 low side. Both sides are open to each other. What is the most you may put in?",
+     "a": [
+      "550 psig",
+      "435 psig, halfway between",
+      "320 psig"
+     ],
+     "c": 2,
+     "not": [
+      "The high side could take it. The indoor coil could not.",
+      "There is no halfway. The weaker side still sees all of it.",
+      ""
+     ],
+     "why": "The same pressure stands everywhere in the system, so the lower number is the limit. The maker’s manual may set a test pressure of its own. Use that one if it does.",
+     "src": [
+      [
+       "mitsubishi-ocd940",
+       "p. 25, section 8-2"
+      ],
+      [
+       "rheem-ra15",
+       "p. 22, section 4.6"
+      ]
+     ]
+    }
+   ]
+  },
+  "Soap what you touched": {
+   "skill": "vac-02",
+   "src": [
+    [
+     "carrier-service",
+     "p. 33: bubble test"
+    ],
+    [
+     "rheem-ra15",
+     "p. 22: close the tank valve, wait at least 15 minutes"
+    ]
+   ],
+   "deep": {
+    "title": "Two tests that need each other",
+    "say": "<p>The gauge and the soap answer different questions. A <b>standing pressure test</b> tells you that gas is getting out somewhere. It cannot tell you where. Soap shows the place, but only where you brush it on.</p><p>Size matters as well. A small leak may take hours to move a needle on a gauge that goes to 500. The same leak makes a bubble you can see in a minute or two. So use both, and give each one time.</p>",
+    "view": {
+     "part": [
+      "nutUnit",
+      "nutHouse"
+     ],
+     "yaw": -12,
+     "pitch": 18,
+     "fill": 0.45
+    },
+    "mark": [
+     "nutUnit",
+     "nutHouse"
+    ],
+    "job": "Use soap made for leak testing, and look at the back of the joint with a mirror. Wipe it off when you are done, because some mixes eat into the metal.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 33: bubble test"
+     ],
+     [
+      "rheem-ra15",
+      "p. 22: close the tank valve, wait at least 15 minutes"
+     ],
+     [
+      "cfr82-152",
+      "Leak inspection"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The gauge has not moved in 15 minutes, but one flare grows a slow string of bubbles. Which do you believe?",
+     "a": [
+      "The bubbles, because it leaks",
+      "The gauge, because it holds steady",
+      "Neither one, so charge it and see"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "The leak is too small to move the needle in 15 minutes. It will still empty the system in a season.",
+      "Then you find out with refrigerant in the air. Fix it now."
+     ],
+     "why": "Growing bubbles mean gas is coming out right there. Let the nitrogen out, remake the flare and test again.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 33"
+      ],
+      [
+       "cfr82-152",
+       "Leak inspection: a standing test shows a leak but not the place"
+      ]
+     ]
+    }
+   ]
+  },
+  "The pressure dropped. Is it leaking?": {
+   "skill": "vac-01",
+   "src": [
+    [
+     "mitsubishi-ocd940",
+     "p. 25, section 8-2, step (3)"
+    ],
+    [
+     "coolprop",
+     "nitrogen at fixed density, 70 and 80°F"
+    ]
+   ],
+   "deep": {
+    "title": "Work it out before you hunt",
+    "say": "<p>You can prove this one with four numbers. Add 14.7 to the gauge reading, and add 460 to each temperature. Now both count from <b>true zero</b>. The nitrogen’s pressure changes by the same share as its temperature.</p><p>Start with 264.7 and 540. The evening is 530. So the pressure becomes 264.7 times 530 divided by 540, or 259.8. Take the 14.7 off again and the gauge should say 245. If it does, nothing got out. If it says 235, ten psi went through a hole.</p>",
+    "view": {
+     "part": [
+      "lowGauge",
+      "highGauge"
+     ],
+     "yaw": 6,
+     "pitch": 4,
+     "fill": 0.6
+    },
+    "sum": {
+     "title": "What 250 psig becomes at 70°F",
+     "rows": [
+      [
+       "Set, counted from true zero",
+       264.7,
+       "psia",
+       "p"
+      ],
+      [
+       "Evening, from true zero",
+       530,
+       "",
+       "c"
+      ],
+      [
+       "Afternoon, from true zero",
+       540,
+       "",
+       "h"
+      ]
+     ],
+     "eq": "p*c/h-14.7",
+     "out": [
+      "The gauge should read",
+      "psig",
+      0
+     ]
+    },
+    "job": "Use the temperature of the pipe, not the forecast. A unit in the sun can be much warmer than the air around it.",
+    "src": [
+     [
+      "mitsubishi-ocd940",
+      "p. 25, section 8-2, step (3)"
+     ],
+     [
+      "coolprop",
+      "nitrogen at fixed density, 70 and 80°F"
+     ],
+     [
+      "epa-greenchill-tight",
+      "section 6, Conduct Pressure Testing"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You set 250 psig at 80°F. In the morning it is 60°F and the gauge says 231. What do you make of it?",
+     "a": [
+      "It dropped 19 psi, so it leaks",
+      "It lost about 9 psi to a leak",
+      "It is just the cold, so it is tight"
+     ],
+     "c": 1,
+     "not": [
+      "Some of that is the cold. Take that part out first.",
+      "",
+      "The cold explains about 10 of the 19. The rest needs another reason."
+     ],
+     "why": "264.7 times 520 divided by 540 is about 254.9, so a tight system would read about 240. This one is 9 below that. Go and find it.",
+     "src": [
+      [
+       "mitsubishi-ocd940",
+       "p. 25, section 8-2, step (3)"
+      ],
+      [
+       "coolprop",
+       "nitrogen at fixed density, 60 and 80°F"
+      ]
+     ]
+    }
+   ]
+  },
+  "Let the nitrogen out": {
+   "skill": "vac-01",
+   "src": [
+    [
+     "r154n",
+     "paragraph (a)(1)(ii)"
+    ],
+    [
+     "cfr29-1910-253",
+     "paragraph (b)(5)(iii)(D)"
+    ]
+   ],
+   "deep": {
+    "title": "Why this may go in the air",
+    "say": "<p>EPA’s rule against <b>venting</b> is about refrigerants that harm the ozone layer or warm the climate. It leaves nitrogen out by name. Nearly four fifths of the air around you is nitrogen already, so letting it go adds nothing new.</p><p>That only works because the system was recovered first. A mix is another matter. If you add nitrogen on top of a charge that is still in there, you cannot let that mix out. You would be venting the refrigerant with it.</p>",
+    "view": {
+     "part": [
+      "n2Valve",
+      "n2Reg"
+     ],
+     "yaw": 2,
+     "pitch": 12,
+     "fill": 0.45
+    },
+    "job": "Shut the tank before you loosen anything. Then only the system empties, and you do not lose a full cylinder of gas. Stand to one side and ease the hose loose until the hiss stops. Leave the nut on its threads. Open the blue valve slowly, so the hose does not whip.",
+    "rule": "Section 608 forbids knowingly venting refrigerant while you service or scrap a unit. Nitrogen is on the short list of what the ban leaves out.",
+    "src": [
+     [
+      "r154n",
+      "paragraph (a)(1)(ii)"
+     ],
+     [
+      "cfr29-1910-253",
+      "paragraph (b)(5)(iii)(D)"
+     ],
+     [
+      "epatopics",
+      "Core, Safety"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A unit still holds 2 lb of R-410A. Someone adds nitrogen to look for a leak. How does that gas have to come out now?",
+     "a": [
+      "Vent it, since most of it is nitrogen",
+      "Leave it in and top up the charge",
+      "Recover it like any refrigerant"
+     ],
+     "c": 2,
+     "not": [
+      "Two pounds of R-410A would go with it. That is venting.",
+      "Nitrogen never turns to liquid in there. The head pressure would stay high for good.",
+      ""
+     ],
+     "why": "The rule leaves out pure nitrogen, not a mix with a charge. It goes into a recovery cylinder, and a reclaimer has to sort it out.",
+     "src": [
+      [
+       "r154n",
+       "paragraph (a)(1)(ii)"
+      ],
+      [
+       "r154a1",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "slug": "evaporative",
+ "title": "Evaporative and absorption cooling",
+ "stops": {
+  "Cold air from a wet pad": {
+   "skill": "big-03"
+  },
+  "The coldest it can get": {
+   "skill": "big-03"
+  },
+  "Around and around": {
+   "skill": "big-03"
+  },
+  "Start it up right": {
+   "skill": "big-03"
+  },
+  "Who shut the window?": {
+   "skill": "big-03"
+  },
+  "A storm moves in": {
+   "skill": "big-03"
+  },
+  "White crust": {
+   "skill": "big-03"
+  },
+  "Let some water go": {
+   "skill": "big-03"
+  },
+  "Cool without the damp": {
+   "skill": "big-03"
+  },
+  "Put it away for winter": {
+   "skill": "big-03"
+  },
+  "Cold water from a flame": {
+   "skill": "big-04"
+  },
+  "Follow one drop": {
+   "skill": "big-04"
+  },
+  "Turn up the heat": {
+   "skill": "big-04"
+  },
+  "The leak you cannot hear": {
+   "skill": "big-04"
+  }
+ }
+}

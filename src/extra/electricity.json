@@ -1,0 +1,42 @@
+{
+ "slug": "electricity",
+ "title": "Electricity and 24 volt controls",
+ "stops": {
+  "Nothing is running": {
+   "skill": "saf-01"
+  },
+  "Test the tester": {
+   "skill": "saf-01"
+  },
+  "Zero. Is that enough?": {
+   "skill": "saf-01"
+  },
+  "Power off: ohms": {
+   "skill": "ele-02"
+  },
+  "Volts: the push": {
+   "skill": "ele-02"
+  },
+  "How much can it carry?": {
+   "skill": "ele-02"
+  },
+  "Where does it stop?": {
+   "skill": "ele-04"
+  },
+  "Across the open switch": {
+   "skill": "ele-04"
+  },
+  "Why did it open?": {
+   "skill": "ele-03"
+  },
+  "Amps: the flow": {
+   "skill": "ele-02"
+  },
+  "Side by side, or in a line": {
+   "skill": "ele-03"
+  },
+  "The whole call": {
+   "skill": "ele-03"
+  }
+ }
+}

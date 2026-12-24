@@ -1,0 +1,48 @@
+{
+ "slug": "chillers",
+ "title": "Commercial cooling: chillers and towers",
+ "stops": {
+  "Where the heat goes": {
+   "skill": "big-01"
+  },
+  "Ride along with the heat": {
+   "skill": "big-01"
+  },
+  "Weigh the heat with water": {
+   "skill": "big-01"
+  },
+  "Gallons for each ton": {
+   "skill": "big-01"
+  },
+  "Inside the barrel": {
+   "skill": "big-01"
+  },
+  "Pressure below zero": {
+   "skill": "big-08"
+  },
+  "The box that hides a leak": {
+   "skill": "big-08"
+  },
+  "Before you open it up": {
+   "skill": "big-10"
+  },
+  "Test it gently": {
+   "skill": "big-09"
+  },
+  "Rain in a box": {
+   "skill": "big-02"
+  },
+  "The coldest it can get": {
+   "skill": "big-02"
+  },
+  "Same weather, worse tower": {
+   "skill": "big-02"
+  },
+  "What stays behind": {
+   "skill": "big-02"
+  },
+  "The power bill went up": {
+   "skill": "big-02"
+  }
+ }
+}

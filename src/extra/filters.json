@@ -1,0 +1,42 @@
+{
+ "slug": "filters",
+ "title": "Filters and indoor air",
+ "stops": {
+  "What the air carries": {
+   "skill": "air-06"
+  },
+  "Higher number, smaller specks": {
+   "skill": "air-06"
+  },
+  "Nothing is free": {
+   "skill": "air-06"
+  },
+  "Same rating, easier air": {
+   "skill": "air-06"
+  },
+  "How fast is too fast?": {
+   "skill": "air-05"
+  },
+  "Follow the arrow": {
+   "skill": "air-06"
+  },
+  "The easy way around": {
+   "skill": "air-06"
+  },
+  "When is it finished?": {
+   "skill": "air-06"
+  },
+  "A full room": {
+   "skill": "air-07"
+  },
+  "Let some in": {
+   "skill": "air-07"
+  },
+  "The other gas": {
+   "skill": "saf-03"
+  },
+  "Change it right": {
+   "skill": "air-06"
+  }
+ }
+}

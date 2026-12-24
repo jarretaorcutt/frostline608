@@ -1,0 +1,48 @@
+{
+ "slug": "moist-air",
+ "title": "Moist air and comfort",
+ "stops": {
+  "Water out of thin air": {
+   "skill": "air-01"
+  },
+  "Who spilled this?": {
+   "skill": "air-01"
+  },
+  "Find the line": {
+   "skill": "air-01"
+  },
+  "Which pipe stays dry?": {
+   "skill": "air-01"
+  },
+  "A muggier day": {
+   "skill": "air-02"
+  },
+  "Warm it up": {
+   "skill": "air-02"
+  },
+  "The wet sock": {
+   "skill": "air-02"
+  },
+  "Two jobs at once": {
+   "skill": "air-01"
+  },
+  "Too cold": {
+   "skill": "job-02"
+  },
+  "Water that will not leave": {
+   "skill": "air-03"
+  },
+  "How deep a trap?": {
+   "skill": "air-03"
+  },
+  "First hot day": {
+   "skill": "air-03"
+  },
+  "Bigger is not better": {
+   "skill": "des-03"
+  },
+  "Follow the drop": {
+   "skill": "air-03"
+  }
+ }
+}

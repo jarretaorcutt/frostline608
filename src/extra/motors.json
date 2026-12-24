@@ -1,0 +1,42 @@
+{
+ "slug": "motors",
+ "title": "Motors and capacitors",
+ "stops": {
+  "Open one up": {
+   "skill": "ele-06"
+  },
+  "Be the magnet": {
+   "skill": "ele-06"
+  },
+  "One winding is not enough": {
+   "skill": "ele-06"
+  },
+  "The second push": {
+   "skill": "ele-06"
+  },
+  "Make it round": {
+   "skill": "ele-06"
+  },
+  "Count the poles": {
+   "skill": "ele-06"
+  },
+  "Read the plate": {
+   "skill": "ele-07"
+  },
+  "Let it fade": {
+   "skill": "ele-07"
+  },
+  "Take the charge out": {
+   "skill": "saf-01"
+  },
+  "Measure what is left": {
+   "skill": "ele-07"
+  },
+  "Name the leads": {
+   "skill": "ele-07"
+  },
+  "A motor with a brain": {
+   "skill": "ele-06"
+  }
+ }
+}

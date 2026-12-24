@@ -1,0 +1,45 @@
+{
+ "slug": "boilers",
+ "title": "Hot water heat",
+ "stops": {
+  "Water carries the heat": {
+   "skill": "hot-04"
+  },
+  "Where does the extra water go?": {
+   "skill": "hot-05"
+  },
+  "Where does the pump go?": {
+   "skill": "hot-04"
+  },
+  "Bubbles in the pipe": {
+   "skill": "hot-04"
+  },
+  "Cold upstairs": {
+   "skill": "hot-04"
+  },
+  "A call for heat": {
+   "skill": "hot-04"
+  },
+  "Too much pump": {
+   "skill": "hot-04"
+  },
+  "The drip that comes and goes": {
+   "skill": "hot-05"
+  },
+  "Put the air back": {
+   "skill": "hot-05"
+  },
+  "Hot, and low on water": {
+   "skill": "hot-05"
+  },
+  "It will not stop heating": {
+   "skill": "hot-05"
+  },
+  "Cooler water, less gas": {
+   "skill": "hot-04"
+  },
+  "Follow the heat": {
+   "skill": "hot-04"
+  }
+ }
+}

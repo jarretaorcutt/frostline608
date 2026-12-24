@@ -1,0 +1,45 @@
+{
+ "slug": "loads",
+ "title": "Heating and cooling loads",
+ "stops": {
+  "Where does it come in?": {
+   "skill": "des-01"
+  },
+  "Heat runs downhill": {
+   "skill": "des-02"
+  },
+  "Fill the wall": {
+   "skill": "des-02"
+  },
+  "Do the math": {
+   "skill": "des-02"
+  },
+  "Follow the sun": {
+   "skill": "des-01"
+  },
+  "Read the label": {
+   "skill": "des-01"
+  },
+  "Close the gap": {
+   "skill": "des-01"
+  },
+  "A windy night": {
+   "skill": "des-01"
+  },
+  "Company is coming": {
+   "skill": "des-01"
+  },
+  "Pick the unit": {
+   "skill": "des-03"
+  },
+  "Twice the size": {
+   "skill": "des-03"
+  },
+  "Fix the house first": {
+   "skill": "des-03"
+  },
+  "Four in the morning": {
+   "skill": "des-01"
+  }
+ }
+}

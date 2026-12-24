@@ -1,0 +1,1938 @@
+{
+ "slug": "heat",
+ "title": "Heat, pressure and state",
+ "stops": {
+  "Which way does heat go?": {
+   "skill": "heat-01",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 15 and 17"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 2"
+    ]
+   ],
+   "deep": {
+    "title": "The gap is what drives it",
+    "say": "<p>What pushes heat along is the difference between two temperatures. A big gap pushes hard, a small one hardly at all. Once both sides are equal, nothing flows. So the ice warms fast at first, then slower as the gap closes.</p><p>With a wall in between, the sum is simple: twice the gap, twice the heat. What holds it back is <b>insulation</b>, and its number is the <b>R-value</b>. The higher the R, the less gets through. A house in July and a walk-in freezer both take in heat this way. Warm the ice with the slider and watch the two lines come closer.</p>",
+    "view": {
+     "part": [
+      "glass",
+      "thermometer"
+     ],
+     "yaw": -10,
+     "pitch": 7,
+     "fill": 0.72
+    },
+    "air": true,
+    "set": {
+     "heat": 6,
+     "room": 72
+    },
+    "chart": {
+     "title": "Ice in a warm room",
+     "x": [
+      "Heat in the ice",
+      "Btu",
+      0,
+      16
+     ],
+     "y": [
+      "Temperature",
+      "°F",
+      0,
+      90
+     ],
+     "lines": [
+      {
+       "name": "Ice",
+       "vary": "heat",
+       "read": "temp"
+      },
+      {
+       "name": "Room",
+       "pts": [
+        [
+         0,
+         72
+        ],
+        [
+         16,
+         72
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "heat",
+      "temp"
+     ],
+     "dotName": "Now"
+    },
+    "try": {
+     "key": "heat",
+     "label": "Heat in the ice",
+     "min": 0,
+     "max": 16,
+     "unit": "Btu"
+    },
+    "sum": {
+     "title": "What pushes the heat in",
+     "rows": [
+      [
+       "Room",
+       "room",
+       "°F"
+      ],
+      [
+       "Ice",
+       "temp",
+       "°F"
+      ]
+     ],
+     "eq": "room-temp",
+     "out": [
+      "Gap",
+      "°F",
+      0
+     ]
+    },
+    "job": "A walk-in with one wall next to the ovens takes in more heat than the same box in a cool back room. Before you call the compressor weak, take the air temperature on every side of the box and look at the door seals.",
+    "rule": "Where the gap is bigger, federal law asks for more insulation. In a walk-in under 3,000 square feet made since 2009, walls, ceilings and doors need at least R-25 for a cooler and R-32 for a freezer, and a freezer floor needs R-28. Glass in doors has rules of its own, and a maker can prove another way that saves as much.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 17"
+     ],
+     [
+      "suncam-163",
+      "p. 3 and 13"
+     ],
+     [
+      "cfr10-431-306",
+      "paragraphs (a)(3) and (a)(4)"
+     ],
+     [
+      "cfr10-431-302",
+      "Walk-in cooler and walk-in freezer"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A cooler at 35°F and a freezer at 10 below zero stand in an 80°F kitchen. Same size, same walls. How does the heat coming in through the walls compare?",
+     "a": [
+      "The freezer gets twice as much",
+      "Both get the same amount",
+      "The freezer gets a little more"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "The walls match, that is true. But what pushes the heat through them?",
+      "Work out both gaps to the kitchen, and mind the zero in between."
+     ],
+     "why": "From 80 down to 35 is 45 degrees. From 80 down to 10 below zero is 90. Twice the gap, twice the heat. That is why a freezer needs better insulation.",
+     "src": [
+      [
+       "suncam-163",
+       "p. 13"
+      ],
+      [
+       "sugarman-2007",
+       "p. 17"
+      ]
+     ]
+    }
+   ]
+  },
+  "Stuck at 32": {
+   "skill": "heat-01",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 18, p. 20 and p. 51 to 52"
+    ]
+   ],
+   "deep": {
+    "title": "Why the ice warmed up so easily",
+    "say": "<p>One Btu warms a pound of water by one degree. Yet 16 Btu took this ice up 32 degrees, two for each Btu. The reason is <b>specific heat</b>: the Btu it takes to warm one pound of something by one degree. Water needs 1. Ice and steam need about half of that. Air needs 0.24, about a quarter.</p><p>So water carries a lot of heat in a small space. That is why a boiler can heat a house through thin pipes, while a furnace needs big ducts. Air takes little heat for each pound, and a pound of it fills more than 13 cubic feet.</p>",
+    "view": {
+     "part": [
+      "glass",
+      "thermometer"
+     ],
+     "yaw": -6,
+     "pitch": 8,
+     "fill": 0.7
+    },
+    "set": {
+     "heat": 6
+    },
+    "chart": {
+     "title": "The same heat into one pound",
+     "x": [
+      "Heat added",
+      "Btu",
+      0,
+      16
+     ],
+     "y": [
+      "Degrees warmer",
+      "°F",
+      0,
+      70
+     ],
+     "lines": [
+      {
+       "name": "Air",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         16,
+         66.7
+        ]
+       ]
+      },
+      {
+       "name": "Ice",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         16,
+         32
+        ]
+       ]
+      },
+      {
+       "name": "Water",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         16,
+         16
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "heat",
+      "temp"
+     ],
+     "dotName": "Now"
+    },
+    "try": {
+     "key": "heat",
+     "label": "Heat added to the ice",
+     "min": 0,
+     "max": 16,
+     "unit": "Btu"
+    },
+    "sum": {
+     "title": "One pound of ice from 0°F",
+     "rows": [
+      [
+       "Heat added",
+       "heat",
+       "Btu"
+      ],
+      [
+       "Specific heat of ice",
+       0.5,
+       "Btu",
+       "c"
+      ]
+     ],
+     "eq": "heat/c",
+     "out": [
+      "Warmer by",
+      "°F",
+      0
+     ]
+    },
+    "job": "The 0.24 for air hides in a formula you will use for years: Btu an hour = cfm × 1.08 × degrees. Here cfm is cubic feet of air a minute. The 1.08 is 60 minutes × 0.075 pounds in a cubic foot × 0.24. High in the mountains the air is thinner, so there the 1.08 is too big.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 18, p. 20 to 22, p. 27 and p. 69"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The air in a large living room weighs about 150 pounds. How much heat does it take to warm just that air by 10 degrees?",
+     "a": [
+      "About 1,500 Btu",
+      "About 6,250 Btu",
+      "About 360 Btu"
+     ],
+     "c": 2,
+     "not": [
+      "That is right for 150 pounds of water. Does air need as much?",
+      "You divided by 0.24. Air needs less heat than water, so the answer has to be smaller than for water.",
+      ""
+     ],
+     "why": "150 pounds × 10 degrees × 0.24 is 360 Btu. In a real house the job is far bigger, because walls and furniture warm up too.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 20 and p. 27"
+      ]
+     ]
+    }
+   ]
+  },
+  "Where did it go?": {
+   "skill": "heat-01",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 51 to 52"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 2"
+    ]
+   ],
+   "deep": {
+    "title": "Freezing gives the same heat back",
+    "say": "<p>Those 144 Btu are not gone. They sit in the water, and they are the reason it is a liquid. Turn it back into ice, and the same 144 Btu have to come out again. The number is the same in both directions.</p><p>That is why an ice maker works so much harder than a water cooler. Bringing a pound of water from 70°F down to 32 means taking out 38 Btu. Freezing it takes out 144 more, and a thermometer shows no change at all. Slide the heat up and down. The column stands still while ice turns to water and back.</p>",
+    "view": {
+     "part": [
+      "glass",
+      "thermometer"
+     ],
+     "yaw": -14,
+     "pitch": 12,
+     "fill": 0.78
+    },
+    "set": {
+     "heat": 88
+    },
+    "mark": [
+     "ice"
+    ],
+    "chart": {
+     "title": "One pound of ice becomes water",
+     "x": [
+      "Heat in the pound",
+      "Btu",
+      0,
+      200
+     ],
+     "y": [
+      "Temperature",
+      "°F",
+      0,
+      80
+     ],
+     "lines": [
+      {
+       "name": "One pound",
+       "vary": "heat",
+       "read": "temp"
+      }
+     ],
+     "dot": [
+      "heat",
+      "temp"
+     ]
+    },
+    "try": {
+     "key": "heat",
+     "label": "Heat in the pound",
+     "min": 0,
+     "max": 200,
+     "step": 4,
+     "unit": "Btu"
+    },
+    "sum": {
+     "title": "How much has melted?",
+     "rows": [
+      [
+       "Heat in the pound",
+       "heat",
+       "Btu"
+      ],
+      [
+       "Melting starts at",
+       16,
+       "Btu",
+       "start"
+      ],
+      [
+       "Melting takes",
+       144,
+       "Btu",
+       "melt"
+      ]
+     ],
+     "eq": "100*max(0,min(melt,heat-start))/melt",
+     "out": [
+      "Melted",
+      "%",
+      0
+     ]
+    },
+    "job": "Ice on a cooling coil holds you up the same way. Ten pounds of it need 1,440 Btu just to melt. Turn the cooling off, let the fan blow room air over the coil, and catch the water. Then wait for the last of the ice. One maker of walk-in coils warns that slush left behind freezes again on the next run.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 18 and p. 51 to 52"
+     ],
+     [
+      "suncam-163",
+      "p. 20"
+     ],
+     [
+      "htpg-systems",
+      "p. 22"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "An ice machine makes 100 pounds of ice an hour. The water goes in at 32°F and the ice comes out at 32°F. How much heat does the machine take out?",
+     "a": [
+      "None, the temperature stays the same",
+      "14,400 Btu an hour",
+      "3,200 Btu an hour"
+     ],
+     "c": 1,
+     "not": [
+      "A thermometer would agree with you. But something about that water changed.",
+      "",
+      "That is 100 times 32, and the 32 is a temperature. How much heat does each pound give up when it freezes?"
+     ],
+     "why": "100 pounds × 144 Btu is 14,400 Btu an hour. That is hidden heat only, since nothing got colder.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 51 to 52"
+      ],
+      [
+       "suncam-163",
+       "p. 20"
+      ]
+     ]
+    }
+   ]
+  },
+  "A ton of ice": {
+   "skill": "heat-02",
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 30"
+    ],
+    [
+     "sugarman-2007",
+     "p. 13 and p. 51 to 52"
+    ]
+   ],
+   "deep": {
+    "title": "A ton tells you how fast",
+    "say": "<p>A Btu is an amount, like a mile. A ton of cooling is a speed, like miles an hour. It says how much heat a machine moves in an hour, not how heavy the machine is or how much heat it will move in all.</p><p>The size in the name is a round number, the <b>nominal</b> size. What the unit really moves depends on the temperatures around it. On a very hot day it moves less than on a mild one. So a capacity means something only when the temperatures stand next to it. The chart shows the ice again: the faster heat comes in, the sooner the ton is gone.</p>",
+    "view": {
+     "at": [
+      5.4,
+      1.4,
+      -0.6
+     ],
+     "yaw": -30,
+     "pitch": 15,
+     "dist": 8.2
+    },
+    "try": false,
+    "chart": {
+     "title": "How long one ton of ice lasts",
+     "x": [
+      "Btu per hour",
+      "",
+      4000,
+      24000
+     ],
+     "y": [
+      "Hours",
+      "",
+      0,
+      80
+     ],
+     "lines": [
+      {
+       "name": "One ton of ice",
+       "pts": [
+        [
+         4000,
+         72
+        ],
+        [
+         5000,
+         57.6
+        ],
+        [
+         6000,
+         48
+        ],
+        [
+         8000,
+         36
+        ],
+        [
+         10000,
+         28.8
+        ],
+        [
+         12000,
+         24
+        ],
+        [
+         16000,
+         18
+        ],
+        [
+         20000,
+         14.4
+        ],
+        [
+         24000,
+         12
+        ]
+       ]
+      }
+     ],
+     "smooth": true,
+     "dot": [
+      12000,
+      24
+     ],
+     "dotName": "One day"
+    },
+    "sum": {
+     "title": "One ton, said in kilowatts",
+     "rows": [
+      [
+       "One ton",
+       12000,
+       "Btu per hour",
+       "ton"
+      ],
+      [
+       "One kilowatt",
+       3412,
+       "Btu per hour",
+       "kw"
+      ]
+     ],
+     "eq": "ton/kw",
+     "out": [
+      "One ton moves",
+      "kilowatts of heat",
+      2
+     ],
+     "note": "That is the heat it moves, not the power it draws."
+    },
+    "job": "Look for the size inside the model number. Makers often write it in thousands of Btu an hour: 018 is a ton and a half, 024 is 2 tons, 036 is 3. If the outdoor unit says 036 and the coil says 024, look for the pair in the maker’s list of matched parts before you go on.",
+    "src": [
+     [
+      "suncam-163",
+      "p. 13"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 30 and p. 37 to 40"
+     ],
+     [
+      "carrier-service",
+      "p. 3"
+     ],
+     [
+      "lennox-14hpx",
+      "p. 2 and p. 27"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A unit moved a steady 2½ tons for 10 hours. How much ice would have melted to take up the same heat?",
+     "a": [
+      "About 25 tons",
+      "About 2½ tons",
+      "About 1 ton"
+     ],
+     "c": 2,
+     "not": [
+      "That is tons times hours. How long does it take one ton of cooling to use up one ton of ice?",
+      "It would be, if the unit had run a whole day and night.",
+      ""
+     ],
+     "why": "2½ tons is 30,000 Btu an hour. Ten hours make 300,000 Btu, and one ton of ice takes 288,000.",
+     "src": [
+      [
+       "kirkpatrick-2017",
+       "p. 30"
+      ],
+      [
+       "suncam-163",
+       "p. 13"
+      ]
+     ]
+    }
+   ]
+  },
+  "Three ways to travel": {
+   "skill": "heat-01",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 18"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 68"
+    ]
+   ],
+   "deep": {
+    "title": "The slowest layer sets the pace",
+    "say": "<p>Heat often has to cross several layers, one after the other. Take the wall of a freezer room: still air, a steel skin, foam, another skin, moving air. Steel lets heat through so easily that it hardly counts. The foam does nearly all the holding back. But even the thin layer of still air along the wall does far more than the steel.</p><p>That thin layer is called an <b>air film</b>. It is why coils have <b>fins</b>. The metal could pass on much more heat than the air can bring. Fins give the air more metal to touch, and a fan sweeps the film thinner.</p>",
+    "view": {
+     "at": [
+      -0.02,
+      0.64,
+      0
+     ],
+     "yaw": -12,
+     "pitch": 6,
+     "dist": 2.7
+    },
+    "tags": {
+     "basePlate": "Steel: R near zero"
+    },
+    "sum": {
+     "title": "R-values in one freezer wall",
+     "rows": [
+      [
+       "Still air along the wall",
+       0.625,
+       "",
+       "film"
+      ],
+      [
+       "Steel skin, 1/10 inch",
+       0.00032,
+       "",
+       "steel"
+      ],
+      [
+       "Insulation, 4 inches",
+       21,
+       "",
+       "foam"
+      ]
+     ],
+     "eq": "film/steel",
+     "out": [
+      "The air film holds back",
+      "times as much as the steel",
+      -2
+     ],
+     "note": "From one course on big cold rooms. A walk-in freezer under 3,000 square feet needs more, at least R-32."
+    },
+    "job": "Light plays tricks on a thermostat. Sun or a lamp close by warms the thermostat itself, and the cooling runs on in a room that is already cold. Hold a thermometer beside it, out of the light, before you order parts.",
+    "src": [
+     [
+      "suncam-163",
+      "p. 13"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 68"
+     ],
+     [
+      "sugarman-2007",
+      "p. 18"
+     ],
+     [
+      "cfr10-431-306",
+      "paragraph (a)(3)"
+     ],
+     [
+      "oxbox-j951x",
+      "p. 24"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A radiant heater hangs under the roof of an open garage. The air is 45°F, and a cold wind blows through. The mechanic below it feels warm. Why?",
+     "a": [
+      "Warm air sinks from the heater to the floor",
+      "The heat crosses the air and lands on people",
+      "The heat runs down the walls to the floor"
+     ],
+     "c": 1,
+     "not": [
+      "Think of the water in the vessel. Which way does the warm part go? And what does the wind do to it?",
+      "",
+      "Then somebody in the middle of the floor would feel little. What reaches them straight from the heater?"
+     ],
+     "why": "Radiant heat warms the first solid thing it hits, not the air on the way. The wind can carry off warm air, but it cannot blow the light away.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 18"
+      ]
+     ]
+    }
+   ]
+  },
+  "One pound, one degree": {
+   "skill": "heat-02",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 18 and p. 51 to 52"
+    ]
+   ],
+   "deep": {
+    "title": "From one pound to a whole tank",
+    "say": "<p>The same sum works for any amount of water. A gallon weighs about 8.33 pounds, so 40 gallons weigh about 333. Say the water comes in at 50°F and you want it at 120. That is 333 pounds × 70 degrees, a little over 23,000 Btu.</p><p>Water in a pipe does not stand still, so you count gallons per minute, or <b>gpm</b>. One gpm for an hour is 60 gallons, about 500 pounds. That gives a short rule for plain water: Btu an hour = 500 × gpm × degrees. Techs use it on boilers and on chilled water. Slide the heat up and see what a whole tank would take.</p>",
+    "view": {
+     "part": [
+      "thermometer",
+      "water"
+     ],
+     "yaw": -8,
+     "pitch": 7,
+     "fill": 0.74
+    },
+    "set": {
+     "heat": 248
+    },
+    "try": {
+     "key": "heat",
+     "label": "Heat in this one pound",
+     "min": 178,
+     "max": 318,
+     "step": 2,
+     "unit": "Btu"
+    },
+    "sum": {
+     "title": "The same warming for 40 gallons",
+     "rows": [
+      [
+       "Water in the tank",
+       333,
+       "pounds",
+       "lb"
+      ],
+      [
+       "Water now",
+       "temp",
+       "°F"
+      ],
+      [
+       "It came in at",
+       50,
+       "°F",
+       "cold"
+      ]
+     ],
+     "eq": "lb*(temp-cold)",
+     "out": [
+      "The tank took",
+      "Btu",
+      -2
+     ]
+    },
+    "job": "Two thermometers and a flow reading tell you what a boiler really puts out. Say 8 gpm leaves at 180°F and comes back at 160. That is 500 × 8 × 20, or 80,000 Btu an hour. Pipes that hot burn skin. Shut the boiler off, let the pipes cool, clamp the thermometers on, then start it and keep your hands off.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 18 and p. 23"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A 50-gallon water heater puts 30,000 Btu an hour into its water. The tank starts full of 60°F water. About how long until all of it is at 120°F?",
+     "a": [
+      "About 50 minutes",
+      "About 100 minutes",
+      "About 6 minutes"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "That warms the water from zero. How warm was it when it came in?",
+      "That takes a gallon for a pound. How much does a gallon of water weigh?"
+     ],
+     "why": "50 gallons weigh about 417 pounds. 417 × 60 degrees is about 25,000 Btu, and that is five sixths of the 30,000 it gets in an hour.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 18 and p. 23"
+      ]
+     ]
+    }
+   ]
+  },
+  "The biggest job": {
+   "skill": "heat-01",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 51 to 52"
+    ]
+   ],
+   "deep": {
+    "title": "Steam pays it all back",
+    "say": "<p>Steam carries those 970 Btu along with it. When it touches something cooler, it turns back into water, and the heat comes out right there. That is <b>condensing</b>, the opposite of boiling.</p><p>Whole buildings are heated like this. Steam carries heat from the boiler, gives it up inside a radiator, and runs back as water. A refrigerant makes the same trade: it takes heat in where it boils and lets it go where it condenses. This is also why steam burns so badly. Water at 212°F can only cool down on your skin. Steam condenses there first.</p>",
+    "view": {
+     "at": [
+      -0.02,
+      1.62,
+      0
+     ],
+     "yaw": -14,
+     "pitch": 6,
+     "dist": 4.4
+    },
+    "set": {
+     "heat": 500,
+     "flame": 1
+    },
+    "sum": {
+     "title": "One pound at 212°F, cooled to 100°F",
+     "rows": [
+      [
+       "Steam turning into water",
+       970,
+       "Btu",
+       "turn"
+      ],
+      [
+       "Water cooling to 100°F",
+       112,
+       "Btu",
+       "cool"
+      ]
+     ],
+     "eq": "(turn+cool)/cool",
+     "out": [
+      "Steam gives off",
+      "times what hot water does",
+      1
+     ]
+    },
+    "job": "Never feel for a steam leak with your hand. The steam gives up its heat right where it lands. Shut the steam valve, lock it, let the pressure out and the pipe cool. Work on steam piping belongs to people trained for it.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 50 to 52 and p. 54 to 55"
+     ],
+     [
+      "cfr29-1910-147",
+      "paragraphs (a)(1)(i), (c)(7), (d)(4) and (d)(5)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A steam trap sits at the outlet of a radiator. It should let water out and hold steam back. This one is stuck open, and steam blows straight through. What is lost?",
+     "a": [
+      "Nothing much, the steam goes back anyway",
+      "Only the few degrees above 212°F",
+      "The big part, the heat of turning to water"
+     ],
+     "c": 2,
+     "not": [
+      "It goes back as steam. Has it done its job in the radiator yet?",
+      "Those degrees hold little heat. When does steam give up the most?",
+      ""
+     ],
+     "why": "A pound of steam gives up about 1,000 Btu when it condenses. If it leaves the radiator as steam, it takes that heat along into the return pipe.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 50 and p. 54 to 55"
+      ]
+     ]
+    }
+   ]
+  },
+  "Close the vent": {
+   "skill": "heat-03",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 50 to 51"
+    ],
+    [
+     "coolprop",
+     "water at 0, 10 and 15 psig"
+    ]
+   ],
+   "deep": {
+    "title": "On a mountain, water boils sooner",
+    "say": "<p>The air around you presses too, with about 14.7 psi at sea level. A gauge leaves that out. So water in an open pot is already under pressure, and 212°F is only its boiling point near the sea.</p><p>Go up to 5,000 feet and less air stands above you. It presses with about 12.2 psi, and water boils at about 203°F. Trapped steam takes you the other way. Slide the vent shut and watch the dot climb. The curve bends: down low, one psi moves the boiling point by many degrees, and higher up by fewer. Refrigerants have curves of much the same shape.</p>",
+    "view": {
+     "part": [
+      "gauge",
+      "ventValve"
+     ],
+     "yaw": -8,
+     "pitch": 5,
+     "fill": 0.7
+    },
+    "set": {
+     "vent": 0.35
+    },
+    "chart": {
+     "title": "Where water boils",
+     "x": [
+      "Gauge pressure",
+      "psig",
+      -12,
+      16
+     ],
+     "y": [
+      "Boils at",
+      "°F",
+      120,
+      260
+     ],
+     "lines": [
+      {
+       "name": "Water",
+       "pts": [
+        [
+         -12,
+         137.3
+        ],
+        [
+         -11,
+         149.7
+        ],
+        [
+         -10,
+         159.5
+        ],
+        [
+         -8,
+         174.8
+        ],
+        [
+         -6,
+         186.6
+        ],
+        [
+         -4,
+         196.4
+        ],
+        [
+         -2,
+         204.7
+        ],
+        [
+         0,
+         212
+        ],
+        [
+         2,
+         218.5
+        ],
+        [
+         4,
+         224.4
+        ],
+        [
+         6,
+         229.7
+        ],
+        [
+         8,
+         234.7
+        ],
+        [
+         10,
+         239.4
+        ],
+        [
+         12,
+         243.7
+        ],
+        [
+         14,
+         247.8
+        ],
+        [
+         16,
+         251.6
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "press",
+      "boils"
+     ],
+     "dotName": "In here"
+    },
+    "try": {
+     "key": "vent",
+     "label": "Vent, 1 is wide open",
+     "min": 0.3,
+     "max": 1,
+     "step": 0.05
+    },
+    "sum": {
+     "title": "What the trapped steam does",
+     "rows": [
+      [
+       "Boils now at",
+       "boils",
+       "°F"
+      ],
+      [
+       "Boils in open air at",
+       212,
+       "°F",
+       "open"
+      ]
+     ],
+     "eq": "boils-open",
+     "out": [
+      "Hotter by",
+      "°F",
+      0
+     ]
+    },
+    "job": "At 5,000 feet a gauge on a perfect vacuum would stop near 24.9 inches of mercury, not at 29.9. So up there an ordinary gauge looks as if your pump were weak. A micron gauge reads absolute pressure. It counts up from true zero, so height does not matter to it.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 23 to 24, p. 50 to 51 and p. 69"
+     ],
+     [
+      "coolprop",
+      "water from 2.7 to 30.7 psia"
+     ],
+     [
+      "lennox-14hpx",
+      "p. 17"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A cook at 5,000 feet boils potatoes in an open pot, and it takes forever. The cook turns the flame up as high as it goes. What does the water do?",
+     "a": [
+      "It climbs to 212°F after a while",
+      "It stays near 203°F and boils away faster",
+      "It gets hotter as long as the flame is high"
+     ],
+     "c": 1,
+     "not": [
+      "What would have to press on the water for that?",
+      "",
+      "It is boiling already. Where does extra heat go then?"
+     ],
+     "why": "The air sets the boiling point, not the flame. More heat only makes more steam. A real pressure cooker would help. It holds the steam in, and it has its own relief valve.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 50 to 51 and p. 69"
+      ],
+      [
+       "coolprop",
+       "water at 12.2 psia"
+      ]
+     ]
+    }
+   ]
+  },
+  "What lets go first": {
+   "skill": "hot-05",
+   "src": [
+    [
+     "cfr49-173-301",
+     "paragraph (f)(1), refrigerant cylinders"
+    ],
+    [
+     "cfr29-1910-169",
+     "paragraph (b)(3)"
+    ]
+   ],
+   "deep": {
+    "title": "What the hot water would do",
+    "say": "<p>At 15 psig water can be close to 250°F and still be liquid. Only the pressure keeps it that way. If the vessel broke, the pressure would be gone, and part of the water would turn to steam at once. That is called <b>flashing</b>.</p><p>It is only about 4 pounds in every 100. But a pound of steam fills almost 27 cubic feet, and a pound of water only about a pint. That sudden growth does the damage. A <b>relief valve</b> is there so it never gets that far. It has to let steam out at least as fast as the burner can make it, or the pressure climbs on.</p>",
+    "view": {
+     "part": [
+      "reliefValve",
+      "reliefPipe"
+     ],
+     "yaw": -18,
+     "pitch": 8,
+     "fill": 0.75
+    },
+    "set": {
+     "vent": 0.25
+    },
+    "mark": [
+     "reliefValve"
+    ],
+    "try": {
+     "key": "vent",
+     "label": "Vent, 1 is wide open",
+     "min": 0.25,
+     "max": 1,
+     "step": 0.05
+    },
+    "sum": {
+     "title": "If this pound of water were let go",
+     "rows": [
+      [
+       "Water now",
+       "temp",
+       "°F"
+      ],
+      [
+       "Boils in open air at",
+       212,
+       "°F",
+       "open"
+      ],
+      [
+       "Heat to boil a pound",
+       970,
+       "Btu",
+       "boil"
+      ],
+      [
+       "A pound of steam fills",
+       26.8,
+       "cubic feet",
+       "room"
+      ]
+     ],
+     "eq": "(temp-open)/boil*room",
+     "out": [
+      "Steam at once",
+      "cubic feet",
+      1
+     ]
+    },
+    "job": "Compare the pressure on the valve’s tag with the pressure on the tank’s plate. The valve must not be set higher. Then follow its pipe to the end and see that nothing is screwed in and nobody stands there. It can let go at any moment, so keep your face and hands away from the opening.",
+    "rule": "Water heaters in manufactured homes: the federal rule sets the relief valve at 150 psi or the tank’s rated pressure, whichever is lower. The end of its pipe must be in sight and have no thread. Compressed air tanks at work: OSHA allows no valve of any type between the tank and its safety valve.",
+    "src": [
+     [
+      "coolprop",
+      "water and steam at 212 and 250°F"
+     ],
+     [
+      "sugarman-2007",
+      "p. 23"
+     ],
+     [
+      "cfr24-3280-609",
+      "paragraphs (c)(1)(ii) and (c)(1)(iii)"
+     ],
+     [
+      "cfr29-1910-169",
+      "paragraph (b)(3)(ii)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "skill": "heat-03",
+     "q": "Two closed tanks of the same size are full of hot water. One is at 180°F, the other at 250°F. Both crack open. What is the difference?",
+     "a": [
+      "Both blast out steam, since both are hot",
+      "No steam at all, since no flame is on",
+      "Part of the hotter water turns to steam"
+     ],
+     "c": 2,
+     "not": [
+      "Both would scald you. But where does water boil in open air? Check each tank against that.",
+      "The heat is in the water already. Once the pressure is gone, is either tank past its boiling point?",
+      ""
+     ],
+     "why": "In open air water boils at 212°F. The 250°F water is 38 degrees past that, so about 4 pounds in 100 flash to steam. The 180°F water only runs out, and it still scalds.",
+     "src": [
+      [
+       "coolprop",
+       "water at 180, 212 and 250°F"
+      ],
+      [
+       "sugarman-2007",
+       "p. 23 and p. 50 to 51"
+      ]
+     ]
+    }
+   ]
+  },
+  "Boil it cold": {
+   "skill": "heat-03",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 50 to 51"
+    ],
+    [
+     "epatopics",
+     "Core, Dehydration"
+    ],
+    [
+     "coolprop",
+     "water at 72°F"
+    ]
+   ],
+   "deep": {
+    "title": "The last inch does the drying",
+    "say": "<p>For most of the pull, nothing seems to happen. With 25 of the 29.9 inches gone, water would still have to be 133°F to boil. At 29 inches it is about 77. The last inch takes it all the way to freezing. So a vacuum starts to dry a system only near the very end.</p><p>An ordinary gauge is no help there. The needle hardly moves any more. So techs turn the question around and count what is <b>left</b> inside, in <b>microns</b>. One inch of mercury is 25,400 microns. Slide the vacuum up, and see how many are still left when the water starts to boil.</p>",
+    "view": {
+     "part": [
+      "gauge",
+      "glass"
+     ],
+     "yaw": -12,
+     "pitch": 8,
+     "fill": 0.8
+    },
+    "set": {
+     "vacuum": 27
+    },
+    "chart": {
+     "title": "Almost nothing, then everything",
+     "x": [
+      "Vacuum",
+      "in. Hg",
+      0,
+      30
+     ],
+     "y": [
+      "Water boils at",
+      "°F",
+      20,
+      220
+     ],
+     "lines": [
+      {
+       "name": "Water",
+       "pts": [
+        [
+         0,
+         212
+        ],
+        [
+         5,
+         202.9
+        ],
+        [
+         10,
+         192.1
+        ],
+        [
+         15,
+         178.8
+        ],
+        [
+         20,
+         161.1
+        ],
+        [
+         22,
+         151.8
+        ],
+        [
+         24,
+         140.2
+        ],
+        [
+         25,
+         133.1
+        ],
+        [
+         26,
+         124.6
+        ],
+        [
+         27,
+         114.1
+        ],
+        [
+         28,
+         99.8
+        ],
+        [
+         28.5,
+         90
+        ],
+        [
+         29,
+         76.5
+        ],
+        [
+         29.2,
+         69.3
+        ],
+        [
+         29.4,
+         60
+        ],
+        [
+         29.6,
+         46.8
+        ],
+        [
+         29.7,
+         37.1
+        ]
+       ]
+      }
+     ],
+     "limits": [
+      {
+       "y": 72,
+       "name": "The water at the start"
+      }
+     ],
+     "dot": [
+      "vacuum",
+      "boils"
+     ]
+    },
+    "try": {
+     "key": "vacuum",
+     "label": "Vacuum",
+     "min": 0,
+     "max": 29.7,
+     "step": 0.1,
+     "unit": "in. Hg"
+    },
+    "sum": {
+     "title": "What is still in there",
+     "rows": [
+      [
+       "A perfect vacuum",
+       29.92,
+       "in. Hg",
+       "all"
+      ],
+      [
+       "Vacuum now",
+       "vacuum",
+       "in. Hg"
+      ]
+     ],
+     "eq": "(all-vacuum)*25400",
+     "out": [
+      "Left inside",
+      "microns",
+      -2
+     ]
+    },
+    "job": "One maker wants 500 microns or less, held for 15 minutes. Another wants 350, then the pump valved off, and no more than 500 a minute later. On a gauge in inches, 500 and 2,000 microns look the same: both sit near 29.9. So use a micron gauge, and connect it at the unit, not at the pump.",
+    "src": [
+     [
+      "coolprop",
+      "water from 0.1 to 14.7 psia"
+     ],
+     [
+      "sugarman-2007",
+      "p. 24 and p. 50 to 51"
+     ],
+     [
+      "rheem-rp14",
+      "p. 24"
+     ],
+     [
+      "trane-4twx6",
+      "p. 11"
+     ],
+     [
+      "lennox-14hpx",
+      "p. 17"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "It is 80°F. Your gauge reads 28 inches of vacuum. A helper says, “That is 28 out of 30. The water in these pipes must be boiling off by now.” Is it?",
+     "a": [
+      "No, at 28 inches it boils near 100°F",
+      "No, it boils only in a perfect vacuum",
+      "Yes, it just needs a little more time"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Water at 80°F boils before the vacuum is perfect. What does each inch do to the boiling point?",
+      "Time does not help below the boiling point. Which temperature goes with 28 inches?"
+     ],
+     "why": "At 28 inches the boiling point is still about 100°F, and the pipes are at 80. Water at 80°F needs almost 29 inches before it boils.",
+     "src": [
+      [
+       "coolprop",
+       "water at 28 in. Hg of vacuum"
+      ],
+      [
+       "sugarman-2007",
+       "p. 50 to 51"
+      ]
+     ]
+    }
+   ]
+  },
+  "Who pays for it?": {
+   "skill": "heat-01",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 17 and p. 51 to 52"
+    ],
+    [
+     "coolprop",
+     "water from 32 to 72°F"
+    ]
+   ],
+   "deep": {
+    "title": "One part leaves, the rest gets cold",
+    "say": "<p>Boiling a pound of water this cool takes about 1,060 Btu. So if one pound in a hundred boils away, it takes more than 10 degrees out of the other 99. A small loss buys a big drop.</p><p>Water does not have to boil for that. It can also leave quietly from an open surface. That is <b>evaporation</b>, and it cools the same way. Sweat does it on your skin. A <b>cooling tower</b> does it for a big building: a little water goes off with the air, and the rest runs back cooler. Slide the vacuum and see how little boils away.</p>",
+    "view": {
+     "part": [
+      "water",
+      "thermometer"
+     ],
+     "yaw": -12,
+     "pitch": 9,
+     "fill": 0.72
+    },
+    "set": {
+     "frozen": 0,
+     "vacuum": 29.4,
+     "room": 72
+    },
+    "try": {
+     "key": "vacuum",
+     "label": "Vacuum",
+     "min": 29,
+     "max": 29.7,
+     "step": 0.05,
+     "unit": "in. Hg",
+     "digits": 2
+    },
+    "sum": {
+     "title": "The price of getting colder",
+     "rows": [
+      [
+       "Water started at",
+       "room",
+       "°F"
+      ],
+      [
+       "Water now",
+       "temp",
+       "°F"
+      ],
+      [
+       "Heat to boil a pound",
+       1060,
+       "Btu",
+       "boil"
+      ]
+     ],
+     "eq": "100*(room-temp)/boil",
+     "out": [
+      "Boiled away",
+      "%",
+      1
+     ]
+    },
+    "job": "A cylinder of R-134a does this to you too. Draw vapor fast, and the liquid inside boils, turns cold, and its pressure sags until hardly anything comes out. Below 32°F, frost forms on the outside. Slow down, or warm it. For its R-410A cylinders one maker allows warm water under 104°F, and never a flame or steam.",
+    "src": [
+     [
+      "coolprop",
+      "water from 32 to 72°F"
+     ],
+     [
+      "epa-towers",
+      "p. 6-8 to 6-9"
+     ],
+     [
+      "sugarman-2007",
+      "p. 50 to 51"
+     ],
+     [
+      "mitsubishi-mxz",
+      "p. en-7"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A cooling tower cools 1,000 gallons of water a minute by 10 degrees. About how much of it leaves as vapor each minute?",
+     "a": [
+      "About 100 gallons",
+      "About 10 gallons",
+      "About 1 gallon"
+     ],
+     "c": 1,
+     "not": [
+      "A tenth of the water would carry off enough heat for a drop of about 100 degrees.",
+      "",
+      "That would cool the rest by about 1 degree. This tower does better."
+     ],
+     "why": "One pound that turns to vapor takes over 1,000 Btu along. So one part in a hundred is enough for about 10 degrees, and that is 10 gallons out of 1,000.",
+     "src": [
+      [
+       "epa-towers",
+       "p. 6-8 to 6-9"
+      ]
+     ]
+    }
+   ]
+  },
+  "Trade water for refrigerant": {
+   "skill": "heat-03",
+   "src": [
+    [
+     "lennox-14hpx",
+     "p. 27, table 3"
+    ],
+    [
+     "sugarman-2007",
+     "p. 17"
+    ]
+   ],
+   "deep": {
+    "title": "Why not just use water?",
+    "say": "<p>At 40°F a pound of water takes in over 1,000 Btu when it boils. A pound of R-410A takes in about 93. So why pay for refrigerant? Because water boils at 40°F only in a deep vacuum, and its vapor is so thin there that one pound fills a room more than 13 feet long, wide and high.</p><p>A pound of R-410A vapor at 40°F fills less than half a cubic foot, so a small compressor can move plenty of it. Some big buildings do cool with water. Their <b>absorption chillers</b> have no compressor for the vapor. A strong salt solution soaks it up, and heat drives it out again.</p>",
+    "view": {
+     "part": [
+      "glass",
+      "gauge"
+     ],
+     "yaw": -16,
+     "pitch": 9,
+     "fill": 0.78
+    },
+    "air": true,
+    "sum": {
+     "title": "One pound boiled at 40°F",
+     "rows": [
+      [
+       "R-410A takes in",
+       92.8,
+       "Btu",
+       "rh"
+      ],
+      [
+       "Its vapor fills",
+       0.455,
+       "cubic feet",
+       "rv"
+      ],
+      [
+       "Water takes in",
+       1071,
+       "Btu",
+       "wh"
+      ],
+      [
+       "Water vapor fills",
+       2443,
+       "cubic feet",
+       "wv"
+      ]
+     ],
+     "eq": "(rh/rv)/(wh/wv)",
+     "out": [
+      "R-410A, in each cubic foot of vapor",
+      "times as much heat",
+      -1
+     ]
+    },
+    "job": "A compressor moves cubic feet, not pounds. At 40°F a cubic foot of R-134a vapor carries less than half as much heat as one of R-410A. So another refrigerant in the same unit means another capacity and other pressures. Charge with what the nameplate or a retrofit label says, and nothing else.",
+    "src": [
+     [
+      "coolprop",
+      "water, R-410A and R-134a at 40°F"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 52 to 53"
+     ],
+     [
+      "esco-quick-guide-2019",
+      "p. 17, the retrofit label"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Say somebody shuts this vessel in a cold room. After some hours the air around it is 40°F too, and the gauge still reads 118 psig. What would the refrigerant do then?",
+     "a": [
+      "Boil harder, because the room is cold",
+      "Turn to ice, because 40 is close to 32",
+      "Stop boiling, because nothing is warmer"
+     ],
+     "c": 2,
+     "not": [
+      "What did the boiling need from the room before?",
+      "Water freezes at 32°F. This is not water, and it is not getting any colder.",
+      ""
+     ],
+     "why": "With 40°F on both sides there is no gap, so no heat flows in. Without heat there is no boiling. A coil needs air that is warmer than its refrigerant.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 17"
+      ],
+      [
+       "lennox-14hpx",
+       "p. 27, table 3"
+      ]
+     ]
+    }
+   ]
+  },
+  "Now give the heat away": {
+   "skill": "cyc-03",
+   "src": [
+    [
+     "lennox-14hpx",
+     "p. 27, table 3"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 40"
+    ]
+   ],
+   "deep": {
+    "title": "How many degrees to spare?",
+    "say": "<p>Below about 295 psig nothing leaves this vessel, because the refrigerant is no warmer than the day. Just above it, heat goes out, but slowly. A real outdoor coil has to run well above the air. One textbook plans for a gap of about 18 degrees.</p><p>How big it is depends on the coil. A big clean one gets rid of the same heat with a smaller gap. A small or dirty one needs a bigger gap, so the pressure climbs and the compressor draws more power. In one maker’s table for 95°F days, the liquid pressure stands for 10 to 17 degrees above the air, depending on the model.</p>",
+    "view": {
+     "part": [
+      "gauge",
+      "glass"
+     ],
+     "yaw": -10,
+     "pitch": 7,
+     "fill": 0.8
+    },
+    "air": true,
+    "set": {
+     "psig": 340
+    },
+    "chart": {
+     "title": "R-410A on a 95°F day",
+     "x": [
+      "Pressure",
+      "psig",
+      250,
+      430
+     ],
+     "y": [
+      "Turns to liquid at",
+      "°F",
+      80,
+      125
+     ],
+     "lines": [
+      {
+       "name": "R-410A",
+       "vary": "psig",
+       "read": "boils"
+      }
+     ],
+     "limits": [
+      {
+       "y": 95,
+       "name": "Outdoor air"
+      }
+     ],
+     "dot": [
+      "psig",
+      "boils"
+     ]
+    },
+    "try": {
+     "key": "psig",
+     "label": "Pressure",
+     "min": 250,
+     "max": 430,
+     "step": 2,
+     "unit": "psig"
+    },
+    "sum": {
+     "title": "The gap that moves the heat",
+     "rows": [
+      [
+       "Turns to liquid at",
+       "boils",
+       "°F"
+      ],
+      [
+       "Outdoor air",
+       "air",
+       "°F"
+      ]
+     ],
+     "eq": "boils-air",
+     "out": [
+      "Above the outdoor air",
+      "°F",
+      0
+     ]
+    },
+    "job": "Write down the gap when the unit is new and clean. Compare a year later, on a day just as hot and with the house as warm. If it has grown, shut off, lock out, and look at the coil and the fan first. Too much refrigerant raises it too, and so does air inside. One maker’s table lists high subcooling for an overcharge and low for a dirty coil.",
+    "src": [
+     [
+      "lennox-14hpx",
+      "p. 27, tables 3 and 4"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 40"
+     ],
+     [
+      "rheem-rp14",
+      "p. 24 and p. 48"
+     ],
+     [
+      "cfr29-1910-147",
+      "paragraph (a)(1)(i)"
+     ],
+     [
+      "suncam-163",
+      "p. 13"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Two 3-ton units stand side by side at 95°F outside. Both are clean, cool well, and have the subcooling their plates ask for. One condenses at 120°F, the other at 108. What is the likely reason?",
+     "a": [
+      "The second has a bigger outdoor coil",
+      "The second is low on refrigerant",
+      "The second gets cooler outdoor air"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Low charge does bring the pressure down. What would it do to subcooling?",
+      "Look at where they stand."
+     ],
+     "why": "Both have to give off about the same heat. More coil does that with 13 degrees to spare instead of 25, at a lower pressure and with less power.",
+     "src": [
+      [
+       "kirkpatrick-2017",
+       "p. 40"
+      ],
+      [
+       "rheem-rp14",
+       "p. 48"
+      ],
+      [
+       "suncam-163",
+       "p. 13"
+      ]
+     ]
+    }
+   ]
+  },
+  "Three last taps": {
+   "skill": "heat-03",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 50 to 51"
+    ],
+    [
+     "epatopics",
+     "Type 2, Refrigeration"
+    ]
+   ],
+   "deep": {
+    "title": "When the gauge is no thermometer",
+    "say": "<p>Pressure gives you the temperature only while liquid and vapor are in there together. That state is called <b>saturated</b>. When the last drop of liquid is gone, the link is broken. The vapor can be warm and the pressure low, and the chart cannot tell you.</p><p>You can turn that into a test. Let a unit stand until all of it is as warm as the air, then compare the gauge with the chart. Lower than the chart: no liquid is left, so much of the charge is gone. Higher: there may be air in it, or some other refrigerant. Slide the pressure and see on which side of the line you land.</p>",
+    "view": {
+     "part": "gauge",
+     "yaw": -6,
+     "pitch": 3,
+     "fill": 0.62
+    },
+    "set": {
+     "fluid": "R-410A",
+     "psig": 160,
+     "air": 75,
+     "heat": 200,
+     "flame": 0,
+     "vent": 0,
+     "vacuum": 0
+    },
+    "tags": {
+     "gauge": null
+    },
+    "chart": {
+     "title": "An idle R-410A unit in 75°F air",
+     "x": [
+      "Air and unit",
+      "°F",
+      40,
+      110
+     ],
+     "y": [
+      "Pressure",
+      "psig",
+      50,
+      400
+     ],
+     "lines": [
+      {
+       "name": "With liquid in it",
+       "pts": [
+        [
+         40,
+         118
+        ],
+        [
+         50,
+         142
+        ],
+        [
+         60,
+         170
+        ],
+        [
+         70,
+         201
+        ],
+        [
+         75,
+         217
+        ],
+        [
+         80,
+         235
+        ],
+        [
+         90,
+         274
+        ],
+        [
+         100,
+         317
+        ],
+        [
+         110,
+         365
+        ]
+       ]
+      }
+     ],
+     "smooth": true,
+     "dot": [
+      "air",
+      "psig"
+     ],
+     "dotName": "The gauge"
+    },
+    "try": {
+     "key": "psig",
+     "label": "Gauge",
+     "min": 60,
+     "max": 300,
+     "step": 1,
+     "unit": "psig"
+    },
+    "sum": {
+     "title": "Gauge used as a thermometer",
+     "rows": [
+      [
+       "The chart makes of it",
+       "boils",
+       "°F"
+      ],
+      [
+       "The unit really is at",
+       "air",
+       "°F"
+      ]
+     ],
+     "eq": "boils-air",
+     "out": [
+      "Off by",
+      "°F",
+      0
+     ],
+     "note": "At 217 psig the two agree."
+    },
+    "job": "Give it time. Right after a run, or with sun on the outdoor coil, the parts are not all equally warm, and the test says little. And a match does not mean a full charge. It means there is at least some liquid.",
+    "src": [
+     [
+      "lennox-14hpx",
+      "p. 27, table 3"
+     ],
+     [
+      "epatopics",
+      "Type 1, Recovery Techniques, and Type 2, Refrigeration"
+     ],
+     [
+      "sugarman-2007",
+      "p. 50 to 52"
+     ],
+     [
+      "rheem-rp14",
+      "p. 24"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A new coil comes sealed, with nitrogen in it. Your gauge reads 20 psig. The R-410A chart says 20 psig is about 28 below zero. Is it that cold in the coil?",
+     "a": [
+      "Yes, nitrogen under pressure is that cold",
+      "No, there is no liquid R-410A in the coil",
+      "No, a gauge this far off must be broken"
+     ],
+     "c": 1,
+     "not": [
+      "It stood in the shop all week. How warm is everything else there?",
+      "",
+      "The gauge only says how hard the gas pushes. What has to be inside before the chart fits?"
+     ],
+     "why": "The chart is for R-410A with liquid in it. Nitrogen in a coil is only a gas, so it is as warm as the shop, whatever the gauge says.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 50 to 51"
+      ],
+      [
+       "lennox-14hpx",
+       "p. 27, table 3"
+      ],
+      [
+       "rheem-rp14",
+       "p. 24"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

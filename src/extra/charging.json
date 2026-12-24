@@ -1,0 +1,1770 @@
+{
+ "slug": "charging",
+ "title": "Charging and finding the fault",
+ "stops": {
+  "Eyes before gauges": {
+   "skill": "job-02",
+   "src": [
+    [
+     "carrier-24abb",
+     "p. 4"
+    ],
+    [
+     "rheem-rp14",
+     "p. 27 and p. 48"
+    ]
+   ],
+   "deep": {
+    "title": "Two faults can hide each other",
+    "say": "<p>A dirty filter can make a low charge look healthy. With a fixed orifice, less air brings less heat to the coil, less liquid boils, and <b>superheat</b> falls. Superheat is how far the vapor has warmed above its boiling point. A low charge pushes the same number up.</p><p>Put both faults in one machine and they nearly cancel. Superheat says the charge is right, and the house is still hot. Clear the air path and superheat climbs, because only one fault is left to show itself. So a good number taken with bad airflow proves nothing.</p>",
+    "view": {
+     "at": [
+      3,
+      1.15,
+      0.9
+     ],
+     "yaw": -20,
+     "pitch": 18,
+     "dist": 5.4
+    },
+    "mark": [
+     "filter"
+    ],
+    "open": true,
+    "air": true,
+    "set": {
+     "charge": 0.8,
+     "air": 0.45
+    },
+    "chart": {
+     "title": "One low charge, more or less air",
+     "note": "Worked out by the machine in this lesson. Another unit has its own curve.",
+     "x": [
+      "Airflow, 1 is normal",
+      "",
+      0.4,
+      1
+     ],
+     "y": [
+      "Superheat",
+      "°F",
+      0,
+      30
+     ],
+     "lines": [
+      {
+       "name": "Superheat",
+       "vary": "air",
+       "read": "superheat"
+      }
+     ],
+     "dot": [
+      "air",
+      "superheat"
+     ],
+     "limits": [
+      {
+       "y": 13,
+       "name": "Target today"
+      }
+     ],
+     "dotName": "Now"
+    },
+    "try": {
+     "key": "air",
+     "label": "Airflow, 1 is normal",
+     "min": 0.45,
+     "max": 1,
+     "step": 0.05,
+     "unit": ""
+    },
+    "sum": {
+     "title": "How wrong does the charge look?",
+     "rows": [
+      [
+       "Superheat",
+       "superheat",
+       "°F"
+      ],
+      [
+       "Target",
+       "aim",
+       "°F"
+      ]
+     ],
+     "eq": "superheat-aim",
+     "out": [
+      "Above the target",
+      "°F",
+      0
+     ],
+     "note": "The charge is a fifth short the whole time."
+    },
+    "job": "Shut the air handler off, lock it out and prove it dead before you pull the filter or open the cabinet. Close it up, start it, and let it run at least 15 minutes before you write down a number.",
+    "src": [
+     [
+      "carrier-24abb",
+      "p. 4"
+     ],
+     [
+      "rheem-rp14",
+      "p. 27 and p. 48, table 9.10"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A fixed orifice unit reads 5°F of superheat, and the target is 13. Nobody looks at the plugged filter. The tech takes refrigerant out until it reads 13. Later the owner puts in a clean filter. How is the unit now?",
+     "a": [
+      "The charge is right, and superheat stays at 13",
+      "It is overfilled, and superheat drops to near 0",
+      "It is short, and superheat climbs well past 13"
+     ],
+     "c": 2,
+     "not": [
+      "That 13 was read with the filter plugged. What does full air do to superheat?",
+      "Refrigerant came out, and none went back in. What could overfill it?",
+      ""
+     ],
+     "why": "The plugged filter held superheat down, and good refrigerant came out to make up for it. With full air back, the coil runs dry early. In the machine of this lesson that ends near 25°F, with a fifth of the charge missing.",
+     "src": [
+      [
+       "carrier-24abb",
+       "p. 4"
+      ],
+      [
+       "rheem-rp14",
+       "p. 48, table 9.10"
+      ]
+     ]
+    }
+   ]
+  },
+  "What feeds this coil?": {
+   "skill": "cyc-09",
+   "src": [
+    [
+     "esco-quick-guide-2019",
+     "p. 27"
+    ],
+    [
+     "carrier-24abb",
+     "p. 4"
+    ]
+   ],
+   "deep": {
+    "title": "A drilled hole cannot open wider",
+    "say": "<p>An <b>orifice</b> is a hole of one size. When the house is hot and humid, the coil could boil more liquid than the hole lets through. The liquid runs out sooner and superheat goes up. In a cool, dry house there is little heat to boil it, and superheat drops.</p><p>A <b>TXV</b>, or thermostatic expansion valve, feels how warm the pipe is where it leaves the coil, and moves its needle to hold superheat steady. That takes a clue away from you. As long as the valve can do that, superheat says almost nothing about the charge. You read <b>subcooling</b> instead, how far the liquid has cooled below its condensing point.</p>",
+    "view": {
+     "at": [
+      2.62,
+      1.75,
+      0.55
+     ],
+     "yaw": -14,
+     "pitch": 10,
+     "dist": 3
+    },
+    "mark": [
+     "orifice"
+    ],
+    "xray": true,
+    "open": true,
+    "set": {
+     "charge": 1,
+     "wet": 67
+    },
+    "chart": {
+     "title": "Same coil, two ways to feed it",
+     "note": "Both worked out by the machine in this lesson, with a full charge.",
+     "x": [
+      "Indoor wet bulb",
+      "°F",
+      57,
+      72
+     ],
+     "y": [
+      "Superheat",
+      "°F",
+      0,
+      20
+     ],
+     "lines": [
+      {
+       "name": "Fixed orifice",
+       "vary": "wet",
+       "read": "superheat"
+      },
+      {
+       "name": "TXV",
+       "pts": [
+        [
+         57,
+         10
+        ],
+        [
+         72,
+         10
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "wet",
+      "superheat"
+     ]
+    },
+    "try": {
+     "key": "wet",
+     "label": "Indoor wet bulb",
+     "min": 57,
+     "max": 72,
+     "step": 1,
+     "unit": "°F"
+    },
+    "job": "Shut the air handler off, lock it out and prove it dead before you open the cabinet to look. Valves get fitted in place of pistons, so do not trust an old note. If it is a piston, its size has to match the outdoor unit. Swapping it means recovering the refrigerant first.",
+    "src": [
+     [
+      "esco-quick-guide-2019",
+      "p. 27 and p. 29"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 87"
+     ],
+     [
+      "carrier-24abb",
+      "p. 4"
+     ],
+     [
+      "carrier-service",
+      "p. 31"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The plate on the outdoor unit gives a subcooling number. Indoors you find a fixed orifice. What do you do first?",
+     "a": [
+      "Find out which indoor coil this outdoor unit was matched with",
+      "Charge to the subcooling on the plate, since it is printed there",
+      "Charge until superheat reads 10°F, the usual setting of a valve"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "That number is for a coil with a TXV. Is that what you are looking at?",
+      "A valve holds one superheat. With an orifice, does the right number stay put?"
+     ],
+     "why": "Some outdoor units take either kind of coil, and sometimes only one half was changed. An orifice is charged by superheat, and only if it is the right size for that outdoor unit. Settle that before you touch the charge.",
+     "src": [
+      [
+       "carrier-24abb",
+       "p. 4"
+      ]
+     ]
+    }
+   ]
+  },
+  "The target moves": {
+   "skill": "vac-10",
+   "src": [
+    [
+     "carrier-24abb",
+     "p. 4 and p. 5, table 3"
+    ],
+    [
+     "sugarman-2007",
+     "p. 21"
+    ]
+   ],
+   "deep": {
+    "title": "When the target runs out",
+    "say": "<p>The sum on this step is a trade shortcut. Makers print a chart instead, and the chart wins. This one is for one maker's unit, with a <b>wet bulb</b> of 67°F. That is what a thermometer in a wet sock reads, and it follows the total heat in the air.</p><p>From 75 to 105°F outside, the shortcut runs 2 to 3 degrees above this chart. On a hotter day both shrink, because head pressure pushes more liquid through the hole. At 110°F the maker prints a dash: liquid could reach the compressor, so do not charge by superheat. The shortcut still gives a number there. Leave it alone and weigh the charge in.</p>",
+    "view": {
+     "at": [
+      -4.55,
+      1.6,
+      0
+     ],
+     "yaw": -28,
+     "pitch": 12,
+     "dist": 8.4
+    },
+    "tags": {},
+    "chart": {
+     "title": "Target superheat, wet bulb 67°F",
+     "note": "The maker's chart has no number at 110°F and above.",
+     "x": [
+      "Outdoor air",
+      "°F",
+      75,
+      115
+     ],
+     "y": [
+      "Target",
+      "°F",
+      0,
+      25
+     ],
+     "lines": [
+      {
+       "name": "One maker's chart",
+       "pts": [
+        [
+         75,
+         21
+        ],
+        [
+         80,
+         18
+        ],
+        [
+         85,
+         15
+        ],
+        [
+         90,
+         13
+        ],
+        [
+         95,
+         10
+        ],
+        [
+         100,
+         8
+        ],
+        [
+         105,
+         5
+        ]
+       ]
+      },
+      {
+       "name": "Shortcut",
+       "pts": [
+        [
+         75,
+         23
+        ],
+        [
+         115,
+         3
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "outdoor",
+      "aim"
+     ],
+     "dotName": "Shortcut"
+    },
+    "try": {
+     "key": "outdoor",
+     "label": "Outdoor air",
+     "min": 75,
+     "max": 115,
+     "step": 2,
+     "unit": "°F"
+    },
+    "sum": {
+     "title": "The shortcut",
+     "rows": [
+      [
+       "Indoor wet bulb",
+       "wet",
+       "°F"
+      ],
+      [
+       "Outdoor air",
+       "outdoor",
+       "°F"
+      ]
+     ],
+     "eq": "(3*wet-80-outdoor)/2",
+     "out": [
+      "Target superheat",
+      "°F",
+      0
+     ],
+     "note": "One degree off on the wet bulb moves the target a degree and a half. One degree off outdoors moves it half a degree."
+    },
+    "job": "Use a clean sock, wet it with distilled water, and read it in the moving return air just before the unit. Keep your hands out of the cabinet while it runs. Take the outdoor temperature in the shade, where the air goes into the unit. One lab study warns that this number has to be very accurate.",
+    "src": [
+     [
+      "carrier-24abb",
+      "p. 4 and p. 5, table 3"
+     ],
+     [
+      "sugarman-2007",
+      "p. 21 and p. 26"
+     ],
+     [
+      "lbnl-superheat-2002",
+      "the abstract"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "It is 95°F outside, and the unit is low. The sock on your wet bulb thermometer has dried out. It reads 72°F, and the air is really at 67°F. You add refrigerant until superheat meets the target from that reading. What happens?",
+     "a": [
+      "You add too much, and liquid nears the compressor",
+      "You stop too soon, and leave the system short",
+      "Nothing, the outdoor air sets the target"
+     ],
+     "c": 1,
+     "not": [
+      "That would come from a target that is too low. Does a higher wet bulb raise or lower the target?",
+      "",
+      "It has a say, but look at the shortcut again. Which number counts three times?"
+     ],
+     "why": "By the shortcut, 72°F gives a target of 20.5 and 67°F gives 13. You would stop near 20 and drive off. The coil would run short of liquid from that day on.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 26"
+      ],
+      [
+       "carrier-24abb",
+       "p. 5, table 3"
+      ]
+     ]
+    }
+   ]
+  },
+  "Take the reading": {
+   "skill": "cyc-05",
+   "src": [
+    [
+     "carrier-24abb",
+     "p. 4"
+    ],
+    [
+     "rheem-rp14",
+     "p. 28"
+    ]
+   ],
+   "deep": {
+    "title": "The pipe warms up on the way out",
+    "say": "<p>Your clamp sits outside, and the coil is in the house. In between, the suction line may run through a hot attic or wall and pick up heat, even with insulation on it. So you read the superheat of the coil plus whatever the pipe added.</p><p>For charging that is fine if the chart is made for the <b>service port</b>, the fitting outside where the gauge goes on. One maker's chart says so in a note. For judging the metering device it is not. The same maker works through a case with a TXV and 75 feet of pipe. Outside it reads 27 degrees, which looks like a starving coil. At the coil outlet it is 10, and the valve is fine.</p>",
+    "view": {
+     "at": [
+      -1.1,
+      1.5,
+      0.4
+     ],
+     "yaw": 12,
+     "pitch": 12,
+     "dist": 7.6
+    },
+    "mark": [
+     "lineSuction"
+    ],
+    "chart": "pt",
+    "try": false,
+    "sum": {
+     "title": "That case, with numbers",
+     "rows": [
+      [
+       "Pipe at the outdoor unit",
+       70,
+       "°F",
+       "out"
+      ],
+      [
+       "Pipe at the coil outlet",
+       53,
+       "°F",
+       "coil"
+      ],
+      [
+       "Coil boils at",
+       43,
+       "°F",
+       "boil"
+      ]
+     ],
+     "eq": "(out-boil)-(coil-boil)",
+     "out": [
+      "Added by the pipe",
+      "°F",
+      0
+     ]
+    },
+    "job": "Clean the pipe to bright copper, clamp on, and wrap insulation around the clamp so the sun and the wind stay out of it. If superheat looks far too high, take the temperature again where the pipe leaves the indoor unit, before you blame the metering device.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 38 and p. 39, example 1"
+     ],
+     [
+      "rheem-rp14",
+      "p. 28"
+     ],
+     [
+      "carrier-24abb",
+      "p. 5, note under table 3"
+     ],
+     [
+      "lemmon-2003",
+      "the curve on the chart"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your clamp sits on dirty pipe in full sun, and reads 5°F too warm. Superheat comes out 5 above the target. What will you do wrong if you trust it?",
+     "a": [
+      "Add refrigerant that the system does not need",
+      "Take out refrigerant that the system does need",
+      "Nothing, because the gauge will even it out"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "You would do that if superheat looked too low. Which way did the sun push it?",
+      "The gauge reads pressure in the pipe. Does it know how warm your clamp is?"
+     ],
+     "why": "A warm clamp makes superheat look high, and high superheat looks like a low charge. The gauge cannot correct for it. Clean copper and a wrapped clamp cost a minute.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 28"
+      ],
+      [
+       "carrier-24abb",
+       "p. 4"
+      ]
+     ]
+    }
+   ]
+  },
+  "What does it mean?": {
+   "skill": "job-01",
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 29"
+    ],
+    [
+     "rheem-rp14",
+     "p. 48, table 9.10"
+    ]
+   ],
+   "deep": {
+    "title": "The dry end hardly cools",
+    "say": "<p>Boiling does the work in this coil. A pound of liquid R-410A that boils at 35°F takes up about 94 Btu. Warm that same pound of vapor by another 25 degrees and it takes up about 6 more. So the end of the coil with no liquid left in it is mostly wasted.</p><p>High superheat says it ran dry early. It does not say why. The system may be short of refrigerant, or a plugged filter drier may hold it back. The next reading sorts them out. With a low charge, <b>subcooling</b>, the cooling of the liquid below its condensing point, is near zero. Behind a blocked liquid line it is normal or high.</p>",
+    "view": {
+     "part": "evaporator",
+     "yaw": -26,
+     "pitch": 9,
+     "fill": 0.8
+    },
+    "mark": [
+     "evaporator"
+    ],
+    "open": true,
+    "xray": true,
+    "tags": {
+     "evaporator": null
+    },
+    "set": {
+     "charge": 0.8
+    },
+    "chart": {
+     "title": "Less liquid, more dry coil",
+     "note": "Worked out by the machine in this lesson. Another unit has its own curve.",
+     "x": [
+      "Charge, 1 is full",
+      "",
+      0.75,
+      1.1
+     ],
+     "y": [
+      "Superheat",
+      "°F",
+      0,
+      40
+     ],
+     "lines": [
+      {
+       "name": "Superheat",
+       "vary": "charge",
+       "read": "superheat"
+      }
+     ],
+     "dot": [
+      "charge",
+      "superheat"
+     ],
+     "limits": [
+      {
+       "y": 13,
+       "name": "Target today"
+      }
+     ]
+    },
+    "try": {
+     "key": "charge",
+     "label": "Charge, 1 is full",
+     "min": 0.75,
+     "max": 1.1,
+     "step": 0.01,
+     "unit": ""
+    },
+    "sum": {
+     "title": "Heat in one pound of R-410A",
+     "rows": [
+      [
+       "To boil it, about",
+       94,
+       "Btu"
+      ],
+      [
+       "Superheat",
+       "superheat",
+       "°F"
+      ],
+      [
+       "For each degree, about",
+       0.25,
+       "Btu",
+       "each"
+      ]
+     ],
+     "eq": "superheat*each",
+     "out": [
+      "Dry end adds",
+      "Btu",
+      0
+     ]
+    },
+    "job": "Read subcooling before you reach for the cylinder. High superheat by itself fits at least two faults, and more refrigerant is the wrong answer to one of them.",
+    "src": [
+     [
+      "coolprop",
+      "R-410A at 35°F: heat to boil it, and to warm the vapor by 25°F"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 29"
+     ],
+     [
+      "rheem-rp14",
+      "p. 48, table 9.10"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Two of these coils both boil at 35°F, with the same air blowing over them. One leaves with 25°F of superheat, the other with 10. Which one cools more?",
+     "a": [
+      "The one with 25°F, since its vapor leaves with more heat",
+      "Neither, since they boil at the same temperature",
+      "The one with 10°F, since its liquid reaches farther"
+     ],
+     "c": 2,
+     "not": [
+      "Each pound does leave a little warmer. How much does that add next to boiling another pound?",
+      "The boiling point is the same. Is the same amount of coil boiling?",
+      ""
+     ],
+     "why": "Superheat measures the dry end of the coil. Less of it means more of the coil has liquid to boil, and that is what takes up the heat. It must not reach zero, though, or liquid can get to the compressor.",
+     "src": [
+      [
+       "kirkpatrick-2017",
+       "p. 29"
+      ],
+      [
+       "coolprop",
+       "R-410A at 35°F"
+      ]
+     ]
+    }
+   ]
+  },
+  "Where did it go?": {
+   "skill": "vac-02",
+   "src": [
+    [
+     "carrier-service",
+     "p. 33"
+    ],
+    [
+     "epatopics",
+     "Type 2, Leak Detection"
+    ]
+   ],
+   "deep": {
+    "title": "Give the bubbles a few minutes",
+    "say": "<p>An oil stain is a hint. Oil travels with the refrigerant and stays behind where gas gets out, but it may also be left from an old repair. So prove it before you cut into the pipe.</p><p>An <b>electronic detector</b> sniffs for refrigerant and gets you close. R-410A vapor is about two and a half times as heavy as air, so it sinks. Move the tip slowly, and go along the bottom of the joint too. Then brush on soap solution. Watch for bubbles that keep growing. A tiny leak can take several minutes to make the first one, and that is where people give up too soon.</p>",
+    "view": {
+     "at": [
+      -2.95,
+      0.62,
+      0.8
+     ],
+     "yaw": 16,
+     "pitch": 16,
+     "dist": 2.9
+    },
+    "mark": [
+     "leak"
+    ],
+    "sum": {
+     "title": "A cubic foot of each, at 80°F",
+     "rows": [
+      [
+       "R-410A vapor",
+       0.187,
+       "lb",
+       "gas"
+      ],
+      [
+       "Air",
+       0.074,
+       "lb",
+       "air"
+      ]
+     ],
+     "eq": "gas/air",
+     "out": [
+      "R-410A is heavier by",
+      "times",
+      1
+     ],
+     "note": "Both at the pressure of the open air."
+    },
+    "try": false,
+    "job": "Wash the soap off when you are done, because some solutions can corrode the metal. Then keep looking. Finding one leak does not mean it is the only one.",
+    "rule": "Federal leak rules cover bigger systems, not a house. When one of those leaks too much, the owner must have it inspected, and the inspection has to find the place. A charging chart, a sight glass or falling pressure only shows that it leaks, so by itself it is not enough.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 33"
+     ],
+     [
+      "epatopics",
+      "Type 2, Leak Detection"
+     ],
+     [
+      "coolprop",
+      "vapor density at 80°F and 14.7 psia"
+     ],
+     [
+      "cfr84-102",
+      "“Leak inspection”"
+     ],
+     [
+      "cfr84-106",
+      "paragraphs (a) and (g)"
+     ],
+     [
+      "cfr82-152",
+      "“Leak inspection”"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The system was empty, so you filled it with dry nitrogen. You run the electronic detector over every joint and it stays silent. What do you know now?",
+     "a": [
+      "The joints are all tight",
+      "Nothing yet about the leak",
+      "The leak is in the indoor coil"
+     ],
+     "c": 1,
+     "not": [
+      "What is this detector made to smell, and is any of it in there?",
+      "",
+      "The detector is just as silent there. Why?"
+     ],
+     "why": "The detector looks for refrigerant, and there is only nitrogen in the pipes. Keep testing with dry nitrogen alone, and use soap solution. Some manuals describe a trace of refrigerant, but ASHRAE Standard 15 does not allow it in the test gas.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 33"
+      ],
+      [
+       "lennox-14hpx",
+       "p. 16"
+      ],
+      [
+       "ashrae15-2019-e",
+       "9.13.3.1: no refrigerant in the test gas"
+      ]
+     ]
+    }
+   ]
+  },
+  "Fix it the right way": {
+   "skill": "vac-07",
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 24"
+    ],
+    [
+     "cfr82-154",
+     "paragraph (a)(1)"
+    ],
+    [
+     "cfr82-156",
+     "paragraph (a) and table 1"
+    ]
+   ],
+   "deep": {
+    "title": "Why a vacuum is a poor leak test",
+    "say": "<p>Nobody would test a tire by sucking the air out. A vacuum pump takes the pressure inside down to almost nothing, so only the open air pushes on the new joint. That is less than 15 pounds on a square inch, and it pushes inward. In service the refrigerant pushes outward, many times as hard.</p><p>So <b>dry nitrogen</b> goes in first, under pressure, and stands while you watch the gauge and soap the joint. That pushes on the joint from the inside, the way it will have to hold. It does nothing about the air and moisture that got in. That is the pump's work, and why both tools are on the truck.</p>",
+    "view": {
+     "at": [
+      -4.1,
+      0.95,
+      1.7
+     ],
+     "yaw": 6,
+     "pitch": 17,
+     "dist": 11.6
+    },
+    "mark": [
+     "nitrogen",
+     "vacPump"
+    ],
+    "tags": {
+     "recMachine": null,
+     "scale": null,
+     "nitrogen": "Pushes out",
+     "vacPump": "Lets the air push in"
+    },
+    "sum": {
+     "title": "Push on the new joint",
+     "rows": [
+      [
+       "Nitrogen test, one maker",
+       150,
+       "psi",
+       "test"
+      ],
+      [
+       "Open air on a full vacuum",
+       14.7,
+       "psi",
+       "air"
+      ]
+     ],
+     "eq": "test/air",
+     "out": [
+      "The nitrogen pushes",
+      "times as hard",
+      0
+     ]
+    },
+    "try": false,
+    "job": "Use a regulator, and the test pressure in the manual. One maker tests new pipes at 150 psig, another a leaking system at 150 to 375. Never go over the low side number on the plate. Close the tank before you wait. Never use oxygen or compressed air: oxygen and oil can explode. After the repair, put in a new filter drier.",
+    "rule": "Before you open a home unit like this one, recover down to 0 psig. That is the federal level for high-pressure refrigerant when the charge is under 200 pounds. The law also says to check that you have reached that level before you open anything.",
+    "src": [
+     [
+      "rheem-rp14",
+      "p. 24"
+     ],
+     [
+      "carrier-service",
+      "p. 33 and p. 35"
+     ],
+     [
+      "epatopics",
+      "Core, Safety"
+     ],
+     [
+      "cfr82-156",
+      "paragraph (a) and table 1"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The nitrogen has held 150 psig for a good while. Your helper wants to let it out and go straight to weighing in the charge. What would be left inside?",
+     "a": [
+      "Nothing that matters, since the nitrogen was dry",
+      "Old refrigerant, so it has to be recovered again",
+      "Nitrogen, and any moisture that got in with the air"
+     ],
+     "c": 2,
+     "not": [
+      "Dry nitrogen is clean. Does it turn to liquid in the condenser?",
+      "That was taken out before the joint was opened. What came in after?",
+      ""
+     ],
+     "why": "Even at 0 psig the pipes are full of gas. Nitrogen never condenses in this system, so it raises the head pressure for good. Moisture makes acid with the oil. A deep vacuum gets both out.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 24"
+      ],
+      [
+       "carrier-service",
+       "p. 35"
+      ]
+     ]
+    }
+   ]
+  },
+  "Weigh it in": {
+   "skill": "vac-06",
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 29"
+    ],
+    [
+     "carrier-24abb",
+     "p. 4"
+    ]
+   ],
+   "deep": {
+    "title": "Out as liquid, in as a mist",
+    "say": "<p>The cylinder and the compressor want opposite things. R-410A is a <b>blend</b>, two refrigerants mixed. If it leaves the cylinder as vapor, the two parts can leave in different shares, and the mix is off. So it has to come out as liquid. But the last of the charge goes in while the unit runs. A compressor is made to pump vapor, and a slug of liquid can break it.</p><p>The way around it is a <b>restrictor</b>, a small opening the liquid has to squeeze through. It sprays out and turns to mist and vapor on its way to the suction port. Add a little, close the valve and wait. The scale gets you close, and the readings finish the job.</p>",
+    "view": {
+     "at": [
+      -3.95,
+      1.12,
+      1
+     ],
+     "yaw": 14,
+     "pitch": 13,
+     "dist": 8.4
+    },
+    "mark": [
+     "jug",
+     "scale"
+    ],
+    "tags": {
+     "jug": "Upside down: liquid",
+     "scale": null
+    },
+    "sum": {
+     "title": "What the hoses can hide",
+     "rows": [
+      [
+       "Hoses can hold, up to",
+       2,
+       "oz",
+       "hose"
+      ],
+      [
+       "Charge of a small refrigerator",
+       5.5,
+       "oz",
+       "small"
+      ]
+     ],
+     "eq": "hose/small*100",
+     "out": [
+      "Of the refrigerator's charge",
+      "%",
+      0
+     ],
+     "note": "Of the 104 ounces in this unit it is about 2 percent. The smaller the charge, the more the hoses count."
+    },
+    "try": false,
+    "job": "Get the air out of the hoses before any refrigerant goes in. Use a scale that is good to an ounce. After the last ounce, let the unit run at least 15 minutes, then check superheat again.",
+    "src": [
+     [
+      "rheem-rp14",
+      "p. 28 and p. 29"
+     ],
+     [
+      "carrier-24abb",
+      "p. 4, step 10"
+     ],
+     [
+      "carrier-service",
+      "p. 36"
+     ],
+     [
+      "trane-4twx6",
+      "p. 21"
+     ],
+     [
+      "whirlpool-r105",
+      "p. 9"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "An empty system takes 6 lb 8 oz. Your scale shows pounds with a decimal, and it reads 25.0 with the full cylinder on it. At what reading do you stop? Leave the hoses out of it.",
+     "a": [
+      "At 18.2 lb",
+      "At 18.5 lb",
+      "At 19.5 lb"
+     ],
+     "c": 1,
+     "not": [
+      "That takes out 6.8 pounds. Is 8 ounces the same as 0.8 pound?",
+      "",
+      "That takes out 5.5 pounds. Do the subtraction once more."
+     ],
+     "why": "A pound has 16 ounces, so 8 ounces is half a pound. 25.0 minus 6.5 is 18.5. Read 6 lb 8 oz as 6.8, and you put in almost 5 ounces too much.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 28 and p. 29"
+      ]
+     ]
+    }
+   ]
+  },
+  "Same house, with a TXV": {
+   "skill": "vac-10",
+   "src": [
+    [
+     "carrier-24abb",
+     "p. 4"
+    ],
+    [
+     "carrier-service",
+     "p. 31"
+    ]
+   ],
+   "deep": {
+    "title": "A good valve covers up a leak",
+    "say": "<p>Nobody in this house notices the first lost pound. As the charge drops, a <b>TXV</b> opens wider and keeps the coil full. Superheat holds. The air at the registers stays just as cold. The spare liquid in the condenser is all that shrinks, and subcooling is how you see it.</p><p>Then the spare liquid is gone, and the valve is open as far as it goes. Now a few more ounces make a big difference. Superheat shoots up and the cooling falls away. In this machine that starts about a fifth of the charge down. So the call comes suddenly, after a leak that was slow.</p>",
+    "view": {
+     "at": [
+      2.62,
+      1.75,
+      0.55
+     ],
+     "yaw": -14,
+     "pitch": 10,
+     "dist": 3.4
+    },
+    "mark": [
+     "txv"
+    ],
+    "open": true,
+    "xray": true,
+    "set": {
+     "charge": 0.9
+    },
+    "chart": {
+     "title": "A slow leak, read from right to left",
+     "note": "Worked out by the machine in this lesson. Another unit has its own curve.",
+     "x": [
+      "Charge, 1 is full",
+      "",
+      0.7,
+      1
+     ],
+     "y": [
+      "Degrees",
+      "°F",
+      0,
+      50
+     ],
+     "lines": [
+      {
+       "name": "Superheat",
+       "vary": "charge",
+       "read": "superheat"
+      },
+      {
+       "name": "Subcooling",
+       "vary": "charge",
+       "read": "subcool"
+      }
+     ],
+     "dot": [
+      "charge",
+      "subcool"
+     ],
+     "dotName": "Subcooling"
+    },
+    "try": {
+     "key": "charge",
+     "label": "Charge, 1 is full",
+     "min": 0.7,
+     "max": 1,
+     "step": 0.01,
+     "unit": ""
+    },
+    "sum": {
+     "title": "Missing, and who would notice",
+     "rows": [
+      [
+       "Charge on the plate",
+       104,
+       "oz",
+       "full"
+      ],
+      [
+       "Cooling",
+       "tons",
+       "tons"
+      ],
+      [
+       "Superheat",
+       "superheat",
+       "°F"
+      ]
+     ],
+     "eq": "full*(1-charge)",
+     "out": [
+      "Missing",
+      "oz",
+      0
+     ]
+    },
+    "job": "Each time the gauges go on, write down the subcooling, the outdoor temperature and the date. Aim for the number on that unit's plate. One maker allows 3 degrees either way. If the number keeps falling from visit to visit, look for a leak.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 31"
+     ],
+     [
+      "carrier-24abb",
+      "p. 4"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 29"
+     ],
+     [
+      "rheem-rp14",
+      "p. 46"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Last year subcooling was 10 on a TXV unit. Today, in the same weather with clean coils, it is 3. The house is cool and superheat is normal. What do you tell the owner?",
+     "a": [
+      "The valve is stuck open and has to be replaced",
+      "It has likely lost refrigerant, so look for a leak",
+      "All is well, since the valve is holding superheat"
+     ],
+     "c": 1,
+     "not": [
+      "A valve stuck open would flood the coil. What would superheat do then?",
+      "",
+      "The valve can hold it for a while. What is it using up to do that?"
+     ],
+     "why": "The valve hides the loss as long as there is spare liquid. Falling subcooling shows it long before the house gets warm. Found now, it is a planned repair and not a call on the hottest day.",
+     "src": [
+      [
+       "carrier-24abb",
+       "p. 4"
+      ],
+      [
+       "rheem-rp14",
+       "p. 48, table 9.10"
+      ]
+     ]
+    }
+   ]
+  },
+  "A little extra, to be safe": {
+   "skill": "job-04",
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 48, table 9.10"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 29"
+    ]
+   ],
+   "deep": {
+    "title": "Extra refrigerant has nowhere to go",
+    "say": "<p>The coil indoors already has the liquid it needs, and the valve lets in no more. So the extra backs up as liquid in the bottom of the <b>condenser</b>, the outdoor coil. Those tubes should be turning vapor into liquid. Now they only hold it.</p><p>With fewer tubes left for condensing, the rest have to run hotter to get rid of the same heat. Pressure goes up and the compressor pulls more power. On the chart the top line climbs, and its left end moves farther into the liquid. The cooling gets no better. <b>EER</b>, the energy efficiency ratio, is the Btu of cooling an hour for each watt. It only goes down.</p>",
+    "view": {
+     "part": "coil",
+     "yaw": -26,
+     "pitch": 11,
+     "fill": 0.72
+    },
+    "mark": [
+     "coil"
+    ],
+    "set": {
+     "charge": 1.2
+    },
+    "chart": {
+     "kind": "ph",
+     "leg": "coil"
+    },
+    "try": {
+     "key": "charge",
+     "label": "Charge, 1 is full",
+     "min": 1,
+     "max": 1.25,
+     "step": 0.01,
+     "unit": ""
+    },
+    "sum": {
+     "title": "Cooling for each watt",
+     "rows": [
+      [
+       "Cooling",
+       "btuh",
+       "Btu/h"
+      ],
+      [
+       "Power, fans too",
+       "power",
+       "watts"
+      ]
+     ],
+     "eq": "btuh/power",
+     "out": [
+      "EER",
+      "",
+      1
+     ]
+    },
+    "job": "If it is overfilled, take some out into a recovery cylinder, a little at a time, and wait for the readings between. Label the unit with the date, the weight and the subcooling you left it with.",
+    "rule": "Letting the extra out into the air is illegal. The Clean Air Act rule bans venting R-410A when you service a system. What you recover may go back into the same system without being recycled or reclaimed.",
+    "src": [
+     [
+      "rheem-rp14",
+      "p. 48, table 9.10"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 29"
+     ],
+     [
+      "cfr82-154",
+      "paragraph (a)(1)"
+     ],
+     [
+      "cfr82-156",
+      "paragraph (h)"
+     ],
+     [
+      "lemmon-2003",
+      "the curve on the chart"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Head pressure and compressor amps are both high on a TXV unit. It could be overfilled, or the outdoor coil could be packed with dirt. Which reading tells them apart?",
+     "a": [
+      "Suction pressure",
+      "Compressor amps",
+      "Subcooling"
+     ],
+     "c": 2,
+     "not": [
+      "It is about the same in both. Which reading shows how much liquid sits in the condenser?",
+      "They are high in both, because the compressor pushes against high pressure either way.",
+      ""
+     ],
+     "why": "Extra refrigerant sits in the condenser as liquid, so subcooling is high. Dirt keeps the heat in but adds no liquid, so subcooling stays normal or low. Look at the coil first anyway. It is quicker than any gauge.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 48, table 9.10"
+      ]
+     ]
+    }
+   ]
+  },
+  "Low suction, one more time": {
+   "skill": "job-02",
+   "src": [
+    [
+     "lennox-14hpx",
+     "p. 25 and p. 26, figure 23"
+    ],
+    [
+     "rheem-rp14",
+     "p. 27 and p. 48"
+    ]
+   ],
+   "deep": {
+    "title": "Colder air can mean less cooling",
+    "say": "<p>Take two thermometers before you take the gauges. One goes in the air before the coil, one in the air after it. The difference is the <b>air drop</b>. When less air goes through, each bit of it stays on the cold coil longer and leaves colder. So a drop well above the maker's table points to too little air.</p><p>It feels like good news at the register, and the house is still warm, because there is so little of that cold air. A low charge does the opposite. The coil has less liquid to boil, and the drop shrinks. One maker's table calls for 18 degrees with this house's air, and allows 3 either way.</p>",
+    "view": {
+     "at": [
+      3,
+      2.1,
+      0.2
+     ],
+     "yaw": 22,
+     "pitch": 5,
+     "dist": 8.2
+    },
+    "mark": [
+     "filter"
+    ],
+    "open": true,
+    "air": true,
+    "set": {
+     "air": 0.5
+    },
+    "chart": {
+     "title": "Air drop when the airflow falls",
+     "note": "Worked out by the machine in this lesson. Another unit has its own curve.",
+     "x": [
+      "Airflow, 1 is normal",
+      "",
+      0.4,
+      1
+     ],
+     "y": [
+      "Air drop",
+      "°F",
+      0,
+      45
+     ],
+     "lines": [
+      {
+       "name": "Air drop",
+       "vary": "air",
+       "read": "split"
+      }
+     ],
+     "dot": [
+      "air",
+      "split"
+     ],
+     "limits": [
+      {
+       "y": 18,
+       "name": "One maker's table"
+      }
+     ]
+    },
+    "try": {
+     "key": "air",
+     "label": "Airflow, 1 is normal",
+     "min": 0.4,
+     "max": 1,
+     "step": 0.05,
+     "unit": ""
+    },
+    "sum": {
+     "title": "The test with two thermometers",
+     "rows": [
+      [
+       "Air going in",
+       "indoor",
+       "°F"
+      ],
+      [
+       "Air coming out",
+       "supply",
+       "°F"
+      ]
+     ],
+     "eq": "indoor-supply",
+     "out": [
+      "Air drop",
+      "°F",
+      0
+     ]
+    },
+    "job": "Look up the drop for the air you have. The more humid the house, the smaller the right drop. Measure through small test holes in the ducts, and keep your hands out of the cabinet while it runs. If you find ice, shut the cooling off and let the coil thaw first.",
+    "src": [
+     [
+      "lennox-14hpx",
+      "p. 25 and p. 26, figure 23"
+     ],
+     [
+      "rheem-rp14",
+      "p. 42 and p. 48, table 9.10"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A customer says the air has never come out this cold, yet the house will not cool down. What fits best?",
+     "a": [
+      "The thermostat on the wall reads wrong",
+      "Very little air is getting through the coil",
+      "The system has too much refrigerant in it"
+     ],
+     "c": 1,
+     "not": [
+      "That could keep a house warm, but would it make the air at the register colder?",
+      "",
+      "Extra refrigerant raises the head pressure. Does it make a small amount of air very cold?"
+     ],
+     "why": "Cooling is how cold the air is and how much of it there is, both together. Half the air, a bit colder, carries less. Check the filter, the coil, the blower and the closed registers.",
+     "src": [
+      [
+       "lennox-14hpx",
+       "p. 26, figure 23"
+      ],
+      [
+       "rheem-rp14",
+       "p. 42"
+      ]
+     ]
+    }
+   ]
+  },
+  "Something that will not condense": {
+   "skill": "job-05",
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 24 and p. 45"
+    ],
+    [
+     "epatopics",
+     "Type 1, Recovery Techniques"
+    ]
+   ],
+   "deep": {
+    "title": "Two gases, two pressures added up",
+    "say": "<p>While it runs, trapped air looks much like an overcharge: head pressure and subcooling both read high. That is why the test is done with the unit off. When nothing moves and both coils are as warm as the air around them, R-410A has one pressure for that temperature, as long as some of it is still liquid. The chart gives it.</p><p>Air in the same pipes adds its own pressure on top. It never turns to liquid here, so a tech calls it a <b>noncondensable</b>. Nitrogen left from a pressure test does the same. The gap above the chart line is its share. An overcharge leaves no gap, because more liquid does not raise the pressure at rest.</p>",
+    "view": {
+     "part": "gauges",
+     "yaw": 5,
+     "pitch": 4,
+     "fill": 0.8
+    },
+    "chart": {
+     "title": "Pressure at rest",
+     "note": "The upper line adds the air trapped in this machine to the R-410A line.",
+     "x": [
+      "Air around both coils",
+      "°F",
+      50,
+      95
+     ],
+     "y": [
+      "Pressure",
+      "psig",
+      140,
+      370
+     ],
+     "lines": [
+      {
+       "name": "With air",
+       "pts": [
+        [
+         50,
+         202
+        ],
+        [
+         65,
+         246
+        ],
+        [
+         80,
+         297
+        ],
+        [
+         95,
+         360
+        ]
+       ]
+      },
+      {
+       "name": "R-410A",
+       "pts": [
+        [
+         50,
+         143
+        ],
+        [
+         65,
+         186
+        ],
+        [
+         80,
+         235
+        ],
+        [
+         95,
+         296
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      80,
+      297
+     ],
+     "smooth": true,
+     "dotName": "Gauge"
+    },
+    "try": false,
+    "sum": {
+     "title": "Whose pressure is it?",
+     "rows": [
+      [
+       "Both gauges, at rest",
+       297,
+       "psig",
+       "rest"
+      ],
+      [
+       "Chart at 80°F",
+       "chart",
+       "psig"
+      ]
+     ],
+     "eq": "(rest-chart)/(rest+14.7)*100",
+     "out": [
+      "Air's share of the pressure",
+      "%",
+      0
+     ],
+     "note": "14.7 is added to count from a perfect vacuum."
+    },
+    "job": "Wait until both needles stand still and both coils are as warm as the air around them. There is no quick fix for air: recover it all, pull a deep vacuum, and weigh in a clean charge.",
+    "src": [
+     [
+      "rheem-rp14",
+      "p. 24, p. 42 and p. 45"
+     ],
+     [
+      "carrier-service",
+      "p. 35"
+     ],
+     [
+      "epatopics",
+      "Type 1, Recovery Techniques"
+     ],
+     [
+      "coolprop",
+      "R-410A pressure at 50 to 95°F"
+     ]
+    ],
+    "set": {
+     "on": false
+    }
+   },
+   "more": [
+    {
+     "q": "You found air in a unit. Your helper wants to open a port on top of the outdoor coil for a few seconds and let the air out. What do you say?",
+     "a": [
+      "No, refrigerant would go out with the air",
+      "Yes, the air collects there and goes out first",
+      "Yes, if the unit is off and the needles are still"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Some of it does. Would only air come out of that port?",
+      "Sitting still helps the test. Does it part the two gases?"
+     ],
+     "why": "Air and refrigerant vapor are mixed, so you cannot let out one and keep the other. Letting refrigerant out on purpose is against the law, and some of the air would still be inside. Recover it all, evacuate and weigh in a clean charge.",
+     "src": [
+      [
+       "cfr82-154",
+       "paragraph (a)(1)"
+      ],
+      [
+       "rheem-rp14",
+       "p. 42 and p. 45"
+      ]
+     ]
+    }
+   ]
+  },
+  "The one that needs refrigerant": {
+   "skill": "job-01",
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 48, table 9.10"
+    ],
+    [
+     "carrier-service",
+     "p. 37"
+    ]
+   ],
+   "deep": {
+    "title": "The fault that looks like a leak",
+    "say": "<p>Plug the <b>filter drier</b>, the small can that cleans the liquid, and the coil starves just as it does with a leak. Suction falls. Superheat climbs. A tech who stops at two readings adds refrigerant, and it gets no better.</p><p>Subcooling gives it away. Nothing is missing here. The liquid is stuck on the wrong side of the drier and piles up in the condenser, so subcooling goes up along with superheat. With a real shortage the condenser has no liquid to spare, and subcooling falls toward zero. Same coil, same high superheat, and the fourth number points the other way.</p>",
+    "view": {
+     "part": "drier",
+     "yaw": -20,
+     "pitch": 10,
+     "fill": 0.3
+    },
+    "mark": [
+     "drier"
+    ],
+    "xray": true,
+    "open": false,
+    "tags": {
+     "drier": "Plugged"
+    },
+    "set": {
+     "charge": 1,
+     "restrict": 0.45
+    },
+    "chart": {
+     "title": "The drier plugs up, the charge is full",
+     "note": "Worked out by the machine in this lesson. Another unit has its own curve.",
+     "x": [
+      "How plugged, 0 is clean",
+      "",
+      0,
+      0.6
+     ],
+     "y": [
+      "Degrees",
+      "°F",
+      0,
+      50
+     ],
+     "lines": [
+      {
+       "name": "Superheat",
+       "vary": "restrict",
+       "read": "superheat"
+      },
+      {
+       "name": "Subcooling",
+       "pts": [
+        [
+         0,
+         10
+        ],
+        [
+         0.05,
+         10
+        ],
+        [
+         0.1,
+         10
+        ],
+        [
+         0.15,
+         10
+        ],
+        [
+         0.2,
+         10
+        ],
+        [
+         0.25,
+         10
+        ],
+        [
+         0.3,
+         13
+        ],
+        [
+         0.35,
+         15
+        ],
+        [
+         0.4,
+         16
+        ],
+        [
+         0.45,
+         19
+        ],
+        [
+         0.5,
+         20
+        ],
+        [
+         0.55,
+         19
+        ],
+        [
+         0.6,
+         18
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "restrict",
+      "superheat"
+     ],
+     "dotName": "Superheat"
+    },
+    "try": {
+     "key": "restrict",
+     "label": "Drier plugged, 0 is clean",
+     "min": 0,
+     "max": 0.6,
+     "step": 0.05,
+     "unit": ""
+    },
+    "sum": {
+     "title": "What it costs the house",
+     "rows": [
+      [
+       "Cooling when clean",
+       3,
+       "tons",
+       "good"
+      ],
+      [
+       "Cooling now",
+       "tons",
+       "tons"
+      ],
+      [
+       "Suction",
+       "suction",
+       "psig"
+      ]
+     ],
+     "eq": "(good-tons)/good*100",
+     "out": [
+      "Cooling lost",
+      "%",
+      0
+     ]
+    },
+    "job": "Write suction, head, superheat and subcooling in one row before you decide. High superheat with high subcooling says the liquid is stuck, but not where. A pinched pipe or a valve that hardly opens leaves much the same row as a plugged drier, so go and look at each.",
+    "src": [
+     [
+      "rheem-rp14",
+      "p. 46 and p. 48, table 9.10"
+     ],
+     [
+      "carrier-service",
+      "p. 37"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Another TXV unit had a plugged drier. The new one is in, the liquid line is not pinched, and the full charge was weighed in. It still shows 77 psig of suction, 57°F of superheat and 15°F of subcooling. Where do you look next?",
+     "a": [
+      "At the valve and its sensing bulb",
+      "At the charge, it may still be low",
+      "At the air filter and the blower"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "You weighed it in. And what would a short charge do to subcooling?",
+      "Too little air pulls suction down too. Would it push superheat up?"
+     ],
+     "why": "Subcooling says there is liquid waiting, and high superheat says it does not get into the coil. The drier and the pipe are ruled out, so the stop is at the valve. A bulb that has lost its charge lets the valve close.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 46 and p. 48, table 9.10"
+      ],
+      [
+       "carrier-service",
+       "p. 37"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

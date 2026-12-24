@@ -1,0 +1,48 @@
+{
+ "slug": "walk-ins",
+ "title": "Refrigerators, freezers and walk-ins",
+ "stops": {
+  "A box that cannot take a night off": {
+   "skill": "crf-01"
+  },
+  "Leave time to defrost": {
+   "skill": "crf-01"
+  },
+  "Find the cold part": {
+   "skill": "cyc-01"
+  },
+  "The gap decides the humidity": {
+   "skill": "crf-01"
+  },
+  "What grows on a 26 degree coil": {
+   "skill": "crf-02"
+  },
+  "When box air stops working": {
+   "skill": "crf-02"
+  },
+  "Heaters in a freezer": {
+   "skill": "crf-02"
+  },
+  "Run a defrost yourself": {
+   "skill": "crf-02"
+  },
+  "Why the fans wait": {
+   "skill": "crf-02"
+  },
+  "Get the water out": {
+   "skill": "crf-02"
+  },
+  "The way out": {
+   "skill": "saf-05"
+  },
+  "Pumping down": {
+   "skill": "crf-01"
+  },
+  "The freezer is warming up": {
+   "skill": "crf-02"
+  },
+  "Find out why": {
+   "skill": "crf-02"
+  }
+ }
+}

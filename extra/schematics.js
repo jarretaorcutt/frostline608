@@ -1,0 +1,4 @@
+/* Made by make_site.py from src/extra/schematics.json. Edit that file, not this one. */
+window.Sources={...{},...window.Sources};
+window.Skills={...{"ele-05":{"strand":"ele","can":"Read a wiring diagram and match it to the unit"},"ele-04":{"strand":"ele","can":"Find an open switch with a meter"},"ele-03":{"strand":"ele","can":"Follow a 24 volt call through its switches to the contactor"}},...window.Skills};
+(window.Extra=window.Extra||{})["schematics"]={"slug":"schematics","title":"Reading a schematic","stops":{"Two pictures of one unit":{"skill":"ele-05"},"Now go the other way":{"skill":"ele-05"},"Finish the drawing":{"skill":"ele-05"},"One part, three places":{"skill":"ele-05"},"Drawn at rest":{"skill":"ele-05"},"Rails and rungs":{"skill":"ele-04"},"Open one on purpose":{"skill":"ele-03"},"Fan yes, compressor no":{"skill":"ele-04"},"Start in the middle":{"skill":"ele-04"},"Prove it on the unit":{"skill":"ele-04"},"Run it on paper":{"skill":"ele-03"}}};

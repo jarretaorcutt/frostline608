@@ -1,0 +1,1577 @@
+{
+ "slug": "tubing",
+ "title": "Tubing and joints",
+ "stops": {
+  "What size is this tube?": {
+   "skill": "shp-01",
+   "src": [
+    [
+     "lg-best-practices",
+     "p. 4, Table 3"
+    ],
+    [
+     "ufgs-232300",
+     "p. 12, 2.4.3"
+    ],
+    [
+     "reftekk-hhc",
+     "p. 1, cleaned and plugged"
+    ]
+   ],
+   "deep": {
+    "title": "One size up holds a lot more",
+    "say": "<p>Cutters, benders and nuts all work from the outside of a tube. So the outside is what stays fixed, and the inside depends on the <b>wall</b>, the thickness of the copper. Soft ⅝ in tube with a wall of 35 thousandths of an inch is 0.555 in wide inside. A thicker wall holds more pressure. It makes the hole smaller, and the name stays the same.</p><p>What the refrigerant feels is the area of that hole, and area goes with the width squared. A ⅝ tube is only a quarter wider than ½, yet it has about 60 percent more room. So one wrong size, up or down, changes how the whole system runs.</p>",
+    "view": {
+     "at": [
+      -0.167,
+      3.35,
+      -0.1
+     ],
+     "yaw": -24,
+     "pitch": 14,
+     "dist": 1.05
+    },
+    "tags": {
+     "caliper": "It grips the outside"
+    },
+    "chart": {
+     "title": "Room inside soft tube",
+     "x": [
+      "Outside width",
+      "in",
+      0.25,
+      0.75
+     ],
+     "y": [
+      "Room inside",
+      "sq in",
+      0,
+      0.4
+     ],
+     "smooth": true,
+     "lines": [
+      {
+       "name": "Soft ACR tube",
+       "pts": [
+        [
+         0.25,
+         0.028
+        ],
+        [
+         0.375,
+         0.076
+        ],
+        [
+         0.5,
+         0.149
+        ],
+        [
+         0.625,
+         0.242
+        ],
+        [
+         0.75,
+         0.348
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      0.625,
+      0.242
+     ],
+     "dotName": "⅝ in"
+    },
+    "job": "Read the print on the tube before you cut it, and look for ACR. One maker wants a wall of about 39 thousandths on ⅝ tube for R-454B, and the soft ⅝ tube on another maker’s list has 35. Take the line size from the unit’s manual, not from what was there before.",
+    "src": [
+     [
+      "lg-best-practices",
+      "p. 4, Tables 2 and 3"
+     ],
+     [
+      "ufgs-232300",
+      "p. 12, 2.4.3"
+     ],
+     [
+      "mitsubishi-ocd940",
+      "p. 9, thickness of pipes"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The manual asks for a ½ in suction line. The truck only has ⅜ in, and that is just ⅛ in narrower. How much of the room inside is left?",
+     "a": [
+      "About half of it",
+      "About 70 percent",
+      "About 90 percent"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "That is how the two widths compare. What does the room inside go with?",
+      "The difference looks small on a ruler. Work out both holes, and square them."
+     ],
+     "why": "Inside, soft ½ in tube is 0.436 wide and ⅜ is 0.311. Squared, that is 0.190 against 0.097, or about half.",
+     "src": [
+      [
+       "lg-best-practices",
+       "p. 4, Table 3"
+      ]
+     ]
+    }
+   ]
+  },
+  "Cut it square": {
+   "skill": "shp-01",
+   "src": [
+    [
+     "lg-best-practices",
+     "p. 9 and p. 10, item 6"
+    ],
+    [
+     "mitsubishi-mszgx",
+     "p. EN-9, 3-2"
+    ]
+   ],
+   "deep": {
+    "title": "The wheel pushes the copper aside",
+    "say": "<p>A saw turns copper into chips. A cutter wheel is a wedge. It sinks in and pushes the metal to both sides, so almost nothing falls off. But that metal has to go somewhere, and part of it rolls inward. That is the ridge inside the end you just cut.</p><p>Each time you tighten the knob, you press on the whole tube as well as on the groove. Take a small bite, and only the groove gives. Take a big one, and the tube gives too. Then it is <b>out of round</b>, wider one way than the other, and the flare will be as well.</p>",
+    "view": {
+     "at": [
+      -0.3,
+      3.617,
+      0.308
+     ],
+     "yaw": -20,
+     "pitch": 6,
+     "dist": 0.42
+    },
+    "tags": {
+     "work": "Pushed in by the wheel"
+    },
+    "sum": {
+     "title": "How deep each turn went",
+     "rows": [
+      [
+       "Wall of this tube",
+       35,
+       "thousandths",
+       "wall"
+      ],
+      [
+       "Turns you made",
+       "turns",
+       "turns"
+      ]
+     ],
+     "eq": "wall/turns",
+     "out": [
+      "Each turn",
+      "thousandths of an inch",
+      1
+     ],
+     "note": "Worked out as if every turn went equally deep."
+    },
+    "job": "On an old line, shut the unit off, lock it out, recover the refrigerant and see the gauges at zero before you cut. If you have to fight the cutter around the tube, back the knob off. A chipped wheel fights you too, so change it.",
+    "rule": "ASHRAE 15 is the safety standard for refrigeration systems. For the systems it covers, refrigerant pipe has to be cut square.",
+    "src": [
+     [
+      "ashrae15-2019-e",
+      "9.11.3"
+     ],
+     [
+      "cfr82-154",
+      "paragraph (a)(1)"
+     ],
+     [
+      "lg-best-practices",
+      "p. 4, Table 3"
+     ],
+     [
+      "eeca-heat-pump-2013",
+      "p. 29, 6.1.5"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your next tube is ⅞ in, with a wall of 45 thousandths. Each turn takes you 5 thousandths deeper. After how many turns does it come apart?",
+     "a": [
+      "After 5 turns",
+      "After 7 turns",
+      "After 9 turns"
+     ],
+     "c": 2,
+     "not": [
+      "That is a groove 25 thousandths deep. How thick is this wall?",
+      "That would do for a wall of 35 thousandths, as on ⅝ tube. Is this one the same?",
+      ""
+     ],
+     "why": "45 divided by 5 is 9. Bigger tube has a thicker wall, so give it more turns, not bigger bites.",
+     "src": [
+      [
+       "lg-best-practices",
+       "p. 4, Table 3"
+      ]
+     ]
+    }
+   ]
+  },
+  "The burr inside": {
+   "skill": "shp-01",
+   "src": [
+    [
+     "lg-best-practices",
+     "p. 8 and p. 9"
+    ],
+    [
+     "mitsubishi-mxz",
+     "p. en-5"
+    ]
+   ],
+   "deep": {
+    "title": "Stop before the edge turns into a knife",
+    "say": "<p>The burr does two kinds of harm. It makes the hole smaller, and faster than you would think: a ridge of 20 thousandths all around takes away 14 percent of the room. In a flare it folds over into a lump. Then the two faces meet at the lump and stay apart everywhere else.</p><p>But you can also ream too much. The blades cut a slope into the wall, and if you keep going the end gets as thin as a knife. That thin edge becomes the rim of the flare, the part that has to stretch the most, so it can split there. Stop when the hole is full size and the edge still has some thickness.</p>",
+    "view": {
+     "at": [
+      -0.3,
+      3.617,
+      0.308
+     ],
+     "yaw": -14,
+     "pitch": 5,
+     "dist": 0.42
+    },
+    "tags": {
+     "work": "Clean, but still thick"
+    },
+    "chart": {
+     "title": "How much of the hole a burr leaves",
+     "x": [
+      "Burr",
+      "1/1000 in",
+      0,
+      40
+     ],
+     "y": [
+      "Hole left",
+      "%",
+      60,
+      100
+     ],
+     "lines": [
+      {
+       "name": "⅝ in tube",
+       "pts": [
+        [
+         0,
+         100.0
+        ],
+        [
+         10,
+         92.9
+        ],
+        [
+         20,
+         86.1
+        ],
+        [
+         30,
+         79.5
+        ],
+        [
+         40,
+         73.2
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      20,
+      86.1
+     ],
+     "dotName": "Burr of 20"
+    },
+    "job": "Check the edge with a light, not with a fingertip. Fresh copper cuts. And leave the sandpaper and the grinder in the truck: one maker warns that their grit can ruin the compressor and the valves.",
+    "rule": "ASHRAE 15, for the systems it covers: pipe ends are reamed and free of burrs, but not cut back so far that the wall gets thinner than it has to be.",
+    "src": [
+     [
+      "ashrae15-2019-e",
+      "9.11.3"
+     ],
+     [
+      "mitsubishi-hwe22060",
+      "p. 6, pipe processing"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A stub of pipe sticks up out of the floor, so you cannot turn it down. Its far end is still open. You ream it, and a few curls of copper fall in. What now?",
+     "a": [
+      "Let the vacuum pump pull them out later",
+      "Wipe them out, then blow the pipe clean",
+      "Leave them for the filter drier to catch"
+     ],
+     "c": 1,
+     "not": [
+      "A pump moves gas, and near a vacuum there is hardly any gas left. What would carry a curl of copper?",
+      "",
+      "Which way does the gas in this pipe flow? What could the curls reach before they get to a drier?"
+     ],
+     "why": "One maker says to wipe chips off the inside, and another to blow the pipe clean with dry nitrogen. Use a regulator, cover your eyes, and keep everybody away from the open end.",
+     "src": [
+      [
+       "mitsubishi-hwe22060",
+       "p. 6, pipe processing"
+      ],
+      [
+       "lg-best-practices",
+       "p. 9, step 4"
+      ]
+     ]
+    }
+   ]
+  },
+  "Everyone forgets this once": {
+   "skill": "shp-02",
+   "src": [
+    [
+     "mitsubishi-mxz",
+     "p. en-5, step 3"
+    ]
+   ],
+   "deep": {
+    "title": "A nut can fit and still be wrong",
+    "say": "<p>The nut has two jobs. It pulls the joint tight, and then it holds on for years while the gas tries to push the flare off the fitting. When refrigerant pressures went up, some nuts had to grow. For ½ and ⅝ in tube, one maker’s nut is now 2 millimeters bigger <b>across the flats</b>, from one side to the side facing it.</p><p>The old nut still slides over the tube, so nothing warns you. It just has less brass around the thread. That maker says R-454B works at about 1.6 times the pressure of R-22. A nut left over from an R-22 line can become the weak spot.</p>",
+    "view": {
+     "at": [
+      -0.833,
+      3.325,
+      0.583
+     ],
+     "yaw": -26,
+     "pitch": 16,
+     "dist": 0.75
+    },
+    "tags": {
+     "flareNut": "Measure from flat to flat"
+    },
+    "mark": [
+     "flareNut"
+    ],
+    "sum": {
+     "title": "What the gas can push with",
+     "rows": [
+      [
+       "Design pressure",
+       530,
+       "psig",
+       "p"
+      ],
+      [
+       "Width of the flare",
+       0.77,
+       "in",
+       "w"
+      ]
+     ],
+     "eq": "0.785*w^2*p",
+     "out": [
+      "Push on the nut, at most",
+      "lb",
+      0
+     ],
+     "note": "0.785 times the width squared is the area of a circle. 530 is one maker’s number for R-454B."
+    },
+    "job": "Use the nuts that come on the new unit. Keep its stop valves shut while you take them off. For ⅝ tube, one maker lists 29 mm across the flats for R-454B and 27 for R-22.",
+    "src": [
+     [
+      "mitsubishi-ocd940",
+      "p. 9, flare nut dimensions"
+     ],
+     [
+      "mitsubishi-mxz",
+      "p. en-5, step 3"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "An old R-22 unit comes out and an R-454B unit goes in. The maker lets you keep the ⅝ line. Its nuts measure 27 mm, and the new manual lists 29. What do you do?",
+     "a": [
+      "Keep the old nuts and pull them tighter",
+      "Keep the old nuts, since they fit the tube",
+      "Cut the flares off and use the new nuts"
+     ],
+     "c": 2,
+     "not": [
+      "More pull loads the nut more. Does it put more brass around the thread?",
+      "They do slide on. What has to hold when the pressure goes up?",
+      ""
+     ],
+     "why": "The nut is part of what holds the pressure. The flare has to be new as well, because this maker wants it a little wider for R-454B.",
+     "src": [
+      [
+       "mitsubishi-ocd940",
+       "p. 9, flare and nut dimensions"
+      ]
+     ]
+    }
+   ]
+  },
+  "How much copper?": {
+   "skill": "shp-02",
+   "src": [
+    [
+     "mitsubishi-ocd940",
+     "p. 9, dimension A"
+    ],
+    [
+     "lg-best-practices",
+     "p. 9"
+    ],
+    [
+     "samsung-r32-wall",
+     "p. 12"
+    ]
+   ],
+   "deep": {
+    "title": "A hair of height is a lot of width",
+    "say": "<p>The copper above the bar has to lie down on a 45 degree slope. Every bit of height counts twice, once on the left and once on the right. So the flare gets wider about 1.4 times as fast as you raise the tube. The band on the chart is 16 thousandths of an inch wide. In height that is only 11, about a third of the wall of this tube.</p><p>No single height is right for every tool, because each one grips and rolls the copper in its own way. For the same flare, one manual gives 0 to 0.02 in for a newer <b>clutch tool</b>, which slips before it pushes too hard. For an older tool with a wing nut it gives 0.06 to 0.08.</p>",
+    "view": {
+     "at": [
+      1.287,
+      3.267,
+      1.217
+     ],
+     "yaw": -16,
+     "pitch": 9,
+     "dist": 0.42
+    },
+    "chart": {
+     "title": "How wide the flare comes out",
+     "x": [
+      "Height",
+      "in",
+      0.02,
+      0.09
+     ],
+     "y": [
+      "Flare width",
+      "in",
+      0.73,
+      0.84
+     ],
+     "lines": [
+      {
+       "name": "This bar",
+       "pts": [
+        [
+         0.02,
+         0.7332
+        ],
+        [
+         0.09,
+         0.8322
+        ]
+       ]
+      }
+     ],
+     "limits": [
+      {
+       "y": 0.776,
+       "name": "Widest"
+      },
+      {
+       "y": 0.76,
+       "name": "Narrowest"
+      }
+     ],
+     "note": "Height is the copper above the bar. Worked out for this bench. Your tool will differ."
+    },
+    "job": "Before the first real joint of the day, flare a scrap of the same tube and measure it with a caliper. Write down the height that gave the right width, and keep it with the tool.",
+    "src": [
+     [
+      "samsung-r32-wall",
+      "p. 12, table A"
+     ],
+     [
+      "mitsubishi-ocd940",
+      "p. 9, dimension A"
+     ],
+     [
+      "jb-catalog",
+      "p. 26, tool T30600"
+     ],
+     [
+      "lg-best-practices",
+      "p. 4, Table 3, the wall"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "With your own tool a ⅝ flare comes out 0.745 in wide. The chart asks for 0.760 to 0.776. The width grows about 1.4 times as fast as the height. How much more height do you give the next one?",
+     "a": [
+      "About 0.005 in",
+      "About 0.016 in",
+      "About 0.023 in"
+     ],
+     "c": 1,
+     "not": [
+      "That adds about 7 thousandths of width. How much is missing?",
+      "",
+      "That is how much width is missing. Which grows faster, the width or the height?"
+     ],
+     "why": "To reach the middle of the band you need about 23 thousandths more width. Divide by 1.4, and you get 16 thousandths of height.",
+     "src": [
+      [
+       "mitsubishi-ocd940",
+       "p. 9, dimension A"
+      ]
+     ]
+    }
+   ]
+  },
+  "Make the flare": {
+   "skill": "shp-02",
+   "src": [
+    [
+     "mitsubishi-mszgx",
+     "p. EN-9, Fig. 6"
+    ],
+    [
+     "lg-best-practices",
+     "p. 9, step 4"
+    ]
+   ],
+   "deep": {
+    "title": "The rim grows by almost a quarter",
+    "say": "<p>Think of the edge of the tube as a ring. You just turned a small ring into a big one, and no copper was added. So the ring got longer and also thinner. A wall of 35 thousandths ends up near 28 at the rim. Soft copper can take that once.</p><p>Each time you stretch or bend copper it gets harder, and less willing to stretch again. That is <b>work hardening</b>. Tube in coils is <b>annealed</b>, which means heated until it is soft. Straight lengths are usually <b>hard drawn</b>, pulled to size and left hard. Flare a hard tube, and the rim is likely to split.</p>",
+    "view": {
+     "at": [
+      1.292,
+      3.275,
+      1.217
+     ],
+     "yaw": 38,
+     "pitch": 24,
+     "dist": 0.42
+    },
+    "sum": {
+     "title": "How far the rim was stretched",
+     "rows": [
+      [
+       "Tube before",
+       0.625,
+       "in",
+       "tube"
+      ],
+      [
+       "Flare now",
+       "made",
+       "in"
+      ]
+     ],
+     "eq": "(made/tube-1)*100",
+     "out": [
+      "The rim is longer by",
+      "%",
+      0
+     ]
+    },
+    "job": "If the rim splits, cut back past the part that was flared or clamped, and start on copper that nobody has worked yet. If it splits again, look at the tube. One maker of straight tube prints “do not flare” on its sheet.",
+    "src": [
+     [
+      "lg-best-practices",
+      "p. 4, Table 1"
+     ],
+     [
+      "mitsubishi-hwe22060",
+      "p. 5, copper pipe materials"
+     ],
+     [
+      "reftekk-hhc",
+      "p. 1 and p. 2"
+     ],
+     [
+      "ior-real-zero",
+      "p. 4, copper and work hardening"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The coil is used up. A helper hands you a straight, stiff length of ⅝ tube. You flare it three times, and it splits three times. Same tool, same height. What is the likely cause?",
+     "a": [
+      "The tube is too hard to stretch that far",
+      "The cone on your tool has worn too small",
+      "The wall of straight tube is too thin"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "The cone was fine on the coil. What else did you change?",
+      "Look at one maker’s list: 35 thousandths for soft ⅝ tube, 40 for hard. Which is thinner?"
+     ],
+     "why": "Straight lengths are usually hard drawn. Use soft tube for a flare, or braze the hard one.",
+     "src": [
+      [
+       "lg-best-practices",
+       "p. 4, Tables 1 and 3"
+      ],
+      [
+       "mitsubishi-hwe22060",
+       "p. 5, copper pipe materials"
+      ]
+     ]
+    }
+   ]
+  },
+  "Would you trust it?": {
+   "skill": "shp-02",
+   "src": [
+    [
+     "lg-best-practices",
+     "p. 9, step 4"
+    ],
+    [
+     "samsung-r32-wall",
+     "p. 12, step 5"
+    ]
+   ],
+   "deep": {
+    "title": "The right width can still be wrong",
+    "say": "<p>A caliper gives you one number, the width across. A crooked flare can pass that test. What it has too much of on one side is missing on the other, so the total still fits the chart. On an even ⅝ flare, 0.768 in wide, the copper sticks out about 72 thousandths all the way around.</p><p>So look at it as a ring. Hold the open end toward you and see if the shiny band is equally wide everywhere. The nut pushes straight. On a crooked flare the wide side is squeezed first, and the narrow side may get hardly any <b>seating</b>, the contact that keeps the gas in.</p>",
+    "view": {
+     "at": [
+      1.258,
+      3.242,
+      -0.367
+     ],
+     "yaw": -10,
+     "pitch": 44,
+     "dist": 0.4
+    },
+    "tags": {
+     "flareLean": "Same width, two different sides",
+     "flareCrack": null,
+     "flareGood": null
+    },
+    "sum": {
+     "title": "A crooked flare that measures right",
+     "rows": [
+      [
+       "Width across",
+       0.768,
+       "in",
+       "w"
+      ],
+      [
+       "Tube",
+       0.625,
+       "in",
+       "tube"
+      ],
+      [
+       "Narrow side sticks out",
+       0.045,
+       "in",
+       "n"
+      ]
+     ],
+     "eq": "w-tube-n",
+     "out": [
+      "Wide side sticks out",
+      "in",
+      3
+     ],
+     "note": "An even flare has 0.072 on both sides."
+    },
+    "job": "Slide the nut up behind the flare before you pick up a wrench. The rim should sit evenly inside it, and the nut should turn freely. If the flare drags on one side, cut it off.",
+    "src": [
+     [
+      "lg-best-practices",
+      "p. 9, picture of wrong flares"
+     ],
+     [
+      "samsung-r32-wall",
+      "p. 12, step 5"
+     ],
+     [
+      "mitsubishi-ocd940",
+      "p. 9, dimension A"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You flare the end of a new coil three times. Every cut is square and clean, but every flare comes out wider on the same side. What is the likely cause?",
+     "a": [
+      "The tube stands too high above the bar",
+      "A burr was left inside the tube",
+      "The tube leans a little in the bar"
+     ],
+     "c": 2,
+     "not": [
+      "Then the flare gets too wide. Is that on one side only, or all the way around?",
+      "A burr leaves a lump or a split. Would it push the whole flare to the same side every time?",
+      ""
+     ],
+     "why": "The end of a coil keeps a little curve, so it can lean in the bar. The cone then spreads more copper on one side. Straighten the last few inches before you clamp it.",
+     "src": [
+      [
+       "lg-best-practices",
+       "p. 9, picture of wrong flares"
+      ],
+      [
+       "samsung-r32-wall",
+       "p. 12, step 5"
+      ]
+     ]
+    }
+   ]
+  },
+  "Pull it tight, not tighter": {
+   "skill": "shp-02",
+   "src": [
+    [
+     "samsung-r32-wall",
+     "p. 12, step 6"
+    ],
+    [
+     "mitsubishi-mszgx",
+     "p. EN-10, 3-3"
+    ],
+    [
+     "lg-best-practices",
+     "p. 10"
+    ]
+   ],
+   "deep": {
+    "title": "The wrench feels friction more than squeeze",
+    "say": "<p>Most of your pull never reaches the copper. The threads rub, and the nut rubs on the back of the flare. Worked out with figures for steel bolts, that eats more than nine tenths of what you put in. The rest is the <b>clamp load</b>, the force that presses the flare against the fitting.</p><p>Now change the rubbing. By one maker’s figures, a bolt with a slippery paste on it is squeezed about 1.7 times as hard as a dry one at the same torque. The wrench cannot tell you that. So a number on a chart is only good for the surfaces the maker had in mind: dry where they say dry, oiled where they say oiled.</p>",
+    "view": {
+     "at": [
+      2.267,
+      3.379,
+      -0.325
+     ],
+     "yaw": -32,
+     "pitch": 16,
+     "dist": 0.62
+    },
+    "tags": {
+     "nutB": "Rubs here and in the thread"
+    },
+    "mark": [
+     "nutB"
+    ],
+    "chart": {
+     "title": "Same pull, two different squeezes",
+     "x": [
+      "Pull",
+      "ft-lb",
+      0,
+      90
+     ],
+     "y": [
+      "Squeeze",
+      "lb",
+      0,
+      8000
+     ],
+     "lines": [
+      {
+       "name": "With paste",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         90,
+         7714
+        ]
+       ]
+      },
+      {
+       "name": "Dry",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         90,
+         4571
+        ]
+       ]
+      }
+     ],
+     "note": "Worked out for a ⅞ in thread with one maker’s figures for steel bolts. Brass and copper will differ."
+    },
+    "job": "Read the lines next to the torque table. One maker wants no oil on the threads. Another wants one certain oil, on the outside of the flare only. The U.S. military asks for a lubricant between flare and nut, so the flare does not tear. Start the nut by hand for three or four turns, so you feel a crossed thread.",
+    "src": [
+     [
+      "loctite-lb8009",
+      "p. 1, torque coefficient"
+     ],
+     [
+      "mitsubishi-mszgx",
+      "p. EN-10, 3-3"
+     ],
+     [
+      "lg-best-practices",
+      "p. 10, tightening the flare nuts"
+     ],
+     [
+      "ufgs-232300",
+      "p. 19, 3.2.3.4"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your torque wrench is 15 inches from the nut to the middle of your grip. It clicks at 55 ft-lb. How hard was your hand pulling?",
+     "a": [
+      "About 44 pounds",
+      "About 55 pounds",
+      "About 69 pounds"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "That would be right with a handle exactly one foot long.",
+      "A longer handle helps you. Should the pull go up or down?"
+     ],
+     "why": "15 inches is 1.25 feet, and 55 divided by 1.25 is 44. A handle half as long would take twice the pull.",
+     "src": [
+      [
+       "samsung-r32-wall",
+       "p. 12, torque table"
+      ]
+     ]
+    },
+    {
+     "q": "The manual says to keep oil off the threads. A helper has oiled everything and then pulls to 55 ft-lb. What did the flare get?",
+     "a": [
+      "The same squeeze, since the wrench read 55",
+      "Less squeeze, because the oil lets it slip",
+      "More squeeze than the maker planned"
+     ],
+     "c": 2,
+     "not": [
+      "The wrench reads what your hand does. Where does most of that go?",
+      "It does slip more easily. Does that waste more of the pull, or less?",
+      ""
+     ],
+     "why": "With less rubbing, more of the pull ends up in the copper. One maker warns that oil on the threads leads to too much torque and damage.",
+     "src": [
+      [
+       "mitsubishi-mszgx",
+       "p. EN-10, 3-3"
+      ],
+      [
+       "loctite-lb8009",
+       "p. 1, torque coefficient"
+      ]
+     ]
+    }
+   ]
+  },
+  "Now prove it": {
+   "skill": "vac-01",
+   "src": [
+    [
+     "mitsubishi-mszgx",
+     "p. EN-10, 3-4"
+    ],
+    [
+     "carrier-service",
+     "p. 33, the warning on nitrogen"
+    ],
+    [
+     "ashrae15-2019-e",
+     "9.13.3 and 9.13.4"
+    ]
+   ],
+   "deep": {
+    "title": "Squeezed gas is a loaded spring",
+    "say": "<p>Press on water and it hardly gives, so it hardly springs back. Gas gives a lot. All the work that went into squeezing it is still in the pipe, and it comes out at once if a joint lets go. That is <b>stored energy</b>. Fifty feet of line set at 602 psig, one maker’s test pressure, holds enough to lift a 200 pound person more than 60 feet.</p><p>It also climbs faster than the gauge. That maker makes you stop on the way, first at 73 psig. From there to 602 the pressure goes up about eight times, and the energy about sixteen times. A bad joint should show itself while the spring is still weak.</p>",
+    "view": {
+     "at": [
+      2.292,
+      3.467,
+      -0.367
+     ],
+     "yaw": -20,
+     "pitch": 10,
+     "dist": 1.9
+    },
+    "tags": {
+     "testGauge": "This spring is loaded"
+    },
+    "chart": {
+     "title": "Energy shut in 50 feet of line set",
+     "x": [
+      "Test pressure",
+      "psig",
+      0,
+      602
+     ],
+     "y": [
+      "Energy",
+      "ft-lb",
+      0,
+      16000
+     ],
+     "lines": [
+      {
+       "name": "Nitrogen",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         50,
+         450
+        ],
+        [
+         100,
+         1250
+        ],
+        [
+         150,
+         2190
+        ],
+        [
+         200,
+         3220
+        ],
+        [
+         250,
+         4310
+        ],
+        [
+         300,
+         5450
+        ],
+        [
+         400,
+         7840
+        ],
+        [
+         500,
+         10330
+        ],
+        [
+         602,
+         12960
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      602,
+      12960
+     ],
+     "dotName": "One maker’s test",
+     "note": "Worked out for ⅝ and ⅜ in tube together, if it all lets go at once."
+    },
+    "job": "Go no higher than the unit’s plate and manual allow, wear eye protection, and stand to the side of the end caps. Never snug a nut or tap a joint that is under pressure. Let the nitrogen out first, with fresh air in the room, and then fix it.",
+    "rule": "ASHRAE 15, for the systems it covers: test with nitrogen or another inert gas, never with oxygen or air. The source needs a regulator or another device that limits the pressure.",
+    "src": [
+     [
+      "mitsubishi-ocd940",
+      "p. 25, nitrogen test"
+     ],
+     [
+      "ashrae15-2019-e",
+      "9.13.3 to 9.13.5"
+     ],
+     [
+      "lg-best-practices",
+      "p. 4, Table 3, room inside the tube"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You hold 600 psig on a new line set, through its service port. The stop valves on the outdoor unit are shut, as the manual asks. Nothing drops for a day. Which joints were not tested?",
+     "a": [
+      "The flares at the indoor unit",
+      "The joints inside the outdoor unit",
+      "A brazed joint in the wall"
+     ],
+     "c": 1,
+     "not": [
+      "Follow the pipe from the port. Is anything shut between there and the indoor unit?",
+      "",
+      "That joint is part of the line set. Where did the nitrogen go?"
+     ],
+     "why": "The shut valves keep the nitrogen in the lines and the indoor coil. Behind them the outdoor unit holds its own charge, so check that side with a refrigerant detector.",
+     "src": [
+      [
+       "mitsubishi-mszgx",
+       "p. EN-10, 3-4"
+      ]
+     ]
+    }
+   ]
+  },
+  "Find the leak": {
+   "skill": "vac-02",
+   "src": [
+    [
+     "carrier-service",
+     "p. 33"
+    ]
+   ],
+   "deep": {
+    "title": "One small bubble a minute",
+    "say": "<p>What does a tiny leak cost? A bubble ⅛ in wide holds next to nothing. But one like it every minute, day and night, adds up to about a third of a cubic foot in a year. As R-410A vapor, that is close to an ounce. Ten a minute is more than half a pound.</p><p>Take that as a feel for the size, not as a measurement. Nitrogen under test pressure does not leak at the same rate as refrigerant in a running system, and it often gets through faster. The lesson in it is patience. The smaller the leak, the longer you wait for the first bubble.</p>",
+    "view": {
+     "at": [
+      2.583,
+      3.383,
+      -0.321
+     ],
+     "yaw": -30,
+     "pitch": 22,
+     "dist": 0.6
+    },
+    "tags": {
+     "jointC": "The bubbles came from here"
+    },
+    "sum": {
+     "title": "What one bubble a minute adds up to",
+     "rows": [
+      [
+       "Width of the bubble",
+       0.125,
+       "in",
+       "d"
+      ],
+      [
+       "Bubbles a minute",
+       1,
+       "",
+       "n"
+      ],
+      [
+       "R-410A vapor",
+       3,
+       "oz a cubic foot",
+       "g"
+      ]
+     ],
+     "eq": "0.524*d^3*n*525600/1728*g",
+     "out": [
+      "Lost in a year",
+      "oz",
+      1
+     ],
+     "note": "0.524 times the width cubed is the volume of a ball. A year has 525,600 minutes, and a cubic foot has 1,728 cubic inches."
+    },
+    "job": "Soap both ends of the nut. Gas can come out along the tube, behind the nut, and not at the thread where you are looking. Use a mirror for the back, and wipe the liquid off when you are done.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 33"
+     ],
+     [
+      "coolprop",
+      "R-410A vapor at 75°F in open air, 3.0 ounces a cubic foot"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Joint A blows one bubble a minute, ⅛ in wide. Joint B also blows one a minute, but ¼ in wide. How much more gas does B lose?",
+     "a": [
+      "Twice as much",
+      "Four times as much",
+      "Eight times as much"
+     ],
+     "c": 2,
+     "not": [
+      "It is twice as wide. Is it also taller and deeper?",
+      "That is how much more skin it has. What about the gas inside?",
+      ""
+     ],
+     "why": "The room in a ball goes with the width times itself, and times itself again. 2 times 2 times 2 is 8.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 33"
+      ]
+     ]
+    }
+   ]
+  },
+  "Bend it without a kink": {
+   "skill": "shp-01",
+   "src": [
+    [
+     "lg-best-practices",
+     "p. 4, Table 2"
+    ],
+    [
+     "ufgs-232300",
+     "p. 18 to 19, 3.2.1"
+    ],
+    [
+     "eeca-heat-pump-2013",
+     "p. 28, 6.1.4"
+    ]
+   ],
+   "deep": {
+    "title": "Five widths means ten percent stretch",
+    "say": "<p>In a bend the outside of the tube has a longer way to go than the inside. So the outer wall is stretched, and the inner wall is pushed together. How much depends on the <b>bend radius</b> counted in tube widths. At five widths the outer wall gets about 10 percent longer, and that is the same for a thin tube and a fat one.</p><p>Go tighter, and the stretched wall takes a short cut. It sinks in toward the middle, and the round tube turns into an oval. A lever bender holds the sides, so they have nowhere to go. One maker’s smallest radius for this size is 2¼ in, close to 14 percent.</p>",
+    "view": {
+     "at": [
+      -0.133,
+      3.633,
+      1.25
+     ],
+     "yaw": -14,
+     "pitch": 10,
+     "dist": 1.15
+    },
+    "tags": {
+     "handBend": null
+    },
+    "chart": {
+     "title": "Stretch of the outer wall",
+     "x": [
+      "Bend radius",
+      "in",
+      1.5,
+      6
+     ],
+     "y": [
+      "Stretch",
+      "%",
+      0,
+      25
+     ],
+     "lines": [
+      {
+       "name": "⅝ in tube",
+       "pts": [
+        [
+         1.5,
+         20.8
+        ],
+        [
+         1.75,
+         17.9
+        ],
+        [
+         2,
+         15.6
+        ],
+        [
+         2.25,
+         13.9
+        ],
+        [
+         2.5,
+         12.5
+        ],
+        [
+         2.75,
+         11.4
+        ],
+        [
+         3.125,
+         10.0
+        ],
+        [
+         3.5,
+         8.9
+        ],
+        [
+         4,
+         7.8
+        ],
+        [
+         4.5,
+         6.9
+        ],
+        [
+         5,
+         6.2
+        ],
+        [
+         5.5,
+         5.7
+        ],
+        [
+         6,
+         5.2
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      3.125,
+      10
+     ],
+     "dotName": "Five widths"
+    },
+    "job": "The smallest bend is a limit, not a goal. One mini split maker asks for 4 in or more, and the U.S. military for six widths. A New Zealand government guide wants a bender for all tube over ⅜ in, because bends by hand can kink. Bend it once and leave it.",
+    "rule": "ASHRAE 15, for the systems it covers: where copper tube runs hidden through a hole or notch in a stud, less than 1½ in from the edge, a steel plate has to protect it.",
+    "src": [
+     [
+      "lg-best-practices",
+      "p. 4, Table 2"
+     ],
+     [
+      "mitsubishi-mszgx",
+      "p. EN-4"
+     ],
+     [
+      "ufgs-232300",
+      "p. 19, 3.2.1"
+     ],
+     [
+      "eeca-heat-pump-2013",
+      "p. 28, 6.1.4"
+     ],
+     [
+      "reftekk-hhc",
+      "p. 2, bending"
+     ],
+     [
+      "ashrae15-2019-e",
+      "9.12.1.2(a)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You bend a line by hand, open it up again, and bend it a second time. Now it creases in the same spot, though the radius is wide enough. Why?",
+     "a": [
+      "The tube is too thick to bend by hand",
+      "The copper got hard where you bent it",
+      "The radius is too wide for this tube"
+     ],
+     "c": 1,
+     "not": [
+      "The first bend went well by hand. What is different the second time?",
+      "",
+      "A wide bend asks less of the wall. Would it crease sooner or later?"
+     ],
+     "why": "Copper gets harder each time it is bent, and the tube is already a little oval there. So the wall folds and does not stretch. Cut that piece out, and do not bend the next one back.",
+     "src": [
+      [
+       "reftekk-hhc",
+       "p. 2, bending, item 3"
+      ],
+      [
+       "ior-real-zero",
+       "p. 4, copper and work hardening"
+      ]
+     ]
+    }
+   ]
+  },
+  "One less fitting": {
+   "skill": "shp-01",
+   "src": [
+    [
+     "reftekk-hhc",
+     "p. 1 and p. 2"
+    ],
+    [
+     "ashrae15-2019-e",
+     "Table 9-4"
+    ]
+   ],
+   "deep": {
+    "title": "How deep is deep enough?",
+    "say": "<p>As deep as the tube is wide is a rule you can keep in your head. The safety standard ASHRAE 15 has a table for the systems it covers, and there the depth depends on the filler. For this tube, a cup that you <b>solder</b> has to be at least 0.50 in deep. A cup that you <b>braze</b> has to be between 0.22 and 0.33. So 0.625 is fine for solder, and deeper than that table allows for brazing.</p><p>The chart shows why less can be enough. The first quarter inch takes most of the load off the filler. After that you gain little, and the filler still has to creep all the way to the bottom while everything is hot.</p>",
+    "view": {
+     "at": [
+      1.292,
+      3.325,
+      1.217
+     ],
+     "yaw": 24,
+     "pitch": 10,
+     "dist": 0.6
+    },
+    "tags": {
+     "mate": "Slides in to the bottom"
+    },
+    "chart": {
+     "title": "Load on the filler at 600 psig",
+     "x": [
+      "Overlap",
+      "in",
+      0.1,
+      0.625
+     ],
+     "y": [
+      "Load",
+      "psi",
+      0,
+      1000
+     ],
+     "smooth": true,
+     "lines": [
+      {
+       "name": "⅝ in tube",
+       "pts": [
+        [
+         0.1,
+         937
+        ],
+        [
+         0.125,
+         750
+        ],
+        [
+         0.15,
+         625
+        ],
+        [
+         0.18,
+         521
+        ],
+        [
+         0.22,
+         426
+        ],
+        [
+         0.27,
+         347
+        ],
+        [
+         0.33,
+         284
+        ],
+        [
+         0.4,
+         234
+        ],
+        [
+         0.5,
+         188
+        ],
+        [
+         0.625,
+         150
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      0.22,
+      426
+     ],
+     "dotName": "Least for brazing",
+     "note": "Worked out as if the filler fills the whole gap."
+    },
+    "job": "That table goes by plumbing names, so ⅝ refrigeration tube is on the ½ in line. Ask which code the job falls under, and use the depth it gives. Then push the tube in until it stops, and mark it, so you can see if it slides out while you braze.",
+    "rule": "ASHRAE 15, for the systems it covers: soldered joints are only for Group A1 refrigerants, the ones that do not spread a flame. R-32 and R-454B are not in that group.",
+    "src": [
+     [
+      "ashrae15-2019-e",
+      "9.10.4.1, Table 9-4 and 9.11.4.3"
+     ],
+     [
+      "reftekk-hhc",
+      "p. 2, swaging"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You join five straight lengths into one long line. A coupling takes two brazed joints, and a swage takes one. How many joints do you save if you swage them all?",
+     "a": [
+      "4 joints",
+      "5 joints",
+      "8 joints"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Draw the five lengths in a row. In how many places do two of them meet?",
+      "That is how many you would braze with couplings. How many are left with swages?"
+     ],
+     "why": "Five lengths meet in four places. That is 8 joints with couplings and 4 with swages, and a joint you never made cannot leak.",
+     "src": [
+      [
+       "reftekk-hhc",
+       "p. 1, field swageable"
+      ]
+     ]
+    }
+   ]
+  },
+  "From coil to joint": {
+   "skill": "shp-02",
+   "src": [
+    [
+     "lg-best-practices",
+     "p. 8 to 10"
+    ],
+    [
+     "mitsubishi-mszgx",
+     "p. EN-9 and EN-10"
+    ]
+   ],
+   "deep": {
+    "title": "Where a flare does not belong",
+    "say": "<p>You can take a flare apart again. That is what it is good for, and also its weak side, because it can come loose by itself. EPA’s guide for stores names flare nuts on the valves of older display cases as a source of many leaks. They come loose, most of all near the coil, where there is ice.</p><p>So the question is how cold the joint gets. <b>Saturation temperature</b> is the temperature at which the refrigerant boils in the coil. ASHRAE 15 draws a line at 35.6°F. With R-410A that is about 109 psig on the blue gauge. Home cooling normally runs above it. A freezer runs far below, and a heat pump can too in winter.</p>",
+    "view": {
+     "at": [
+      2.36,
+      3.39,
+      -0.33
+     ],
+     "yaw": -32,
+     "pitch": 16,
+     "dist": 0.95
+    },
+    "tags": {
+     "jointA": null,
+     "jointB": null,
+     "nutB": "Fine here, wrong in a freezer"
+    },
+    "chart": {
+     "title": "Where R-410A boils",
+     "x": [
+      "Low side",
+      "psig",
+      0,
+      160
+     ],
+     "y": [
+      "Boils at",
+      "°F",
+      -60,
+      60
+     ],
+     "lines": [
+      {
+       "name": "R-410A",
+       "pts": [
+        [
+         0,
+         -60.5
+        ],
+        [
+         10,
+         -41.1
+        ],
+        [
+         20,
+         -27.1
+        ],
+        [
+         30,
+         -16.0
+        ],
+        [
+         40,
+         -6.7
+        ],
+        [
+         55,
+         5.1
+        ],
+        [
+         70,
+         15.0
+        ],
+        [
+         90,
+         26.4
+        ],
+        [
+         108.6,
+         35.6
+        ],
+        [
+         130,
+         45.0
+        ],
+        [
+         160,
+         56.5
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      108.6,
+      35.6
+     ],
+     "dotName": "The line"
+    },
+    "job": "Keep a flare where somebody can reach it with two wrenches. One maker prints it in capital letters: do not wall up the pipe connection. In a wall or a freezer, braze. On a heat pump, read its manual and ask which code covers the job.",
+    "rule": "ASHRAE 15, for the systems it covers: no single flare where the low side normally goes below 35.6°F. ASHRAE 15.2 is for homes. Since 2025 it wants joints made on site, indoors, to be brazed, welded, or a listed mechanical joint.",
+    "src": [
+     [
+      "greenchill-leaks-2011",
+      "p. 4, display cases"
+     ],
+     [
+      "ashrae15-2019-e",
+      "9.11.4.2.1"
+     ],
+     [
+      "ashrae152-2024-a",
+      "8.5.2.1"
+     ],
+     [
+      "samsung-r32-wall",
+      "p. 13, note"
+     ],
+     [
+      "coolprop",
+      "the curve on the chart"
+     ],
+     [
+      "eeca-heat-pump-2013",
+      "p. 28, 6.1.2, joints in walls"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The coil of a walk-in freezer boils its refrigerant at 20 below zero. The old expansion valve had flare nuts, and they have leaked twice. What do you order now?",
+     "a": [
+      "A valve with ends that are brazed",
+      "The same valve, with a higher torque",
+      "The same valve, and a thread sealant"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "The old one was tight when it went in. Does more pull keep a nut from working loose near the ice, or does it thin the flare?",
+      "A flare does not seal at the thread. Where does it seal?"
+     ],
+     "why": "Newer cases use brazed joints there, and EPA’s guide says they leak less. Recover the refrigerant first, and keep the valve body cool with a wet rag while you braze.",
+     "src": [
+      [
+       "greenchill-leaks-2011",
+       "p. 4, display cases"
+      ],
+      [
+       "lg-best-practices",
+       "p. 10, brazing joints"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

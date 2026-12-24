@@ -1,0 +1,49 @@
+{
+ "stories": [
+  {
+   "name": "Can a data center be a good neighbor?",
+   "href": "data-center.html",
+   "needs": "src/deeper/data-center.json",
+   "pic": [
+    "assets/play/inside-yard.webp",
+    "assets/home-data.webp"
+   ],
+   "say": "Noise, water, power bills and jobs. What the research says, with every source."
+  },
+  {
+   "name": "One in your own yard",
+   "href": "system.html#data?climate=reno&grid=local&scale=garage&it=1&reject=split&quiet=true&solar=12&store=12&circuit=120-15&reuse=house&backup=batt&n=2&wrap=true",
+   "pic": [
+    "assets/home-yard.webp"
+   ],
+   "say": "One rack, a mini-split and solar on the roof. Make it one your neighbors and trees will love."
+  },
+  {
+   "name": "Want to work in one?",
+   "href": "course/chillers.html",
+   "pic": [
+    "assets/play/chillers.webp",
+    "assets/home-hall.webp"
+   ],
+   "say": "Data centers need HVAC technicians. Start with the machines that make the cold water."
+  }
+ ],
+ "also": [
+  {
+   "name": "For teachers",
+   "href": "instructor.html",
+   "pic": [
+    "assets/home-class.webp"
+   ],
+   "say": "{plans} ready lesson plans, 3D lessons for the projector, the exam, and lab problems you can send as a link."
+  },
+  {
+   "name": "The library",
+   "href": "library.html",
+   "pic": [
+    "assets/home-library.webp"
+   ],
+   "say": "The books and rules behind every lesson, and which one to open first."
+  }
+ ]
+}

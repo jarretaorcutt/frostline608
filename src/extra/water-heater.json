@@ -1,0 +1,113 @@
+{
+ "slug": "water-heater",
+ "title": "Water heaters",
+ "stops": {
+  "Cold in, hot out": {
+   "skill": "hot-06"
+  },
+  "Hot water floats": {
+   "skill": "hot-06"
+  },
+  "You smell rotten eggs": {
+   "skill": "saf-03",
+   "src": [
+    [
+     "oxbox-j951x",
+     "p. 1, What to do if you smell gas"
+    ],
+    [
+     "cfr49-192-625",
+     "paragraph (a)"
+    ]
+   ]
+  },
+  "Follow the heat": {
+   "skill": "hot-06"
+  },
+  "Slow the gas down": {
+   "skill": "hot-06"
+  },
+  "The rod that goes first": {
+   "skill": "hot-06"
+  },
+  "What is that popping?": {
+   "skill": "hot-06"
+  },
+  "How hot is hot enough?": {
+   "skill": "hot-06",
+   "src": [
+    [
+     "epa-watersense-16",
+     "p. 3"
+    ],
+    [
+     "epa-legionella-iaq",
+     "Temperature Control"
+    ],
+    [
+     "cpscscald",
+     "burn times"
+    ]
+   ]
+  },
+  "Water needs room": {
+   "skill": "hot-05",
+   "src": [
+    [
+     "coolprop",
+     "water at 50 and 120°F"
+    ],
+    [
+     "cfr24-3280-609",
+     "paragraph (c)(1)(ii), manufactured homes"
+    ],
+    [
+     "jlc-expansion"
+    ]
+   ]
+  },
+  "A burner that will not stop": {
+   "skill": "hot-05",
+   "src": [
+    [
+     "cfr24-3280-609",
+     "paragraph (c)(1)(ii), manufactured homes"
+    ]
+   ]
+  },
+  "A customer fixed the drip": {
+   "skill": "hot-05",
+   "src": [
+    [
+     "cfr24-3280-609",
+     "paragraph (c)(1)(iii), manufactured homes"
+    ],
+    [
+     "nrel-spec-201031",
+     "within 6 inches of the floor"
+    ],
+    [
+     "nationalboard-wh"
+    ]
+   ]
+  },
+  "Is it going up the chimney?": {
+   "skill": "hot-02",
+   "src": [
+    [
+     "oxbox-j951x",
+     "p. 6, steps 3 to 8"
+    ],
+    [
+     "bacombustion"
+    ]
+   ]
+  },
+  "A heater with no flame": {
+   "skill": "hot-03"
+  },
+  "Lukewarm from the start": {
+   "skill": "hot-06"
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "heating",
+ "title": "Heating and heat pumps",
+ "stops": {
+  "Start it by hand": {
+   "skill": "hot-01"
+  },
+  "Why pull before you burn?": {
+   "skill": "hot-01"
+  },
+  "It will not light": {
+   "skill": "hot-01"
+  },
+  "How warm should the air get?": {
+   "skill": "hot-01"
+  },
+  "Lights, then quits": {
+   "skill": "hot-01"
+  },
+  "Fire needs air": {
+   "skill": "hot-02"
+  },
+  "The alarm goes off": {
+   "skill": "saf-03"
+  },
+  "The one that turns around": {
+   "skill": "hot-03"
+  },
+  "Heat from cold air?": {
+   "skill": "hot-03"
+  },
+  "When does it frost?": {
+   "skill": "hot-03"
+  },
+  "Melt it": {
+   "skill": "hot-03"
+  },
+  "When it cannot keep up": {
+   "skill": "hot-03"
+  },
+  "Three kinds of heat": {
+   "skill": "hot-03"
+  }
+ }
+}
