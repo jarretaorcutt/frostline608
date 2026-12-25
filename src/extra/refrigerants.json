@@ -246,7 +246,7 @@
       0
      ]
     },
-    "job": "Once the charge is recovered, check for leaks with dry nitrogen alone. Some manuals describe a trace of refrigerant, but ASHRAE Standard 15 does not allow it in the test gas. If someone has already put shop air in, do not start the compressor and do not light a torch. Stop, keep people back, and call your lead.",
+    "job": "Once the charge is recovered, check for leaks with dry nitrogen alone. EPA’s exam topics call that best. They rank nitrogen with a trace of R-22 second, ahead of pure refrigerant. ASHRAE Standard 15 allows no refrigerant in the test gas, so on the job use nitrogen alone. If someone has already put shop air in, do not start the compressor and do not light a torch. Stop, keep people back, and call your lead.",
     "src": [
      [
       "rheem-ra15",
@@ -254,7 +254,7 @@
      ],
      [
       "epatopics",
-      "Core, Safety, and Type 2, Leak Detection: nitrogen, alone or with a trace of refrigerant"
+      "Core, Safety, and Type 2, Leak Detection: nitrogen alone is best, a trace of R-22 comes second"
      ],
      [
       "ashrae15-2019-e",
@@ -953,7 +953,7 @@
    ],
    "deep": {
     "title": "The limit follows the machine",
-    "say": "<p>Seven hundred is the limit for this job. Other machines have other limits. A new home refrigerator has to stay under 150, so R-32 and R-454B are both out there. Propane, at 3, is well under.</p><p>Dates move too. A new supermarket system has to be under 1,400 starting January 1, 2027. In 2032 that falls to 150, or to 300 when the system holds less than 200 pounds. Cooling for a data center gets the 700 limit in 2027. So ask two things before you look at any card: what kind of equipment is this, and on what date does it go in? The right cylinder for one job can be against the law on the next.</p>",
+    "say": "<p>Seven hundred is the limit for this job. Other machines have other limits. A new home refrigerator has to stay under 150, so R-32 and R-454B are both out there. Propane, at 3, is well under.</p><p>Dates matter too. Since July 27, 2026, a new store walk-in on its own remote condensing unit has to be under 1,400, so R-404A is out. A new cold storage warehouse has to be under 700. In 2027 new supermarket systems get the 1,400 limit, and data center cooling gets 700. In 2032 stores and warehouses fall to 150, or to 300 when the system holds less than 200 pounds. So ask first: what kind of equipment is this, and on what date does it go in?</p>",
     "view": {
      "at": [
       -1.08,
@@ -1034,7 +1034,7 @@
     "src": [
      [
       "cfr84-54",
-      "(a)(3) home refrigerators, (c)(1) and (c)(2) home air conditioning, (c)(12) supermarkets, (a)(11) and (c)(13) data centers"
+      "(a)(3) home refrigerators, (c)(1) and (c)(2) home air conditioning, (c)(9) cold storage warehouses, (c)(11) remote condensing units in stores, (c)(12) supermarkets, (a)(11) and (c)(13) data centers"
      ],
      [
       "epagwp",
@@ -1943,6 +1943,10 @@
     [
      "epasales",
      "who can buy, and small cans"
+    ],
+    [
+     "idq-recharge-kit",
+     "low side port only, goggles and gloves, keep the can cool"
     ]
    ],
    "deep": {
@@ -2142,7 +2146,7 @@
      ]
     },
     "job": "Keep that cylinder in the shade and off the road. A certified tech, in gloves and eye protection, moves the refrigerant into a recovery cylinder. For R-410A, Rheem asks for one with a service rating of 400 psig, printed as 4BA400 or BW400.",
-    "rule": "49 CFR 178.65(a): the test pressure has to cover what the contents reach at 130 °F, and the service pressure can be no more than 80 percent of it.",
+    "rule": "49 CFR 178.65(a): the test pressure has to cover what the contents reach at 130 °F, and the service pressure can be no more than 80 percent of it. From January 1, 2028, 40 CFR 84.116 covers used HFC cylinders. Send one to a reclaimer, or a supplier or scrap dealer who can empty it. Or a certified tech pulls it to 15 inches of mercury vacuum and signs a statement that goes with it.",
     "src": [
      [
       "cfr49-178-65",
@@ -2167,6 +2171,10 @@
      [
       "dot209",
       "a new test after 5, 7, 10 or 12 years, by type of cylinder"
+     ],
+     [
+      "r84116",
+      "(b) who may empty it, (e) 15 inches and the signed statement"
      ]
     ]
    },
