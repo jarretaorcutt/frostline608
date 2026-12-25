@@ -17,7 +17,7 @@ const R=window.Rig=window.Rig||{};R.PARTS=Object.assign(R.PARTS||{},{
  suctionValve:['Suction service valve','The big valve. The low-side gauge connects at its port.'],
  contactor:['Contactor','A switch worked by a 24-volt coil. The thermostat calls, it pulls in, and line power reaches the compressor and fan.'],
  plunger:['Contactor plunger','It moves in when the coil is energized.'],
- capacitor:['Dual run capacitor','Shifts the current in the start winding so the motors turn strongly. It can hold a charge with the power off.'],
+ capacitor:['Dual run capacitor','Gives the motors their second push. It can hold a charge with the power off, so nobody touches it until it is drained through a resistor and tested.'],
  electrical:['Electrical compartment','High and low voltage meet here. Lock out, test, then touch.'],
  panel:['Service panel','Off for service, on to run. Airflow through the coil depends on it.'],
  louverFront:['Louvered side','Protects the coil and lets air in.'],louverLeft:['Louvered side','Protects the coil and lets air in.'],louverRight:['Louvered side','Protects the coil and lets air in.'],louverBack:['Louvered side','Protects the coil and lets air in.'],

@@ -102,7 +102,7 @@ function test(d){
   :`The room reads ${pa(cold.dpOr)} against the hall. It needs at least +2.5 Pa, or dirty hall air leaks in around the door.`,'or');
  // Std 170 7.2.1: AII 12 ACH (CDC: 12 new, 6 existing), 2 outdoor, at least -2.5 Pa, all of it exhausted outdoors. CDC Appendix B gives the clearing time.
  const aiiOk=d.achAii>=LIM.aiiAch&&aiiOa>=LIM.aiiOa&&cold.dpAii<=-LIM.pa;
- add('aii',aiiOk,'Isolation rooms hold the germs in',aiiOk?`${d.achAii} air changes clear 99.9% of the air in about ${n0(clear999(d.achAii))} minutes (CDC). The room reads ${pa(cold.dpAii)}, so air flows in at the door and all of it leaves outside.`
+ add('aii',aiiOk,'Isolation rooms hold the germs in',aiiOk?`${d.achAii} air changes clear 99.9% of the air in about ${n0(clear999(d.achAii))} minutes at best (CDC). The room reads ${pa(cold.dpAii)}, so air flows in at the door and all of it leaves outside.`
   :d.achAii<LIM.aiiAch?`${d.achAii} air changes an hour takes ${n0(clear999(d.achAii))} minutes to clear 99.9% of the air (CDC). New rooms need 12, which takes about 35 minutes. CDC allows 6 only in old rooms.`
   :aiiOa<LIM.aiiOa?`Only ${n2(aiiOa)} fresh air changes an hour. Standard 170 asks for 2.`
   :`The room reads ${pa(cold.dpAii)}. It needs −2.5 Pa or lower, or the germs follow the air out into the hall. In 1992 a ward with positive isolation rooms spread drug-resistant TB (NEJM).`,'aii');
@@ -126,7 +126,7 @@ function test(d){
   :`${n0(hot.rh*100)}% RH on a ${M.HOT}°F day. The limit is 60%. Chill the air to dry it, then warm it back up.`,'hum');
  // Std 170 Addendum w, 6.8.3: no more than 5% of supply air may be exhaust air, and no energy recovery from listed exhaust such as AII rooms. A wheel leaks.
  add('erv',d.erv!=='wheel','Energy recovery without mixing',d.erv==='wheel'?'A wheel carries some exhaust air back into the supply. Standard 170 Addendum w allows at most 5% and none from isolation room exhaust. Use a run-around coil, or none.'
-  :d.erv==='coil'?'A run-around coil swaps heat through water. The two air streams never touch, so nothing from the isolation rooms gets back in.':'No energy recovery. Nothing mixes, but the heating bill is high.','erv');
+  :d.erv==='coil'?'A run-around coil swaps heat through water mixed with antifreeze (glycol). The two air streams never touch, so nothing from the isolation rooms gets back in.':'No energy recovery. Nothing mixes, but the heating bill is high.','erv');
  // Energy per ft2 against the cited hospital figure. CBECS 2018 inpatient healthcare: space heating 62.6 + ventilation 28.6 = 91.2 kBtu/ft2, plus cooling about 8% of 193.3 = 15.5. Limit 107. This is the average, so passing means "no worse than a typical hospital".
  // A design that starves the rooms of fresh air looks efficient, so it is judged separately: the fresh air must cover Standard 170's minimum for every room.
  const e=eui(d),need=minOa(),have=run(d,M.HOT).oaCfm,starved=have<need*.999;

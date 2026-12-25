@@ -9,7 +9,7 @@ const equipment = [
 ];
 const missions = [
  {name:'Refrigerant Recovery',type:'Type II',scene:'garage',unit:'Split-system A/C',model:'FL–36H',gas:'R-410A',mass:'8 lb',desc:'Recover refrigerant from a residential split system before replacing its compressor.', steps:[
- ['Inspect the data plate',0,'Use the Inspection Light on the data plate.','Read the refrigerant and full charge. The refrigerant identifies the pressure class, and the charge determines which row of the recovery table applies.'],
+ ['Inspect the data plate',0,'Use the Inspection Light on the data plate.','The instructor locked out the power and proved it dead. Read the refrigerant and full charge. The refrigerant identifies the pressure class, and the charge determines which row of the recovery table applies.'],
  ['Connect manifold gauges',1,'Connect the blue and red hoses to their matching ports.','Glasses and gloves on. Use the Manifold Gauges twice. Match blue to the low side and red to the high side on this training rig. The unit is off, so its pressures have equalized.'],
  ['Prepare the cylinder',3,'Place the Digital Scale on the staging pad.','Place the scale first, add the recovery cylinder, then tare the scale. Verify the refrigerant label and available capacity before recovery.'],
  ['Run the recovery unit',4,'Bring the Recovery Unit to the manifold.','For a typical major repair on this 8 lb high-pressure system, use the under-200-lb row. A target of 0 inches Hg vacuum means atmospheric pressure at the standard reference.'],

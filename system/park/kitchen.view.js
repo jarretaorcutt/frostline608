@@ -58,7 +58,7 @@ const CALLS={design:M.GOOD_kitchen,list:[
  {id:'sensor',T:95,say:'“The hood roars at full speed all day. Nobody has touched it.”',part:'dckv',layer:'controls',
   rows:[['Fan speed, line idle','45%','100%'],['Hood temperature reading','88°F','Open circuit'],['Smoke sensor','Clear','Alarm all day'],['Controller output','Following the line','Held at full']],
   pick:['The hood sensor wire is cut','The fan motor is the wrong size','The duct needs cleaning','The makeup air is too warm'],right:0,
-  why:'An open circuit on the temperature probe is a broken wire or probe. When a controller cannot trust its sensors, it holds the fans at full speed. That is the safe failure. It wastes energy, so the fix is to find the break and reconnect it.',fx:o=>({...o,flow:1,air:{q:o.cfm},kw:o.kw*1.6})}]};
+  why:'An open circuit on the temperature probe is a broken wire or probe. When a controller cannot trust its sensors, it holds the fans at full speed. That is the safe failure. It wastes energy, so it gets fixed. Shut the cooking line down, lock out the fan and its controls and prove them dead. Then find the break and reconnect it.',fx:o=>({...o,flow:1,air:{q:o.cfm},kw:o.kw*1.6})}]};
 
 /* ---------- the drawing ---------- */
 const W=60,D=50,H=12,LIFT=26,KZ=5,fr=(()=>{const c=new Map();return(w0,d0,w1,d1,h)=>{const k=[w0,d0,w1,d1,h].join();let g=c.get(k);if(!g){g=new T.BoxGeometry(1,1,1);const p=g.attributes.position;for(let i=0;i<p.count;i++){const up=p.getY(i)>0;p.setXYZ(i,p.getX(i)*(up?w1:w0),p.getY(i)*h+h/2,p.getZ(i)*(up?d1:d0))}g.computeVertexNormals();c.set(k,g)}return g}})();
