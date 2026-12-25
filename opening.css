@@ -60,9 +60,9 @@ body.bundle .hostLink{display:none}
 .qArt img,.qArt svg{width:100%;display:block;max-height:96px;object-fit:contain}
 .q-guide img{transform:rotate(-14deg)}
 .launchFoot{min-height:clamp(56px,8vh,84px);color:var(--mist);font-size:13px;gap:12px}
-.launchFoot button,.launchFoot a{color:inherit;font-weight:470}
+.launchFoot button,.launchFoot a{color:inherit;font-weight:470}.launchFoot div :is(button,a){white-space:nowrap}
 .launchFoot .made{margin:0}.launchFoot .made a{color:#d5e6f3;font-weight:630;text-decoration:underline;text-underline-offset:.2em}
-.launchFoot div{gap:22px}
+.launchFoot div{gap:22px;flex:none}
 #splash{position:fixed;left:var(--inset);bottom:clamp(40px,9vh,96px);z-index:100;display:grid;gap:13px;color:var(--aqua);transition:opacity .3s}
 #splash.isGone{opacity:0;visibility:hidden;pointer-events:none}
 .bootTitle{font:italic 1000 clamp(24px,2.2vw,42px)/1 Arial,sans-serif;letter-spacing:-1px;color:#fff}

@@ -41,8 +41,29 @@ TOUCHED = ((1366, 650), (390, 760))
 # Everything that still moves comes to its end at once.
 REST = '''async()=>{const f=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));await f();const g=Rig.current.rig;for(let k=0;k<3;k++){g.swift=true;g.swift=false;await f()}}'''
 
-# The right answer, with everything it plays out, up to the reason.
-ANSWER = '''async()=>{const a=Rig.current.api;await Promise.race([a.right(),new Promise(r=>setTimeout(r,2500))]);await a.settle()}'''
+# The right answer, with everything it plays out, up to the reason. A slider takes its answer a moment later, and a long play shows "Watch the machine" until it is over: measure only when the reason stands there.
+ANSWER = '''async()=>{const a=Rig.current.api,q=s=>document.querySelector('.play-body '+s),until=async(f,ms)=>{const t=performance.now();while(!f()&&performance.now()-t<ms)await new Promise(r=>setTimeout(r,20));return !!f()};
+ await Promise.race([a.right(),new Promise(r=>setTimeout(r,2500))]);await until(()=>q('.why'),4000);await a.settle();return until(()=>q('.why')&&!q('.watch'),9000)}'''
+
+# How much the card had to give way, on arriving and after the fourth step is answered.
+LEVEL = "document.querySelector('.play-card').className.split(' ').filter(k=>['aside','tight','lean','fine'].includes(k)).sort().join(' ')||'nothing'"
+
+
+def levels(browser, slug, motion):
+    """The same on a page with or without motion. A part that slides in from below counts as height while it moves, and then every card looks too tall."""
+    page, got = browser.new_context(reduced_motion=motion, viewport={'width': 1366, 'height': 650}).new_page(), []
+    page.route('**/vendor/three.js', lambda r: r.fulfill(body=THREE, content_type='text/javascript'))
+    page.goto(f'{BASE}course/{slug}.html?rigq=-1&rush')
+    page.wait_for_function('window.Rig&&Rig.current&&Rig.current.api', timeout=60_000)
+    page.wait_for_timeout(500)
+    got.append(page.evaluate(LEVEL))
+    page.evaluate('Rig.current.api.go(3)')
+    page.wait_for_timeout(500)
+    page.evaluate(ANSWER)
+    page.wait_for_timeout(500)
+    got.append(page.evaluate(LEVEL))
+    page.context.close()
+    return got
 
 with sync_playwright() as p:
     try:
@@ -76,8 +97,12 @@ with sync_playwright() as p:
                     for bad in page.evaluate(MEASURE) + (page.evaluate(CLEAR) if i == 0 else []):
                         found.setdefault(f'step {i + 1}, {state}: {bad}', []).append(f'{w}x{h}')
                 if state == 'question':
-                    page.evaluate(ANSWER)
+                    if not page.evaluate(ANSWER):
+                        found.setdefault(f'step {i + 1}: the reason never came', []).append('1366x650')
                     page.wait_for_timeout(60)
+        still, moving = (levels(browser, slug, m) for m in ('reduce', 'no-preference'))
+        if still != moving:
+            found[f'with motion the card gives way differently: {" / ".join(still)} becomes {" / ".join(moving)}'] = ['1366x650']
         failed += len(found)
         for k, v in seen.items():
             print(f'{slug}: look at {k} ({", ".join(v)})', flush=True)

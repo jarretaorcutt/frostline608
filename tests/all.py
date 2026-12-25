@@ -52,7 +52,7 @@ BROWSER = {
     'rig_stop': (None, 300),
     'rig_lost': (None, 300),
     'exam_page': (['practice', 'mock', 'small', '3d'], 600),
-    'bench_page': (['recover', 'repair', 'evacuate', 'find-leak', 'find-wet', 'find-oil', 'job', 'mistakes', 'page'], 600),
+    'bench_page': (['recover', 'repair', 'evacuate', 'find-leak', 'find-wet', 'find-oil', 'job', 'mistakes', 'page', 'fit', 'clear', 'moving'], 600),
     'record_pages': (['lesson', 'tools', 'student', 'shared', 'kept', 'written', 'trouble', 'move', 'list', 'class', 'teacher', 'hostile', 'paper'], 420),
     'faults_page': (None, 600),
     'deeper_page': (None, 420),

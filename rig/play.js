@@ -223,8 +223,8 @@ function open(host,L,first){
  function soonAt(){const up=Math.max(0,host.getBoundingClientRect().top);return{up,move:pic-pane.offsetHeight-up,lid:stage.offsetHeight-pane.offsetHeight+pic}}
  /** On a phone the card scrolls under the picture. When it says something new, its top has to be in sight. */
  function seeCard(){if(wide.matches)return;const {up,move,lid}=soonAt();by(up+Math.min(0,card.getBoundingClientRect().top+move-lid))}
- /** Beside the picture: who was further down the page, or got there with the Tab key, sees the lesson from its title on again when it says something new. */
- const backUp=()=>{if(wide.matches&&host.getBoundingClientRect().top<-4)host.scrollIntoView({block:host.offsetHeight<innerHeight-4?'end':'start',behavior:rig.calm?'auto':'smooth'})};
+ /** Beside the picture: who was further down the page, or got there with the Tab key, sees the lesson from its title on again when it says something new. The same when its lower edge is under the window and all of it would fit. */
+ const backUp=()=>{if(!wide.matches)return;const r=host.getBoundingClientRect(),under=r.bottom-innerHeight,bar=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;if(r.top<-4||under>4&&r.top-under>=bar-4)host.scrollIntoView({block:host.offsetHeight<innerHeight-4?'end':'start',behavior:rig.calm?'auto':'smooth'})};
  /** On a phone, what a tap brings up can land behind what stands at the bottom. Bring its end above that, and never so far that its start goes under the picture. */
  function reveal(first,last=first){
   if(!first?.isConnected||deep?.page)return;if(wide.matches)return inCard(first,last);const {up,move,lid}=soonAt(),H=document.documentElement.clientHeight,knob=body.querySelector('.range'),floor=H-(host.classList.contains('told')?foot.offsetHeight:knob&&!knob.contains(first)?knob.offsetHeight:0);
@@ -314,7 +314,7 @@ function open(host,L,first){
   const next=onward&&!cut&&!review?{only:null,...s.scene}:{open:false,xray:false,air:false,read:[],only:null,...sum(i)};if(due)next.set={...due,...next.set};due=null;
   for(const k in tags)if(!next.tags?.[k]){tags[k].remove();delete tags[k]}apply(next,onward&&!cut&&!review?undefined:500);
   if(!linked){keep();if(!put&&asked(location.hash))write('')}shout('step',{step:i,id:idOf(i)});   // the # has done its work once they move on by themselves
-  const begun=s.start?.(c);quiet(begun);fill();begun?.then?.(()=>{if(id===run)fill()},()=>{});paintBar();task=make(s);topic(`Step ${i+1} of ${many}`,s.title);card.classList.remove('tight','bare','lean','fine');body.textContent='';if(!i)body.append(h('p','realWarn',T(WARN)));body.append(h('div','say',text(s.say,c)));if(task){body.append(task.el);task.el.hidden=review}else body.append(...list(deep?.after(i)));
+  const begun=s.start?.(c);quiet(begun);fill();begun?.then?.(()=>{if(id===run)fill()},()=>{});paintBar();task=make(s);topic(`Step ${i+1} of ${many}`,s.title);card.classList.remove('tight','bare','lean','fine');body.textContent='';if(!i&&kind==='lesson')body.append(h('p','realWarn',T(WARN)));/* the bench has it above the picture */body.append(h('div','say',text(s.say,c)));if(task){body.append(task.el);task.el.hidden=review}else body.append(...list(deep?.after(i)));
   if(task&&!review){blind=secrets(s);fill()}fresh();footer(!task||review);if(had||onward||linked)titleEl.focus({preventScroll:true});card.scrollTop=0;body.scrollTop=0;
   const top=(!wide.matches||innerHeight<=500)&&prev>=0;if(top)home=true;drawing=false;if(!fit())layout();
   if(top)host.scrollIntoView({block:'start',behavior:rig.calm?'auto':'smooth'});else if(prev>=0)backUp();
@@ -339,7 +339,7 @@ function open(host,L,first){
   rig.mark('want',[]);const box=h('div','why'),yes=`<p class="yes">${T((drill&&!again?first:score[at])?'Right.':'That is it.')}</p>`,under=list(deep?.after(at)),why=()=>text(s.why,c),plays=!!s.play&&!again;box.tabIndex=-1;box.innerHTML=yes;task.el.replaceWith(box);let read=false;goOn(box,()=>read&&!c.busy);
   const show=()=>{if(read)return;read=true;box.innerHTML=yes+why();box.after(...under);c.tell('');footer(true);fit()},look=always=>{if(!again&&(always||!touched)&&id===run)reveal(box,body.querySelector('.dig-row')||box)};
   told=()=>{if(id===run)show()};
-  if(!plays){if(!(again&&s.play))show();/* else the numbers in the reason are not there yet: act() below puts it up when the machine stands at its end */if(!again){if(had)box.focus({preventScroll:true});else speak(yes+' '+why())}look()}
+  if(!plays){if(!(again&&s.play))show();/* else the numbers in the reason are not there yet: act() below puts it up when the machine stands at its end */if(!again){if(had)box.focus({preventScroll:true});else speak(yes+' '+why());backUp()}look()}
   else{
    const w=h('div','watch',`<span>${T('Watch the machine.')}</span>`);w.append(btn('',T('Show me why'),async()=>{await settle();if(id!==run)return;told();if(box.isConnected){box.focus({preventScroll:true});look(true)}}));box.append(w);
    footer(false);fit();if(had)box.focus({preventScroll:true});speak(yes);if(!wide.matches){home=true;by(soonAt().up);seeCard()}else backUp()}

@@ -70,8 +70,6 @@ p.realWarn.realWarn{max-width:78ch;margin:14px 0;padding:10px 14px;border-left:4
 .heroTxt p.realWarn.realWarn,.leadTxt p.realWarn.realWarn{max-width:62ch;margin:16px 0 0}.siteFoot .fine p.realWarn.realWarn{margin:0 0 16px;max-width:84ch}
 .play-body p.realWarn.realWarn{margin:0 0 10px;padding:7px 11px;font-size:.88rem;line-height:1.35}.play-body p.realWarn.realWarn:last-child{margin:12px 0 0}
 #startScreen p.realWarn{max-width:62ch;margin:16px 0 0;font-size:14px;text-align:left}#startScreen .launchFoot{padding-block:12px}
-.benchPage main>p.realWarn.realWarn{max-width:none;margin:0 28px 12px;padding:7px 14px;font-size:.88rem;line-height:1.35}
 /* A short screen has no room for it inside the card of a 3D lesson, so there it stands beside the card, on top of the picture. */
-@media (min-width:900px){.framed .play-card.aside .play-body p.realWarn.realWarn{position:absolute;left:calc(100% + 14px);top:-52px;width:min(560px,calc(100vw - var(--card) - 200px));max-width:none;margin:0;box-shadow:0 8px 26px #0009}}
-@media (max-width:899px){.benchPage main>p.realWarn.realWarn{margin:0 14px 10px}}
+@media (min-width:900px){.framed:has(.play-card.aside) .play-hint{top:auto!important;bottom:14px!important}.framed .play-card.aside .play-body p.realWarn.realWarn{position:absolute;left:calc(100% + 14px);top:-52px;width:min(560px,calc(100vw - var(--card) - 200px));max-width:none;margin:0;box-shadow:0 8px 26px #0009}}
 @media print{p.realWarn.realWarn{background:none;color:#14242e;border-color:#14242e;padding:2pt 0 2pt 8pt}}
