@@ -25,6 +25,7 @@
 .play .deep.out{position:absolute;inset:0 0 0 auto;width:calc(var(--deep) - 2px);border-radius:0 0 15px 15px;opacity:0;transition:opacity .3s ease}.play .deep.out.open{opacity:1}
 .play-card>:is(.play-head,.play-body,.play-foot){transition:opacity .28s ease}
 .play:is(.deeper,.sheet) .play-card>:is(.play-head,.play-body,.play-foot){opacity:0}.play:is(.deeper,.sheet) .play-hint{opacity:0}
+.play:is(.deeper,.sheet) .rig-tag:is(.spot,.grip){display:none}   /* nothing can be carried while the page is out */
 .play-card.drawn{overflow:hidden}.play-card.drawn>:is(.play-head,.play-body,.play-foot){width:390px}
 .deep-roll{flex:1;min-height:0;overflow:auto;-webkit-mask:linear-gradient(transparent,#000 14px);mask:linear-gradient(transparent,#000 14px);overscroll-behavior:contain;padding:20px 26px 6px;scrollbar-width:thin;scrollbar-color:#3c5a6b transparent}.deep.out .deep-roll{padding-right:42px}
 .deep-head .where{display:flex;align-items:center;gap:8px;color:#8fe6f5;font-size:.9rem;font-weight:700}.deep-head .where svg{width:17px;height:17px}.deep-head .where span{color:#a9c0cf;font-weight:600}.deep-head .where span::before{content:"·";margin-right:8px;color:#5f7f90}

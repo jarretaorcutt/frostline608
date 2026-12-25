@@ -1,0 +1,92 @@
+{
+ "cfr10-460": {
+  "title": "10 CFR part 460, energy standards for manufactured homes",
+  "short": "10 CFR part 460",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-460",
+  "opened": "2026-12-24",
+  "note": "Window limits, insulated hatches, sealed joints, and equipment sized with Manual S. The day it starts to apply is not set yet"
+ },
+ "cfr16-460": {
+  "title": "16 CFR part 460, labeling and advertising of home insulation",
+  "short": "16 CFR part 460",
+  "by": "Federal Trade Commission",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-460",
+  "opened": "2026-12-24",
+  "note": "What R-value means, how it is tested, and what a maker's fact sheet has to say"
+ },
+ "cfr24-3280f": {
+  "title": "24 CFR part 3280, subpart F, thermal protection",
+  "short": "24 CFR 3280, subpart F",
+  "by": "U.S. Department of Housing and Urban Development",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-24/subtitle-B/chapter-XX/part-3280/subpart-F",
+  "opened": "2026-12-24",
+  "note": "Factory-built homes: sealed joints, framing as 15 percent of a wall, and what squeezed insulation is worth"
+ },
+ "energyplus-airflow": {
+  "title": "EnergyPlus input output reference: airflow and leaks",
+  "short": "EnergyPlus: air leaks",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "research",
+  "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-airflow.tex",
+  "opened": "2026-12-24",
+  "note": "How temperature difference and wind push air through the gaps of a house"
+ },
+ "energyplus-climate": {
+  "title": "EnergyPlus engineering reference: climate calculations",
+  "short": "EnergyPlus: sun and sky",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "research",
+  "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/climate-sky-and-solar-shading-calculations/climate-calculations.tex",
+  "opened": "2026-12-24",
+  "note": "The ASHRAE clear sky model, month by month"
+ },
+ "energyplus-shading": {
+  "title": "EnergyPlus engineering reference: shading module",
+  "short": "EnergyPlus: sun position",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "research",
+  "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/climate-sky-and-solar-shading-calculations/shading-module.tex",
+  "opened": "2026-12-24",
+  "note": "Where the sun stands, and how sun time differs from clock time"
+ },
+ "energyplus-glass": {
+  "title": "EnergyPlus data set: window glass materials",
+  "short": "EnergyPlus: window glass",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "research",
+  "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/datasets/WindowGlassMaterials.idf",
+  "opened": "2026-12-24",
+  "note": "How much heat plain and low-E glass gives off, and how much sun passes"
+ },
+ "energyplus-materials": {
+  "title": "EnergyPlus data set: ASHRAE 2005 materials",
+  "short": "EnergyPlus: building materials",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "research",
+  "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/datasets/ASHRAE_2005_HOF_Materials.idf",
+  "opened": "2026-12-24",
+  "note": "How well wood, plywood and gypsum board carry heat"
+ },
+ "epa-vermiculite": {
+  "title": "Protect your family from asbestos-contaminated vermiculite insulation",
+  "short": "EPA: vermiculite insulation",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/asbestos/protect-your-family-asbestos-contaminated-vermiculite-insulation",
+  "opened": "2026-12-24",
+  "note": "What it looks like in an attic, and why to leave it alone"
+ }
+}

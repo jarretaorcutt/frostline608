@@ -1,0 +1,123 @@
+{
+ "wm-cgi4": {
+  "title": "CGi Series 4 gas-fired water boiler manual (550-142-302/0520)",
+  "short": "Weil-McLain CGi manual",
+  "by": "Weil-McLain",
+  "year": 2020,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Weil-Mclain-381-359-010-Installation-Instructions.pdf",
+  "copy": "supplyhouse.com files",
+  "opened": "2026-12-24",
+  "note": "Overheating: shut the gas, leave the pump on. No cold water into a hot boiler. Testing the cutoffs, and the expansion tank"
+ },
+ "lochinvar-noble": {
+  "title": "Noble Fire Tube boiler installation and service manual (100275091, revision R)",
+  "short": "Lochinvar Noble manual",
+  "by": "Lochinvar",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Lochinvar-NKC110N-Install.pdf",
+  "copy": "supplyhouse.com files",
+  "opened": "2026-12-24",
+  "note": "Overheating: shut the gas, leave the pump on. What a leak and a tired expansion tank look like"
+ },
+ "stream33-tank": {
+  "title": "Hydronic expansion tanks, installation sheet",
+  "short": "Stream33 expansion tanks",
+  "by": "Stream33",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/fam.s3.2/damprod/Original/10112/Stream33_HydronicExpTank_Install.pdf",
+  "opened": "2026-12-24",
+  "note": "Size, acceptance and air charge of small heating tanks, and when not to touch the air"
+ },
+ "taco-0034e": {
+  "title": "0034ePlus high-efficiency circulator instruction sheet (102-544)",
+  "short": "Taco 0034ePlus sheet",
+  "by": "Taco",
+  "year": 2021,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Taco-0034EP-SF2-Install-Instructions.pdf",
+  "copy": "supplyhouse.com files",
+  "opened": "2026-12-24",
+  "note": "Pump away from the expansion tank, and fill to a higher pressure above 5,000 feet"
+ },
+ "resideo-v8043": {
+  "title": "V8043C, D, F and G zone valve instructions (95C-10926EF-04)",
+  "short": "Resideo V8043 zone valves",
+  "by": "Resideo",
+  "year": 2020,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Honeywell-V8043F1036-Install-Instructions.pdf",
+  "copy": "supplyhouse.com files",
+  "opened": "2026-12-24",
+  "note": "How long a zone valve takes to open, its end switch, its hand lever and its wires"
+ },
+ "hydrostat-4200": {
+  "title": "HydroStat 4200 series gas boiler control manual",
+  "short": "Hydrolevel HydroStat 4200",
+  "by": "Hydrolevel",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Peerless-0107001-HydroStat-User-Guide.pdf",
+  "copy": "supplyhouse.com files",
+  "opened": "2026-12-24",
+  "note": "After low water: let it cool fully, then have it checked before it runs. How to test the cutoff"
+ },
+ "taco-ltr": {
+  "title": "LTR low water cutoff for hot water boilers, instruction sheet (102-338)",
+  "short": "Taco LTR low water cutoff",
+  "by": "Taco",
+  "year": 2009,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Taco%20-%20LTR0243L-1%20-%20Install%20Instructions.pdf",
+  "copy": "supplyhouse.com files",
+  "opened": "2026-12-24",
+  "note": "How a probe feels water, and what a dirty probe does"
+ },
+ "efm-df520": {
+  "title": "DF520 stoker boiler installation and operating manual",
+  "short": "EFM DF520 manual",
+  "by": "Electric Furnace-Man",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/cdn.efmheating.com/DF520-Installation.pdf",
+  "opened": "2026-12-24",
+  "note": "One aquastat with a high limit, an operating setting and a differential"
+ },
+ "spirovent-jr": {
+  "title": "Spirovent Junior air and dirt separators, product overview (JR-3)",
+  "short": "Spirovent Junior",
+  "by": "Spirotherm",
+  "year": 2017,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/VJP125-TM-%20Product%20Overview%20-%20Spirovent.pdf",
+  "copy": "supplyhouse.com files",
+  "opened": "2026-12-24",
+  "note": "Why bubbles leave hot water, and where a separator belongs"
+ },
+ "slantfin-95": {
+  "title": "Multi/Pak 95 baseboard ratings chart",
+  "short": "Slant/Fin ratings",
+  "by": "Slant/Fin",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/SlantFin-174100050-Ratings-Chart.pdf",
+  "copy": "supplyhouse.com files",
+  "opened": "2026-12-24",
+  "note": "Heat from a foot of baseboard with water from 110 to 220°F"
+ },
+ "buderus-sb": {
+  "title": "SB Series condensing boiler brochure",
+  "short": "Buderus SB Series",
+  "by": "Buderus",
+  "kind": "maker",
+  "url": "https://library-mypointnow.s3.amazonaws.com/17-%7D240101.pdf",
+  "opened": "2026-12-24",
+  "note": "Cooler return water makes more of the exhaust condense"
+ },
+ "nac-455c": {
+  "title": "Nevada Administrative Code, chapter 455C: Boilers, elevators and pressure vessels",
+  "short": "NAC 455C",
+  "by": "State of Nevada",
+  "kind": "law",
+  "url": "https://www.leg.state.nv.us/nac/nac-455c.html",
+  "opened": "2026-12-24",
+  "note": "Which controls a boiler needs in Nevada, and what happens after an accident"
+ }
+}

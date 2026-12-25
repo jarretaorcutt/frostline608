@@ -1,0 +1,124 @@
+{
+ "cfr29-1910-269": {
+  "title": "29 CFR 1910.269: Electric power generation, transmission and distribution",
+  "short": "29 CFR 1910.269",
+  "by": "U.S. Department of Labor, OSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-29/section-1910.269",
+  "opened": "2026-12-24",
+  "note": "Appendix C: how little current locks the hand, and what a body counts for in ohms"
+ },
+ "cfr29-1910-304": {
+  "title": "29 CFR 1910.304: Wiring design and protection",
+  "short": "29 CFR 1910.304",
+  "by": "U.S. Department of Labor, OSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-29/section-1910.304",
+  "opened": "2026-12-24",
+  "note": "Which supplies have to be tied to earth"
+ },
+ "cfr29-1910-334": {
+  "title": "29 CFR 1910.334: Use of equipment",
+  "short": "29 CFR 1910.334",
+  "by": "U.S. Department of Labor, OSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-29/section-1910.334",
+  "opened": "2026-12-24",
+  "note": "Who may test a live circuit, and with what meter"
+ },
+ "cfr29-1910-399": {
+  "title": "29 CFR 1910.399: Definitions for the electrical rules",
+  "short": "29 CFR 1910.399",
+  "by": "U.S. Department of Labor, OSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-29/section-1910.399",
+  "opened": "2026-12-24",
+  "note": "What a qualified person is, and when a learner counts as one"
+ },
+ "goodman-rs6200007": {
+  "title": "Service instructions RS6200007r16: condensing units, heat pumps, blowers and coils",
+  "short": "Goodman RS6200007",
+  "by": "Goodman",
+  "year": 2018,
+  "kind": "maker",
+  "url": "https://voomi-assets-public.s3.amazonaws.com/products/2025-07-10/voomi_GOODMAN_ASXC703610_documents_10_link_e0cee84aa5e8b6276721483317c43393814069.pdf",
+  "opened": "2026-12-24",
+  "note": "How to check line voltage, the transformer, the switches and the compressor",
+  "copy": "voomi.com files"
+ },
+ "ideal-61-757": {
+  "title": "61-757 and 61-747 clamp meter: operation and safety manual",
+  "short": "Ideal 61-757",
+  "by": "Ideal Industries",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Ideal-61-747-User%20Guide.pdf",
+  "opened": "2026-12-24",
+  "note": "What CAT III and CAT IV cover, and what to look at before a test",
+  "copy": "supplyhouse.com files"
+ },
+ "fieldpiece-sc260": {
+  "title": "SC260 compact clamp meter: user guide",
+  "short": "Fieldpiece SC260",
+  "by": "Fieldpiece",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/SC260-Fieldpiece-User-Guide.pdf",
+  "opened": "2026-12-24",
+  "note": "How little current a voltmeter lets through",
+  "copy": "supplyhouse.com files"
+ },
+ "bk-mw3366": {
+  "title": "MW3366 clamp meter: user manual",
+  "short": "B&K Precision MW3366",
+  "by": "B&K Precision",
+  "kind": "maker",
+  "url": "https://bkpmedia.s3.amazonaws.com/downloads/manuals/en-us/MW3366_manual.pdf",
+  "opened": "2026-12-24",
+  "note": "Close the jaws around one side of the circuit only"
+ },
+ "rectorseal-ss1": {
+  "title": "Safe-T-Switch SS1 product data sheet",
+  "short": "RectorSeal SS1",
+  "by": "RectorSeal",
+  "year": 2021,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Rectorseal-97085-Submittal-Sheet.pdf",
+  "opened": "2026-12-24",
+  "note": "What a float switch does in the red wire and in the yellow one",
+  "copy": "supplyhouse.com files"
+ },
+ "rectorseal-overflow": {
+  "title": "Condensate overflow shut-off switches and sensors: slides",
+  "short": "RectorSeal: overflow switches",
+  "by": "RectorSeal",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/RectorSeal-83411-Brochure.pdf",
+  "opened": "2026-12-24",
+  "note": "Slides 5 to 8 print section 307.2.3 of the mechanical code. The code itself was not opened",
+  "copy": "supplyhouse.com files"
+ },
+ "resideo-at": {
+  "title": "AT20, AT40, AT72D, AT87 and AT88 transformers: installation instructions (69-1641EF)",
+  "short": "Resideo AT transformers",
+  "by": "Resideo",
+  "year": 2020,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Resideo-AT72D1006-Install%20Instructions.pdf",
+  "opened": "2026-12-24",
+  "note": "The VA rating is the limit, and some models hide a thermal fuse",
+  "copy": "supplyhouse.com files"
+ },
+ "cfr24-3280-811": {
+  "title": "24 CFR 3280.811: Calculations",
+  "short": "24 CFR 3280.811",
+  "by": "U.S. Department of Housing and Urban Development",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-24/section-3280.811",
+  "opened": "2026-12-24",
+  "note": "How the electrical load of a manufactured home is added up"
+ }
+}

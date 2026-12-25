@@ -2956,6 +2956,16 @@
    "library:osha252"
   ]
  },
+ "cfr29-1910-28": {
+  "title": "29 CFR 1910.28: Duty to have fall protection and falling object protection",
+  "short": "29 CFR 1910.28",
+  "by": "U.S. Department of Labor, OSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-D/section-1910.28",
+  "opened": "2026-12-24",
+  "note": "How close to a roof edge you may work, and when you have to be tied off"
+ },
  "cfr29-1910-253": {
   "title": "29 CFR 1910.253: Oxygen-fuel gas welding and cutting",
   "short": "29 CFR 1910.253",

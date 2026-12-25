@@ -3,43 +3,1764 @@
  "title": "Heating and heat pumps",
  "stops": {
   "Start it by hand": {
-   "skill": "hot-01"
+   "skill": "hot-01",
+   "src": [
+    [
+     "jci-rgf19",
+     "p. 33, Heating cycle"
+    ],
+    [
+     "oxbox-j951x",
+     "p. 27, Heating cycle"
+    ],
+    [
+     "sugarman-2007",
+     "p. 60 to 61"
+    ]
+   ],
+   "deep": {
+    "title": "A minute of waiting, on purpose",
+    "say": "<p>Nobody in the house feels warm air for a good minute after the thermostat calls. That is how it should be. Each wait has a job: sweep out old gas, heat the igniter, make sure the flame is real, and warm the metal so the first air is not cold.</p><p>The same care runs the other way when the house is warm. The gas shuts at once. On the two furnaces we read about, the inducer pulls on for 15 or 30 seconds and clears the last burned gas. That is the <b>post-purge</b>. The big blower runs on for a minute or more. It brings in the heat still left in the metal.</p>",
+    "view": {
+     "at": [
+      -3.95,
+      1.75,
+      0.3
+     ],
+     "yaw": -13,
+     "pitch": 8,
+     "dist": 5.6
+    },
+    "mark": [
+     "controlBoard"
+    ],
+    "tags": {
+     "controlBoard": "Keeps the time"
+    },
+    "sum": {
+     "title": "From draft to warm air",
+     "rows": [
+      [
+       "Clear the old gas",
+       15,
+       "seconds",
+       "purge"
+      ],
+      [
+       "Heat the igniter",
+       17,
+       "seconds",
+       "warm"
+      ],
+      [
+       "Light, and prove the flame",
+       7,
+       "seconds",
+       "prove"
+      ],
+      [
+       "Warm the metal",
+       30,
+       "seconds",
+       "metal"
+      ]
+     ],
+     "eq": "purge+warm+prove+metal",
+     "out": [
+      "Wait",
+      "seconds",
+      0
+     ],
+     "note": "The board in this lesson. The inducer also needs a few seconds to get up to speed. Another maker clears the gas for 30 seconds."
+    },
+    "job": "A customer says the blower keeps running after the flame is out. On those two furnaces, a setting on the board keeps it on for 60 to 180 seconds. Time it with the doors on. If it never stops, look at the fan switch on the thermostat first. An open limit switch can hold it on too.",
+    "rule": "At work, OSHA does not let you count on a door switch to make a machine safe. An interlock cannot take the place of lockout, or be the only thing that cuts the power.",
+    "src": [
+     [
+      "jci-rgf19",
+      "p. 31, p. 33 and p. 34, four red flashes"
+     ],
+     [
+      "oxbox-j951x",
+      "p. 27, Heating cycle"
+     ],
+     [
+      "cfr29-1910-333",
+      "paragraph (b)(2)(ii)(B)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "At a customer’s house you take off the lower door, and the furnace goes dead. A switch in the doorway did that. Is it safe to reach in now?",
+     "a": [
+      "Yes, that switch cuts all the power inside",
+      "No, the wires that feed the switch are still live",
+      "Yes, once the thermostat is turned off too"
+     ],
+     "c": 1,
+     "not": [
+      "Follow the power from the breaker panel to the furnace. Which wires does it come through before it gets to that switch?",
+      "",
+      "The thermostat works on 24 volts. What comes in from the breaker panel?"
+     ],
+     "why": "House power still reaches that switch. Shut off the gas and the power and lock it out. Then check your tester on a live circuit, test this one dead, and check the tester again.",
+     "src": [
+      [
+       "jci-rgf19",
+       "p. 33, Blower door safety switch"
+      ],
+      [
+       "cfr29-1910-333",
+       "paragraphs (b)(2)(ii)(B) and (b)(2)(iv)(B)"
+      ]
+     ]
+    }
+   ]
   },
   "Why pull before you burn?": {
-   "skill": "hot-01"
+   "skill": "hot-01",
+   "src": [
+    [
+     "oxbox-j951x",
+     "p. 27, Heating cycle, and p. 40, Pressure switches"
+    ],
+    [
+     "sugarman-2007",
+     "p. 60 to 61"
+    ]
+   ],
+   "deep": {
+    "title": "First it checks the checker",
+    "say": "<p>Suppose the pressure switch is broken and always says yes. The board would believe in a draft that is not there. So it looks at the switch before the inducer starts. The switch has to be <b>open</b>, which means no draft. Only then does the fan start, and the board waits for the switch to <b>close</b>.</p><p>A signal that never changes tells you nothing. The board treats the flame the same way. If it feels a flame when nobody asked for heat, the gas valve may leak or be slow to shut. If you smell gas, touch no switch, get everyone out and call from outside. If you do not, shut that furnace off at the gas, and leave it off until a licensed tech has found out why.</p>",
+    "view": {
+     "part": [
+      "pressureSwitch",
+      "inducer"
+     ],
+     "yaw": -14,
+     "pitch": 8,
+     "fill": 0.5
+    },
+    "set": {
+     "stage": "idle"
+    },
+    "mark": [
+     "pressureSwitch"
+    ],
+    "tags": {
+     "pressureSwitch": "Must be open first"
+    },
+    "job": "The code says the switch is closed when it should be open. Look for a stuck switch, a wire on the wrong terminal, or a jumper somebody left behind. A licensed tech shuts off the gas and the power, proves it dead, takes a wire off the switch and tests it with an ohmmeter. With no fan running it should read open.",
+    "src": [
+     [
+      "oxbox-j951x",
+      "p. 1, What to do if you smell gas, and p. 27, Heating cycle, steps 2 and 3"
+     ],
+     [
+      "jci-rgf19",
+      "p. 34, one and two red flashes"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Another furnace will not start. A licensed tech shuts off the gas and the power, proves it dead and takes one wire off the pressure switch. There is no jumper. The fan stands still, and the switch reads 0.3 ohms. What does that say?",
+     "a": [
+      "The switch is good, since current gets through it",
+      "The switch is stuck closed, with no draft on it",
+      "The switch is broken open, since 0.3 is so small"
+     ],
+     "c": 1,
+     "not": [
+      "It does get through. Should it, while the fan stands still?",
+      "",
+      "An open switch reads OL, too high for the meter. What does a number close to zero mean?"
+     ],
+     "why": "Close to zero ohms means the contacts touch. With no fan pulling, they should be apart. The board is told of a draft that is not there, so it will not light.",
+     "src": [
+      [
+       "jci-rgf19",
+       "p. 34, two red flashes"
+      ],
+      [
+       "oxbox-j951x",
+       "p. 27, Heating cycle, step 2"
+      ],
+      [
+       "carrier-service",
+       "p. 16, what zero and infinite resistance mean"
+      ]
+     ]
+    }
+   ]
   },
   "It will not light": {
-   "skill": "hot-01"
+   "skill": "hot-01",
+   "src": [
+    [
+     "jci-rgf19",
+     "p. 33, Pressure switches, and p. 34, three red flashes"
+    ]
+   ],
+   "deep": {
+    "title": "An inch of water decides",
+    "say": "<p>Suck water one inch up a straw. That is about as hard as this kind of switch is pulled. We measure it in <b>inches of water</b>, because psi is too coarse for it. Inside the switch, the pull moves a thin sheet called a <b>diaphragm</b>, and that works the contacts.</p><p>The switch has two numbers. On one maker’s 80,000 Btu furnace the low switch closes by 0.95 inch at the latest, and opens again near 0.80. The gap keeps it from clicking on and off. It also means a half-blocked vent may let a furnace start, then stop it later.</p>",
+    "view": {
+     "part": [
+      "pressureSwitch",
+      "pressureHose"
+     ],
+     "yaw": -16,
+     "pitch": 8,
+     "fill": 0.42
+    },
+    "mark": [
+     "pressureHose"
+    ],
+    "tags": {
+     "pressureSwitch": "Closes on a tiny pull"
+    },
+    "sum": {
+     "title": "How small is that pull?",
+     "rows": [
+      [
+       "Pull that closes the switch",
+       0.95,
+       "in. of water",
+       "pull"
+      ],
+      [
+       "One psi",
+       27.7,
+       "in. of water",
+       "one"
+      ]
+     ],
+     "eq": "pull/one",
+     "out": [
+      "The same pull",
+      "psi",
+      3
+     ],
+     "note": "A refrigerant gauge cannot show this. It takes a manometer."
+    },
+    "job": "A licensed tech finds the cause with a manometer. Gas and power off, prove it dead, tee it into the hose, close up, start the furnace and only watch. Strong pull but an open switch: the switch or its wires. Weak pull: a blocked vent, water in the drain or hose, a cracked hose, or a tired inducer. Nobody turns the switch’s screw or jumps it to get heat.",
+    "src": [
+     [
+      "carrier-58mvp-ts",
+      "p. 45, pressure switch table, and p. 22, steps 26 to 32"
+     ],
+     [
+      "jci-rgf19",
+      "p. 33, the warning, and p. 34, three red flashes"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A high-efficiency furnace with a plastic vent starts well each time. Ten minutes later it quits, and the code says the pressure switch opened. What is the likely cause?",
+     "a": [
+      "The hose fell off the pressure switch",
+      "Water is lying in a low spot of the vent",
+      "The flame sensor has a coating on it"
+     ],
+     "c": 1,
+     "not": [
+      "With the hose off, would the switch have closed at the start?",
+      "",
+      "That would shut the gas a few seconds after it lights. How long did this one run?"
+     ],
+     "why": "This kind of furnace makes water as it runs. In a sagging pipe it collects and chokes the draft, until the pull is too weak to hold the switch.",
+     "src": [
+      [
+       "carrier-58mvp-ts",
+       "p. 7, code 32, and p. 24, step 34"
+      ],
+      [
+       "jci-rgf19",
+       "p. 23, vents must not sag, and p. 34, six red flashes"
+      ]
+     ]
+    }
+   ]
   },
   "How warm should the air get?": {
-   "skill": "hot-01"
+   "skill": "hot-01",
+   "src": [
+    [
+     "jci-rgf19",
+     "p. 31, Measurement of temperature rise"
+    ],
+    [
+     "sugarman-2007",
+     "p. 21 to 22"
+    ]
+   ],
+   "deep": {
+    "title": "Thin air carries less heat",
+    "say": "<p>The number <b>1.08</b> hides the weight of the air. It is 60 minutes, times 0.075 pound in a cubic foot, times the 0.24 Btu that warms a pound of air one degree. That is air near sea level. At 4,500 feet room air is thinner, and the number is about 0.92.</p><p>The burner feels it too. Each cubic foot of thin air brings less oxygen. So the gas may have to be turned down, or <b>derated</b>. From 2,000 feet up, one maker takes off 4 percent for each 1,000 feet above sea level. Another changes nothing below 8,000. Go by the manual: a fire short of oxygen makes carbon monoxide.</p>",
+    "view": {
+     "at": [
+      -4.6,
+      2.5,
+      0
+     ],
+     "yaw": -24,
+     "pitch": 8,
+     "dist": 8
+    },
+    "set": {
+     "cfm": 1400
+    },
+    "air": true,
+    "tags": {
+     "heatExchanger": null,
+     "supplyDuct": "Too close for the probe"
+    },
+    "chart": {
+     "title": "Rise from the same 76,000 Btu an hour",
+     "x": [
+      "Airflow",
+      "cfm",
+      800,
+      1800
+     ],
+     "y": [
+      "Rise",
+      "°F",
+      20,
+      110
+     ],
+     "lines": [
+      {
+       "name": "Sea level",
+       "vary": "cfm",
+       "read": "rise"
+      },
+      {
+       "name": "4,500 feet, gas not turned down",
+       "pts": [
+        [
+         800,
+         103.3
+        ],
+        [
+         900,
+         91.8
+        ],
+        [
+         1000,
+         82.6
+        ],
+        [
+         1100,
+         75.1
+        ],
+        [
+         1200,
+         68.8
+        ],
+        [
+         1300,
+         63.5
+        ],
+        [
+         1400,
+         59.0
+        ],
+        [
+         1500,
+         55.1
+        ],
+        [
+         1600,
+         51.6
+        ],
+        [
+         1700,
+         48.6
+        ],
+        [
+         1800,
+         45.9
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "cfm",
+      "rise"
+     ],
+     "limits": [
+      {
+       "y": 65,
+       "name": "Most allowed"
+      }
+     ]
+    },
+    "sum": {
+     "title": "The same furnace at 4,500 feet",
+     "rows": [
+      [
+       "Heat into the air",
+       76000,
+       "Btu/h",
+       "heat"
+      ],
+      [
+       "Airflow",
+       "cfm",
+       "cfm"
+      ],
+      [
+       "Number for thin air",
+       0.92,
+       "",
+       "thin"
+      ]
+     ],
+     "eq": "heat/(thin*cfm)",
+     "out": [
+      "Rise, gas not turned down",
+      "°F",
+      0
+     ],
+     "note": "0.92 is 1.08 times 0.85, for room air at that height."
+    },
+    "try": {
+     "key": "cfm",
+     "label": "Airflow",
+     "min": 800,
+     "max": 1700,
+     "step": 50,
+     "unit": "cfm"
+    },
+    "job": "Do not read the supply air right above the furnace. The hot metal shines on the probe, and it reads high. One maker says to measure about 6 feet down the duct. Changing gas pressure or burner parts for the altitude is work for a licensed gas tech.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 21 to 22 and p. 49"
+     ],
+     [
+      "oxbox-j951x",
+      "p. 22, High altitude, and p. 26"
+     ],
+     [
+      "jci-rgf19",
+      "p. 10, High altitude gas orifice conversion, and p. 31, Measurement of temperature rise"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The return air is 68°F. A probe right above the heat exchanger reads 124°F. Six feet down the duct it reads 112°F. What is the rise?",
+     "a": [
+      "44°F",
+      "56°F",
+      "50°F"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "That uses the probe above the hot metal. What else is warming it besides the air?",
+      "That is halfway between the two readings. Only one of the probes feels just the air."
+     ],
+     "why": "112 minus 68 is 44. The probe above the furnace also takes in heat that shines straight off the metal, so it reads higher than the air really is.",
+     "src": [
+      [
+       "jci-rgf19",
+       "p. 31, Measurement of temperature rise"
+      ],
+      [
+       "oxbox-j951x",
+       "p. 26, step 1"
+      ]
+     ]
+    },
+    {
+     "q": "An 80,000 Btu furnace goes into a house at 5,000 feet. Its manual takes off 4 percent of the input for each 1,000 feet above sea level. What should the input be?",
+     "a": [
+      "About 76,800 Btu an hour",
+      "About 64,000 Btu an hour",
+      "Still 80,000 Btu an hour"
+     ],
+     "c": 1,
+     "not": [
+      "That takes off 4 percent once. How many thousands of feet are there?",
+      "",
+      "The gas is the same. Is there as much oxygen in each cubic foot of air?"
+     ],
+     "why": "5 times 4 percent is 20 percent. 80,000 less 20 percent is 64,000. The furnace then makes less heat, so check that it is still enough for the house.",
+     "src": [
+      [
+       "oxbox-j951x",
+       "p. 22, High altitude"
+      ]
+     ]
+    }
+   ]
   },
   "Lights, then quits": {
-   "skill": "hot-01"
+   "skill": "hot-01",
+   "src": [
+    [
+     "jci-rgf19",
+     "p. 33 to 34"
+    ],
+    [
+     "wayne-lc2300",
+     "p. 23"
+    ]
+   ],
+   "deep": {
+    "title": "How a board tells fire from a short",
+    "say": "<p>The rod does not feel heat. The board puts <b>alternating</b> voltage on it, which keeps changing direction. A flame is full of charged bits, so it lets a little current through. The burner is big and the rod is small, so the current flows more easily one way than the other. What comes back is <b>direct</b> current.</p><p>This is <b>flame rectification</b>, and it is hard to fake. If the rod touched the metal, current would flow just as well both ways. The board looks for the one-way part. It is tiny, a few millionths of an amp, called <b>microamps</b>.</p>",
+    "view": {
+     "at": [
+      -3.95,
+      2.8,
+      0.55
+     ],
+     "yaw": 38,
+     "pitch": 20,
+     "dist": 3.1
+    },
+    "tags": {
+     "flameSensor": "Small rod",
+     "burners": "Big metal, to ground"
+    },
+    "sum": {
+     "title": "How far can the signal fall?",
+     "rows": [
+      [
+       "Normal signal",
+       3.7,
+       "microamps",
+       "good"
+      ],
+      [
+       "The board gives up at",
+       0.1,
+       "microamps",
+       "least"
+      ]
+     ],
+     "eq": "good/least",
+     "out": [
+      "Times weaker than normal",
+      "times",
+      0
+     ],
+     "note": "One maker’s board. It warns at 1.5. Another maker calls 4 to 6 normal and 0.5 the least."
+    },
+    "job": "With the gas and power off and proved dead, a trained tech puts a microamp meter in line with the sensor wire. Then they close up, run the furnace and read it hands off. A weak signal is not always a dirty rod. It can be a bad ground, a poor flame, or a rod out of place. For cleaning, one maker wants steel wool and never sandpaper. Another names both. Go by the manual.",
+    "src": [
+     [
+      "wayne-lc2300",
+      "p. 23 and p. 29"
+     ],
+     [
+      "jci-rgf19",
+      "p. 34, Flame sense levels"
+     ],
+     [
+      "carrier-58mvp-ts",
+      "p. 8, p. 26, steps 32 to 37, and p. 45"
+     ],
+     [
+      "oxbox-j951x",
+      "p. 40"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A furnace locked out 40 minutes ago and has been quiet since. The gas and the power are still on. Someone reaches in to look at the burners. What can happen?",
+     "a": [
+      "Nothing, it stays off until someone resets it",
+      "Only a small burn, if the igniter is still warm",
+      "It can start by itself and light the burners"
+     ],
+     "c": 2,
+     "not": [
+      "Is that true for every board? Think of an empty house on a cold night.",
+      "After 40 minutes it is cool. What could make it hot again?",
+      ""
+     ],
+     "why": "Many lockouts end by themselves. The board in this lesson waits about 3 hours, and two other makers we read wait only one. Shut off the gas and the power, lock it out and prove it dead before any hand goes in.",
+     "src": [
+      [
+       "jci-rgf19",
+       "p. 34, Soft lockout"
+      ],
+      [
+       "oxbox-j951x",
+       "p. 40, Important note"
+      ],
+      [
+       "cfr29-1910-333",
+       "paragraph (b)(2)"
+      ]
+     ]
+    },
+    {
+     "q": "This board calls 3.7 microamps normal, warns at 1.5 and gives up at 0.1. You read a steady 1.2, and the house is warm. What do you do?",
+     "a": [
+      "Find out why, before it stops lighting",
+      "Leave it, since the board still accepts it",
+      "Change the board, since it reads too low"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "It works today. What did the reading look like when it was new?",
+      "The board only reports what comes back through the flame. What else is on that path?"
+     ],
+     "why": "The signal has lost two thirds of its strength. Check the rod, its ground and the flame now, and the family does not lose heat on the coldest night.",
+     "src": [
+      [
+       "jci-rgf19",
+       "p. 34, Flame sense levels"
+      ],
+      [
+       "wayne-lc2300",
+       "p. 29"
+      ]
+     ]
+    }
+   ]
   },
   "Fire needs air": {
-   "skill": "hot-02"
+   "skill": "hot-02",
+   "src": [
+    [
+     "oxbox-j951x",
+     "p. 7 to 9"
+    ],
+    [
+     "sugarman-2007",
+     "p. 49"
+    ]
+   ],
+   "deep": {
+    "title": "Count every flame in the room",
+    "say": "<p>This furnace may not be the only thing breathing in there. A gas water heater in the same closet takes its share. So you add up the <b>input</b> of everything that burns fuel, from the plates, and size each opening for the total.</p><p>Then look at the louvers. Their slats block part of the hole, and only the <b>free area</b> between them counts. If the louver’s maker gives no number, one furnace maker figures 60 to 70 percent for metal and 20 to 25 for wood. The rooms behind that door need 50 cubic feet for every 1,000 Btu an hour. If they are smaller, the air has to come from outdoors. In a very tight house it may have to anyway.</p>",
+    "view": {
+     "at": [
+      -3.1,
+      2.4,
+      0.6
+     ],
+     "yaw": -12,
+     "pitch": 8,
+     "dist": 8
+    },
+    "tags": {
+     "burners": "Burns air from the house",
+     "grilleHigh": "Only the gaps count"
+    },
+    "sum": {
+     "title": "A furnace and a water heater in one closet",
+     "rows": [
+      [
+       "Furnace",
+       80000,
+       "Btu/h",
+       "furnace"
+      ],
+      [
+       "Water heater",
+       40000,
+       "Btu/h",
+       "heater"
+      ],
+      [
+       "Open part of a metal louver",
+       60,
+       "%",
+       "open"
+      ]
+     ],
+     "eq": "(furnace+heater)/1000/(open/100)",
+     "out": [
+      "Each louver",
+      "sq in.",
+      0
+     ],
+     "note": "An example: 1 square inch free for each 1,000 Btu an hour, and never under 100. One louver starts within 12 inches of the top, the other within 12 inches of the bottom. Your local code has the last word."
+    },
+    "job": "On a real furnace, a yellow, lazy flame means stop. Shut it off and get everyone into fresh air. If an alarm sounds or anyone feels ill, get out first and call 911 from outside. Then a licensed tech finds the cause, with the dryer and the kitchen and bath fans running, because those can pull a closet short of air.",
+    "rule": "Federal rules for manufactured homes go further. A furnace or gas water heater there must be sealed off from the air in the rooms. It may not burn house air at all.",
+    "src": [
+     [
+      "oxbox-j951x",
+      "p. 6 to 9 and p. 26"
+     ],
+     [
+      "jci-rgf19",
+      "p. 25, table 11"
+     ],
+     [
+      "cfr24-3280-709",
+      "paragraph (d)"
+     ],
+     [
+      "epa-co-protect",
+      "Play it Safe"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A closet holds an 80,000 Btu furnace and a 40,000 Btu water heater. Its louvers open to rooms that hold 5,000 cubic feet. Is there enough air inside for both?",
+     "a": [
+      "Yes, the furnace needs only 4,000 cubic feet",
+      "Yes, if each opening has 120 square inches free",
+      "No, the two together need 6,000 cubic feet"
+     ],
+     "c": 2,
+     "not": [
+      "What else burns gas in that closet?",
+      "The openings only let air through. Is there enough of it behind them?",
+      ""
+     ],
+     "why": "120 thousands of Btu times 50 is 6,000 cubic feet, and there are only 5,000. The louvers can be perfect and it is still short, so this air has to come from outdoors.",
+     "src": [
+      [
+       "oxbox-j951x",
+       "p. 9, Unconfined spaces, and its example"
+      ],
+      [
+       "jci-rgf19",
+       "p. 25"
+      ]
+     ]
+    }
+   ]
   },
   "The alarm goes off": {
-   "skill": "saf-03"
+   "skill": "saf-03",
+   "src": [
+    [
+     "epa-co-indoor",
+     "Steps to Reduce Exposure"
+    ],
+    [
+     "epa-co-protect",
+     "Play it Safe"
+    ]
+   ],
+   "deep": {
+    "title": "A quiet alarm proves nothing",
+    "say": "<p>A home alarm does not sound at the first trace. It weighs how much gas there is and for how long, because that is how the gas harms you. Carbon monoxide takes the place of oxygen in your blood, and it builds up. At 70 parts per million (<b>ppm</b>) an alarm may wait one to four hours. At 150 it has 10 to 50 minutes.</p><p>At 30 ppm it is built to stay quiet for at least 30 days. So trust people too. Headache, dizziness and a sick stomach that clear up outdoors are an alarm of their own. Get everyone out, and call 911 from there.</p>",
+    "view": {
+     "part": "coAlarm",
+     "yaw": -13,
+     "pitch": 4,
+     "fill": 0.28
+    },
+    "tags": {
+     "coAlarm": null
+    },
+    "chart": {
+     "title": "When a home alarm has to sound",
+     "x": [
+      "Carbon monoxide",
+      "ppm",
+      50,
+      420
+     ],
+     "y": [
+      "Time",
+      "minutes",
+      0,
+      250
+     ],
+     "lines": [
+      {
+       "name": "Sounds by now at the latest",
+       "pts": [
+        [
+         70,
+         240
+        ],
+        [
+         150,
+         50
+        ],
+        [
+         400,
+         15
+        ]
+       ]
+      },
+      {
+       "name": "May not sound before this",
+       "pts": [
+        [
+         70,
+         60
+        ],
+        [
+         150,
+         10
+        ],
+        [
+         400,
+         4
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      150,
+      50
+     ],
+     "dotName": "At 150 ppm",
+     "note": "Tested at 70, 150 and 400 ppm. The lines only join those points."
+    },
+    "job": "Wear a carbon monoxide meter on a no-heat call and watch it from the front door on. With no gas stove, EPA puts homes at 0.5 to 5 ppm. Near a well-adjusted gas stove, 5 to 15 is common. A number that climbs has a source. Take everyone out with you, and call 911 from outside.",
+    "rule": "For workers, OSHA’s limit is 50 ppm averaged over 8 hours. NIOSH recommends no more than 35. For outdoor air, the national standard is 9 ppm over 8 hours. None of these is a level home alarms are tested to sound at.",
+    "src": [
+     [
+      "honeywell-5800co",
+      "p. 1, CO levels and time to alarm"
+     ],
+     [
+      "kidde-copd",
+      "CO sensor alarm times"
+     ],
+     [
+      "epa-co-indoor",
+      "Health Effects, and Exposure Limits"
+     ],
+     [
+      "epa-co-average",
+      "Levels in Homes, and Standards or Guidelines"
+     ],
+     [
+      "cfr29-1910-1000",
+      "table Z-1"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "In another house, two people wake up with a headache and a sick stomach all week. By lunch at work both feel fine. The furnace runs all night, and their alarm is quiet. What fits best?",
+     "a": [
+      "The flu, which one of them gave to the other",
+      "Carbon monoxide, so get out and call for help",
+      "Dry winter air, so they should run a humidifier"
+     ],
+     "c": 1,
+     "not": [
+      "The flu goes along to work with you. What is different about where they are at lunch?",
+      "",
+      "Dry air can sting your nose. Would it make two people sick at the same hours each day?"
+     ],
+     "why": "It fades away from home and comes back at night, so it points at the house. A quiet alarm does not rule it out. Everyone goes outside, calls 911 from there, and sees a doctor.",
+     "src": [
+      [
+       "epa-co-protect",
+       "CO Poisoning Symptoms, and Play it Safe"
+      ],
+      [
+       "epa-co-indoor",
+       "Health Effects"
+      ],
+      [
+       "honeywell-5800co",
+       "p. 1, CO levels and time to alarm"
+      ]
+     ]
+    }
+   ]
   },
   "The one that turns around": {
-   "skill": "hot-03"
+   "skill": "hot-03",
+   "src": [
+    [
+     "carrier-service",
+     "p. 28"
+    ],
+    [
+     "danfoss-stf",
+     "p. 3 to 4"
+    ]
+   ],
+   "deep": {
+    "title": "The coil steers, the pressure pushes",
+    "say": "<p>The small electric coil does not push the slide. It only moves a little <b>pilot valve</b>. That lets the pressure out of one end, and the high pressure at the other end shoves the slide across. So the valve needs a running compressor. With the same pressure on both sides, there is nothing to push with.</p><p>A slide that sticks halfway is a sly fault. Hot gas slips straight across into the suction pipe. The low side climbs, the high side sinks, and it looks just like a worn-out compressor. An expansion valve that has failed can look the same. So measure before you blame the compressor.</p>",
+    "view": {
+     "part": [
+      "reversingValve",
+      "pilotValve"
+     ],
+     "yaw": -12,
+     "pitch": 9,
+     "fill": 0.55
+    },
+    "set": {
+     "mode": "heat",
+     "outdoor": 47
+    },
+    "tags": {
+     "pilotValve": "Steers",
+     "slide": "Pushed by pressure",
+     "reversingValve": null
+    },
+    "sum": {
+     "title": "What pushes the slide",
+     "rows": [
+      [
+       "Head pressure",
+       "head",
+       "psig"
+      ],
+      [
+       "Suction pressure",
+       "suction",
+       "psig"
+      ]
+     ],
+     "eq": "head-suction",
+     "out": [
+      "Push on each square inch",
+      "psi",
+      0
+     ]
+    },
+    "try": {
+     "key": "outdoor",
+     "label": "Outdoor air",
+     "min": 10,
+     "max": 60,
+     "step": 1,
+     "unit": "°F"
+    },
+    "job": "A trained tech shuts the unit off, locks it out, proves it dead and clamps remote probes on the pipes at the valve. Then close it up, start it and keep your hands off. Compare the cold gas going into the valve with the same gas going out to the compressor. In a good valve the two are close. If it comes out much warmer, hot gas is leaking across.",
+    "rule": "Changing this valve opens the system. The refrigerant has to be recovered first, by someone certified under Section 608 or a registered apprentice a certified tech is watching the whole time.",
+    "src": [
+     [
+      "danfoss-stf",
+      "p. 3 to 4"
+     ],
+     [
+      "carrier-service",
+      "p. 28"
+     ],
+     [
+      "rheem-rp14",
+      "p. 42, low head, high vapor pressures"
+     ],
+     [
+      "cfr82-156",
+      "paragraph (a)"
+     ],
+     [
+      "cfr82-161",
+      "paragraph (a)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A heat pump runs with a low head and a high suction pressure. The cold gas goes into the reversing valve at 45°F and comes out to the compressor at 78°F. What is most likely?",
+     "a": [
+      "The valve lets hot gas leak across",
+      "The compressor has worn out",
+      "The system is low on refrigerant"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "The pressures fit that too. But could a worn compressor warm the gas inside the valve?",
+      "Low charge pulls the suction pressure down. Which way did this one go?"
+     ],
+     "why": "Between the two probes there is nothing but the valve. The gas gained 33 degrees in there, so something hot is getting in. The compressor may be fine.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 28"
+      ],
+      [
+       "rheem-rp14",
+       "p. 42"
+      ]
+     ]
+    },
+    {
+     "q": "A new thermostat goes in. Now the house gets heat when it asks for cooling, and cooling when it asks for heat. The unit runs well both ways. What is the likely cause?",
+     "a": [
+      "The slide is stuck in the middle",
+      "The valve coil gets power in the wrong mode",
+      "The compressor is wired to run backward"
+     ],
+     "c": 1,
+     "not": [
+      "Then it would do neither one well. This one does both, at the wrong time.",
+      "",
+      "Turning a compressor around does not trade the coils. What part does?"
+     ],
+     "why": "Some makers power the coil in cooling, others in heating. The new thermostat has to be set up for the one that is on the wall outside.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 33, section 7.7"
+      ],
+      [
+       "carrier-service",
+       "p. 15"
+      ]
+     ]
+    }
+   ]
   },
   "Heat from cold air?": {
-   "skill": "hot-03"
+   "skill": "hot-03",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 15"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 31"
+    ]
+   ],
+   "deep": {
+    "title": "Cold is only less heat",
+    "say": "<p>Heat runs out at about 460 degrees below zero. Next to that, a freezing day is warm, and its air has plenty to give. The hard part is getting at it. The coil must be colder than the air, so on a cold day it runs at a lower pressure. Its vapor is thinner, and each turn of the compressor picks up fewer pounds.</p><p>So the heat falls with the weather. The electricity falls much less. The gap between the two is what came in from outdoors, and it shrinks. Heat out for each unit of electricity in is the <b>coefficient of performance</b>, or <b>COP</b>.</p>",
+    "view": {
+     "at": [
+      7.0,
+      1.75,
+      0
+     ],
+     "yaw": -20,
+     "pitch": 9,
+     "dist": 6.4
+    },
+    "air": true,
+    "tags": {
+     "outdoorCoil": "Heat comes in here"
+    },
+    "chart": {
+     "title": "Heat out, electricity in",
+     "x": [
+      "Outdoor air",
+      "°F",
+      0,
+      60
+     ],
+     "y": [
+      "Heat",
+      "Btu/h",
+      0,
+      45000
+     ],
+     "lines": [
+      {
+       "name": "Heat to the house",
+       "vary": "outdoor",
+       "read": "gives"
+      },
+      {
+       "name": "Electricity, as heat",
+       "pts": [
+        [
+         0,
+         7800
+        ],
+        [
+         10,
+         8600
+        ],
+        [
+         20,
+         9100
+        ],
+        [
+         30,
+         9500
+        ],
+        [
+         40,
+         9800
+        ],
+        [
+         50,
+         10100
+        ],
+        [
+         60,
+         10300
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "outdoor",
+      "gives"
+     ],
+     "note": "The heat pump in this lesson, without frost. Others do better or worse."
+    },
+    "sum": {
+     "title": "How much came from outdoors?",
+     "rows": [
+      [
+       "Heat to the house",
+       "gives",
+       "Btu/h"
+      ],
+      [
+       "Electric power",
+       "watts",
+       "watts"
+      ]
+     ],
+     "eq": "100-watts*3.412/gives*100",
+     "out": [
+      "From the outdoor air",
+      "%",
+      0
+     ],
+     "note": "One watt is 3.412 Btu an hour."
+    },
+    "try": {
+     "key": "outdoor",
+     "label": "Outdoor air",
+     "min": 0,
+     "max": 60,
+     "step": 1,
+     "unit": "°F"
+    },
+    "job": "A gas furnace sends out a little very hot air. A heat pump sends out a lot of air that is only warm, so people hold a hand to the register and say the heat is broken. Do not judge it by hand. Read the return and the supply with a thermometer, and compare the rise with the maker’s table for that weather.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 15 and p. 19"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 31 and p. 78 to 79"
+     ],
+     [
+      "lennox-14hpx",
+      "p. 27, table 4: vapor pressure falls with the outdoor air. P. 31, Heat Pump Operation"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "At 17°F a heat pump puts 22,200 Btu an hour into a house and uses 2,620 watts. A watt is 3.412 Btu an hour. How much heat came from outdoors each hour?",
+     "a": [
+      "About 22,200 Btu",
+      "About 19,600 Btu",
+      "About 13,300 Btu"
+     ],
+     "c": 2,
+     "not": [
+      "That is all of it. Does the electricity turn into heat as well?",
+      "That takes 2,620 straight off. Are watts and Btu an hour the same size?",
+      ""
+     ],
+     "why": "2,620 times 3.412 is about 8,900 Btu from the electricity. 22,200 less 8,900 leaves 13,300. Even at 17°F, more than half came out of the cold air.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 19"
+      ],
+      [
+       "kirkpatrick-2017",
+       "p. 31"
+      ]
+     ]
+    }
+   ]
   },
   "When does it frost?": {
-   "skill": "hot-03"
+   "skill": "hot-03",
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 74 to 75"
+    ]
+   ],
+   "deep": {
+    "title": "Frost needs cold and water",
+    "say": "<p>A coil below 32°F can still stay clean. To collect frost it must also be colder than the <b>dew point</b>. That is the temperature where the water in the air starts to come out. In damp air the dew point sits close to the air temperature, so a coil 10 degrees colder gets under it.</p><p>Dry air is another story. At 35°F and 30 percent humidity the dew point is near 9°F, and a 24°F coil stays bare. Bitter cold air holds very little water at all. So damp days near freezing are the worst. One draft standard counts on defrost between 17 and 47°F, and on more of it where winters are wet.</p>",
+    "view": {
+     "part": "outdoorCoil",
+     "yaw": -26,
+     "pitch": 8,
+     "fill": 0.75
+    },
+    "set": {
+     "outdoor": 38,
+     "frost": 0
+    },
+    "tags": {
+     "outdoorCoil": "Colder than the air"
+    },
+    "chart": {
+     "title": "Frost grows where the coil is below both",
+     "x": [
+      "Outdoor air",
+      "°F",
+      10,
+      60
+     ],
+     "y": [
+      "Temperature",
+      "°F",
+      -20,
+      60
+     ],
+     "lines": [
+      {
+       "name": "Clean coil",
+       "vary": "outdoor",
+       "read": "coil"
+      },
+      {
+       "name": "Dew point, damp day (90%)",
+       "pts": [
+        [
+         10,
+         7.9
+        ],
+        [
+         20,
+         17.8
+        ],
+        [
+         30,
+         27.7
+        ],
+        [
+         40,
+         37.3
+        ],
+        [
+         50,
+         47.2
+        ],
+        [
+         60,
+         57.1
+        ]
+       ]
+      },
+      {
+       "name": "Dew point, dry day (30%)",
+       "pts": [
+        [
+         10,
+         -12.8
+        ],
+        [
+         20,
+         -3.8
+        ],
+        [
+         30,
+         5.2
+        ],
+        [
+         40,
+         13.4
+        ],
+        [
+         50,
+         21.2
+        ],
+        [
+         60,
+         28.9
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "outdoor",
+      "coil"
+     ],
+     "dotName": "Coil",
+     "limits": [
+      {
+       "y": 32,
+       "name": "Freezing"
+      }
+     ]
+    },
+    "try": {
+     "key": "outdoor",
+     "label": "Outdoor air",
+     "min": 10,
+     "max": 60,
+     "step": 1,
+     "unit": "°F"
+    },
+    "job": "An even white coat that melts off now and then is normal. A block of ice is not. Lock out the power, prove it dead, and let the ice melt. Do not chip at it. The tubes are thin, and a hole lets the charge out. Then a tech looks for a dead fan, blocked drain holes, a failed defrost sensor or low refrigerant.",
+    "src": [
+     [
+      "kirkpatrick-2017",
+      "p. 9 and p. 74 to 75"
+     ],
+     [
+      "acca-manual-zr",
+      "p. 72, a draft"
+     ],
+     [
+      "lennox-14hpx",
+      "p. 27, tables 3 and 4: at 40°F outside, 84 to 100 psig, which is about 23 to 32°F. P. 31, frost below 45°F"
+     ],
+     [
+      "rheem-rp14",
+      "p. 10 and p. 31 to 32"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "On another day it is wet and 50°F outside, and the dew point is 46°F. The whole outdoor coil runs at 36°F. What collects on it?",
+     "a": [
+      "Frost, which calls for a defrost",
+      "Water, which drips off the coil",
+      "Nothing, so the coil stays dry"
+     ],
+     "c": 1,
+     "not": [
+      "Frost is frozen water. Is 36°F cold enough to freeze it?",
+      "",
+      "Compare the coil with the dew point. Which one is colder?"
+     ],
+     "why": "The coil is colder than the dew point, so water comes out of the air. It is warmer than 32°F, so the water stays liquid. Frost takes both.",
+     "src": [
+      [
+       "kirkpatrick-2017",
+       "p. 9 and p. 74 to 75"
+      ]
+     ]
+    }
+   ]
   },
   "Melt it": {
-   "skill": "hot-03"
+   "skill": "hot-03",
+   "src": [
+    [
+     "carrier-service",
+     "p. 15"
+    ],
+    [
+     "rheem-rp14",
+     "p. 31 to 32"
+    ]
+   ],
+   "deep": {
+    "title": "The house pays for the melting",
+    "say": "<p>Where does the heat for melting come from? Most of it, out of the rooms. For these minutes the indoor coil is the cold one, so the machine takes heat from the house and sends it outside. The backup strips make up for it.</p><p>So a good control defrosts no more than it must. A <b>timed</b> one waits until the coil is near freezing, then lets 30, 60 or 90 minutes of running go by. A <b>demand</b> one compares the coil with the outdoor air. When the coil is much colder than it should be, frost is in the way. Either kind stops at a set coil temperature, or after 10 to 14 minutes.</p>",
+    "view": {
+     "at": [
+      2.35,
+      2.35,
+      0
+     ],
+     "yaw": 14,
+     "pitch": 9,
+     "dist": 6.2
+    },
+    "air": true,
+    "tags": {
+     "indoorCoil": null,
+     "auxHeat": "Makes up for it"
+    },
+    "sum": {
+     "title": "If the strips stayed off",
+     "rows": [
+      [
+       "Air from the rooms",
+       "back",
+       "°F"
+      ],
+      [
+       "Heat taken out of it",
+       18000,
+       "Btu/h",
+       "heat"
+      ],
+      [
+       "Airflow indoors",
+       1200,
+       "cfm",
+       "air"
+      ]
+     ],
+     "eq": "back-heat/(1.08*air)",
+     "out": [
+      "Air back to the rooms",
+      "°F",
+      0
+     ],
+     "note": "The heat pump in this lesson. 1.08 is for air near sea level."
+    },
+    "job": "Cold air from the registers during defrost usually means the strips did not come on. A trained tech starts a defrost with the test pins on the board. The outdoor fan should stop, the valve should whoosh, and the board should call for the strips. That board is live. It takes rated gloves, eye protection and a CAT III 600 V meter, and nobody does it alone.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 15 to 16 and p. 28"
+     ],
+     [
+      "rheem-rp14",
+      "p. 31 to 32: a demand defrost compares the two temperatures"
+     ],
+     [
+      "lennox-14hpx",
+      "p. 29"
+     ],
+     [
+      "sugarman-2007",
+      "p. 21 to 22"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "It is July and the unit is cooling. About once an hour the outdoor fan stops for ten minutes while the compressor runs on, and the electric strips come on. What is the likely cause?",
+     "a": [
+      "The fan motor overheats and rests",
+      "The defrost sensor is stuck closed",
+      "The refrigerant charge is too low"
+     ],
+     "c": 1,
+     "not": [
+      "A hot motor would stop the fan. Would it turn on the strips as well?",
+      "",
+      "That can ice up the indoor coil. Would it stop the outdoor fan by the clock?"
+     ],
+     "why": "The sensor tells the board that the coil is freezing, even in July. So the board runs a defrost each time its clock is up. Ten minutes is its time limit.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 16, If defrost thermostat is stuck closed"
+      ]
+     ]
+    }
+   ]
   },
   "When it cannot keep up": {
-   "skill": "hot-03"
+   "skill": "hot-03",
+   "src": [
+    [
+     "acca-manual-zr",
+     "p. 72, a draft"
+    ],
+    [
+     "rheem-rp14",
+     "p. 31, section 6.3"
+    ]
+   ],
+   "deep": {
+    "title": "Move the other line",
+    "say": "<p>Two lines cross at the balance point. One belongs to the heat pump, the other to the house. Most people reach for a bigger heat pump. But the house line can move too. This house loses 800 Btu an hour for each degree it gets colder outside. Seal and insulate it until it loses 500, and the lines cross near 19°F.</p><p>A machine that is too big has its own price. It starts and stops often, costs more, and handles damp summer air worse. So look at the house first. Then size the machine, and let backup heat cover the few coldest nights.</p>",
+    "view": {
+     "at": [
+      2.45,
+      2.45,
+      0.2
+     ],
+     "yaw": 6,
+     "pitch": 7,
+     "dist": 6
+    },
+    "set": {
+     "outdoor": 12
+    },
+    "tags": {
+     "auxHeat": "Fills the gap"
+    },
+    "chart": {
+     "title": "One heat pump, two houses",
+     "x": [
+      "Outdoor air",
+      "°F",
+      0,
+      60
+     ],
+     "y": [
+      "Heat",
+      "Btu/h",
+      0,
+      55000
+     ],
+     "lines": [
+      {
+       "name": "Heat pump gives",
+       "vary": "outdoor",
+       "read": "gives"
+      },
+      {
+       "name": "This house needs",
+       "pts": [
+        [
+         0,
+         52000
+        ],
+        [
+         60,
+         4000
+        ]
+       ]
+      },
+      {
+       "name": "The same house, sealed",
+       "pts": [
+        [
+         0,
+         32500
+        ],
+        [
+         60,
+         2500
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "outdoor",
+      "gives"
+     ],
+     "note": "Below a crossing, backup heat makes up the difference."
+    },
+    "sum": {
+     "title": "Backup heat this house needs",
+     "rows": [
+      [
+       "House needs",
+       "needs",
+       "Btu/h"
+      ],
+      [
+       "Heat pump gives",
+       "gives",
+       "Btu/h"
+      ]
+     ],
+     "eq": "(needs-gives)/3412",
+     "out": [
+      "Electric heat",
+      "kW",
+      1
+     ],
+     "note": "One kilowatt makes 3,412 Btu an hour."
+    },
+    "try": {
+     "key": "outdoor",
+     "label": "Outdoor air",
+     "min": 0,
+     "max": 30,
+     "step": 1,
+     "unit": "°F"
+    },
+    "job": "Strips that run on a mild day are a fault or a setting, unless the unit is in a defrost. See that the outdoor unit really runs, then how the thermostat is set up. A certified tech checks the charge. Turning it up many degrees at once can call the strips too. A draft standard says to lock them out above the balance point.",
+    "rule": "DOE’s energy rule for manufactured homes says the controls must keep electric backup off while the heat pump can carry the load, except in defrost. The date it starts has not been set yet.",
+    "src": [
+     [
+      "acca-manual-zr",
+      "p. 72, a draft"
+     ],
+     [
+      "acca-jsd",
+      "p. 21"
+     ],
+     [
+      "cfr10-460-202",
+      "paragraph (c), and section 460.1 for the date"
+     ],
+     [
+      "sugarman-2007",
+      "p. 19"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The same house gets sealed and insulated. Now at 12°F it needs only 26,500 Btu an hour, and the heat pump still gives 20,000. One kilowatt of electric heat makes 3,412 Btu an hour. How much backup does it take?",
+     "a": [
+      "About 7.8 kilowatts",
+      "About 1.9 kilowatts",
+      "About 5.9 kilowatts"
+     ],
+     "c": 1,
+     "not": [
+      "That would heat the house alone. Has the heat pump stopped?",
+      "",
+      "That matches what the heat pump gives. How much is still missing?"
+     ],
+     "why": "26,500 less 20,000 is 6,500 Btu an hour still missing. Divide by 3,412, and you get 1.9. Before the work this house needed more than three times as much backup on the same night.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 31, section 6.3"
+      ],
+      [
+       "sugarman-2007",
+       "p. 19"
+      ]
+     ]
+    }
+   ]
   },
   "Three kinds of heat": {
-   "skill": "hot-03"
+   "skill": "hot-03",
+   "src": [
+    [
+     "cfr10-430-32e",
+     "paragraph (e)(1)"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 31"
+    ]
+   ],
+   "deep": {
+    "title": "Nothing wasted can still cost more",
+    "say": "<p>Plain wires lose nothing in the house, and they are often the dearest heat of the three. What counts is the price of the heat that reaches the rooms. A <b>kilowatt-hour</b> of electricity holds 3,412 Btu. A <b>therm</b> of gas holds 100,000.</p><p>Say gas costs $1.50 a therm and electricity 17 cents a kilowatt-hour. Then 100,000 Btu cost $1.58 from a 95 percent furnace and $4.98 from wires. To match the gas, a heat pump has to give about 3.2 units for each one it uses. This one does that on a mild day, but not on a bitter one.</p>",
+    "view": {
+     "at": [
+      1.35,
+      2.1,
+      0
+     ],
+     "yaw": -6,
+     "pitch": 10,
+     "dist": 21
+    },
+    "tags": {
+     "burners": "From fuel",
+     "outdoorCoil": "From outdoors",
+     "auxHeat": "From wires"
+    },
+    "chart": {
+     "title": "Where the heat pump beats the gas",
+     "x": [
+      "Outdoor air",
+      "°F",
+      0,
+      60
+     ],
+     "y": [
+      "Heat for each unit of electricity",
+      "",
+      0,
+      5
+     ],
+     "lines": [
+      {
+       "name": "This heat pump",
+       "vary": "outdoor",
+       "read": "cop"
+      }
+     ],
+     "dot": [
+      "outdoor",
+      "cop"
+     ],
+     "limits": [
+      {
+       "y": 3.2,
+       "name": "Costs the same as gas"
+      },
+      {
+       "y": 1,
+       "name": "Plain wires"
+      }
+     ],
+     "note": "Example prices: gas $1.50 a therm, electricity 17 cents a kilowatt-hour. Take yours from the bill."
+    },
+    "sum": {
+     "title": "100,000 Btu from the heat pump",
+     "rows": [
+      [
+       "Electricity for 100,000 Btu",
+       29.3,
+       "kWh",
+       "kwh"
+      ],
+      [
+       "Price",
+       0.17,
+       "dollars a kWh",
+       "price"
+      ],
+      [
+       "Heat for each unit of electricity",
+       "cop",
+       ""
+      ]
+     ],
+     "eq": "kwh*price/cop",
+     "out": [
+      "Cost",
+      "dollars",
+      2
+     ],
+     "note": "Backup strips, and the power for the furnace’s own fan, are left out."
+    },
+    "try": {
+     "key": "outdoor",
+     "label": "Outdoor air",
+     "min": 0,
+     "max": 60,
+     "step": 1,
+     "unit": "°F"
+    },
+    "job": "Where a heat pump sits on top of a gas furnace, the thermostat can have an outdoor setting where gas takes over. That is called <b>dual fuel</b>. Work the setting out from the customer’s own two bills, and check that the heat pump can still carry the house down to there. A number that saved money next door can cost money here.",
+    "rule": "An indoor gas furnace made for homes today must turn at least 80 percent of its fuel into heat over a year. For those made from December 18, 2028 on, federal rules ask for 95.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 19"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 31"
+     ],
+     [
+      "rheem-rp14",
+      "p. 31, section 6.4"
+     ],
+     [
+      "cfr10-430-32e",
+      "paragraphs (e)(1)(ii) and (iii)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Last winter an electric furnace used 9,000 kilowatt-hours to heat a house. A heat pump takes over. Backup heat included, it averages 2.5 units of heat for each unit of electricity. The winter is the same. How much will it use?",
+     "a": [
+      "About 3,600 kilowatt-hours",
+      "About 6,500 kilowatt-hours",
+      "About 9,000 kilowatt-hours"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "That takes 2,500 off. The 2.5 is not an amount to take away. What does it say about each unit?",
+      "The house needs the same heat. Does all of it have to come from the meter this time?"
+     ],
+     "why": "The house still needs 9,000 kilowatt-hours of heat. Divide by 2.5, and the meter shows 3,600. The other 5,400 come in from outdoors.",
+     "src": [
+      [
+       "kirkpatrick-2017",
+       "p. 31"
+      ]
+     ]
+    }
+   ]
   }
  }
 }

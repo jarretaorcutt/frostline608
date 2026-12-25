@@ -1,0 +1,22 @@
+{
+ "epa-co-level": {
+  "title": "What is the average level of carbon monoxide in homes?",
+  "short": "EPA: carbon monoxide in homes",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/indoor-air-quality-iaq/what-average-level-carbon-monoxide-homes",
+  "opened": "2026-12-24",
+  "note": "0.5 to 5 ppm in homes without gas stoves, 5 to 15 near a well set gas stove, 30 or more near a badly set one"
+ },
+ "brk-co7b01d": {
+  "title": "CO7B01D carbon monoxide alarm, specification sheet",
+  "short": "First Alert CO7B01D",
+  "by": "First Alert (Resideo Technologies)",
+  "year": 2026,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/BRK_CO7B01D_Specification-Sheet_10.28.26.pdf",
+  "opened": "2026-12-24",
+  "note": "How long a home alarm waits at 70, 150 and 400 ppm, and that it stays quiet at 30"
+ }
+}

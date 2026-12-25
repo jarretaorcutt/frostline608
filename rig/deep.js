@@ -120,6 +120,8 @@ const deep=function(P){
  /** Every setting of the machine, each as text, so lists and empty ones are compared and put back too. */
  const pack=()=>{const o={},s=S()?.state;for(const k in s||{})try{o[k]=JSON.stringify(s[k])}catch{}return o};
  const stood=()=>({state:{...P.state,set:{...P.state.set},tags:{...P.state.tags}},set:pack(),look:S()?Object.fromEntries(Object.entries(LOOK).map(([k,f])=>[k,!!S()[f]])):{},view:rig.view(true),home:{...rig.home}});
+ /** Labels that the answer of the step left in the picture. A page sends them away by the name of their part, or all of them with "*": their numbers belong to the step and not to what the page is about. They come back when it closes. */
+ const aside=(d,v)=>{const out=Object.entries(d.tags||{}).filter(q=>q[1]===null).map(q=>q[0]);if(out.length)for(const t of c._t||[])if(out.includes('*')||out.includes(t.own))t.hide(v)};
  /** The settings that are not what they were, with what they were. */
  const moved=w=>{const now=pack(),o={};for(const k of new Set([...Object.keys(w.set),...Object.keys(now)]))if(now[k]!==w.set[k])o[k]=w.set[k]===undefined?undefined:JSON.parse(w.set[k]);return Object.keys(o).length?o:null};
  const scene=w=>{for(const k in P.state)delete P.state[k];Object.assign(P.state,w.state)};
@@ -162,11 +164,11 @@ const deep=function(P){
   // A screen reader hears what came of it once the slider rests, not at every step on the way.
   hand?.on(()=>{clearTimeout(turn);turn=setTimeout(()=>{status.textContent=m.said()},700)});
   if(typeof ResizeObserver==='function'){const ro=new ResizeObserver(()=>page===p&&p.size());ro.observe(cols);ro.observe(host);off.push(()=>ro.disconnect())}
-  const now={};for(const k of ['set','tags','open','xray','air','only','mark'])if(d[k]!==undefined)now[k]=k==='set'?JSON.parse(JSON.stringify(d.set)):d[k];if(!d.mark)now.mark=[];if(!S())for(const k of ['set','open','xray','air','only'])delete now[k];P.apply(now,900);if(q&&d.set?.[q.key]!==undefined)hand.set(d.set[q.key]);
+  const now={};for(const k of ['set','tags','open','xray','air','only','mark'])if(d[k]!==undefined)now[k]=k==='set'?JSON.parse(JSON.stringify(d.set)):d[k];if(!d.mark)now.mark=[];if(!S())for(const k of ['set','open','xray','air','only'])delete now[k];P.apply(now,900);aside(d,true);if(q&&d.set?.[q.key]!==undefined)hand.set(d.set[q.key]);
   title.focus({preventScroll:true});P.lay('deeper');const solo=P.solo();P.quiet((async()=>{if(d.view)await solo.fly(d.view,1300);await L.stops[i].deep?.(solo)})())}
  /** Slide it back in. The machine and the camera go back to where they were. o.leave: the student moved on, so there is nothing to go back to. o.next: a follow-up question comes in its place. */
  function close(o={}){
-  if(!page)return;const {el,cut,was,d,from,had,y,off,ch}=page,big=wide();P.halt();for(const f of off)f();page=null;lock(false);
+  if(!page)return;const {el,cut,was,d,from,had,y,off,ch}=page,big=wide();P.halt();for(const f of off)f();aside(d,false);page=null;lock(false);
   for(const e of hidden)e.inert=false;el.inert=true;el.classList.remove('open');host.classList.remove('deeper','sheet','full');P.fresh();card.style.height=big&&from?from+'px':'';
   let t=0;gone=()=>{gone=null;clearTimeout(t);ch?.off();el.remove();if(!page){card.style.height='';card.classList.remove('drawn');P.layout();P.fit()}};t=setTimeout(gone,rig.calm?0:big?620:420);P.layout();
   if(o.leave){const set=S()&&moved(was);if(set)S().set(set,0);scene(was);P.lift(true);return}
@@ -216,7 +218,7 @@ const deep=function(P){
  /** What is wrong with the page of one step, for tests: a part this machine does not have, a reading that gives no number here, a chart that cannot be drawn, a slider that moves nothing. */
  function check(i){
   const d=P.extra(i)?.deep,bad=[],st=S()?.state;if(!d)return bad;const ask=tools(d),num=k=>typeof k==='number'||Number.isFinite(ask.val(k)),spec=d.chart&&Rig.chart?.given(d.chart),q=handle(d);
-  for(const n of [d.mark,Object.keys(d.tags||{}),d.view?.part,d.only].flat().filter(Boolean))if(!rig.part(n))bad.push(`no part "${n}"`);for(const r of d.sum?.rows||[])if(!num(r[1]))bad.push(`"${r[1]}" gives no number`);
+  for(const n of [d.mark,Object.keys(d.tags||{}).filter(k=>k!=='*'),d.view?.part,d.only].flat().filter(Boolean))if(!rig.part(n))bad.push(`no part "${n}"`);for(const r of d.sum?.rows||[])if(!num(r[1]))bad.push(`"${r[1]}" gives no number`);
   for(const k of [...Object.keys(d.set||{}),...(d.try?[d.try.key]:[])])if(!st||!(k in st))bad.push(`nothing to set called "${k}"`);
   if(spec){let ch=null;try{ch=Rig.chart(h('div'),d.chart,tools(d))}catch(e){bad.push('the chart fails: '+e.message)}if(!ch)bad.push('the chart cannot be drawn');else{if(/NaN|undefined/.test(ch.el.innerHTML))bad.push('the chart has a hole in it');ch.off()}for(const k of [...Object.values(spec.at||{}),...(spec.dot||[])])if(!num(k))bad.push(`the chart asks for "${k}", which gives no number`)}
   if(S()?.what){   // Ask the machine at both ends. It stays as it is.

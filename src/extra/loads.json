@@ -3,43 +3,2084 @@
  "title": "Heating and cooling loads",
  "stops": {
   "Where does it come in?": {
-   "skill": "des-01"
+   "skill": "des-01",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 18"
+    ],
+    [
+     "acca-jsd",
+     "p. 5"
+    ]
+   ],
+   "deep": {
+    "title": "The room feels the sun later",
+    "say": "<p>Sunlight hardly warms the air on its way in. It lands on the floor, the walls and the furniture. They warm up first. Then they warm the room, and they keep on doing it after the sun has moved on. Heat that waits in things like this is <b>stored heat</b>.</p><p>So a house can be hardest to cool after the sun through the glass has passed its peak. A draft manual from ACCA, a group of contractors, puts the peak for most homes between 5 and 7 p.m. in midsummer. The curve shows only what comes through the glass. This model skips the wait and counts sunlight the moment it lands.</p>",
+    "view": {
+     "at": [
+      -1.1,
+      3.083,
+      0.167
+     ],
+     "yaw": -46,
+     "pitch": 16,
+     "dist": 7.6
+    },
+    "tags": {
+     "*": null
+    },
+    "mark": "westWindows",
+    "set": {
+     "outdoor": 95
+    },
+    "try": {
+     "key": "hour",
+     "label": "Time of day, by the sun",
+     "min": 6,
+     "max": 18,
+     "step": 0.5
+    },
+    "chart": {
+     "title": "Sun through all the glass, July",
+     "x": [
+      "Hour of the day",
+      "",
+      6,
+      18
+     ],
+     "y": [
+      "Sun",
+      "Btu/h",
+      0,
+      12000
+     ],
+     "lines": [
+      {
+       "name": "All the glass",
+       "vary": "hour",
+       "read": "sunny"
+      }
+     ],
+     "dot": [
+      "hour",
+      "sunny"
+     ],
+     "dotName": "Now",
+     "note": "Worked out for a clear day with a standard sky model. Clouds and trees change it."
+    },
+    "job": "People often call at suppertime, when the house is at its warmest. That alone does not mean the unit is broken. Write down the time, both temperatures and how long the unit has been running. Then do the normal checks.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 18"
+     ],
+     [
+      "acca-manual-zr",
+      "p. 18, figure 3-1"
+     ],
+     [
+      "energyplus-climate",
+      "ASHRAE clear sky model"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "It is 8 on a July evening after a clear day, and the sun is almost down. The owner feels the heat and pulls thick curtains over the west windows. The room stays hot for a long while. Why does that help so little now?",
+     "a": [
+      "Curtains only help on windows that face south",
+      "The floor and walls soaked up the sun hours ago",
+      "The sun warms the air before it gets to a curtain"
+     ],
+     "c": 1,
+     "not": [
+      "Which windows did the sun shine on for the last few hours?",
+      "",
+      "What does sunlight warm first, the air or the first thing it lands on?"
+     ],
+     "why": "The heat came in during the afternoon, and now it sits in the floor, the walls and the furniture. Curtains keep some of it out only if they are closed before the sun comes around.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 18"
+      ],
+      [
+       "acca-manual-zr",
+       "p. 18 to 19"
+      ]
+     ]
+    }
+   ]
   },
   "Heat runs downhill": {
-   "skill": "des-02"
+   "skill": "des-02",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 17"
+    ],
+    [
+     "acca-jsd",
+     "p. 5"
+    ]
+   ],
+   "deep": {
+    "title": "Which day do you plan for?",
+    "say": "<p>Good designers do not plan for the hottest day on record. They look up a <b>design temperature</b> for the town. A common choice for summer is one that the outdoors goes above only 1 percent of the year, or about 88 hours. For winter they use one that is passed 99 percent of the time.</p><p>Move the day up and down. The line touches zero where it is as warm outside as inside. From there it climbs at the same steady rate both ways, so each degree you add to the plan adds the same heat again. Guess too hot, and you pay for a bigger unit than the house needs.</p>",
+    "view": {
+     "at": [
+      -0.85,
+      3.167,
+      0.167
+     ],
+     "yaw": -24,
+     "pitch": 12,
+     "dist": 7.8
+    },
+    "tags": {
+     "*": null
+    },
+    "mark": "houseWalls",
+    "set": {
+     "wall": 11
+    },
+    "try": {
+     "key": "outdoor",
+     "label": "Outdoor temperature",
+     "min": -10,
+     "max": 115,
+     "step": 1,
+     "unit": "°F"
+    },
+    "chart": {
+     "title": "Heat through the walls",
+     "x": [
+      "Outdoors",
+      "°F",
+      -10,
+      115
+     ],
+     "y": [
+      "Through the walls",
+      "Btu/h",
+      0,
+      8000
+     ],
+     "lines": [
+      {
+       "name": "Walls at R-11, room at 75°F",
+       "vary": "outdoor",
+       "read": "walls"
+      }
+     ],
+     "dot": [
+      "outdoor",
+      "walls"
+     ],
+     "dotName": "Today"
+    },
+    "sum": {
+     "title": "Heat through the walls",
+     "rows": [
+      [
+       "Outdoors",
+       "outdoor",
+       "°F"
+      ],
+      [
+       "Indoors",
+       75,
+       "°F",
+       "room"
+      ],
+      [
+       "Wall area",
+       904,
+       "sq ft",
+       "area"
+      ],
+      [
+       "R-value",
+       "wall",
+       ""
+      ]
+     ],
+     "eq": "abs(outdoor-room)*area/wall",
+     "out": [
+      "Through the walls",
+      "Btu/h",
+      0
+     ]
+    },
+    "job": "On a day hotter than the design temperature, a good unit may run without a stop and still lose a little ground. Look up the number for the town and write down the outdoor temperature before anyone calls the unit bad.",
+    "src": [
+     [
+      "acca-jsd",
+      "p. 5"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 14"
+     ],
+     [
+      "sugarman-2007",
+      "p. 17"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "It is 95°F outside. Somebody turns the thermostat down from 75°F to 70°F and leaves it there. What happens to the heat that comes through the walls?",
+     "a": [
+      "It goes up by about a quarter",
+      "It stays the same, since the day did not change",
+      "It drops a little, since the room is cooler"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Heat moves because of a difference. Which two numbers make it?",
+      "A cooler room is further from 95°F. Which way does that push?"
+     ],
+     "why": "The difference went from 20 to 25 degrees, which is a quarter more. The air that leaks in brings more heat too, and more creeps through the glass. The sunshine, the lights and the people stay the same.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 17"
+      ],
+      [
+       "acca-jsd",
+       "p. 5"
+      ]
+     ]
+    }
+   ]
   },
   "Fill the wall": {
-   "skill": "des-02"
+   "skill": "des-02",
+   "src": [
+    [
+     "cfr16-460",
+     "sections 460.5 and 460.13(e)"
+    ],
+    [
+     "acca-jsd",
+     "p. 5"
+    ]
+   ],
+   "deep": {
+    "title": "The studs are a shortcut",
+    "say": "<p>Insulation fills the space between the studs. It does not fill the studs. Wood lets heat through faster than a good batt does, so each stud is a shortcut from one side to the other. The trade calls this a <b>thermal bridge</b>.</p><p>Slide the insulation up and watch the two lines. At R-4 the wood is the better part of the wall. As the batts get thicker, more and more of the heat goes through the wood. Soon the line without the studs promises more than the wall can do. A sheet of foam board over the outside covers the studs too. That is why it helps more than its R-value suggests.</p>",
+    "view": {
+     "at": [
+      1.708,
+      3.125,
+      0.667
+     ],
+     "yaw": -40,
+     "pitch": 14,
+     "dist": 3.2
+    },
+    "mark": "sliceStud",
+    "tags": {
+     "sliceStud": null,
+     "sliceBatt": null
+    },
+    "set": {
+     "outdoor": 95
+    },
+    "try": {
+     "key": "wall",
+     "label": "Insulation, R-value",
+     "min": 4,
+     "max": 22,
+     "step": 1
+    },
+    "chart": {
+     "title": "Heat through all the walls, 95°F outside",
+     "x": [
+      "Insulation, R",
+      "",
+      4,
+      22
+     ],
+     "y": [
+      "Through the walls",
+      "Btu/h",
+      0,
+      5000
+     ],
+     "lines": [
+      {
+       "name": "With the studs counted",
+       "pts": [
+        [
+         4,
+         4230.0
+        ],
+        [
+         5,
+         3460.0
+        ],
+        [
+         6,
+         2950.0
+        ],
+        [
+         7,
+         2580.0
+        ],
+        [
+         8,
+         2310.0
+        ],
+        [
+         10,
+         1920.0
+        ],
+        [
+         12,
+         1670.0
+        ],
+        [
+         14,
+         1490.0
+        ],
+        [
+         16,
+         1350.0
+        ],
+        [
+         18,
+         1240.0
+        ],
+        [
+         20,
+         1160.0
+        ],
+        [
+         22,
+         1090.0
+        ]
+       ]
+      },
+      {
+       "name": "Without the studs",
+       "vary": "wall",
+       "read": "walls"
+      }
+     ],
+     "dot": [
+      "wall",
+      "walls"
+     ],
+     "dotName": "Your wall",
+     "note": "Studs taken as 15% of the wall, and R-7 through the wood and the layers over it."
+    },
+    "sum": {
+     "title": "What the wall is really worth",
+     "rows": [
+      [
+       "R-value between the studs",
+       "wall",
+       ""
+      ],
+      [
+       "R-value through a stud",
+       7,
+       "",
+       "stud"
+      ],
+      [
+       "Share of the wall that is wood",
+       0.15,
+       "",
+       "wood"
+      ]
+     ],
+     "eq": "1/((1-wood)/wall+wood/stud)",
+     "out": [
+      "R-value of the whole wall",
+      "",
+      1
+     ]
+    },
+    "job": "There may be wires in the bay. Have a trained person shut off the circuit, lock it out and prove it dead first. Then put on gloves, goggles and a dust mask. Cut the batt to fill the bay from end to end, and split it around a cable or pipe instead of cramming it in behind.",
+    "rule": "Under the FTC’s R-value rule, a maker’s fact sheet for R-19 batts must also give the R-value they have in a wall that is thinner than the batt. That is 16 CFR 460.13(f).",
+    "src": [
+     [
+      "cfr24-3280f",
+      "section 3280.509(b)"
+     ],
+     [
+      "cfr16-460",
+      "section 460.13"
+     ],
+     [
+      "cfr10-460",
+      "section 460.103, table 1"
+     ],
+     [
+      "energyplus-materials",
+      "conductivity of softwood"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A wall bay is 3½ inches deep, made for one R-13 batt. A helper pushes in two of them. About how much R-value does the bay have now?",
+     "a": [
+      "About R-26, since two times 13 is 26",
+      "About R-7, since squeezing ruins insulation",
+      "About R-16, a little better than one batt"
+     ],
+     "c": 2,
+     "not": [
+      "The trapped air does the work. How much of it did the helper squeeze out?",
+      "Squeezed insulation is thinner but also denser. Is it worse than one batt that fits?",
+      ""
+     ],
+     "why": "A federal table for factory-built homes gives insulation squeezed to half its thickness 61 percent of its R-value. Here that is about 16, so the second batt was mostly wasted.",
+     "src": [
+      [
+       "cfr24-3280f",
+       "section 3280.509(c)"
+      ]
+     ]
+    }
+   ]
   },
   "Do the math": {
-   "skill": "des-02"
+   "skill": "des-02",
+   "src": [
+    [
+     "acca-jsd",
+     "p. 5"
+    ],
+    [
+     "sugarman-2007",
+     "p. 17"
+    ]
+   ],
+   "deep": {
+    "title": "One bare hatch undoes a lot",
+    "say": "<p>Heat does not pick one way through a ceiling. It takes every way at once, and the thin spots carry far more than their share. So you cannot average the R-values. Work out each piece by itself, then add the heat. These side by side ways are called <b>parallel paths</b>.</p><p>Say this ceiling has a bare plywood hatch, 2 feet by 4 feet. That is less than 1 percent of the area. Now slide the insulation up. The ceiling gets better and better, but the hatch does not change. Near R-60, that small square carries almost a fifth of all the heat.</p>",
+    "view": {
+     "at": [
+      -1.167,
+      3.5,
+      0.25
+     ],
+     "yaw": -24,
+     "pitch": 24,
+     "dist": 5.0
+    },
+    "mark": "fluff",
+    "tags": {
+     "fluff": null
+    },
+    "set": {
+     "outdoor": 95,
+     "hour": 16
+    },
+    "try": {
+     "key": "ceiling",
+     "label": "Ceiling insulation, R-value",
+     "min": 19,
+     "max": 60,
+     "step": 1
+    },
+    "chart": {
+     "title": "Heat through the ceiling, attic at 116°F",
+     "x": [
+      "Insulation, R",
+      "",
+      19,
+      60
+     ],
+     "y": [
+      "Through the ceiling",
+      "Btu/h",
+      0,
+      2500
+     ],
+     "lines": [
+      {
+       "name": "With a bare hatch",
+       "pts": [
+        [
+         19,
+         2320.0
+        ],
+        [
+         22,
+         2030.0
+        ],
+        [
+         25,
+         1800.0
+        ],
+        [
+         30,
+         1530.0
+        ],
+        [
+         35,
+         1340.0
+        ],
+        [
+         40,
+         1190.0
+        ],
+        [
+         45,
+         1080.0
+        ],
+        [
+         50,
+         980.0
+        ],
+        [
+         55,
+         910.0
+        ],
+        [
+         60,
+         850.0
+        ]
+       ]
+      },
+      {
+       "name": "Covered all over",
+       "vary": "ceiling",
+       "read": "ceil"
+      }
+     ],
+     "dot": [
+      "ceiling",
+      "ceil"
+     ],
+     "dotName": "Covered"
+    },
+    "sum": {
+     "title": "Ceiling plus a bare hatch",
+     "rows": [
+      [
+       "Ceiling insulation, R-value",
+       "ceiling",
+       ""
+      ],
+      [
+       "Attic is hotter than the room by",
+       41,
+       "°F",
+       "dt"
+      ],
+      [
+       "Bare hatch",
+       8,
+       "sq ft",
+       "hatch"
+      ],
+      [
+       "Hatch, R-value",
+       2,
+       "",
+       "bare"
+      ]
+     ],
+     "eq": "(1008-hatch)*dt/ceiling+hatch*dt/bare",
+     "out": [
+      "Both together",
+      "Btu/h",
+      0
+     ],
+     "note": "R-2 is our guess for thin plywood with still air on both sides."
+    },
+    "job": "Look in from the hatch before you climb in. Loose, pebble-like insulation, gray-brown or silver-gold, may hold asbestos. Stay out, leave it alone and call a trained professional. If there is none, go early while it is cool, with a second person at the hatch. Step only on the framing, keep off the wires, and wear a mask.",
+    "rule": "The U.S. energy department’s rule for factory-built homes asks for hatches to be insulated as well as the ceiling around them, in table 1 of 10 CFR 460.103. The day it starts to apply has not been set.",
+    "src": [
+     [
+      "cfr10-460",
+      "sections 460.1 and 460.103, table 1"
+     ],
+     [
+      "acca-jsd",
+      "p. 5"
+     ],
+     [
+      "epa-vermiculite",
+      "what it looks like, and what to do"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Two ceilings are the same size. One is R-30 all over. The other is R-38 over nine tenths and only R-2 over the last tenth. Which one lets in less heat?",
+     "a": [
+      "The patchy one, since R-38 beats R-30 nearly everywhere",
+      "The even one, since the patchy one lets in about twice as much",
+      "Neither, since both have about the same amount of insulation"
+     ],
+     "c": 1,
+     "not": [
+      "Work out the last tenth by itself. How much heat goes through R-2?",
+      "",
+      "The amount is close. But what does the thin tenth let through by itself?"
+     ],
+     "why": "For each square foot and degree, the even ceiling lets in 1 ÷ 30, or 0.033. The patchy one lets in 0.9 ÷ 38 + 0.1 ÷ 2, or 0.074. The thin tenth does most of that.",
+     "src": [
+      [
+       "acca-jsd",
+       "p. 5"
+      ]
+     ]
+    }
+   ]
   },
   "Follow the sun": {
-   "skill": "des-01"
+   "skill": "des-01",
+   "src": [
+    [
+     "energyplus-climate",
+     "ASHRAE clear sky model"
+    ],
+    [
+     "acca-manual-zr",
+     "p. 17 to 18"
+    ]
+   ],
+   "deep": {
+    "title": "In January the south side wins",
+    "say": "<p>A window takes in the most sun when the light comes straight at it. At noon in July the sun stands about 71 degrees up at this house, so it only skims the south glass. At noon in January it gets to about 30 degrees and shines nearly straight in. That height above the horizon is the sun’s <b>altitude</b>.</p><p>Compare the three curves. The same south window gets about twice as much in January as in July. A roof that sticks out 2 feet shades more than 5 feet of that south glass at noon in July. On west glass at 4 o’clock it shades only about 1½ feet, because the late sun comes in under it.</p>",
+    "view": {
+     "at": [
+      -1.0,
+      3.417,
+      0.0
+     ],
+     "yaw": -40,
+     "pitch": 13,
+     "dist": 8.0
+    },
+    "tags": {
+     "westWindows": "West glass",
+     "southWindows": "South glass"
+    },
+    "set": {
+     "outdoor": 95,
+     "pane": "two"
+    },
+    "try": {
+     "key": "hour",
+     "label": "Time of day, by the sun",
+     "min": 6,
+     "max": 18,
+     "step": 0.5
+    },
+    "chart": {
+     "title": "Sun through 30 square feet of two-pane glass",
+     "x": [
+      "Hour of the day",
+      "",
+      6,
+      18
+     ],
+     "y": [
+      "Sun",
+      "Btu/h",
+      0,
+      8000
+     ],
+     "lines": [
+      {
+       "name": "South, January",
+       "pts": [
+        [
+         7,
+         0
+        ],
+        [
+         8,
+         1760.0
+        ],
+        [
+         9,
+         3650.0
+        ],
+        [
+         10,
+         4780.0
+        ],
+        [
+         11,
+         5440.0
+        ],
+        [
+         12,
+         5660.0
+        ],
+        [
+         13,
+         5440.0
+        ],
+        [
+         14,
+         4780.0
+        ],
+        [
+         15,
+         3650.0
+        ],
+        [
+         16,
+         1760.0
+        ],
+        [
+         17,
+         0
+        ]
+       ]
+      },
+      {
+       "name": "West, July",
+       "vary": "hour",
+       "read": "west"
+      },
+      {
+       "name": "South, July",
+       "pts": [
+        [
+         6,
+         250.0
+        ],
+        [
+         7,
+         510.0
+        ],
+        [
+         8,
+         840.0
+        ],
+        [
+         9,
+         1660.0
+        ],
+        [
+         10,
+         2320.0
+        ],
+        [
+         11,
+         2750.0
+        ],
+        [
+         12,
+         2910.0
+        ],
+        [
+         13,
+         2750.0
+        ],
+        [
+         14,
+         2320.0
+        ],
+        [
+         15,
+         1660.0
+        ],
+        [
+         16,
+         840.0
+        ],
+        [
+         17,
+         510.0
+        ],
+        [
+         18,
+         250.0
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "hour",
+      "west"
+     ],
+     "dotName": "Now",
+     "note": "Worked out for a clear day, 40 degrees north. A standard sky model, not a measurement."
+    },
+    "job": "These hours go by the sun. In summer, clocks run about an hour ahead of it, and more in some towns. So west glass may peak near 5 by your watch. Stand inside at that time and see where the light lands.",
+    "src": [
+     [
+      "energyplus-climate",
+      "ASHRAE clear sky model"
+     ],
+     [
+      "energyplus-shading",
+      "sun angles, solar time and clock time, with our own sum for the shade"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "It is noon on a clear day in January. Sun fills a room with south windows, all the way to the back wall. The owner says, “In July this will be an oven.” What do you tell them?",
+     "a": [
+      "Yes, the July sun is stronger, so far more comes in",
+      "No, less sun gets through this glass in July than now",
+      "It will be the same, since the windows do not move"
+     ],
+     "c": 1,
+     "not": [
+      "How high does the noon sun stand in July? Picture that light on an upright window.",
+      "",
+      "The windows stay where they are. Does the sun?"
+     ],
+     "why": "In July the noon sun is much higher, so it only skims south glass. About half as much gets in as in January. The west windows are the ones to worry about.",
+     "src": [
+      [
+       "energyplus-climate",
+       "ASHRAE clear sky model"
+      ]
+     ]
+    }
+   ]
   },
   "Read the label": {
-   "skill": "des-01"
+   "skill": "des-01",
+   "src": [
+    [
+     "cfr10-460",
+     "section 460.2, solar heat gain coefficient"
+    ],
+    [
+     "energyplus-glass",
+     "clear and low-E glass"
+    ]
+   ],
+   "deep": {
+    "title": "Glass that hardly gives off heat",
+    "say": "<p>Warm glass sends out heat you can feel but cannot see. Plain glass is very good at it. It gives off about 84 percent of what a perfect sender could. That share is called <b>emissivity</b>, and it is the E in low-E. Many coatings bring it down to 10 percent or less, so much less heat jumps from one pane to the next.</p><p>That is the half of the label you need at night. Solar gain is the other half, and the coating’s name does not tell you what it is. Some coatings let much of the sun’s heat in and others turn most of it away. So read both numbers, not only the words “low-E”.</p>",
+    "view": {
+     "at": [
+      2.417,
+      3.35,
+      0.5
+     ],
+     "yaw": -8,
+     "pitch": 7,
+     "dist": 3.2
+    },
+    "tags": {
+     "paneOne": "One pane",
+     "paneTwo": "Two panes",
+     "paneLow": "Two panes, low-E"
+    },
+    "try": false,
+    "chart": {
+     "title": "Heat lost at night through this house’s glass",
+     "x": [
+      "Outdoors",
+      "°F",
+      -10,
+      75
+     ],
+     "y": [
+      "Heat lost",
+      "Btu/h",
+      0,
+      12000
+     ],
+     "lines": [
+      {
+       "name": "One pane",
+       "pts": [
+        [
+         -10,
+         10608
+        ],
+        [
+         75,
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Two panes",
+       "pts": [
+        [
+         -10,
+         5100
+        ],
+        [
+         75,
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Two panes, low-E",
+       "pts": [
+        [
+         -10,
+         3060
+        ],
+        [
+         75,
+         0
+        ]
+       ]
+      }
+     ],
+     "note": "120 square feet of glass, 75°F inside, at the U-factors used in this lesson."
+    },
+    "job": "Take a photo of the label before the installer peels it off. It gives U-factor and solar gain for the whole window, frame included. Later you need both for the load, and guessing them from how the glass looks does not work.",
+    "rule": "The U.S. energy department’s rule for larger factory-built homes, 10 CFR 460.102, caps U-factor in all three of its climate zones. It caps solar gain in the two warmer ones and sets no limit in the coldest. The day it starts to apply has not been set.",
+    "src": [
+     [
+      "energyplus-glass",
+      "clear and low-E glass"
+     ],
+     [
+      "cfr10-460",
+      "sections 460.1, 460.2 and 460.102(b), table 2"
+     ],
+     [
+      "acca-manual-zr",
+      "p. 268, the label counts the frame"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A house stands in a cold, sunny town. It has big south windows, shade in summer and no trouble with heat. Which label suits those windows best?",
+     "a": [
+      "U-factor 0.28 and solar gain 0.50",
+      "U-factor 0.28 and solar gain 0.20",
+      "U-factor 0.55 and solar gain 0.50"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "It holds heat well at night. What does it do with free sun in January?",
+      "It lets the sun in. What happens in the long dark hours after that?"
+     ],
+     "why": "The low U-factor keeps heat in through long nights, and the high solar gain lets the winter sun help. In a hot place you would want the lower solar gain.",
+     "src": [
+      [
+       "cfr10-460",
+       "section 460.102(b), table 2"
+      ],
+      [
+       "energyplus-glass",
+       "clear and low-E glass"
+      ]
+     ]
+    }
+   ]
   },
   "Close the gap": {
-   "skill": "des-01"
+   "skill": "des-01",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 21 to 22"
+    ],
+    [
+     "epa-codes-iaq",
+     "p. 20"
+    ]
+   ],
+   "deep": {
+    "title": "Damp air costs you twice",
+    "say": "<p>A cubic foot of damp July air brings in two loads. One is its temperature. The other is the water in it, which the coil has to turn back into liquid. That second load is called <b>latent heat</b>, and a thermometer does not show it.</p><p>Even with the big gap foamed shut, some air still gets in. Slide the outdoor humidity and keep an eye on the curve. On a very dry day it lies flat, since the air outside holds less water than the air in the room. Past that point it climbs. So the same crack costs more in a damp town than in a desert, at the same temperature.</p>",
+    "view": {
+     "at": [
+      0.0,
+      2.917,
+      0.667
+     ],
+     "yaw": -12,
+     "pitch": 12,
+     "dist": 5.8
+    },
+    "mark": "sill",
+    "tags": {
+     "sill": "What still gets in"
+    },
+    "set": {
+     "outdoor": 95,
+     "gaps": 75
+    },
+    "try": {
+     "key": "outRh",
+     "label": "Outdoor humidity",
+     "min": 10,
+     "max": 50,
+     "step": 1,
+     "unit": "%"
+    },
+    "chart": {
+     "title": "The whole load on a 95°F afternoon",
+     "x": [
+      "Outdoor humidity",
+      "%",
+      10,
+      50
+     ],
+     "y": [
+      "Whole load",
+      "Btu/h",
+      16000,
+      22000
+     ],
+     "lines": [
+      {
+       "name": "Same house, same leaks",
+       "vary": "outRh",
+       "read": "load"
+      }
+     ],
+     "dot": [
+      "outRh",
+      "load"
+     ],
+     "dotName": "Today"
+    },
+    "sum": {
+     "title": "The part a thermometer shows",
+     "rows": [
+      [
+       "Air leaking in",
+       "air",
+       "cfm"
+      ],
+      [
+       "Outdoors",
+       "outdoor",
+       "°F"
+      ],
+      [
+       "Indoors",
+       75,
+       "°F",
+       "room"
+      ]
+     ],
+     "eq": "1.08*air*(outdoor-room)",
+     "out": [
+      "Heat to cool that air",
+      "Btu/h",
+      0
+     ],
+     "note": "Humidity does not change this part. 1.08 is for air near sea level. Thin air carries less: use about 0.91 at 5,000 feet."
+    },
+    "job": "A tighter house can make flue gas spill back from a water heater or furnace that has no fan in its vent. Have a licensed tech test the vents after sealing. Put in a carbon monoxide alarm too, but a quiet alarm does not prove the air is safe. If anybody feels ill, get everyone out, then call for help.",
+    "rule": "In factory-built homes, HUD’s rule 24 CFR 3280.505 has the joints between walls, ceiling and floor caulked or sealed in some other way, unless they are made to limit leaks.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 21 to 22"
+     ],
+     [
+      "acca-manual-zr",
+      "p. N6"
+     ],
+     [
+      "epa-codes-iaq",
+      "p. 20"
+     ],
+     [
+      "epa-co-protect",
+      "Play it Safe"
+     ],
+     [
+      "cfr24-3280f",
+      "section 3280.505(a)(2)"
+     ],
+     [
+      "brk-co7b01d",
+      "specification 7"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A house was sealed last week. Today the kitchen fan is on, and warm, damp air blows back into the room at the top of the gas water heater. The carbon monoxide alarm is quiet. What now?",
+     "a": [
+      "Turn off the fan, and wait to see if the alarm sounds",
+      "Open a window a little and let the heater run on",
+      "Shut off the heater, get everyone out, call a licensed tech"
+     ],
+     "c": 2,
+     "not": [
+      "An alarm can stay quiet for hours at a low level. What is in the air that blows back?",
+      "That may hide it for today. What happens when somebody shuts the window?",
+      ""
+     ],
+     "why": "Flue gas is coming into the room, whatever the alarm does. If anybody feels ill, leave the heater, get out and call for help from outside. The fan pulls harder on a tight house, and the vent loses. The heater stays off until the tech has fixed that.",
+     "src": [
+      [
+       "epa-codes-iaq",
+       "p. 20"
+      ],
+      [
+       "epa-co-protect",
+       "Play it Safe"
+      ],
+      [
+       "brk-co7b01d",
+       "specification 7"
+      ]
+     ]
+    }
+   ]
   },
   "A windy night": {
-   "skill": "des-01"
+   "skill": "des-01",
+   "src": [
+    [
+     "energyplus-airflow",
+     "effective leakage area model"
+    ],
+    [
+     "epa-moisture-2013",
+     "p. 17"
+    ]
+   ],
+   "deep": {
+    "title": "Two pushes move the air",
+    "say": "<p>A house leaks even when nothing stirs outside. Warm air is light, so it rises and slips out through gaps up high. Cold air comes in low to take its place. This is the <b>stack effect</b>, and it grows as the night gets colder.</p><p>Wind is the second push. It grows with the square of the speed, so twice the wind pushes four times as hard. But the two do not simply add. The formula puts both under one square root. That is why the curve is nearly flat at first and then turns up. In a light breeze, the cold does most of the work. In a storm, the wind does.</p>",
+    "view": {
+     "at": [
+      -0.75,
+      3.167,
+      0.167
+     ],
+     "yaw": -20,
+     "pitch": 12,
+     "dist": 7.0
+    },
+    "tags": {
+     "*": null
+    },
+    "mark": "sill",
+    "set": {
+     "outdoor": 20,
+     "gaps": 150
+    },
+    "try": {
+     "key": "wind",
+     "label": "Wind",
+     "min": 0,
+     "max": 30,
+     "step": 1,
+     "unit": "mph"
+    },
+    "chart": {
+     "title": "Heat lost by the leaks at 20°F",
+     "x": [
+      "Wind",
+      "mph",
+      0,
+      30
+     ],
+     "y": [
+      "Through the leaks",
+      "Btu/h",
+      0,
+      25000
+     ],
+     "lines": [
+      {
+       "name": "This house",
+       "vary": "wind",
+       "read": "leaks"
+      }
+     ],
+     "dot": [
+      "wind",
+      "leaks"
+     ],
+     "dotName": "Tonight"
+    },
+    "sum": {
+     "title": "How much air gets in",
+     "rows": [
+      [
+       "Gaps in all",
+       150,
+       "sq in",
+       "gap"
+      ],
+      [
+       "Outdoors",
+       "outdoor",
+       "°F"
+      ],
+      [
+       "Indoors",
+       75,
+       "°F",
+       "room"
+      ],
+      [
+       "Wind",
+       "wind",
+       "mph"
+      ]
+     ],
+     "eq": "gap*sqrt(0.015*(room-outdoor)+0.0065*wind^2)",
+     "out": [
+      "Air leaking in",
+      "cfm",
+      0
+     ],
+     "note": "The two small factors are for a one-story house with others across the street."
+    },
+    "job": "Drafts show up low, so people seal low and stop there. Look up high too, at the attic hatch and at pipes that go through the ceiling. Leave a gap around a hot flue to a licensed tech. A tester finds leaks with a <b>blower door</b>, a big fan set in a doorway. Near anything that burns fuel, only a trained tester may run it, since low pressure can pull flue gas in.",
+    "src": [
+     [
+      "energyplus-airflow",
+      "effective leakage area model"
+     ],
+     [
+      "epa-moisture-2013",
+      "p. 17"
+     ],
+     [
+      "epa-codes-iaq",
+      "p. 20"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "At 20°F and a 15 mph wind, 227 cfm of air leaks into this house. The wind doubles to 30 mph. Twice the wind pushes four times as hard. How much air leaks in now?",
+     "a": [
+      "About 390 cfm",
+      "About 455 cfm",
+      "About 910 cfm"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Did the wind do all of the work before? The cold was pushing too, and it did not double.",
+      "The push is four times as hard. What does the square root do to that?"
+     ],
+     "why": "The wind’s part goes from 1.46 to 5.85, and the cold’s part stays near 0.83. Add them, take the square root and multiply by 150. That is about 388 cfm.",
+     "src": [
+      [
+       "energyplus-airflow",
+       "effective leakage area model"
+      ]
+     ]
+    }
+   ]
   },
   "Company is coming": {
-   "skill": "des-01"
+   "skill": "des-01",
+   "src": [
+    [
+     "energyplus-people",
+     "activity levels and the split of the heat"
+    ],
+    [
+     "sugarman-2007",
+     "p. 13 and p. 19"
+    ]
+   ],
+   "deep": {
+    "title": "Same people, different load",
+    "say": "<p>A body has to get rid of heat all day long. In a cool room, most of it leaves as plain warmth. In a warm room that gets harder, so more of it leaves as moisture from skin and breath. The total stays about the same, but the coil has more drying to do. The lines cross near 77°F.</p><p>What people do changes the total itself. How hard a body works is its <b>activity level</b>. Someone sitting still gives off about 370 Btu an hour. Someone dancing gives off somewhere between 860 and 1,570. So a dance floor needs far more cooling than a waiting room with the same crowd.</p>",
+    "view": {
+     "part": "family",
+     "yaw": -24,
+     "pitch": 14,
+     "fill": 0.75
+    },
+    "tags": {
+     "*": null
+    },
+    "mark": "family",
+    "try": {
+     "key": "people",
+     "label": "People inside",
+     "min": 4,
+     "max": 12,
+     "step": 1
+    },
+    "set": {
+     "outdoor": 95
+    },
+    "chart": {
+     "title": "One person at a desk, 450 Btu an hour in all",
+     "x": [
+      "Room temperature",
+      "°F",
+      65,
+      90
+     ],
+     "y": [
+      "Heat given off",
+      "Btu/h",
+      0,
+      400
+     ],
+     "lines": [
+      {
+       "name": "Moisture",
+       "pts": [
+        [
+         65,
+         123
+        ],
+        [
+         70,
+         162
+        ],
+        [
+         75,
+         206
+        ],
+        [
+         80,
+         255
+        ],
+        [
+         85,
+         310
+        ],
+        [
+         90,
+         370
+        ]
+       ]
+      },
+      {
+       "name": "Warmth",
+       "pts": [
+        [
+         65,
+         327
+        ],
+        [
+         70,
+         288
+        ],
+        [
+         75,
+         244
+        ],
+        [
+         80,
+         195
+        ],
+        [
+         85,
+         140
+        ],
+        [
+         90,
+         80
+        ]
+       ]
+      }
+     ],
+     "note": "Worked out with a formula from EnergyPlus. The lesson uses 250 and 200."
+    },
+    "sum": {
+     "title": "If they all get up and dance",
+     "rows": [
+      [
+       "Whole load, all at desks",
+       "load",
+       "Btu/h"
+      ],
+      [
+       "People inside",
+       "people",
+       ""
+      ],
+      [
+       "More for each dancer",
+       750,
+       "Btu/h",
+       "extra"
+      ]
+     ],
+     "eq": "(load+people*extra)/12000",
+     "out": [
+      "Load if all of them dance",
+      "tons",
+      2
+     ],
+     "note": "Takes 1,200 Btu an hour for a dancer, about the middle of the range."
+    },
+    "job": "In a church hall or a gym, ask how many people come, what they do there, and for how long. Write the answers on the load sheet with the name of the person who gave them. In a house, do not size for the yearly party.",
+    "src": [
+     [
+      "energyplus-people",
+      "activity levels and the split of the heat"
+     ],
+     [
+      "ashrae-systems-2000",
+      "p. 3.1"
+     ],
+     [
+      "acca-jsd",
+      "p. 12"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You work out the load for a three-bedroom house. One person lives there now. How many people go into the numbers?",
+     "a": [
+      "One, since only one person lives there",
+      "Eight, so there is room for a party",
+      "Four, which is the bedrooms plus one"
+     ],
+     "c": 2,
+     "not": [
+      "The unit may last longer than this owner stays. Who might live there next?",
+      "A party is a few hours a year. What would the extra size do on all the other days?",
+      ""
+     ],
+     "why": "ACCA’s lesson plan on Manual J counts the bedrooms and adds one. That fits a normal family, whoever lives there when you visit.",
+     "src": [
+      [
+       "acca-jsd",
+       "p. 12"
+      ]
+     ]
+    }
+   ]
   },
   "Pick the unit": {
-   "skill": "des-03"
+   "skill": "des-03",
+   "src": [
+    [
+     "acca-jsd",
+     "p. 16"
+    ],
+    [
+     "acca-manual-s-c",
+     "table N1.16.2.1"
+    ]
+   ],
+   "deep": {
+    "title": "The hotter it gets, the less it gives",
+    "say": "<p>A hot day hurts twice. The house takes in more heat, and the unit has less to give, because it is harder to dump heat into hot air. The two lines run toward each other. The temperature where they meet is a <b>balance point</b>, a name also used for heat pumps in winter. There the unit runs without a stop and just keeps up.</p><p>Left of that point it has room to spare and shuts off now and then. Right of it, the house slowly warms up. The “2 tons” on the label is what the unit did in a laboratory at one set of temperatures. In a drier or cooler room it does less, so the number for your job comes from the maker’s table.</p>",
+    "view": {
+     "at": [
+      2.333,
+      3.0,
+      0.25
+     ],
+     "yaw": -12,
+     "pitch": 12,
+     "dist": 4.6
+    },
+    "mark": "unit2",
+    "set": {
+     "outRh": 40,
+     "hour": 16,
+     "people": 4,
+     "gaps": 150,
+     "pane": "two"
+    },
+    "try": {
+     "key": "outdoor",
+     "label": "Outdoor temperature",
+     "min": 75,
+     "max": 115,
+     "step": 1,
+     "unit": "°F"
+    },
+    "chart": {
+     "title": "What the house needs, what 2 tons can do",
+     "x": [
+      "Outdoors",
+      "°F",
+      75,
+      115
+     ],
+     "y": [
+      "Heat",
+      "Btu/h",
+      0,
+      40000
+     ],
+     "lines": [
+      {
+       "name": "The house",
+       "vary": "outdoor",
+       "read": "load"
+      },
+      {
+       "name": "The 2 ton unit",
+       "pts": [
+        [
+         75,
+         24569
+        ],
+        [
+         85,
+         23659
+        ],
+        [
+         95,
+         22750
+        ],
+        [
+         105,
+         21840
+        ],
+        [
+         115,
+         20931
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "outdoor",
+      "load"
+     ],
+     "dotName": "Today",
+     "note": "Unit worked out with this site’s cooling model, for a 75°F room at about 50%. Not a maker’s table."
+    },
+    "job": "Before you order, find the unit’s own table. Look up its output at your outdoor design temperature, your indoor temperatures and your airflow. Check the part that takes out water as well, not just the total.",
+    "rule": "Where a town or state has adopted the International Residential Code, equipment is picked with ACCA’s Manual S. In a 2025 proposal for that manual, a one-speed unit gives at least 0.90 of the load. The most is 1.20 times a load up to 24,000 Btu an hour, and 1.15 times a bigger one. Check which edition your code names.",
+    "src": [
+     [
+      "acca-jsd",
+      "p. 16"
+     ],
+     [
+      "acca-manual-s-c",
+      "table N1.16.2.1"
+     ],
+     [
+      "acca-qi-plan",
+      "part 4, p. 56"
+     ],
+     [
+      "acca-manual-zr",
+      "p. 204, figure A6-9"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The load comes to 30,000 Btu an hour. A unit is labeled 3 tons. The maker’s table gives it 31,500 at your outdoor and indoor temperatures. How does it fit?",
+     "a": [
+      "It is 20 percent too big, since 3 tons is 36,000",
+      "It is 5 percent over the load, so it fits",
+      "It is too small, since the table is below the label"
+     ],
+     "c": 1,
+     "not": [
+      "The label comes from a laboratory test. Which number is for this house?",
+      "",
+      "Compare it with the load, not with the label. Which one is bigger?"
+     ],
+     "why": "31,500 ÷ 30,000 is 1.05, inside the limits in the 2025 proposal. What counts is the output at the temperatures of the job. Check in the same table that it takes out enough water.",
+     "src": [
+      [
+       "acca-jsd",
+       "p. 16"
+      ],
+      [
+       "acca-manual-s-c",
+       "table N1.16.2.1"
+      ]
+     ]
+    }
+   ]
   },
   "Twice the size": {
-   "skill": "des-03"
+   "skill": "des-03",
+   "src": [
+    [
+     "acca-jsd",
+     "p. 21"
+    ],
+    [
+     "epa-moisture-2013",
+     "p. 57"
+    ]
+   ],
+   "deep": {
+    "title": "Twice the unit wants twice the air",
+    "say": "<p>Damp rooms are only half the trouble. Cooling needs air to carry it. One maker asks for 350 to 400 cfm for each ton. The ducts in this house were built for 2 tons, or up to 800 cfm. The 4 ton unit wants up to 1,600 through the same ducts.</p><p>Ducts push back. To move twice the air through a duct takes four times the <b>static pressure</b>, the push the blower works against. If 800 cfm took 0.5 inch of water, 1,600 would take 2. That maker’s blower tables stop at 0.8. So the big coil gets too little air. It runs too cold and may freeze, and what air does move makes a lot of noise.</p>",
+    "view": {
+     "at": [
+      2.75,
+      3.167,
+      0.167
+     ],
+     "yaw": -18,
+     "pitch": 10,
+     "dist": 4.6
+    },
+    "mark": "unit4",
+    "try": false,
+    "chart": {
+     "title": "Pushing more air through the same ducts",
+     "x": [
+      "Airflow",
+      "cfm",
+      400,
+      1600
+     ],
+     "y": [
+      "Static pressure",
+      "in. of water",
+      0,
+      2.5
+     ],
+     "lines": [
+      {
+       "name": "These ducts",
+       "pts": [
+        [
+         400,
+         0.12
+        ],
+        [
+         500,
+         0.2
+        ],
+        [
+         600,
+         0.28
+        ],
+        [
+         700,
+         0.38
+        ],
+        [
+         800,
+         0.5
+        ],
+        [
+         900,
+         0.63
+        ],
+        [
+         1000,
+         0.78
+        ],
+        [
+         1100,
+         0.95
+        ],
+        [
+         1200,
+         1.12
+        ],
+        [
+         1300,
+         1.32
+        ],
+        [
+         1400,
+         1.53
+        ],
+        [
+         1500,
+         1.76
+        ],
+        [
+         1600,
+         2.0
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      800,
+      0.5
+     ],
+     "dotName": "2 tons",
+     "note": "Worked out with the fan laws, starting from 0.5 at 800 cfm. Not measured."
+    },
+    "job": "Have a trained tech measure the total static pressure of the old system before anyone offers a bigger unit, and compare it with the most the blower’s plate allows. If the ducts are already at the limit, a bigger unit means bigger ducts. It may also need a new circuit, and that is a job for a licensed electrician.",
+    "src": [
+     [
+      "jci-rgf19",
+      "p. 30 and p. 32, table 18"
+     ],
+     [
+      "acca-qi-plan",
+      "p. 26, fan law 2"
+     ],
+     [
+      "acca-jsd",
+      "p. 21"
+     ],
+     [
+      "rheem-rp14",
+      "p. 42, low vapor and iced coil"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The 4 ton unit has to stay until spring. The rooms are cool but they feel damp. What helps the most until then?",
+     "a": [
+      "A dehumidifier that drains by itself",
+      "A thermostat set five degrees lower",
+      "A fan that runs all day to dry the coil"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Colder air at the same moisture feels clammier. Does it make each run much longer?",
+      "Where does the water on the coil go when air blows over it with the cooling off?"
+     ],
+     "why": "A dehumidifier takes out water without having to cool the house, so it does not matter how short the unit’s runs are. A smaller unit is the real repair.",
+     "src": [
+      [
+       "epa-iap2",
+       "item 4.2.2"
+      ],
+      [
+       "acca-manual-zr",
+       "p. 52"
+      ],
+      [
+       "epa-moisture-2013",
+       "p. 57"
+      ]
+     ],
+     "skill": "air-03"
+    }
+   ]
   },
   "Fix the house first": {
-   "skill": "des-03"
+   "skill": "des-03",
+   "src": [
+    [
+     "acca-manual-zr",
+     "p. 19"
+    ],
+    [
+     "acca-jsd",
+     "p. 5"
+    ]
+   ],
+   "deep": {
+    "title": "Stop the sun before the glass",
+    "say": "<p>New windows are not the only way. Once sunlight is through the glass, its heat is in the house. A blind inside gets warm and passes part of that heat to the room. An awning, a screen or a tree gets warm outside, and the wind takes the heat away. That is <b>exterior shading</b>.</p><p>The old windows and the 2 ton unit are back. Slide the shade up and find how much of the sun has to be kept off all the glass before 1½ tons will do. Then ask if that is something an awning can really do on this house, on every side the sun reaches.</p>",
+    "view": {
+     "at": [
+      -1.583,
+      3.0,
+      -0.167
+     ],
+     "yaw": -46,
+     "pitch": 13,
+     "dist": 3.1
+    },
+    "mark": "westWindows",
+    "set": {
+     "outdoor": 95,
+     "outRh": 40,
+     "hour": 16,
+     "wind": 7.5,
+     "wall": 11,
+     "ceiling": 19,
+     "pane": "two",
+     "gaps": 150,
+     "people": 4,
+     "watts": 600,
+     "unit": 2
+    },
+    "try": {
+     "key": "shade",
+     "label": "Share of the sun kept off the glass",
+     "min": 0,
+     "max": 0.9,
+     "step": 0.05
+    },
+    "chart": {
+     "title": "More shade, less load",
+     "x": [
+      "Sun kept off",
+      "",
+      0,
+      0.9
+     ],
+     "y": [
+      "Whole load",
+      "Btu/h",
+      14000,
+      22000
+     ],
+     "lines": [
+      {
+       "name": "This house",
+       "vary": "shade",
+       "read": "load"
+      }
+     ],
+     "limits": [
+      {
+       "y": 18000,
+       "name": "1½ tons"
+      }
+     ],
+     "dot": [
+      "shade",
+      "load"
+     ],
+     "dotName": "Now"
+    },
+    "sum": {
+     "title": "Will 1½ tons do?",
+     "rows": [
+      [
+       "Whole load",
+       "load",
+       "Btu/h"
+      ],
+      [
+       "1½ tons",
+       18000,
+       "Btu/h",
+       "unit15"
+      ]
+     ],
+     "eq": "load/unit15*100",
+     "out": [
+      "Load, as a share of 1½ tons",
+      "%",
+      0
+     ],
+     "note": "18,000 is only the label. The maker’s table says what a unit gives at 95°F, and that may be less."
+    },
+    "job": "A smaller unit is a promise that the shade will be there. Put it in the contract: which windows, what kind of shade, who pays and by when. If the awning comes down or the tree is cut, the load comes back and the unit does not grow.",
+    "src": [
+     [
+      "acca-manual-zr",
+      "p. 18 to 19"
+     ],
+     [
+      "acca-jsd",
+      "p. 16"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The owner has ordered and paid for new low-E windows. They go in two weeks after the new air conditioner. Which house do you size the unit for?",
+     "a": [
+      "The house as it stands on the day you install",
+      "The house with the new windows in place",
+      "Halfway between the two, to be on the safe side"
+     ],
+     "c": 1,
+     "not": [
+      "It will be that house for two weeks. How long will the unit be there?",
+      "",
+      "That fits neither house. What does the extra size do in every summer after that?"
+     ],
+     "why": "The unit will spend nearly its whole life with the new windows. Get a copy of the order first, and tell the owner that the two weeks between may be warm.",
+     "src": [
+      [
+       "acca-manual-zr",
+       "p. 19"
+      ],
+      [
+       "acca-jsd",
+       "p. 21"
+      ]
+     ]
+    }
+   ]
   },
   "Four in the morning": {
-   "skill": "des-01"
+   "skill": "des-01",
+   "src": [
+    [
+     "acca-jsd",
+     "p. 5"
+    ],
+    [
+     "ashrae-systems-2000",
+     "p. 3.1"
+    ]
+   ],
+   "deep": {
+    "title": "One number for the whole house",
+    "say": "<p>Add up the four paths and divide by the difference between indoors and outdoors. You get one number: how much heat this house loses each hour for each degree. It is the <b>heat loss coefficient</b>. Multiply it by the difference on another night, and you have a good first guess.</p><p>Slide the night colder. Walls, glass and ceiling grow in straight lines, so for them the number never changes. The leaks grow a little faster, because colder air also pushes in harder. That is why the number creeps up as it gets colder. Seal the gaps, and you bring down the steepest line of the four.</p>",
+    "view": {
+     "at": [
+      -1.0,
+      3.167,
+      0.25
+     ],
+     "yaw": -22,
+     "pitch": 14,
+     "dist": 7.8
+    },
+    "tags": {
+     "*": null
+    },
+    "set": {
+     "gaps": 150,
+     "wind": 7.5,
+     "wall": 11,
+     "ceiling": 19,
+     "pane": "two"
+    },
+    "try": {
+     "key": "outdoor",
+     "label": "Outdoor temperature",
+     "min": -10,
+     "max": 55,
+     "step": 1,
+     "unit": "°F"
+    },
+    "chart": {
+     "title": "Four ways out",
+     "x": [
+      "Outdoors",
+      "°F",
+      -10,
+      55
+     ],
+     "y": [
+      "Heat lost",
+      "Btu/h",
+      0,
+      18000
+     ],
+     "lines": [
+      {
+       "name": "Leaks",
+       "vary": "outdoor",
+       "read": "leaks"
+      },
+      {
+       "name": "Walls",
+       "vary": "outdoor",
+       "read": "walls"
+      },
+      {
+       "name": "Glass",
+       "pts": [
+        [
+         -10,
+         5100
+        ],
+        [
+         55,
+         1200
+        ]
+       ]
+      },
+      {
+       "name": "Ceiling",
+       "vary": "outdoor",
+       "read": "ceil"
+      }
+     ],
+     "dot": [
+      "outdoor",
+      "leaks"
+     ],
+     "dotName": "Tonight"
+    },
+    "sum": {
+     "title": "Lost for each degree",
+     "rows": [
+      [
+       "Through the walls",
+       "walls",
+       "Btu/h"
+      ],
+      [
+       "Through the ceiling",
+       "ceil",
+       "Btu/h"
+      ],
+      [
+       "Through the leaks",
+       "leaks",
+       "Btu/h"
+      ],
+      [
+       "Indoors",
+       75,
+       "°F",
+       "room"
+      ],
+      [
+       "Outdoors",
+       "outdoor",
+       "°F"
+      ],
+      [
+       "Glass, for each degree",
+       60,
+       "Btu/h",
+       "glass"
+      ]
+     ],
+     "eq": "(walls+ceil+leaks)/(room-outdoor)+glass",
+     "out": [
+      "The whole house, each degree",
+      "Btu/h",
+      0
+     ]
+    },
+    "job": "A furnace plate shows input and output. Compare the heat loss with the output, the part that goes into the air. High up, where the air is thin, a gas furnace gives less than its plate says. A licensed tech sets it up for that by the maker’s instructions.",
+    "src": [
+     [
+      "acca-jsd",
+      "p. 5"
+     ],
+     [
+      "energyplus-airflow",
+      "effective leakage area model"
+     ],
+     [
+      "acca-manual-zr",
+      "p. 200 to 201 and p. 278"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "On its design night a house loses about 20,500 Btu an hour. The furnace gives 60,000 at its output. About how long does it run in each hour of that night?",
+     "a": [
+      "About 20 minutes, so it is far too big",
+      "About 40 minutes, so it is a good fit",
+      "The whole hour, so it is a bit too small"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Divide what the house loses by what the furnace gives. What share of an hour is that?",
+      "It gives almost three times what the house loses. Would it need the whole hour?"
+     ],
+     "why": "20,500 ÷ 60,000 is about a third of an hour. A 2017 draft from ACCA says that Manual S lets a furnace be up to 1.4 times the load. This one is close to 3 times.",
+     "src": [
+      [
+       "acca-manual-zr",
+       "p. 201"
+      ]
+     ],
+     "skill": "des-03"
+    }
+   ]
   }
  }
 }

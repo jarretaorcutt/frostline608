@@ -186,7 +186,10 @@ with sync_playwright() as p:
     met = -1
     for kit in range(6):
         room.locator(f'[data-kit="{kit}"]').click()
-        room.wait_for_timeout(500)
+        try:
+            room.wait_for_function('n=>studio.state.R.counts.pass>n', arg=met, timeout=8000)   # the rules are read again a moment after the pieces land
+        except Exception:
+            pass
         now = room.evaluate('studio.state.R.counts.pass')
         assert now > met, (kit, now, met)
         met = now

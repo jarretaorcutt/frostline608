@@ -1,0 +1,51 @@
+{
+ "ufgs-237600": {
+  "title": "UFGS 23 76 00: Evaporative Cooling Systems",
+  "short": "UFGS 23 76 00, evaporative cooling",
+  "by": "USACE, NAVFAC and AFCEC",
+  "year": 2021,
+  "kind": "government",
+  "url": "https://nibs-s3-wbdg3-production.s3.us-east-1.amazonaws.com/FFC/DOD/UFGS/UFGS%2023%2076%2000.pdf",
+  "opened": "2026-12-24",
+  "note": "What a government building asks of an evaporative cooler: the weather it suits, how good the pad has to be, when the fan starts, and how much water to bleed"
+ },
+ "va-236400": {
+  "title": "VA master specification 23 64 00: Packaged Water Chillers",
+  "short": "VA 23 64 00, water chillers",
+  "by": "U.S. Department of Veterans Affairs",
+  "year": 2024,
+  "kind": "government",
+  "url": "https://nibs-s3-wbdg3-production.s3.us-east-1.amazonaws.com/FFC/VA/VAASC/VA%2023%2064%2000.pdf",
+  "opened": "2026-12-24",
+  "note": "What a VA hospital asks of an absorption chiller: a purge, a guard against hard salt, and the faults that have to stop it"
+ },
+ "energyplus-evap": {
+  "title": "EnergyPlus Engineering Reference: Evaporative Coolers",
+  "short": "EnergyPlus: evaporative coolers",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://github.com/NatLabRockies/EnergyPlus/blob/develop/doc/engineering-reference/src/simulation-models-encyclopedic-reference-002/evaporative-coolers.tex",
+  "opened": "2026-12-24",
+  "note": "The math of a wet pad, of plates and of the two in a row, with a curve for pad depth and air speed"
+ },
+ "energyplus-phoenix": {
+  "title": "EnergyPlus weather data: Phoenix Sky Harbor, typical year (TMY3)",
+  "short": "EnergyPlus: Phoenix weather",
+  "by": "U.S. Department of Energy",
+  "kind": "government",
+  "url": "https://github.com/NatLabRockies/EnergyPlus/blob/develop/weather/USA_AZ_Phoenix-Sky.Harbor.Intl.AP.722780_TMY3.epw",
+  "opened": "2026-12-24",
+  "note": "Every hour of a typical year. We worked out the wet bulb of each summer hour from it"
+ },
+ "cfr29-1910-212": {
+  "title": "29 CFR 1910.212: General requirements for all machines",
+  "short": "29 CFR 1910.212",
+  "by": "U.S. Department of Labor, OSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-O/section-1910.212",
+  "opened": "2026-12-24",
+  "note": "Guards over rotating parts and pinch points"
+ }
+}

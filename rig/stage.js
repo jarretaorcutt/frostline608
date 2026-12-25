@@ -254,7 +254,7 @@ Rig.open=function(host,o={}){
  /** `where` is a part name or a point in feet. raw: the words have been through the text layer already. clear: it stands just above its part and not on it. side: it stands beside the thing, with an arrow at the end it points to, on the right when there is room, or it is a function that says which side is better, l or r. box() gives the thing's box, or one for each piece of it. */
  function tag(where,html,c={}){
   const el=document.createElement(c.act?'button':'div');if(c.act){el.type='button';el.onclick=c.act}el.className='rig-tag '+(c.cls||'');el.innerHTML=`<i></i><span>${c.raw?html:say(html)}</span>`;tags.append(el);
-  const t={el,where,own:Array.isArray(where)||where?.isVector3?null:where,dx:c.dx??0,dy:c.dy??-34,clear:!!c.clear&&c.dy===undefined,side:c.dx===undefined&&c.dy===undefined&&c.side||false,box:c.box,bare:!!c.bare,top:!!c.top,set(h){el.lastChild.innerHTML=c.raw?h:say(h);t.w=0;wake()},move(w){t.where=w;wake()},remove(){el.remove();labels.delete(t);wake()}};labels.add(t);wake(200);return t}
+  const t={el,where,own:Array.isArray(where)||where?.isVector3?null:where,dx:c.dx??0,dy:c.dy??-34,clear:!!c.clear&&c.dy===undefined,side:c.dx===undefined&&c.dy===undefined&&c.side||false,box:c.box,bare:!!c.bare,top:!!c.top,set(h){el.lastChild.innerHTML=c.raw?h:say(h);t.w=0;wake()},move(w){t.where=w;wake()},hide(v=true){if(el.hidden===v)return;el.hidden=v;t.w=0;t.up=undefined;wake(200)},remove(){el.remove();labels.delete(t);wake()}};labels.add(t);wake(200);return t}
  const spot=t=>typeof t.where==='function'?P.copy(t.where()):Array.isArray(t.where)?P.set(...t.where):t.where?.isVector3?P.copy(t.where):P.copy(middle(t.where));
  /** How far the thing at a label reaches around its pin on the screen, in pixels: left, right, up, down, and how high its left and its right end lie. Three times a second is enough, because it walks through the whole part. */
  const edge=V(),nil=[0,0,0,0,0,0];function extent(t,x,y){
@@ -270,7 +270,7 @@ Rig.open=function(host,o={}){
   if(!at[t.on]||!room(t.on)||!free(t.on,9)){const all=[...(typeof t.side==='function'&&t.side()==='l'?'lr':'rl'),'d','u'].filter(room);t.on=all.find(k=>free(k,17))||all.find(k=>free(k,11))||all[0]||''}
   for(const [k,c] of [['r','to-l'],['l','to-r'],['d','to-u'],['u','to-d']])t.el.classList.toggle(c,t.on===k);if(t.on==='d'||t.on==='u')t.el.style.setProperty('--tip',clamp(x-at[t.on][0],12-half,half-12).toFixed(1)+'px');return at[t.on]||null}
  function layTags(){
-  let i=0;const n=labels.size,seenNow=[];turnTag++;for(const t of labels){spot(t);const d=P.distanceTo(cam.position);
+  let i=0;const n=labels.size,seenNow=[];turnTag++;for(const t of labels){if(t.el.hidden)continue;spot(t);const d=P.distanceTo(cam.position);
    if((i++-turnTag)%Math.max(8,n)===0&&!t.top){ray.set(cam.position,P.clone().sub(cam.position).normalize());ray.far=d-.06;const h=ray.intersectObject(world,true).find(q=>q.object.layers.isEnabled(0)&&!q.object.userData.shell&&shownUp(q.object)&&nameOf(q.object)!==t.own);t.el.classList.toggle('behind',!!h)}
    P.project(cam);const x=(P.x+1)/2*W,y=(1-P.y)/2*H,on=P.z<1&&x>pads._l-6&&x<W-pads._r*.3+4&&y>0&&y<H-pads._b+4;t.el.style.visibility=on?'':'hidden';if(on)seenNow.push([t,x,y])}
   // Lay them out from the bottom up. One that would cover another moves above it, on a longer stem.

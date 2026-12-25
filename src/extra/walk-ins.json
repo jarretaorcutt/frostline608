@@ -3,46 +3,1972 @@
  "title": "Refrigerators, freezers and walk-ins",
  "stops": {
   "A box that cannot take a night off": {
-   "skill": "crf-01"
+   "skill": "crf-01",
+   "src": [
+    [
+     "suncam-163",
+     "p. 3, p. 15 to 17 and p. 23"
+    ]
+   ],
+   "deep": {
+    "title": "Twenty minutes of door, one day of wall",
+    "say": "<p>Cold air is heavy. Open the door and it pours out along the floor, while kitchen air slides in at the top to take its place. What counts is how many minutes the door stands open in a day, not how many times it swings.</p><p>The new air brings two kinds of heat. <b>Sensible heat</b> is the part a thermometer shows. <b>Latent heat</b> is tied up in water vapor, and the coil has to take it out to turn that vapor into water. In kitchen air at 75°F and 50 percent humidity, more than a third of the heat to remove is latent.</p>",
+    "view": {
+     "part": [
+      "boxDoor",
+      "shelves"
+     ],
+     "yaw": 24,
+     "pitch": 8,
+     "fill": 1.0
+    },
+    "mark": [
+     "boxDoor"
+    ],
+    "tags": {
+     "boxDoor": "Every open minute counts"
+    },
+    "set": {
+     "set": 36
+    },
+    "try": {
+     "key": "set",
+     "label": "Box setting",
+     "min": 34,
+     "max": 46,
+     "step": 1,
+     "unit": "°F"
+    },
+    "chart": {
+     "kind": "psych",
+     "points": [
+      {
+       "name": "Kitchen",
+       "db": 75,
+       "rh": 50
+      },
+      {
+       "name": "Box",
+       "db": "box",
+       "rh": "rh"
+      }
+     ]
+    },
+    "sum": {
+     "title": "A whole day through the foam",
+     "rows": [
+      [
+       "Kitchen air",
+       75,
+       "°F",
+       "room"
+      ],
+      [
+       "Box air",
+       "box",
+       "°F"
+      ],
+      [
+       "Walls and ceiling",
+       353,
+       "sq ft",
+       "area"
+      ],
+      [
+       "Foam, R-value",
+       25,
+       "",
+       "foam"
+      ]
+     ],
+     "eq": "(room-box)*area/foam*24",
+     "out": [
+      "In 24 hours",
+      "Btu",
+      -2
+     ],
+     "note": "An estimate: with the box at 36°F, this door wide open lets in about as much heat in 20 minutes."
+    },
+    "job": "Before you step into any walk-in, try the inside release with the door open, tell somebody where you are, and carry a phone. Then see what keeps the door from shutting, such as a box in the way or a tired closer. Look for missing curtain strips, too.",
+    "rule": "Federal rules ask for foam of at least R-25 in the walls, ceiling and doors of a cooler made since 2009, and R-32 in a freezer. Glass in a door is exempt. Doors up to 3 feet 9 inches wide and 7 feet tall need a closer that shuts them by itself.",
+    "src": [
+     [
+      "suncam-163",
+      "p. 14 to 17"
+     ],
+     [
+      "cfr10-431-306",
+      "paragraphs (a)(1) and (a)(3)"
+     ],
+     [
+      "coolprop",
+      "heat and moisture in air at 75 and 36°F"
+     ],
+     [
+      "cfr29-1910-36",
+      "paragraph (d)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A crew props the cooler door open for 20 minutes to unload. The rest of the day it opens 60 times, 10 seconds each. Which change keeps the most heat out?",
+     "a": [
+      "Unload in half the time",
+      "Make half as many short trips",
+      "Set the box two degrees colder"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Add up the seconds. How many minutes do all the short trips make together?",
+      "A colder box pulls warm air in a little harder. What happens to the minutes the door is open?"
+     ],
+     "why": "Sixty trips of 10 seconds make 10 minutes. The unloading alone takes 20. Half of 20 saves more than half of 10.",
+     "src": [
+      [
+       "suncam-163",
+       "p. 16 to 17"
+      ]
+     ]
+    }
+   ]
   },
   "Leave time to defrost": {
-   "skill": "crf-01"
+   "skill": "crf-01",
+   "src": [
+    [
+     "htpg-systems",
+     "p. 22"
+    ],
+    [
+     "suncam-163",
+     "p. 3"
+    ]
+   ],
+   "deep": {
+    "title": "The rest is part of the job",
+    "say": "<p>In a cooler, the frost melts while the compressor rests. Size the machine for all 24 hours and that rest is gone. It may hold the box on day one. But each day a little more frost stays behind, less air gets through, and the coil moves less heat. So it runs even longer.</p><p>Too big has its own price. The box cools fast, the compressor stops after a few minutes, and it starts again soon after. That is <b>short cycling</b>. One maker lists it as a reason a compressor runs low on oil. The size you want runs long on a busy day and still leaves the coil its hours.</p>",
+    "view": {
+     "part": [
+      "cuCompressor",
+      "cuShroud",
+      "receiver"
+     ],
+     "yaw": -14,
+     "pitch": 13,
+     "fill": 0.85
+    },
+    "mark": [
+     "cuCompressor"
+    ],
+    "chart": {
+     "title": "One day of heat, fewer hours to move it",
+     "x": [
+      "Hours to defrost",
+      "",
+      0,
+      14
+     ],
+     "y": [
+      "Compressor needed",
+      "Btu/h",
+      4000,
+      12000
+     ],
+     "lines": [
+      {
+       "name": "120,000 Btu a day",
+       "pts": [
+        [
+         0,
+         5000
+        ],
+        [
+         2,
+         5455
+        ],
+        [
+         4,
+         6000
+        ],
+        [
+         6,
+         6667
+        ],
+        [
+         8,
+         7500
+        ],
+        [
+         10,
+         8571
+        ],
+        [
+         12,
+         10000
+        ],
+        [
+         14,
+         12000
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "hours",
+      "size"
+     ]
+    },
+    "sum": {
+     "title": "The 16-hour machine on a hot, busy day",
+     "rows": [
+      [
+       "Heat that day",
+       144000,
+       "Btu",
+       "day"
+      ],
+      [
+       "Compressor",
+       7500,
+       "Btu/h",
+       "made"
+      ]
+     ],
+     "eq": "24-day/made",
+     "out": [
+      "Left for defrost",
+      "hours",
+      1
+     ],
+     "note": "That is a fifth more heat than the plan."
+    },
+    "job": "Ask how often the outdoor unit rests, or watch it for an hour from outside. If it hardly stops, look for the cause before anyone sells a bigger one. A door that hangs open, an iced coil, a dirty condenser and a low charge are all worth a look.",
+    "src": [
+     [
+      "htpg-systems",
+      "p. 22, Air defrost and Successful defrosting; p. 26 to 27, Loss of oil"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your cooler needs 7,500 Btu an hour with a 26°F coil. A salesperson offers a unit marked “9,000 Btu an hour with a 45°F coil.” Is it big enough?",
+     "a": [
+      "Yes, with 1,500 to spare",
+      "You cannot say from that number",
+      "Yes, a colder coil helps it pump"
+     ],
+     "c": 1,
+     "not": [
+      "Those 9,000 were measured with a coil at 45°F. What coil will it have here?",
+      "",
+      "Cold vapor is thin. Does each turn of the compressor then move more of it, or less?"
+     ],
+     "why": "A capacity counts only at the temperatures printed beside it. With a colder coil the same compressor moves less heat. Read the maker’s table at 26°F.",
+     "src": [
+      [
+       "suncam-163",
+       "p. 13"
+      ],
+      [
+       "coolprop",
+       "R-404A vapor is thinner at 26 than at 45°F"
+      ]
+     ]
+    }
+   ]
   },
   "Find the cold part": {
-   "skill": "cyc-01"
+   "skill": "cyc-01",
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 67"
+    ],
+    [
+     "htpg-unit-coolers",
+     "p. 2 and 4"
+    ]
+   ],
+   "deep": {
+    "title": "A gauge that works as a thermometer",
+    "say": "<p>No thermometer reaches the refrigerant inside the tubes. A gauge does it instead. As long as liquid is boiling in there, pressure and temperature go together. Read one and look up the other. That is the <b>saturation temperature</b>, and it is what techs mean by coil temperature.</p><p>Where you read it matters. Vapor loses a little pressure on its way through the <b>suction line</b>, the wide pipe back to the compressor. So a gauge outdoors reads lower than the coil really is. A printed table for R-404A may have two columns, bubble and dew, about a degree apart. For a coil, take dew.</p>",
+    "view": {
+     "part": [
+      "coldCoil",
+      "evapFans"
+     ],
+     "yaw": -34,
+     "pitch": 3,
+     "fill": 0.8
+    },
+    "mark": [
+     "coldCoil"
+    ],
+    "tags": {
+     "coldCoil": "Boiling inside"
+    },
+    "air": true,
+    "set": {
+     "set": 36,
+     "frost": 0
+    },
+    "try": {
+     "key": "set",
+     "label": "Box setting",
+     "min": 0,
+     "max": 40,
+     "step": 1,
+     "unit": "°F"
+    },
+    "chart": {
+     "title": "How cold R-404A boils",
+     "x": [
+      "Suction pressure",
+      "psig",
+      0,
+      100
+     ],
+     "y": [
+      "Coil",
+      "°F",
+      -50,
+      50
+     ],
+     "lines": [
+      {
+       "name": "R-404A",
+       "pts": [
+        [
+         0.4,
+         -50
+        ],
+        [
+         4.9,
+         -40
+        ],
+        [
+         10.3,
+         -30
+        ],
+        [
+         16.8,
+         -20
+        ],
+        [
+         24.6,
+         -10
+        ],
+        [
+         33.7,
+         0
+        ],
+        [
+         44.3,
+         10
+        ],
+        [
+         56.6,
+         20
+        ],
+        [
+         70.7,
+         30
+        ],
+        [
+         86.9,
+         40
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "press",
+      "coil"
+     ],
+     "note": "This lesson’s machine uses the bubble column. At the same pressure, dew reads about 1 degree warmer."
+    },
+    "sum": {
+     "title": "The gap in this box",
+     "rows": [
+      [
+       "Box air",
+       "box",
+       "°F"
+      ],
+      [
+       "Coil",
+       "coil",
+       "°F"
+      ]
+     ],
+     "eq": "box-coil",
+     "out": [
+      "Gap",
+      "°F",
+      0
+     ]
+    },
+    "job": "One maker asks for a small service fitting in the suction line right at the coil, for this reading. With only the outdoor gauge, expect the coil to be a little warmer than it says. The same maker allows a loss worth 2 degrees in the whole line. More than that points to a line that is too small or partly blocked.",
+    "rule": "EPA counts putting gauges on, or taking them off, as work that can let refrigerant out. On a walk-in like this one, it takes Section 608 certification, Type II or Universal. A registered apprentice may do it with a certified tech watching the whole time.",
+    "src": [
+     [
+      "htpg-systems",
+      "p. 7, Piping; p. 23, Evaporator superheat"
+     ],
+     [
+      "coolprop",
+      "the curve on the chart, bubble point; dew is about 1°F warmer"
+     ],
+     [
+      "cfr82-152",
+      "Technician, Apprentice and High-pressure appliance"
+     ],
+     [
+      "cfr82-161",
+      "paragraphs (a)(1)(ii) and (a)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "On another cooler, a gauge at the coil outlet shows 63 psig, which is 26°F in the dew column. A gauge at the outdoor unit shows 61 psig, or 24°F. How cold is the coil?",
+     "a": [
+      "24°F, that gauge is by the compressor",
+      "25°F, halfway between the two",
+      "26°F, that gauge is at the coil"
+     ],
+     "c": 2,
+     "not": [
+      "The vapor has been through the whole suction line by then. What did it lose on the way?",
+      "Is one of the two gauges closer to the thing you want to know?",
+      ""
+     ],
+     "why": "Pressure drops along the pipe, so read it where the coil is. The outdoor number tells you what the compressor gets.",
+     "src": [
+      [
+       "htpg-systems",
+       "p. 7 and p. 23"
+      ],
+      [
+       "coolprop",
+       "R-404A, dew point at 24 and 26°F"
+      ]
+     ]
+    }
+   ]
   },
   "The gap decides the humidity": {
-   "skill": "crf-01"
+   "skill": "crf-01",
+   "src": [
+    [
+     "htpg-alltemp",
+     "p. 3"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 74"
+    ]
+   ],
+   "deep": {
+    "title": "The fins decide how much water stays",
+    "say": "<p>Air that brushes a cold fin can keep only as much water as air at the fin’s temperature can hold. The rest stays on the fin. So the colder the fins, the drier the air that comes back into the box.</p><p>The lower line on the chart is as dry as the coil alone could make this box. The real box sits above it, because the door, the people and the food keep adding water. Food pays for that. Dry air pulls water out of anything that is not wrapped, and the loss is called <b>shrink</b>. A store that sells by the pound loses money on it.</p>",
+    "view": {
+     "part": "coldCoil",
+     "yaw": -32,
+     "pitch": 4,
+     "fill": 0.62
+    },
+    "mark": [
+     "coldCoil"
+    ],
+    "set": {
+     "set": 36,
+     "gap": 10
+    },
+    "try": {
+     "key": "gap",
+     "label": "Gap, box to coil",
+     "min": 8,
+     "max": 22,
+     "step": 1,
+     "unit": "°F"
+    },
+    "chart": {
+     "title": "A wider gap, a drier box",
+     "x": [
+      "Gap",
+      "°F",
+      8,
+      22
+     ],
+     "y": [
+      "Humidity",
+      "%",
+      30,
+      100
+     ],
+     "lines": [
+      {
+       "name": "This box",
+       "vary": "gap",
+       "read": "rh"
+      },
+      {
+       "name": "If only the coil counted",
+       "pts": [
+        [
+         8,
+         70.9
+        ],
+        [
+         10,
+         64.5
+        ],
+        [
+         12,
+         58.7
+        ],
+        [
+         14,
+         53.4
+        ],
+        [
+         16,
+         48.5
+        ],
+        [
+         18,
+         44.1
+        ],
+        [
+         20,
+         40
+        ],
+        [
+         22,
+         36.2
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "gap",
+      "rh"
+     ],
+     "note": "For a box at 36°F. The upper line is worked out by the machine in this lesson."
+    },
+    "job": "Find the gap with the unit running and your hands clear of the fans: the air going into the coil, minus the coil temperature a certified tech reads off the gauge. Too wide? Look before you turn anything. Frost, dirt, a stopped fan or a low charge can each widen a gap that was right on the day it was built. One maker stops at 15 degrees for coolers and 13 for freezers.",
+    "src": [
+     [
+      "htpg-alltemp",
+      "p. 3"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 74"
+     ],
+     [
+      "htpg-systems",
+      "p. 23 and p. 27"
+     ],
+     [
+      "coolprop",
+      "water vapor over ice and in air at 36°F"
+     ]
+    ],
+    "open": true,
+    "tags": {
+     "coldCoil": "Water stays on these fins"
+    }
+   },
+   "more": [
+    {
+     "q": "A flower cooler was built with a 10 degree gap. Now the box still holds 36°F, but the gap is 19 and the flowers dry out. What could have changed?",
+     "a": [
+      "Dirt on the coil is slowing the air",
+      "Someone put in a coil that is larger",
+      "The thermostat was set a bit lower"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "A larger coil moves the same heat with less difference. Which way would the gap go?",
+      "Then box and coil would both be colder. What would that do to the difference between them?"
+     ],
+     "why": "With less air crossing it, the coil has to run colder to pick up the same heat. That opens the gap, and the colder fins take more water.",
+     "src": [
+      [
+       "htpg-systems",
+       "p. 27 and p. 31"
+      ],
+      [
+       "kirkpatrick-2017",
+       "p. 74"
+      ]
+     ]
+    }
+   ]
   },
   "What grows on a 26 degree coil": {
-   "skill": "crf-02"
+   "skill": "crf-02",
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 74 to 75"
+    ]
+   ],
+   "deep": {
+    "title": "Frost makes room for more frost",
+    "say": "<p>A little frost sets off a circle. It narrows the space between the fins, so less air gets through. With less air to warm it, the coil runs colder. A colder coil takes more water out of the air, and the frost grows on.</p><p>That is why cold room coils leave wide spaces between their fins. One maker’s freezer coils have four or six <b>fins per inch</b>, and one textbook puts cold room fins at about 10 millimeters apart, against 2 in a home air conditioner. Wide spacing gives up some surface, but the coil lasts longer between two defrosts.</p>",
+    "view": {
+     "part": "coldCoil",
+     "yaw": 54,
+     "pitch": 5,
+     "fill": 1.05
+    },
+    "mark": [
+     "coldCoil"
+    ],
+    "set": {
+     "set": 36,
+     "frost": 4
+    },
+    "try": {
+     "key": "frost",
+     "label": "Frost on the coil",
+     "min": 0,
+     "max": 24,
+     "step": 1,
+     "unit": "lb"
+    },
+    "chart": {
+     "title": "The box stays at 36, the coil sinks",
+     "x": [
+      "Frost",
+      "lb",
+      0,
+      24
+     ],
+     "y": [
+      "Coil",
+      "°F",
+      -10,
+      40
+     ],
+     "lines": [
+      {
+       "name": "Coil",
+       "vary": "frost",
+       "read": "coil"
+      }
+     ],
+     "dot": [
+      "frost",
+      "coil"
+     ],
+     "note": "Worked out by the machine in this lesson. Another box has its own curve."
+    },
+    "sum": {
+     "title": "What that frost cost to make",
+     "rows": [
+      [
+       "Frost on the coil",
+       "frost",
+       "lb"
+      ],
+      [
+       "Heat in each pound of vapor",
+       1220,
+       "Btu",
+       "each"
+      ]
+     ],
+     "eq": "frost*each",
+     "out": [
+      "Already moved out",
+      "Btu",
+      -2
+     ],
+     "note": "This is the heat of turning vapor into ice near 26°F. Melting a pound of ice takes only 144."
+    },
+    "job": "Look at the pattern through the fan guard with a flashlight, hands off. A thin, even coat between two defrosts is normal. Frost in one corner or at one end is a question. One maker says to look for air leaking into the room. If the box is tight, have superheat measured before anyone blames the charge.",
+    "src": [
+     [
+      "htpg-unit-coolers",
+      "p. 2 and 4"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 71 and p. 74"
+     ],
+     [
+      "htpg-systems",
+      "p. 23, p. 27 and p. 31"
+     ],
+     [
+      "coolprop",
+      "heat given off when water vapor turns to ice"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "On a damp night a freezer door stays open a crack. By morning the coil has 8 more pounds of frost. How much heat did the coil have to take out of that water vapor?",
+     "a": [
+      "None, because frost is already cold",
+      "About 1,150 Btu, 144 for each pound",
+      "About 9,800 Btu, 1,220 for each pound"
+     ],
+     "c": 2,
+     "not": [
+      "The water came in as vapor. What has to leave it before it can be ice?",
+      "That is what it takes to turn water into ice. In what form did this water come through the door?",
+      ""
+     ],
+     "why": "Vapor has to give up the heat of condensing and then the heat of freezing. That is about 1,220 Btu a pound, and 8 pounds make some 9,800.",
+     "src": [
+      [
+       "coolprop",
+       "heat given off when water vapor turns to ice"
+      ],
+      [
+       "kirkpatrick-2017",
+       "p. 74"
+      ]
+     ]
+    }
+   ]
   },
   "When box air stops working": {
-   "skill": "crf-02"
+   "skill": "crf-02",
+   "src": [
+    [
+     "htpg-systems",
+     "p. 22, Air defrost"
+    ]
+   ],
+   "deep": {
+    "title": "Four degrees to melt with",
+    "say": "<p>Box air can melt ice only with the part of its warmth above 32°F. At 36 that is four degrees. At 34 it is two, so the same frost takes twice as long. At 32 it would never finish.</p><p>And the melt has to fit into one rest. If the compressor starts while there is still slush between the fins, the slush turns to solid ice, and the next rest starts behind. This lesson draws the line at 35°F. One maker’s guide goes down to 34, and gives a timed air defrost 30 to 50 minutes. Techs call the rest the <b>off-cycle</b>. The colder the room, the more of it you need.</p>",
+    "view": {
+     "part": [
+      "unitCooler"
+     ],
+     "yaw": -24,
+     "pitch": 4,
+     "fill": 0.8
+    },
+    "mark": [
+     "coldCoil"
+    ],
+    "tags": {
+     "evapFans": "Fans keep running"
+    },
+    "set": {
+     "set": 36,
+     "frost": 4
+    },
+    "try": {
+     "key": "set",
+     "label": "Box setting",
+     "min": 33,
+     "max": 42,
+     "step": 1,
+     "unit": "°F"
+    },
+    "chart": {
+     "title": "Time to melt 4 pounds of frost",
+     "x": [
+      "Box air",
+      "°F",
+      33,
+      42
+     ],
+     "y": [
+      "Minutes",
+      "",
+      0,
+      120
+     ],
+     "lines": [
+      {
+       "name": "This coil",
+       "pts": [
+        [
+         33,
+         115.2
+        ],
+        [
+         33.5,
+         76.8
+        ],
+        [
+         34,
+         57.6
+        ],
+        [
+         35,
+         38.4
+        ],
+        [
+         36,
+         28.8
+        ],
+        [
+         37,
+         23
+        ],
+        [
+         38,
+         19.2
+        ],
+        [
+         40,
+         14.4
+        ],
+        [
+         42,
+         11.5
+        ]
+       ]
+      }
+     ],
+     "note": "Worked out by the machine in this lesson. Another box has its own curve."
+    },
+    "sum": {
+     "title": "How long this rest has to be",
+     "rows": [
+      [
+       "Box air",
+       "box",
+       "°F"
+      ],
+      [
+       "Frost",
+       "frost",
+       "lb"
+      ],
+      [
+       "Heat for each degree above 32",
+       300,
+       "Btu/h",
+       "pull"
+      ]
+     ],
+     "eq": "frost*144/(pull*(box-32))*60",
+     "out": [
+      "Time to melt",
+      "minutes",
+      0
+     ],
+     "note": "The 300 is this machine’s number."
+    },
+    "job": "White frost during a run is normal. Clear, hard ice in a cooler usually means the melt is not finishing, or the water cannot drain. Stand back, hands off, and watch one rest. The fans should keep turning while the compressor is off. If they do turn, look at the thermostat setting and at how long the rest lasts.",
+    "src": [
+     [
+      "htpg-systems",
+      "p. 22, Air defrost and Timer setting"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "An owner turns a cooler with no heaters from 38°F down to 33, for colder drinks. It works for two days. Then the box gets warmer and warmer. What happened?",
+     "a": [
+      "The extra work used up its refrigerant",
+      "The coil iced up between short melts",
+      "The colder drinks gave off more heat"
+     ],
+     "c": 1,
+     "not": [
+      "Refrigerant goes around and around. Can work use it up?",
+      "",
+      "Once the drinks are cold, do they still have heat to give?"
+     ],
+     "why": "At 33 the air has one degree to melt with, where it used to have six. Frost was left after each rest, until the air could not get through.",
+     "src": [
+      [
+       "htpg-systems",
+       "p. 22"
+      ]
+     ]
+    }
+   ]
   },
   "Heaters in a freezer": {
-   "skill": "crf-02"
+   "skill": "crf-02",
+   "src": [
+    [
+     "htpg-systems",
+     "p. 22"
+    ],
+    [
+     "htpg-alltemp",
+     "p. 2 and p. 7"
+    ]
+   ],
+   "deep": {
+    "title": "Most of the heat misses the ice",
+    "say": "<p>Melting a pound of ice at 32°F takes 144 Btu. Getting them into the ice is the hard part. The same rods also warm fins, tubes, the pan and the air around them.</p><p>Hardly any of that heat leaves by itself. One federal test method counts 95 percent of a freezer’s <b>defrost energy</b>, the electricity the rods use, as heat in the box. So you pay twice, once at the heaters and once at the compressor. That is a reason not to defrost more than the coil needs. One maker calls two a day normal for stored frozen food, and three or four where the door is busy.</p>",
+    "view": {
+     "part": "defrostHeat",
+     "yaw": 40,
+     "pitch": 12,
+     "fill": 0.95
+    },
+    "mark": [
+     "defrostHeat"
+    ],
+    "tags": {
+     "defrostHeat": "Heater rods"
+    },
+    "set": {
+     "set": 0,
+     "frost": 5
+    },
+    "try": false,
+    "chart": {
+     "title": "One defrost, 5 pounds of frost",
+     "x": [
+      "Minutes of heat",
+      "",
+      0,
+      18
+     ],
+     "y": [
+      "Coil",
+      "°F",
+      -20,
+      60
+     ],
+     "lines": [
+      {
+       "name": "Coil",
+       "pts": [
+        [
+         0,
+         -12
+        ],
+        [
+         5,
+         26.7
+        ],
+        [
+         6,
+         32
+        ],
+        [
+         14,
+         32
+        ],
+        [
+         15,
+         36.7
+        ],
+        [
+         16,
+         46.8
+        ],
+        [
+         17,
+         57
+        ]
+       ]
+      }
+     ],
+     "limits": [
+      {
+       "y": 55,
+       "name": "Thermostat ends it"
+      }
+     ],
+     "note": "The flat part is melting. Worked out by the machine in this lesson. Another box has its own curve."
+    },
+    "sum": {
+     "title": "How much went into melting",
+     "rows": [
+      [
+       "Frost",
+       5,
+       "lb",
+       "ice"
+      ],
+      [
+       "Heaters",
+       2600,
+       "watts",
+       "heat"
+      ],
+      [
+       "Time on",
+       17,
+       "minutes",
+       "time"
+      ]
+     ],
+     "eq": "ice*144/(heat*3.412*time/60)*100",
+     "out": [
+      "Melted ice with",
+      "%",
+      0
+     ],
+     "note": "The numbers are from this lesson’s freezer."
+    },
+    "job": "If one band of ice stays after each defrost, one rod may have quit. A trained person locks out the power, proves it dead, takes a wire off each rod and compares its ohms with the maker’s number. If the rods are good, the voltage comes next. That is a live test, only for trained people with rated gloves, eye protection and a CAT III 600 V meter, never alone.",
+    "src": [
+     [
+      "cfr10-431-r-appc",
+      "section 3.4.2.5"
+     ],
+     [
+      "htpg-systems",
+      "p. 22 and p. 27"
+     ],
+     [
+      "cfr29-1910-333",
+      "paragraph (b)(2)(iv)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The rods in this freezer are marked 2,600 watts at 230 volts. The store’s supply is 208 volts. How much heat do they really make?",
+     "a": [
+      "2,600 watts, as the label says",
+      "About 2,350 watts",
+      "About 2,130 watts"
+     ],
+     "c": 2,
+     "not": [
+      "The label gives two numbers. Does the store have both of them?",
+      "That shrinks the volts only. With fewer volts, what happens to the amps?",
+      ""
+     ],
+     "why": "Volts and amps both drop by the same share, so take it twice: 208 ÷ 230 is 0.904, and 0.904 × 0.904 × 2,600 is about 2,130. The defrost takes longer.",
+     "src": [
+      [
+       "htpg-systems",
+       "p. 27, Coil not clearing during defrost"
+      ],
+      [
+       "htpg-alltemp",
+       "p. 7"
+      ]
+     ],
+     "skill": "ele-02"
+    }
+   ]
   },
   "Run a defrost yourself": {
-   "skill": "crf-02"
+   "skill": "crf-02",
+   "src": [
+    [
+     "htpg-systems",
+     "p. 22"
+    ],
+    [
+     "htpg-alltemp",
+     "p. 2"
+    ]
+   ],
+   "deep": {
+    "title": "Why the liquid goes first",
+    "say": "<p>Suppose the heat came on with liquid still in the coil. The rods would then boil refrigerant as well as melt ice. The vapor would travel to the next cold place and turn back into liquid there. So in this freezer the valve shuts first, the compressor empties the coil, and only then does the heat start.</p><p>Two things can end the heat. The thermostat on the coil should do it, as soon as the ice is gone. The clock is the backup, its <b>fail-safe</b>, set a few minutes longer than a normal defrost. More frost takes more time. Past a certain load, the clock cuts in before the coil is clear.</p>",
+    "view": {
+     "at": [
+      0.6,
+      7.5,
+      0.2
+     ],
+     "yaw": 22,
+     "pitch": 5,
+     "dist": 8
+    },
+    "mark": [
+     "solenoid",
+     "defrostStat"
+    ],
+    "tags": {
+     "solenoid": "Shuts first",
+     "defrostStat": "Ends the heat"
+    },
+    "chart": {
+     "title": "More frost, longer heat",
+     "x": [
+      "Frost at the start",
+      "lb",
+      0,
+      24
+     ],
+     "y": [
+      "Minutes of heat",
+      "",
+      0,
+      60
+     ],
+     "lines": [
+      {
+       "name": "This freezer",
+       "pts": [
+        [
+         1,
+         8.5
+        ],
+        [
+         3,
+         13
+        ],
+        [
+         5,
+         17
+        ],
+        [
+         8,
+         23.5
+        ],
+        [
+         10,
+         27.5
+        ],
+        [
+         12,
+         32
+        ],
+        [
+         14,
+         36.5
+        ],
+        [
+         16,
+         41
+        ],
+        [
+         18,
+         45
+        ],
+        [
+         24,
+         45
+        ]
+       ]
+      }
+     ],
+     "limits": [
+      {
+       "y": 45,
+       "name": "Clock ends it"
+      }
+     ],
+     "note": "This clock is set to 45 minutes. One maker sets electric defrost to 25 to 35."
+    },
+    "job": "The clock clicks, and the rods stay cold. Wait before you call them bad. One maker wires a relay that holds the heat back until the compressor has emptied the coil and stopped. If the compressor never stops, the heat never comes. Then find what keeps it running, such as a liquid valve that leaks or a cut-out set too low.",
+    "src": [
+     [
+      "htpg-systems",
+      "p. 22, Electric defrost and Timer setting; p. 21, Table 6"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A freezer’s heat never ends early. The clock always has to stop it. The coil is bare long before that, and steam drifts out of it. What do you suspect?",
+     "a": [
+      "One of the heater rods has burned out",
+      "The defrosts are too far apart",
+      "The coil’s thermostat is not working"
+     ],
+     "c": 2,
+     "not": [
+      "Then some ice would stay. What does this coil look like when the heat stops?",
+      "That would leave more ice on the coil. How fast did this one clear?",
+      ""
+     ],
+     "why": "The coil is clear and hot, so the heat did its work. The part that should notice that is the thermostat on the coil. It may be bad, loose or not wired in.",
+     "src": [
+      [
+       "htpg-systems",
+       "p. 22 and p. 27, Ice build up"
+      ],
+      [
+       "htpg-alltemp",
+       "p. 2"
+      ]
+     ]
+    }
+   ]
   },
   "Why the fans wait": {
-   "skill": "crf-02"
+   "skill": "crf-02",
+   "src": [
+    [
+     "htpg-alltemp",
+     "p. 2"
+    ],
+    [
+     "htpg-systems",
+     "p. 27"
+    ]
+   ],
+   "deep": {
+    "title": "The wait saves cold, too",
+    "say": "<p>Drops are one reason for the wait. Heat is the other. When the defrost ends, the coil is near 55°F, and the metal around it is warm too. A fan would blow that heat at the frozen food. So the compressor cools the coil down first.</p><p>On many units one part on the coil does both jobs. This <b>defrost termination and fan delay</b> thermostat ends the heat when it gets warm and lets the fans start when it gets cold again. The settings differ. One maker’s part is marked to close at 55 and open at 35. The one in this lesson waits for 25.</p>",
+    "view": {
+     "part": [
+      "defrostStat",
+      "evapFans"
+     ],
+     "yaw": 30,
+     "pitch": 5,
+     "fill": 0.7
+    },
+    "mark": [
+     "defrostStat"
+    ],
+    "tags": {
+     "defrostStat": "Feels the coil"
+    },
+    "try": false,
+    "chart": {
+     "title": "After the heat goes off",
+     "x": [
+      "Minutes",
+      "",
+      0,
+      2
+     ],
+     "y": [
+      "Coil",
+      "°F",
+      10,
+      60
+     ],
+     "lines": [
+      {
+       "name": "Coil",
+       "pts": [
+        [
+         0,
+         57
+        ],
+        [
+         0.5,
+         45.1
+        ],
+        [
+         1,
+         35.2
+        ],
+        [
+         1.5,
+         27
+        ],
+        [
+         2,
+         20.1
+        ]
+       ]
+      }
+     ],
+     "limits": [
+      {
+       "y": 32,
+       "name": "Drops freeze"
+      },
+      {
+       "y": 25,
+       "name": "Fans start"
+      }
+     ],
+     "note": "Worked out by the machine in this lesson. Another box has its own curve."
+    },
+    "job": "On the first start of a warm freezer, the compressor runs and the fans stand still, or start and stop. Do not order motors yet. The coil may just not be cold enough to let them go. Keep your hands out: they start without a warning.",
+    "src": [
+     [
+      "htpg-alltemp",
+      "p. 2 and p. 7"
+     ],
+     [
+      "htpg-systems",
+      "p. 18"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Since the last repair there is ice on the ceiling after each defrost. The new fan delay thermostat hangs loose beside the coil instead of being clamped to it. Why does that matter?",
+     "a": [
+      "It feels cold air, so the fans start too soon",
+      "It feels the heaters, so the fans never start",
+      "It feels nothing, so the clock runs the fans"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Then the box would get no air at all. Would ice show up on the ceiling?",
+      "It still feels whatever is around it. What is around it right after the heat goes off?"
+     ],
+     "why": "It should feel the wet, warm coil and hold the fans. In the cold air beside it, it says “cold enough” while water still hangs on the fins.",
+     "src": [
+      [
+       "htpg-alltemp",
+       "p. 2"
+      ],
+      [
+       "htpg-systems",
+       "p. 27, Ice build up"
+      ]
+     ]
+    }
+   ]
   },
   "Get the water out": {
-   "skill": "crf-02"
+   "skill": "crf-02",
+   "src": [
+    [
+     "htpg-alltemp",
+     "p. 2"
+    ],
+    [
+     "htpg-systems",
+     "p. 8"
+    ]
+   ],
+   "deep": {
+    "title": "A drain breathes when the box cools",
+    "say": "<p>Air shrinks as it cools. After each defrost and each open door, the box pulls in a little air from wherever it can. An open drain pipe would be a straw into the damp kitchen. The water in the <b>trap</b>, the bend outside, closes that straw.</p><p>So a dry trap can make ice, even with a good heater. The damp air freezes where it meets the cold pan. The heater matters as well. One maker asks for it to stay on all the time, with insulation around the pipe, and not only during defrost. Water from the last drip has to find the pipe warm.</p>",
+    "view": {
+     "part": [
+      "drainLine",
+      "drainTrap",
+      "coilPan"
+     ],
+     "yaw": 12,
+     "pitch": 6,
+     "fill": 0.8
+    },
+    "mark": [
+     "drainLine",
+     "drainTrap"
+    ],
+    "tags": {
+     "drainTrap": "Water plug"
+    },
+    "sum": {
+     "title": "Water in one day",
+     "rows": [
+      [
+       "Frost each time",
+       5,
+       "lb",
+       "ice"
+      ],
+      [
+       "Defrosts a day",
+       4,
+       "",
+       "times"
+      ]
+     ],
+     "eq": "ice*times/8.34",
+     "out": [
+      "Down the drain",
+      "gallons",
+      1
+     ],
+     "note": "A gallon of water weighs about 8.3 pounds."
+    },
+    "job": "Test the release and tell somebody you are going in. A trained person locks out the power and proves it dead. Then pour a cup of warm water into the pan while someone watches the open drain. It should run, not drip. Fill the trap, close up, and only then turn the power back on. Never chip ice off the pan.",
+    "src": [
+     [
+      "htpg-systems",
+      "p. 8, Drain lines"
+     ],
+     [
+      "htpg-alltemp",
+      "p. 2 and p. 3, General maintenance"
+     ],
+     [
+      "suncam-163",
+      "p. 15"
+     ],
+     [
+      "cfr29-1910-147",
+      "paragraph (d)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Ice keeps growing around the drain hole in a freezer pan. The heater cable on the pipe is warm. Outside, the trap is bone dry. What is going on?",
+     "a": [
+      "The pipe is so steep that water leaves too fast",
+      "Damp kitchen air is coming up the pipe",
+      "The cable melts the frost before the defrost"
+     ],
+     "c": 1,
+     "not": [
+      "Fast is what you want. Can water that has gone freeze in the pan?",
+      "",
+      "The cable warms the pipe. How far away is the frost on the fins?"
+     ],
+     "why": "Without water in the trap, the box draws damp air through the pipe, and it freezes at the first cold metal. Fill the trap, and find out why it dried.",
+     "src": [
+      [
+       "htpg-systems",
+       "p. 8"
+      ],
+      [
+       "suncam-163",
+       "p. 15"
+      ]
+     ]
+    }
+   ]
   },
   "The way out": {
-   "skill": "saf-05"
+   "skill": "saf-05",
+   "src": [
+    [
+     "cfr29-1910-36",
+     "paragraph (d)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "A tight box holds more than cold",
+    "say": "<p>A walk-in is built so that air cannot leak. Whatever gets loose in there stays there. Most refrigerant vapor is heavier than air. It collects low, pushes the air up and out of the way, and you may be dizzy before you know why.</p><p><b>Dry ice</b> does it without any leak. It is frozen carbon dioxide, and it turns to gas as it warms. In a freezer at 0°F each pound becomes about 7.6 cubic feet of gas. OSHA’s limit for a workday is an average of 5,000 parts per million, or ppm. The sum shows what one pound can do in this box.</p>",
+    "view": {
+     "at": [
+      -6.2,
+      3.8,
+      4.2
+     ],
+     "yaw": 150,
+     "pitch": 3,
+     "dist": 4
+    },
+    "mark": [
+     "doorRelease"
+    ],
+    "tags": {
+     "doorRelease": "Push to open"
+    },
+    "sum": {
+     "title": "One pound of dry ice, door shut",
+     "rows": [
+      [
+       "Dry ice",
+       1,
+       "lb",
+       "ice"
+      ],
+      [
+       "Gas from each pound",
+       7.6,
+       "cu ft",
+       "gas"
+      ],
+      [
+       "Air space in the box",
+       473,
+       "cu ft",
+       "room"
+      ]
+     ],
+     "eq": "ice*gas/room*1000000",
+     "out": [
+      "Carbon dioxide",
+      "ppm",
+      -3
+     ],
+     "note": "For an empty box near sea level where nothing leaks out. Food on the shelves leaves less room for the gas."
+    },
+    "job": "Try the release with the door open. If it sticks, stay out and get it fixed. Tell somebody you are going in, and carry a phone. Ask about dry ice. Dizzy or short of breath? Get out at once. If somebody is down in there, do not go in after them. Call 911 and keep others out.",
+    "rule": "OSHA: workers must be able to open an exit route door from the inside at all times, without keys, tools or special knowledge. An exit route starts at any point in a workplace.",
+    "src": [
+     [
+      "cfr29-1910-36",
+      "paragraph (d)(1)"
+     ],
+     [
+      "cfr29-1910-34",
+      "paragraph (c), Exit route"
+     ],
+     [
+      "ashraesafe",
+      "Introduction"
+     ],
+     [
+      "cfr29-1910-1000",
+      "Table Z-1, Carbon dioxide"
+     ],
+     [
+      "coolprop",
+      "carbon dioxide gas at 0°F"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You test the inside release of a freezer. It opens, but only after two hard shoves. The manager says you will be in there for one minute. What do you do?",
+     "a": [
+      "Go in, now that you know the trick",
+      "Go in, but take the padlock off first",
+      "Stay out until the release is fixed"
+     ],
+     "c": 2,
+     "not": [
+      "Would the next person know it? And would you manage it with cold, stiff hands?",
+      "That helps with the padlock. Which part was it that stuck?",
+      ""
+     ],
+     "why": "A release that sticks today can jam tomorrow, and it takes less than a minute for a door to shut. It has to open every time, for everybody, with no trick.",
+     "src": [
+      [
+       "cfr29-1910-36",
+       "paragraph (d)(1)"
+      ]
+     ]
+    },
+    {
+     "q": "A freezer broke down on Friday, and someone put 50 pounds of dry ice in it. The door has been shut all night. You are the first one there. What comes first?",
+     "a": [
+      "Keep people away until it is aired and tested",
+      "Carry the dry ice out quickly, with gloves on",
+      "Look at the coil first and air the box later"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Gloves save your hands. What would you be breathing on the way?",
+      "How long would you be in there, and what is in the air?"
+     ],
+     "why": "The gas has had all night to take the place of the air. You cannot see it, and it pours out low when the door opens. Keep everyone back and let trained people air the box and test it.",
+     "src": [
+      [
+       "cfr29-1910-1000",
+       "Table Z-1, Carbon dioxide"
+      ],
+      [
+       "coolprop",
+       "carbon dioxide gas at 0°F"
+      ],
+      [
+       "ashraesafe",
+       "Introduction, on gas in a closed space"
+      ]
+     ]
+    }
+   ]
   },
   "Pumping down": {
-   "skill": "crf-01"
+   "skill": "crf-01",
+   "src": [
+    [
+     "htpg-systems",
+     "p. 13 to 14 and p. 18"
+    ]
+   ],
+   "deep": {
+    "title": "Two numbers on one small switch",
+    "say": "<p>Refrigerant drifts to the coldest place it can reach. On a winter night that may be the compressor outdoors, where it would sink into the oil. A pump-down leaves little in the low side that could drift.</p><p>The switch that ends it has two settings. At the <b>cut-out</b> it stops the compressor. At the <b>cut-in</b> it starts it again. The cut-in needs thought. When it is freezing outside, the pressure cannot climb as high. Set it for July, and the valve may open in January while the compressor stays off. So a colder place gets a lower setting, as the chart shows.</p>",
+    "view": {
+     "part": [
+      "lowSwitch",
+      "cuCompressor",
+      "receiver"
+     ],
+     "yaw": -10,
+     "pitch": 12,
+     "fill": 0.85
+    },
+    "mark": [
+     "lowSwitch"
+    ],
+    "tags": {
+     "lowSwitch": "Low-pressure switch",
+     "receiver": "Liquid waits here"
+    },
+    "xray": true,
+    "chart": {
+     "title": "One maker’s settings for R-404A",
+     "note": "Coldest spot: outdoors or the box, whichever gets colder.",
+     "x": [
+      "Coldest spot",
+      "°F",
+      -30,
+      50
+     ],
+     "y": [
+      "Pressure",
+      "psig",
+      0,
+      90
+     ],
+     "lines": [
+      {
+       "name": "Cut-in, at most",
+       "pts": [
+        [
+         -30,
+         8
+        ],
+        [
+         -20,
+         12
+        ],
+        [
+         -10,
+         20
+        ],
+        [
+         0,
+         25
+        ],
+        [
+         10,
+         45
+        ],
+        [
+         20,
+         50
+        ],
+        [
+         30,
+         55
+        ],
+        [
+         40,
+         70
+        ],
+        [
+         50,
+         85
+        ]
+       ]
+      },
+      {
+       "name": "Cut-out",
+       "pts": [
+        [
+         -30,
+         0
+        ],
+        [
+         -20,
+         1
+        ],
+        [
+         -10,
+         1
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         10,
+         25
+        ],
+        [
+         20,
+         30
+        ],
+        [
+         30,
+         35
+        ],
+        [
+         40,
+         35
+        ],
+        [
+         50,
+         35
+        ]
+       ]
+      }
+     ]
+    },
+    "try": false,
+    "job": "Test it: turn the room thermostat up until the valve shuts, and watch the gauge. The compressor should pull down to the cut-out and stay off. If it starts again every few minutes, something is leaking back into the low side: the liquid valve, or valves inside the compressor. Gauges are for people certified under Section 608.",
+    "rule": "Since July 27, 2026, a new remote condensing unit in a retail food system may not use an HFC refrigerant with a warming number of 1,400 or more. R-404A stands at 3,922. Making an old system bigger counts as putting in a new one.",
+    "src": [
+     [
+      "htpg-systems",
+      "p. 14, p. 18, p. 21, Table 6, and p. 26, High suction pressure"
+     ],
+     [
+      "cfr84-54",
+      "paragraphs (c)(11)(i) and (e)"
+     ],
+     [
+      "epagwp",
+      "R-404A"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The box is cold enough and the thermostat has cut the power to the liquid valve. But suction stays up and the compressor runs on and on. What fits?",
+     "a": [
+      "The box needs a colder setting",
+      "The cut-out is set too high",
+      "The valve is not closing tight"
+     ],
+     "c": 2,
+     "not": [
+      "That would make it call for even more cooling. What did the thermostat just do?",
+      "Then the switch would stop the compressor early. What is it doing here?",
+      ""
+     ],
+     "why": "With the valve really shut, the compressor would soon empty the low side and stop. If the pressure holds, liquid is likely still getting in. A worn compressor can look the same, so test the valve first.",
+     "src": [
+      [
+       "htpg-systems",
+       "p. 14 and p. 18"
+      ]
+     ]
+    }
+   ]
   },
   "The freezer is warming up": {
-   "skill": "crf-02"
+   "skill": "crf-02",
+   "src": [
+    [
+     "htpg-systems",
+     "p. 22 and p. 27"
+    ]
+   ],
+   "deep": {
+    "title": "Two faults, one low gauge",
+    "say": "<p>An iced coil and a low charge both pull suction down and leave the box warm. The gauge alone cannot tell them apart. <b>Superheat</b> can. It is how much warmer the vapor leaving the coil is than the boiling point.</p><p>With a low charge, the liquid runs out early, and the vapor has a long way to warm up. Superheat is high. With ice in the way, there is plenty of liquid and hardly any heat to boil it. Superheat is low, and some liquid may even reach the compressor. That is <b>floodback</b>. A plugged drier or a valve that hardly opens looks like a low charge, so high superheat is not proof yet.</p>",
+    "view": {
+     "part": [
+      "coldCoil",
+      "evapFans"
+     ],
+     "yaw": 50,
+     "pitch": 5,
+     "fill": 1.0
+    },
+    "mark": [
+     "coldCoil"
+    ],
+    "set": {
+     "set": 0,
+     "frost": 20
+    },
+    "try": {
+     "key": "frost",
+     "label": "Frost on the coil",
+     "min": 0,
+     "max": 24,
+     "step": 1,
+     "unit": "lb"
+    },
+    "chart": {
+     "title": "The charge is full the whole time",
+     "x": [
+      "Frost",
+      "lb",
+      0,
+      24
+     ],
+     "y": [
+      "Suction pressure",
+      "psig",
+      0,
+      30
+     ],
+     "lines": [
+      {
+       "name": "Suction",
+       "vary": "frost",
+       "read": "press"
+      }
+     ],
+     "dot": [
+      "frost",
+      "press"
+     ],
+     "note": "For a box at 0°F. Worked out by the machine in this lesson. Another box has its own curve."
+    },
+    "sum": {
+     "title": "The gap tells on it as well",
+     "rows": [
+      [
+       "Box air",
+       "box",
+       "°F"
+      ],
+      [
+       "Coil",
+       "coil",
+       "°F"
+      ]
+     ],
+     "eq": "box-coil",
+     "out": [
+      "Gap",
+      "°F",
+      0
+     ],
+     "note": "This freezer was built for 10."
+    },
+    "job": "Eyes first, then gauges. Keep your hands out, because the fans start by themselves. Shine a good light between the fins, low and in the middle, where ice often starts. Feel for air along the whole coil from a step back. Then a certified tech measures superheat. Refrigerant added to an iced system is still in there when the ice melts, and then it has too much.",
+    "rule": "Say a store or restaurant system with 15 pounds or more of HFC really is low. The owner has to work out the leak rate when refrigerant is added, with a few exceptions. For commercial refrigeration, more than 20 percent a year means the leak has to be repaired, or the system converted or retired.",
+    "src": [
+     [
+      "htpg-systems",
+      "p. 22 to 23 and p. 27"
+     ],
+     [
+      "cfr84-106",
+      "paragraphs (a), (b) and (c)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "On another job, a freezer is at 8°F and should be at 0. Suction reads 12 psig, where 25 is normal. Superheat at the coil is 2 degrees. What do you go and look for?",
+     "a": [
+      "A leak that let refrigerant out",
+      "Something that keeps air off the coil",
+      "Worn valves inside the compressor"
+     ],
+     "c": 1,
+     "not": [
+      "Then the coil would run out of liquid early. Would the superheat be this small?",
+      "",
+      "A weak compressor cannot pull the pressure down. Which way is this gauge off?"
+     ],
+     "why": "Low suction with almost no superheat means there is liquid but no heat to boil it. Ice, a stopped fan or boxes stacked against the coil can do that.",
+     "src": [
+      [
+       "htpg-systems",
+       "p. 22 to 23 and p. 27"
+      ]
+     ]
+    },
+    {
+     "q": "A walk-in cooler full of meat was found at 52°F. You fixed the fan and it is back at 36. Nobody knows how long it was warm. What about the meat?",
+     "a": [
+      "It is cold again, so it can be sold",
+      "It can be sold if it is cooked today",
+      "Hold it, and tell the person in charge"
+     ],
+     "c": 2,
+     "not": [
+      "Does cooling it down again undo the hours it was warm?",
+      "How many hours was it warm before that? Heat does not undo everything that grows in food.",
+      ""
+     ],
+     "why": "In Nevada, as one example, food like this has to be kept at 41°F or below. You fix the machine. Tell the person in charge what you found and when, so they can deal with the food.",
+     "src": [
+      [
+       "nac-446",
+       "NAC 446.178"
+      ]
+     ],
+     "skill": "crf-01"
+    }
+   ]
   },
   "Find out why": {
-   "skill": "crf-02"
+   "skill": "crf-02",
+   "src": [
+    [
+     "htpg-systems",
+     "p. 22, Timer setting, and p. 27"
+    ]
+   ],
+   "deep": {
+    "title": "Stopped for good, or just late?",
+    "say": "<p>In this lesson’s clock a small motor turns the dial once a day, and there is no battery. If the power is off for three hours, the dial stands still for three hours. Then it runs on, three hours behind. Nothing is broken, but a defrost meant for 6 in the morning now comes at 9.</p><p>A dead motor looks the same at first glance. So do not judge by one look. A dial that turns once a day moves 15 degrees in an hour, one twenty-fourth of the circle. Mark it, give it time and look again. The same check works on other 24-hour <b>mechanical timers</b>, clocks that switch with pins.</p>",
+    "view": {
+     "part": "clockDial",
+     "yaw": -12,
+     "pitch": 4,
+     "fill": 0.42
+    },
+    "mark": [
+     "clockDial"
+    ],
+    "tags": {
+     "clockDial": "One turn a day"
+    },
+    "sum": {
+     "title": "How far it should have moved",
+     "rows": [
+      [
+       "Full circle",
+       360,
+       "degrees",
+       "circle"
+      ],
+      [
+       "Hours in a day",
+       24,
+       "",
+       "day"
+      ],
+      [
+       "Time between looks",
+       2,
+       "hours",
+       "wait"
+      ]
+     ],
+     "eq": "circle/day*wait",
+     "out": [
+      "The dial turns",
+      "degrees",
+      0
+     ]
+    },
+    "job": "Work for a trained person: lock out and prove it dead, with a tester checked on a live circuit before and after. Mark the dial, close the clock. Power on for two hours, then lock out and prove it dead again before you look. In a new clock, set the time of day, the pins and the fail-safe. Clear all the ice before the unit goes back to work.",
+    "rule": "OSHA: before anyone works on a circuit as if it were dead, a qualified person has to test the parts with a meter and make sure they are. Throwing the switch is not enough.",
+    "src": [
+     [
+      "htpg-systems",
+      "p. 22, Timer setting and Successful defrosting"
+     ],
+     [
+      "cfr29-1910-333",
+      "paragraph (b)(2)(iv)"
+     ],
+     [
+      "cfr29-1910-147",
+      "paragraph (d)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A defrost clock like this one showed the right time last week. Today it points to 4 in the morning, and it is 10. In the last hour it moved 15 degrees. What happened?",
+     "a": [
+      "Its motor is worn out and turns too slowly",
+      "The power was off for about six hours",
+      "Somebody moved the pins by six hours"
+     ],
+     "c": 1,
+     "not": [
+      "How many degrees should it move in an hour? How many did it move?",
+      "",
+      "The pins say when to defrost. Do they change what time the dial shows?"
+     ],
+     "why": "The dial moves at the right speed, so the motor is fine. It lost six hours while it had no power. Set it to the right time, or each defrost comes six hours late.",
+     "src": [
+      [
+       "htpg-systems",
+       "p. 22, Timer setting"
+      ]
+     ]
+    }
+   ]
   }
  }
 }

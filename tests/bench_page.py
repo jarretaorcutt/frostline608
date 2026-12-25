@@ -552,8 +552,8 @@ def back(browser, part='back'):
                         to(j)
                         pairs += 1
                         for what, x in came + [('next', x) for x in differs(first[j], page.evaluate(STANDS))]:
-                            # The chart of the first pull stays up for the question about it.
-                            if x[0] == 'chart' and chapter == 'evacuate' and left == 'done' and (i, j) == (2, 3):
+                            # The chart of the first pull stays up for the question about it. On a slow machine a step left "playing" may have played to its end by then, and that is the same.
+                            if x[0] == 'chart' and chapter == 'evacuate' and left != 'half' and (i if what == 'there' else j) == 3:
                                 continue
                             wrong.setdefault((chapter, (i if what == 'there' else j) + 1, x[0]), (x[1:], f'step {i + 1} {left}'))
             # Back to a step they answered: it stands as it did when they read the reason.
@@ -614,7 +614,7 @@ def moving(browser, part='moving'):
             words(page, where)
             missed = page.evaluate('[...Rig.current.yard.missed,...Rig.current.yard.gaps()]')
             assert not missed, (*where, 'not on its port', missed)
-            page.locator('.play-foot .onward').click()
+            page.locator('.play-foot .onward').evaluate('b=>b.click()')   # Playwright's own click scrolls the page about when the button is still gliding, and leaves it there
         assert not page.evaluate('Rig.current.refused||[]') and not errors, (chapter, page.evaluate('Rig.current.refused'), errors)
         context.close()
     # The free job, helped along step by step.

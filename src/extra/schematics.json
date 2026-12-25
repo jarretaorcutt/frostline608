@@ -3,37 +3,1337 @@
  "title": "Reading a schematic",
  "stops": {
   "Two pictures of one unit": {
-   "skill": "ele-05"
+   "skill": "ele-05",
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 50, wiring diagram and wiring schematic"
+    ],
+    [
+     "oxbox-j951x",
+     "p. 30 and 31"
+    ]
+   ],
+   "deep": {
+    "title": "Why the label often carries two drawings",
+    "say": "<p>The label in one maker’s heat pump shows the same unit drawn twice. The <b>wiring diagram</b>, also called a connection diagram, shows each part about where it sits, with every wire and its color. The <b>schematic</b> beside it sorts the same parts by what has to happen. A ladder is one kind of schematic.</p><p>The schematic tells you which two points to test, and what you should find there. The wiring diagram tells you which screw that is, and which color goes to it. That label has no wire numbers, only colors and short codes such as CC. In this lesson the numbers do that job.</p>",
+    "view": {
+     "at": [
+      -0.35,
+      2.55,
+      -0.35
+     ],
+     "yaw": -15,
+     "pitch": 6,
+     "dist": 8
+    },
+    "mark": [
+     "w12",
+     "n12"
+    ],
+    "tags": {
+     "n12": "The same wire, 12"
+    },
+    "job": "Before you move a wire: power off, locked and proved dead by a trained person. Then take a photo and put a tag on each wire. Go by the drawing inside this very unit. One maker prints under the diagrams in its service book that the wiring may change, and that the one on the unit counts.",
+    "src": [
+     [
+      "rheem-rp14",
+      "p. 50"
+     ],
+     [
+      "oxbox-j951x",
+      "p. 27, label all wires, and p. 30 to 31, the two drawings"
+     ],
+     [
+      "goodman-rs6200007",
+      "p. 102, note under the diagram"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "On the drawing, plain wire runs from Y straight to the high-pressure switch. On the unit, a trained tech reads 24 volts at Y and 0 where that wire reaches the switch. What fits best?",
+     "a": [
+      "The high-pressure switch has opened",
+      "Someone added a part that is not drawn",
+      "The transformer is too weak for the coil"
+     ],
+     "c": 1,
+     "not": [
+      "An open switch lets nothing out. Does it keep the 24 volts from getting in?",
+      "",
+      "Then the reading at Y would sag too. What does Y show?"
+     ],
+     "why": "Plain wire cannot lose 24 volts. So either that wire is broken, or something sits in it that the drawing does not show, such as a float switch. Follow the wire, and draw in what you find.",
+     "src": [
+      [
+       "goodman-rs6200007",
+       "p. 102, note under the diagram"
+      ]
+     ]
+    }
+   ]
   },
   "Now go the other way": {
-   "skill": "ele-05"
+   "skill": "ele-05",
+   "src": [
+    [
+     "goodman-rs6200007",
+     "p. 50, S-8A"
+    ],
+    [
+     "rheem-rp14",
+     "p. 50"
+    ]
+   ],
+   "deep": {
+    "title": "Three units, three colors, the same line",
+    "say": "<p>The way home to the transformer is called C, the common. On this unit that wire is blue. One maker prints black for it. Another prints brown, and there the blue wire feeds the <b>reversing valve</b>, the part that switches a heat pump between heating and cooling. So a color is one maker’s habit.</p><p>Red, purple and white can be one line too, as at T2 here, with plain wire all the way between them. The line ends where it meets a part: a switch, a coil, a motor. Even a closed switch can open again, so the number changes from one side to the other.</p>",
+    "view": {
+     "at": [
+      0.35,
+      1.5,
+      0.1
+     ],
+     "yaw": 16,
+     "pitch": 9,
+     "dist": 2.9
+    },
+    "mark": [
+     "w17",
+     "w18",
+     "w21"
+    ],
+    "job": "First the power goes off at both units, locked and proved dead by a trained person, because the 24 volts may come from indoors. Then wire the thermostat by the letter at both ends. A cable that was spliced in the attic can change color on the way.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 20, Low-Voltage Terminals"
+     ],
+     [
+      "rheem-rp14",
+      "p. 33, Reversing Valve, and p. 50"
+     ],
+     [
+      "goodman-rs6200007",
+      "p. 50, S-4"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "On one heat pump, terminal B gets 24 volts from the thermostat whenever it heats. A helper puts the blue wire on B at the thermostat. At the outdoor unit it goes on C, because blue was C on the last job. What happens on a call for heat?",
+     "a": [
+      "The valve shifts, but the fan stays off",
+      "The unit heats, only a little slower",
+      "The transformer is shorted, R to C"
+     ],
+     "c": 2,
+     "not": [
+      "The valve hangs on B outdoors. Does the blue wire still get there?",
+      "Trace the path from R through the thermostat and down the blue wire. What load does it cross before it gets to C?",
+      ""
+     ],
+     "why": "The thermostat puts R on the blue wire, and the other end sits on C. There is no load in that loop. A fuse should blow, and without one the transformer can burn out.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 33, Reversing Valve, and p. 50"
+      ],
+      [
+       "oxbox-j951x",
+       "p. 31, the 3 amp fuse at R"
+      ]
+     ]
+    },
+    {
+     "q": "The unit is running. A trained tech reads 0.0 volts between line 3 and line 5, across the left CC contact. Do these two count as one line?",
+     "a": [
+      "No, because that contact can open again",
+      "Yes, because the meter shows 0.0 volts",
+      "Yes, because both are on the L1 side"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "That is how it stands this second. What will the meter show when the call ends?",
+      "Being on the same side is not enough. What stands between them on the drawing?"
+     ],
+     "why": "A closed contact reads about zero, just like a piece of wire. When the call ends it opens, and then the two sides are nothing alike. That is why they carry two numbers.",
+     "src": [
+      [
+       "goodman-rs6200007",
+       "p. 50, S-8A"
+      ]
+     ]
+    }
+   ]
   },
   "Finish the drawing": {
-   "skill": "ele-05"
+   "skill": "ele-05",
+   "src": [
+    [
+     "goodman-rs6200007",
+     "p. 72, S-14"
+    ],
+    [
+     "carrier-service",
+     "p. 14, Pressure Switches"
+    ]
+   ],
+   "deep": {
+    "title": "In line, all. Side by side, any.",
+    "say": "<p>Switches on a drawing work like votes. Put them in one line, and the load runs only when <b>all</b> of them are closed. A single one can stop it. Put two side by side, in <b>parallel</b>, and <b>any</b> closed one will do. A single one can no longer stop anything.</p><p>One maker sells a switch for heat pumps that work in deep cold, below 15 degrees outside. There the low side gets so low that the low-pressure switch would trip for no good reason. The extra switch sits beside it and carries the call around it. On a drawing you see that at once.</p>",
+    "view": {
+     "at": [
+      -0.35,
+      3.6,
+      -0.7
+     ],
+     "yaw": -7,
+     "pitch": 3,
+     "dist": 4.6
+    },
+    "mark": [
+     "sFloat",
+     "sHps",
+     "sLps"
+    ],
+    "job": "A trained tech adds a switch only with the power off, locked and proved dead. Then the drawing in the panel gets it too, in ink. The next person trusts that label. Such a bypass is a maker’s part with its own limits. Never put a wire across a safety switch instead.",
+    "src": [
+     [
+      "lennox-14hpx",
+      "p. 29, Low Pressure Switch Bypass (S41)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A heat pump has a cold weather switch side by side with its low-pressure switch. That extra switch sticks closed. In July the refrigerant leaks out. What does the compressor do?",
+     "a": [
+      "It stops, as soon as the low switch opens",
+      "It keeps running, though the low switch is open",
+      "It stops, since a stuck switch breaks the line"
+     ],
+     "c": 1,
+     "not": [
+      "The low switch does open. Is that still the only road to the coil?",
+      "",
+      "Stuck closed means it lets the call through. Trace the road from there."
+     ],
+     "why": "Side by side, one closed switch is enough. The low switch opens as it should, and nobody listens. The compressor runs on with hardly any refrigerant to cool it, until its own overload or real damage stops it.",
+     "src": [
+      [
+       "lennox-14hpx",
+       "p. 29, S41 and S87"
+      ]
+     ]
+    },
+    {
+     "q": "A fan in a machine room has to start when either of two thermostats gets too warm. How do you draw the two contacts?",
+     "a": [
+      "In one line, ahead of the fan relay",
+      "One ahead of the relay, one behind it",
+      "Side by side, ahead of the fan relay"
+     ],
+     "c": 2,
+     "not": [
+      "Then the relay waits until both of them are warm. Is that what was asked for?",
+      "Ahead or behind, it is still one line. How many of the two have to close?",
+      ""
+     ],
+     "why": "“Either one” means two roads to the same relay, so the contacts sit side by side. “Both” would mean one line.",
+     "src": [
+      [
+       "lennox-14hpx",
+       "p. 29, a switch wired in parallel"
+      ]
+     ]
+    }
+   ]
   },
   "One part, three places": {
-   "skill": "ele-05"
+   "skill": "ele-05",
+   "src": [
+    [
+     "carrier-service",
+     "p. 12, Contactor"
+    ],
+    [
+     "rheem-rp14",
+     "p. 50, the codes CC and SR"
+    ]
+   ],
+   "deep": {
+    "title": "How 24 volts moves 240 without touching it",
+    "say": "<p>No wire joins coil CC to its contacts. When current flows in the coil it becomes a magnet, the magnet pulls a piece of iron, and the iron pushes the contacts shut. The 24 volt side and the 240 volt side never meet. That is why a drawing can put them so far apart.</p><p>It also shows how many <b>poles</b> there are, which means how many wires the contactor can open. This one has two. The label of one heat pump line shows a contact on one side only. On the other side, L1 runs to T1 as a plain line. That wire stays live when the unit rests.</p>",
+    "view": {
+     "part": "contactor",
+     "yaw": 16,
+     "pitch": 11,
+     "fill": 0.45
+    },
+    "mark": [
+     "coilK",
+     "plunger"
+    ],
+    "tags": {
+     "coilK": "24 volts",
+     "t_L1": "240 volts"
+    },
+    "sum": {
+     "title": "What the coil uses, and what it switches",
+     "rows": [
+      [
+       "Both motors, running",
+       3010,
+       "VA",
+       "motors"
+      ],
+      [
+       "Coil CC, pulled in",
+       9.1,
+       "VA",
+       "coil"
+      ]
+     ],
+     "eq": "motors/coil",
+     "out": [
+      "The motors take about",
+      "times as much",
+      -1
+     ],
+     "note": "VA is volts times amps. From the circuit model in this lesson."
+    },
+    "job": "Count the CC contacts on the drawing before you open a panel. One contact means one leg is live all day. With one or with two, the order is the same: shut off, lock, then a trained person proves every leg dead.",
+    "src": [
+     [
+      "rheem-rp14",
+      "p. 33, 7.5, and p. 50, the line from L1 to T1"
+     ],
+     [
+      "carrier-service",
+      "p. 12, Contactor"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "On this unit, with its two CC contacts, a call ends. The right contact opens, but the left one sticks shut. What do the motors do?",
+     "a": [
+      "They run on, since one leg still gets through",
+      "They stop, though one leg still reaches them",
+      "They run at half speed on 120 volts"
+     ],
+     "c": 1,
+     "not": [
+      "A motor here needs both legs. Trace the way back to L2. What is in it?",
+      "",
+      "That takes a way back to neutral. Can you find one on this drawing?"
+     ],
+     "why": "One open contact breaks the loop, so nothing turns. But L1 still comes through the stuck one, 120 volts to ground. A unit that stands still is not a dead unit.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 12, Contactor"
+      ],
+      [
+       "rheem-rp14",
+       "p. 33, 7.5, and p. 50, one leg not switched"
+      ]
+     ]
+    }
+   ]
   },
   "Drawn at rest": {
-   "skill": "ele-05"
+   "skill": "ele-05",
+   "src": [
+    [
+     "rheem-rp14",
+     "p. 50"
+    ],
+    [
+     "oxbox-j951x",
+     "p. 31, contacts K1 to K8"
+    ]
+   ],
+   "deep": {
+    "title": "The blade shows which way it opens",
+    "say": "<p>See where each blade rests. The HPS blade lies on top of its contact. Pressure pushes from below, so a <b>rise</b> lifts it off. The LPS blade hangs under its contact and needs pressure to hold it up. A <b>fall</b> lets it drop. One maker’s label draws its two switches the same way. Not every drawing does, so read the code beside the symbol too.</p><p>“At rest” has a catch, though. The low switch is drawn closed, the way it sits in a charged unit that is switched off. On a shelf it feels no pressure, and there it stands open. A furnace shows the opposite case. Its air pressure switch is drawn open, because at rest the small fan that closes it stands still.</p>",
+    "view": {
+     "at": [
+      -0.38,
+      3.55,
+      -0.75
+     ],
+     "yaw": -5,
+     "pitch": 2,
+     "dist": 3.1
+    },
+    "mark": [
+     "sHps",
+     "sLps"
+    ],
+    "tags": {
+     "sHps": "HPS: opens on a rise",
+     "sLps": "LPS: opens on a fall"
+    },
+    "sum": {
+     "title": "The low side against the trip point",
+     "rows": [
+      [
+       "Low side",
+       "suction",
+       "psig"
+      ],
+      [
+       "The low switch opens at",
+       50,
+       "psig",
+       "trip"
+      ]
+     ],
+     "eq": "suction-trip",
+     "out": [
+      "Away from the trip point",
+      "psi",
+      0
+     ],
+     "note": "If the answer is 0 or less, the switch is open. Slide the pressure to 0, as on a parts shelf, and watch the LPS blade. A real one closes again higher up, at 95 psig in two makers’ lists."
+    },
+    "try": {
+     "key": "suction",
+     "label": "Low side pressure",
+     "min": 0,
+     "max": 180,
+     "step": 5,
+     "unit": "psig"
+    },
+    "job": "A new low-pressure switch reads OL in your hand and looks broken. It is only waiting for pressure. A high-pressure switch out of the box should read close to 0 ohms.",
+    "src": [
+     [
+      "rheem-rp14",
+      "p. 32 to 33 and p. 50, HPC and LPC"
+     ],
+     [
+      "carrier-service",
+      "p. 14, High-Pressure and Low-Pressure Switch, and p. 57"
+     ],
+     [
+      "oxbox-j951x",
+      "p. 27, Heating Cycle, steps 2 and 3, and p. 31"
+     ],
+     [
+      "goodman-rs6200007",
+      "p. 72, S-13"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A furnace drawing shows the air pressure switch open and the heat limits closed. The furnace rests. Power and gas are off and locked out, and the wires are off that switch. It reads 0.0 ohms. What does that tell you?",
+     "a": [
+      "It is fine, since safeties rest closed",
+      "It is stuck closed, and that is a fault",
+      "It says nothing until the furnace runs"
+     ],
+     "c": 1,
+     "not": [
+      "Some do. Go back to the drawing: how is this one drawn?",
+      "",
+      "You have a drawing that shows how it should rest. Compare the two."
+     ],
+     "why": "The drawing shows it open at rest, and you found it closed. One maker’s control checks for just this and will not start the small fan until the switch is open.",
+     "src": [
+      [
+       "oxbox-j951x",
+       "p. 27, Heating Cycle, steps 2 and 3, p. 30, Pressure Switch Closed Fault, and p. 31"
+      ]
+     ]
+    },
+    {
+     "q": "One heat pump label shows a pressure switch, LAC, in line with the outdoor fan. It feels head pressure, and its blade hangs under its contact, like the LPS. What does it do?",
+     "a": [
+      "It stops the fan when head pressure gets low",
+      "It stops the fan when head pressure gets high",
+      "It stops the compressor when the charge leaks"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Then the push from below would have to lift the blade off. Can it, from under the contact?",
+      "Look at the line it stands in. Which motor is on it?"
+     ],
+     "why": "Pressure holds that blade up, so it opens on a fall. In cool weather the fan would carry off too much heat. This maker lets it rest near 250 psig, so head pressure can build again.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 36, Low Ambient Control, and p. 50, LAC"
+      ]
+     ]
+    }
+   ]
   },
   "Rails and rungs": {
-   "skill": "ele-04"
+   "skill": "ele-04",
+   "src": [
+    [
+     "goodman-rs6200007",
+     "p. 50, S-4"
+    ],
+    [
+     "cfr29-1910-334",
+     "paragraph (c)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "Black on bare metal can fool you",
+    "say": "<p>A meter never tells you what one point “has”. It shows the difference between its two probes. So a zero can mean a dead wire, or a black probe in a place that has nothing to do with this circuit.</p><p>On this unit the 24 volt side is not tied to the cabinet. R to C reads full volts, but R to bare metal reads 0.0, with R as live as ever. Other machines do tie them together. One furnace ladder shows a wire from C to ground, and there clean bare metal would do. The drawing shows it, as a small ground sign on the C rail.</p>",
+    "view": {
+     "at": [
+      0.05,
+      1.4,
+      0.1
+     ],
+     "yaw": 4,
+     "pitch": 8,
+     "dist": 3
+    },
+    "mark": [
+     "t_C"
+    ],
+    "tags": {
+     "n15": null,
+     "t_C": "Black goes on C"
+    },
+    "sum": {
+     "title": "The same live R, three places for black",
+     "rows": [
+      [
+       "R to C",
+       25.6,
+       "V"
+      ],
+      [
+       "R to the ground lug",
+       0,
+       "V"
+      ],
+      [
+       "C to the ground lug",
+       0,
+       "V"
+      ]
+     ],
+     "note": "From the circuit model in this lesson, during a call. A real meter may show a few stray volts to ground."
+    },
+    "job": "This is a live test, with 240 volts in the same box. It is for trained people with rated gloves, eye protection and a CAT III 600 V meter, never alone. Put black on the C screw, then touch R first. If that does not read about 24, check your test and the transformer before you judge a switch.",
+    "rule": "OSHA, for workplaces: a circuit under 50 volts has to be grounded if it runs as an overhead wire outside of buildings. The same goes if its transformer is fed by more than 150 volts to ground, or by a supply that is not grounded. With 120 volts to ground, as here, this paragraph does not ask for it.",
+    "src": [
+     [
+      "oxbox-j951x",
+      "p. 31, C and GND"
+     ],
+     [
+      "cfr29-1910-304",
+      "paragraph (g)(1)(iii)"
+     ],
+     [
+      "cfr29-1910-334",
+      "paragraphs (c)(1) and (c)(3)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The R wire rubs through, and its copper touches the cabinet. On the furnace with C tied to ground, the 3 amp fuse blows. What happens on this unit?",
+     "a": [
+      "The same, since any metal leads back to C",
+      "Coil CC pulls in without any call",
+      "Nothing yet, since no path leads to C"
+     ],
+     "c": 2,
+     "not": [
+      "On which of the two machines does the drawing show a wire from C to ground?",
+      "For that, 24 volts would have to get to line 14. Does the cabinet touch it?",
+      ""
+     ],
+     "why": "Current needs a way back to C, and here the cabinet is not one. The damage just stays hidden. Once a C wire rubs through as well, R and C are shorted.",
+     "src": [
+      [
+       "oxbox-j951x",
+       "p. 31, C, GND and the 3 amp fuse"
+      ]
+     ]
+    }
+   ]
   },
   "Open one on purpose": {
-   "skill": "ele-03"
+   "skill": "ele-03",
+   "src": [
+    [
+     "carrier-service",
+     "p. 14, High-Pressure Switch"
+    ],
+    [
+     "rheem-rp14",
+     "p. 32, High Pressure Control"
+    ]
+   ],
+   "deep": {
+    "title": "Open at 610, closed again at 420",
+    "say": "<p>A pressure switch has two numbers. One maker’s high switch opens near 610 psig and stays open until the pressure is down near 420. The space between them is the <b>differential</b>. Without it, the switch would chatter open and closed.</p><p>With it, the unit still starts again by itself once the pressure has dropped. On a hot day it can cool in short bursts, trip after trip. So some units have a board that counts. This maker’s board gives up after three trips in one call, another maker’s after five. That is a <b>lockout</b>.</p>",
+    "view": {
+     "at": [
+      0.12,
+      3.6,
+      -0.72
+     ],
+     "yaw": 9,
+     "pitch": 3,
+     "dist": 3.6
+    },
+    "mark": [
+     "sHps",
+     "sCoil"
+    ],
+    "tags": {
+     "sHps": "HPS opens",
+     "sCoil": "CC lets go"
+    },
+    "chart": {
+     "title": "One switch, two numbers",
+     "x": [
+      "Head pressure",
+      "psig",
+      300,
+      660
+     ],
+     "y": [
+      "At coil CC",
+      "V",
+      0,
+      30
+     ],
+     "lines": [
+      {
+       "name": "Going up",
+       "pts": [
+        [
+         300,
+         25.6
+        ],
+        [
+         609,
+         25.6
+        ],
+        [
+         611,
+         0
+        ],
+        [
+         660,
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Coming down",
+       "pts": [
+        [
+         300,
+         25.6
+        ],
+        [
+         419,
+         25.6
+        ],
+        [
+         421,
+         0
+        ],
+        [
+         660,
+         0
+        ]
+       ]
+      }
+     ],
+     "note": "One maker’s switch. The model in this lesson closes again as soon as it is under 610."
+    },
+    "try": false,
+    "job": "“It cools for a few minutes, then quits” has more than one cause, so read the board’s blink code first. For the high switch, look for a dirty outdoor coil, a dead fan motor, or hot air that blows back in. Shut off, lock out and prove it dead before anyone cleans the coil or reaches for the fan. A tripped unit can start without warning.",
+    "src": [
+     [
+      "rheem-rp14",
+      "p. 32, High/Low Pressure Control Monitoring"
+     ],
+     [
+      "lennox-14hpx",
+      "p. 30, Time Delay"
+     ],
+     [
+      "carrier-service",
+      "p. 14, High-Pressure Switch, and p. 49, Pressure Switch Protection"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "An outdoor unit quit in the afternoon heat. It is evening now, and the thermostat still calls. All the safety switches read closed, and the board gets 24 volts at Y, but it sends none to the contactor. What fits best?",
+     "a": [
+      "The high switch is stuck open",
+      "The thermostat has lost its call",
+      "The board counted trips and locked out"
+     ],
+     "c": 2,
+     "not": [
+      "You just read it closed. What happened this afternoon that nobody sees any more?",
+      "There are 24 volts at Y. Who puts them there?",
+      ""
+     ],
+     "why": "After a few trips the board stops trying, even when the pressure is fine again. Read its blinking light and look for what drove the pressure up, before you reset anything.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 32, High Pressure Control"
+      ],
+      [
+       "carrier-service",
+       "p. 49, Pressure Switch Protection"
+      ]
+     ]
+    },
+    {
+     "q": "A high switch opens at 610 psig and closes at 420. It has tripped. A minute later the gauge shows 500. The thermostat still calls. What do you see?",
+     "a": [
+      "Nothing yet, the switch is still open",
+      "The unit runs, since 500 is under 610",
+      "The unit runs, but only the fan"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "That is the number where it opens. Which one counts on the way down?",
+      "Fan and compressor share the two contacts here. What do those contacts wait for?"
+     ],
+     "why": "500 is between the two numbers, so the switch stays the way it was: open. It has to fall about 80 psi more.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 32, High Pressure Control"
+      ]
+     ]
+    }
+   ]
   },
   "Fan yes, compressor no": {
-   "skill": "ele-04"
+   "skill": "ele-04",
+   "src": [
+    [
+     "carrier-service",
+     "p. 24"
+    ],
+    [
+     "goodman-rs6200007",
+     "p. 84"
+    ]
+   ],
+   "deep": {
+    "title": "Zero amps says “open”, not “where”",
+    "say": "<p>240 volts at the contactor and 0.0 amps in the compressor’s black wire mean the path is broken. The clamp clears some suspects. With one broken winding, the other still draws current. With a dead capacitor the motor hums, stuck, and pulls close to its <b>locked rotor amps</b>, several times the normal draw. So zero points first at the road both windings share: the C wire, its pin and the overload behind it.</p><p>A hot shell makes the overload the first suspect, but not yet the verdict. At the wire ends, an ohmmeter shows the same for a burned pin: OL to C, and run to start still good. Time tells them apart. In a cool shell a good overload closes by itself. A burned pin stays open.</p>",
+    "view": {
+     "at": [
+      -0.3,
+      4.72,
+      -0.72
+     ],
+     "yaw": 7,
+     "pitch": 2,
+     "dist": 4
+    },
+    "mark": [
+     "sComp"
+    ],
+    "tags": {
+     "n7": null,
+     "sComp": "Which part is open?",
+     "sFan": "Runs"
+    },
+    "sum": {
+     "title": "The clamp on the compressor’s black wire",
+     "rows": [
+      [
+       "Running well",
+       11.6,
+       "A"
+      ],
+      [
+       "Overload open, or that wire burned off",
+       0,
+       "A"
+      ],
+      [
+       "Run winding broken",
+       4.2,
+       "A"
+      ],
+      [
+       "Capacitor dead, motor stuck",
+       78,
+       "A"
+      ]
+     ],
+     "note": "From the circuit model in this lesson. At 78 amps the motor heats up fast, until its overload opens."
+    },
+    "job": "Ohms on a compressor are a trained person’s job. Power off, locked and proved dead, capacitor drained through a resistor and measured. A damaged pin can blow out under pressure: read at the wire ends, terminal cover on, face out of line. One maker gives a hot shell three to four hours to cool before the test counts.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 12, Capacitor, and p. 24, Open Circuit"
+     ],
+     [
+      "goodman-rs6200007",
+      "p. 84, S-17 and S-17A"
+     ],
+     [
+      "cfr29-1910-333",
+      "paragraph (b)(2)(ii)(C)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "On another unit the shell has cooled overnight. This morning the contactor is in, T1 to T2 reads 240 volts, and the compressor still draws 0.0 amps. Its wires have a plug halfway. Locked out, dead and drained, a trained tech opens the plug and reads toward the compressor: C to R 0.7 ohm, C to S 3.1, R to S 3.8. Where is the break?",
+     "a": [
+      "In the wires between contactor and plug",
+      "In the overload inside the compressor shell",
+      "In the start winding inside the compressor"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Then nothing could get through C. What do the two readings to C show?",
+      "Then C to S and R to S would both show OL. What do they show?"
+     ],
+     "why": "0.7 and 3.1 add up to 3.8, so everything from the plug on is whole, the overload too. What is left is the plug itself and the wires between it and the contactor.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 24, figure 19 and Open Circuit"
+      ]
+     ]
+    },
+    {
+     "q": "On another unit the compressor runs, but the outdoor fan only hums and stands still. A trained tech clamps the fan’s black wire: 2.3 amps, where 1.0 is normal. What does that rule out?",
+     "a": [
+      "A dead fan capacitor",
+      "A burned-off black wire",
+      "A bearing that is stuck"
+     ],
+     "c": 1,
+     "not": [
+      "The motor would hum and not start. Would it still draw current?",
+      "",
+      "The motor would have power and could not turn. What would the clamp show?"
+     ],
+     "why": "Current flows, so the path is whole. A motor that cannot turn draws more than usual. Shut it off soon, because without the fan the head pressure climbs. Then lock out, prove it dead and drain the capacitor before anyone touches the blade.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 20, PSC Fan Motor, and p. 14, High-Pressure Switch"
+      ]
+     ]
+    }
+   ]
   },
   "Start in the middle": {
-   "skill": "ele-04"
+   "skill": "ele-04",
+   "src": [
+    [
+     "goodman-rs6200007",
+     "p. 50, S-8A, and p. 72, S-14"
+    ]
+   ],
+   "deep": {
+    "title": "It pays off when the line gets long",
+    "say": "<p>With three switches the trick saves you little. Go one by one or start in the middle, and either way two tests are enough at worst. But a line can be longer. One furnace ladder shows five heat limits in a row. That takes four tests one by one, and three if you halve.</p><p>Every test in the middle throws out half of what is left, so twice as many switches cost only one more test. Techs call it <b>half-splitting</b>. If two switches are open, it finds the first one, so test the line again after the repair. It does not have to be the exact middle either. Take the test point near it that you can reach safely, and split again.</p>",
+    "view": {
+     "at": [
+      -0.35,
+      3.58,
+      -0.7
+     ],
+     "yaw": 6,
+     "pitch": 3,
+     "dist": 4.4
+    },
+    "mark": [
+     "n12",
+     "n13"
+    ],
+    "tags": {
+     "n13": "Good up to here",
+     "n14": "Dead from here"
+    },
+    "chart": {
+     "title": "Tests you need at worst",
+     "x": [
+      "Switches in the line",
+      "",
+      2,
+      16
+     ],
+     "y": [
+      "Tests",
+      "",
+      0,
+      16
+     ],
+     "lines": [
+      {
+       "name": "One by one",
+       "pts": [
+        [
+         2,
+         1
+        ],
+        [
+         16,
+         15
+        ]
+       ]
+      },
+      {
+       "name": "Half each time",
+       "pts": [
+        [
+         2,
+         1
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ],
+        [
+         5,
+         3
+        ],
+        [
+         8,
+         3
+        ],
+        [
+         9,
+         4
+        ],
+        [
+         16,
+         4
+        ]
+       ]
+      }
+     ],
+     "note": "You know that one of them is open. The last one left is the one, and a reading across it proves it."
+    },
+    "try": false,
+    "job": "Write down each point and its reading as you go. Interrupted on a hot roof, nobody remembers what line 13 said. These are live tests for trained people, with rated gloves, eye protection and a CAT III 600 V meter, never alone.",
+    "rule": "OSHA, for workplaces: live parts are shut off before anyone works on or near them. Testing that can only be done with the power on is one of the exceptions it names. Changing the switch you found does not need the power, so shut off and lock out first.",
+    "src": [
+     [
+      "oxbox-j951x",
+      "p. 31, five limits in one line"
+     ],
+     [
+      "cfr29-1910-333",
+      "paragraph (a)(1) and its note 2"
+     ],
+     [
+      "cfr29-1910-334",
+      "paragraph (c)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A big machine has twelve safety switches in one line. 24 volts goes in, nothing comes out, and one switch is open. How many tests do you need at most, if you halve it each time?",
+     "a": [
+      "Eleven tests",
+      "Six tests",
+      "Four tests"
+     ],
+     "c": 2,
+     "not": [
+      "That is one by one, from the front. What does a test in the middle save you?",
+      "Six is how many switches are left after the first test. Keep halving. How many more tests is that?",
+      ""
+     ],
+     "why": "Twelve, then six, then three, then two at worst, then one. Four steps down make four tests.",
+     "src": [
+      [
+       "goodman-rs6200007",
+       "p. 72, S-14, switches in series"
+      ]
+     ]
+    },
+    {
+     "q": "24 volts at line 11, nothing at line 14. This time line 13 reads 0.0 to C. Where does red go next?",
+     "a": [
+      "To line 12, between the two that are left",
+      "To line 14, to be sure it is still dead",
+      "To line 10, to see if R has 24 volts"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Nothing can come back after a dead point. On which side of line 13 is the trouble?",
+      "Line 11 has it, and line 11 gets it from R. What is left between 11 and 13?"
+     ],
+     "why": "The break is before line 13, so it is the float switch or the high-pressure switch. Line 12 lies between them, and one reading there decides.",
+     "src": [
+      [
+       "goodman-rs6200007",
+       "p. 72, S-14"
+      ]
+     ]
+    }
+   ]
   },
   "Prove it on the unit": {
-   "skill": "ele-04"
+   "skill": "ele-04",
+   "src": [
+    [
+     "carrier-service",
+     "p. 14, Low-Pressure Switch"
+    ],
+    [
+     "goodman-rs6200007",
+     "p. 72, S-13"
+    ]
+   ],
+   "deep": {
+    "title": "What a resting unit should read",
+    "say": "<p>As long as there is any liquid R-410A inside, a resting unit has the pressure that goes with its temperature. Full or half empty makes no difference. On a 70 degree day that is about 200 psig. So 40 psig at rest on a warm day means the liquid is gone and only thin vapor is left.</p><p>The same open switch means something else if it trips <b>while the unit runs</b>. Then a dirty filter, a dead blower or an iced coil can pull the low side down with a full charge. So look twice, at rest and running, and wait until the needle stands still. Some <b>expansion valves</b> shut so tight that the two sides take a long time to even out.</p>",
+    "view": {
+     "at": [
+      0.1,
+      0.98,
+      0.12
+     ],
+     "yaw": -14,
+     "pitch": 9,
+     "dist": 1.9
+    },
+    "mark": [
+     "lps"
+    ],
+    "tags": {
+     "w13": null,
+     "w14": null,
+     "lps": "Open below 50"
+    },
+    "chart": {
+     "title": "R-410A at rest, with liquid inside",
+     "x": [
+      "Unit",
+      "°F",
+      -10,
+      110
+     ],
+     "y": [
+      "Pressure",
+      "psig",
+      0,
+      400
+     ],
+     "lines": [
+      {
+       "name": "Liquid inside",
+       "pts": [
+        [
+         -10,
+         36
+        ],
+        [
+         0,
+         48
+        ],
+        [
+         10,
+         62
+        ],
+        [
+         20,
+         78
+        ],
+        [
+         30,
+         97
+        ],
+        [
+         40,
+         118
+        ],
+        [
+         50,
+         143
+        ],
+        [
+         60,
+         170
+        ],
+        [
+         70,
+         201
+        ],
+        [
+         80,
+         236
+        ],
+        [
+         90,
+         275
+        ],
+        [
+         100,
+         318
+        ],
+        [
+         110,
+         366
+        ]
+       ],
+       "smooth": true
+      },
+      {
+       "name": "This unit",
+       "pts": [
+        [
+         -10,
+         40
+        ],
+        [
+         110,
+         40
+        ]
+       ]
+      }
+     ],
+     "note": "The two lines meet only in deep cold, near 7 below zero."
+    },
+    "try": false,
+    "job": "Gauges are for someone certified under Section 608, or a registered apprentice they watch the whole time, with goggles and gloves. If the charge is gone, find and fix the leak before you refill. Two makers list a low switch that closes again at 95 psig, so a unit can start by itself while you fill it. Keep it locked out until you want it to run.",
+    "src": [
+     [
+      "lemmon-2003",
+      "the curve on the chart"
+     ],
+     [
+      "carrier-service",
+      "p. 14, Low-Pressure Switch, p. 31, hard shut-off TXV, and p. 57, 50 and 95 psi"
+     ],
+     [
+      "goodman-rs6200007",
+      "p. 72, S-13"
+     ],
+     [
+      "cfr82-152",
+      "Technician"
+     ],
+     [
+      "cfr82-161",
+      "paragraphs (a)(1)(ii) and (a)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Another R-410A unit read 236 psig after a long rest at 80°F. Now it runs, and after ten minutes its low switch trips. At that moment a certified tech reads 48 psig on the low side, 3 degrees of superheat and frost on the suction line. What fits best?",
+     "a": [
+      "Too little refrigerant in the system",
+      "Too little air across the indoor coil",
+      "A low switch that trips for nothing"
+     ],
+     "c": 1,
+     "not": [
+      "Then the coil would run dry early. Would the superheat be high or low?",
+      "",
+      "This switch opens at 50 psig. What did the gauge say?"
+     ],
+     "why": "Both faults pull the low side down. Superheat tells them apart: high when refrigerant is short, low when air is short. So look at the filter, the blower and the coil first.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 48, table 9.10"
+      ],
+      [
+       "carrier-service",
+       "p. 14, Low-Pressure Switch"
+      ]
+     ]
+    },
+    {
+     "q": "It is 70°F, and an R-410A unit has rested all night. Both gauges read 120 psig, and the low-pressure switch is closed. What do you know about the charge?",
+     "a": [
+      "It is fine, since the low switch is closed",
+      "About half is left, since 201 would be full",
+      "The liquid is gone, though the switch is closed"
+     ],
+     "c": 2,
+     "not": [
+      "That switch opens at 50. What should this unit read at 70 degrees?",
+      "Half a charge still has liquid in it. What would the gauges read then?",
+      ""
+     ],
+     "why": "With any liquid inside, it would read about 201 psig at 70°F. Below that there is only vapor. The switch does not measure the charge. It only opens when the pressure is very low.",
+     "src": [
+      [
+       "lemmon-2003",
+       "R-410A at 70°F"
+      ],
+      [
+       "carrier-service",
+       "p. 14, Low-Pressure Switch"
+      ]
+     ]
+    }
+   ]
   },
   "Run it on paper": {
-   "skill": "ele-03"
+   "skill": "ele-03",
+   "src": [
+    [
+     "carrier-service",
+     "p. 12, Contactor"
+    ],
+    [
+     "oxbox-j951x",
+     "p. 27, Cooling Cycle"
+    ]
+   ],
+   "deep": {
+    "title": "Put a number beside every step",
+    "say": "<p>A list of steps becomes a test plan when each one has a reading beside it. Write down what a healthy unit should show, before you touch the meter. Then nobody has to guess whether 14 volts is “close enough”. The first line that does not match shows where to look.</p><p>Leave room for time as well. A <b>time delay</b> is a step on some units: a board or a thermostat may hold the compressor back for about five minutes after a stop. The end of a call has its order too. The outdoor unit stops first. The indoor blower may run on for a minute or so, to use the cold that is left in the coil.</p>",
+    "view": {
+     "at": [
+      -0.3,
+      3.15,
+      -0.4
+     ],
+     "yaw": 8,
+     "pitch": 5,
+     "dist": 9
+    },
+    "mark": [
+     "sStat",
+     "sCoil",
+     "sK1",
+     "sComp"
+    ],
+    "tags": {
+     "sStat": "1",
+     "sCoil": "2",
+     "sK1": "3",
+     "sComp": "4"
+    },
+    "sum": {
+     "title": "The same call, with its readings",
+     "rows": [
+      [
+       "1. Y to C",
+       25.6,
+       "V"
+      ],
+      [
+       "2. Across the coil, A1 to A2",
+       25.6,
+       "V"
+      ],
+      [
+       "3. Below the contacts, T1 to T2",
+       239,
+       "V"
+      ],
+      [
+       "4. Clamp on the compressor wire",
+       11.6,
+       "A"
+      ]
+     ],
+     "note": "From the circuit model in this lesson. Other units read a little differently."
+    },
+    "job": "Fill in what you can see and hear first: the thermostat’s screen, the clack of the contactor, the fan. That often leaves one or two readings. Those are live, so they are for trained people with rated gloves, eye protection and a CAT III 600 V meter, never alone.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 13, Cycle Protector, and p. 14, Time-Delay Relay"
+     ],
+     [
+      "oxbox-j951x",
+      "p. 27, Cooling Cycle, step 3"
+     ],
+     [
+      "lennox-14hpx",
+      "p. 30, Time Delay"
+     ],
+     [
+      "cfr29-1910-334",
+      "paragraph (c)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your list says 26 volts at the coil, and it is there. The contactor clacks in. L1 to L2 reads 240 volts, T1 to T2 reads 0, and nothing runs. Which step did not happen?",
+     "a": [
+      "The thermostat did not pass on the call",
+      "The compressor’s overload did not close",
+      "The contacts did not pass the 240 volts"
+     ],
+     "c": 2,
+     "not": [
+      "The coil has its 26 volts and pulled in. Where did those come from?",
+      "That comes after T1 and T2. What do you have at T1 and T2?",
+      ""
+     ],
+     "why": "240 volts goes in at the top and does not come out at the bottom. The contacts moved but do not carry, so they are burned, or something keeps them apart. Shut off, lock out and prove it dead before you look closer.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 12, Contactor, step 1 and 4"
+      ]
+     ]
+    },
+    {
+     "q": "A unit holds its compressor off for five minutes after each stop. The call ends at 3:00 and comes back at 3:02. When can the compressor start again?",
+     "a": [
+      "At 3:02",
+      "At 3:05",
+      "At 3:07"
+     ],
+     "c": 1,
+     "not": [
+      "That is when the thermostat asks. What does the delay still have to do?",
+      "",
+      "From what moment does this delay count, the stop or the new call?"
+     ],
+     "why": "The five minutes count from the stop at 3:00. For three minutes there is a call, but no 24 volts at the coil. That is no fault, so put the wait on your list.",
+     "src": [
+      [
+       "rheem-rp14",
+       "p. 36, Compressor Time Delay"
+      ],
+      [
+       "lennox-14hpx",
+       "p. 30, Time Delay"
+      ]
+     ]
+    }
+   ]
   }
  }
 }

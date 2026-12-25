@@ -1,0 +1,32 @@
+{
+ "nac-446": {
+  "title": "Nevada Administrative Code, chapter 446: Food establishments",
+  "short": "Nevada food rules, NAC 446",
+  "by": "State of Nevada",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.leg.state.nv.us/nac/nac-446.html",
+  "opened": "2026-12-24",
+  "note": "Cold food at 41°F or below, and frozen food has to stay frozen"
+ },
+ "cfr10-431-r-appc": {
+  "title": "10 CFR part 431, subpart R, appendix C: Test method for walk-in refrigeration systems",
+  "short": "10 CFR 431, subpart R, appendix C",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-431/subpart-R/appendix-Appendix%20C%20to%20Subpart%20R%20of%20Part%20431",
+  "opened": "2026-12-24",
+  "note": "One federal test method counts 95 percent of the defrost electricity as heat in the freezer"
+ },
+ "cfr29-1910-34": {
+  "title": "29 CFR 1910.34: Exit routes, coverage and definitions",
+  "short": "29 CFR 1910.34",
+  "by": "U.S. Department of Labor, OSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-E/section-1910.34",
+  "opened": "2026-12-24",
+  "note": "An exit route starts at any point in a workplace"
+ }
+}

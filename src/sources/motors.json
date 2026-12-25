@@ -1,0 +1,97 @@
+{
+ "mars-capacitor-basics": {
+  "title": "Capacitor Basics",
+  "short": "MARS capacitor booklet",
+  "by": "MARS",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Jard-12788-Brochure.pdf",
+  "opened": "2026-12-24",
+  "note": "How run and start capacitors work, how to choose, wire and test them. It also shows a screwdriver method: use its resistor instead"
+ },
+ "mars-14248": {
+  "title": "5 MFD run capacitor, product overview (14248)",
+  "short": "MARS 14248 overview",
+  "by": "MARS",
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Mars-14248-Product-Overview.pdf",
+  "opened": "2026-12-24",
+  "note": "The 60,000 hour life test of a run capacitor, and its pressure safety break"
+ },
+ "suncam-motor-control": {
+  "title": "Motor Control, Part 1 (course 361)",
+  "short": "SunCam motor control course",
+  "by": "Brian Hinkle, SunCam",
+  "year": 2021,
+  "kind": "school",
+  "url": "https://s3.amazonaws.com/suncam/docs/361.pdf",
+  "opened": "2026-12-24",
+  "note": "Poles, hertz, field speed and slip"
+ },
+ "tractian-motors": {
+  "title": "Industrial Electric Motors",
+  "short": "Tractian motor handbook",
+  "by": "Tractian",
+  "year": 2024,
+  "kind": "trade",
+  "url": "https://tractian-webpage.s3.amazonaws.com/ebooks/en/ebook-industrial-electric-motors.pdf",
+  "opened": "2026-12-24",
+  "note": "Parts of a motor, the air gap, why bearings and windings fail"
+ },
+ "keysan-induction": {
+  "title": "EE362: Induction Machines, course slides",
+  "short": "EE362 induction motor slides",
+  "by": "Ozan Keysan",
+  "kind": "school",
+  "url": "https://github.com/ozank/ozank.github.io/blob/master/presentations/ee362_induction_motors.html",
+  "opened": "2026-12-24",
+  "note": "Slip, and why an induction motor cannot run at the speed of its field"
+ },
+ "higgins-ecm": {
+  "title": "Electronically Commuted Motors (ECM) Troubleshooting",
+  "short": "ECM troubleshooting sheet",
+  "by": "Jim Higgins",
+  "year": 2013,
+  "kind": "trade",
+  "url": "https://hf-files-oregon.s3.amazonaws.com/hdpjswmi_kb_attachments/2024/01-25/24ef3b12-efc1-4aea-9bda-bc2429ae3aad/ECM_troubleshoot.pdf",
+  "opened": "2026-12-24",
+  "note": "Telling a bad module from a bad motor by the ohms of the three windings"
+ },
+ "century-2800": {
+  "title": "Your Century Motor, instruction leaflet 2800",
+  "short": "Century motor leaflet",
+  "by": "Regal Beloit",
+  "year": 2012,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Century-FD6000A-User-Guide.pdf",
+  "opened": "2026-12-24",
+  "note": "A shaft should turn freely by hand, use only the capacitor the motor asks for, and check which way it turns"
+ },
+ "patent-3366167": {
+  "title": "Condensing units for refrigeration systems, U.S. patent 3,366,167",
+  "short": "Fan brake patent, 1968",
+  "by": "Gerald L. Dapper, Carrier",
+  "year": 1968,
+  "kind": "maker",
+  "url": "https://patentimages.storage.googleapis.com/32/2c/54/5657484b3ab820/US3366167.pdf",
+  "opened": "2026-12-24",
+  "note": "Why an idle condenser fan gets blown backward, and why a PSC motor then goes on running that way"
+ },
+ "bk-392": {
+  "title": "Models 392 and 393 handheld digital multimeters, user manual",
+  "short": "B&K 392 meter manual",
+  "by": "B&K Precision",
+  "kind": "maker",
+  "url": "https://bkpmedia.s3.amazonaws.com/downloads/manuals/en-us/392_manual.pdf",
+  "opened": "2026-12-24",
+  "note": "Its AC volts are AC coupled, so steady DC is left out. Drain a capacitor before you measure it"
+ },
+ "bk-2840": {
+  "title": "Models 2840 and 2841 DC resistance meters, user manual",
+  "short": "B&K 2840 ohmmeter manual",
+  "by": "B&K Precision",
+  "kind": "maker",
+  "url": "https://bkpmedia.s3.amazonaws.com/downloads/manuals/en-us/2840_Series_manual.pdf",
+  "opened": "2026-12-24",
+  "note": "How the ohms of copper grow with heat, and how to tell the heat of a motor from them"
+ }
+}

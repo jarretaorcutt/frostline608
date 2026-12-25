@@ -3,10 +3,331 @@
  "title": "Water heaters",
  "stops": {
   "Cold in, hot out": {
-   "skill": "hot-06"
+   "skill": "hot-06",
+   "src": [
+    [
+     "bw-238-51012",
+     "p. 14, filling"
+    ],
+    [
+     "bw-238-51542",
+     "p. 40, dip tube"
+    ]
+   ],
+   "deep": {
+    "title": "Winter water takes more heat",
+    "say": "<p>Every gallon has to be warmed from whatever the street sends. The gap between cold and hot is called the <b>temperature rise</b>. A gallon of water weighs about 8.33 pounds, and a pound takes one <b>Btu</b> of heat for each degree. So the heat for a gallon is 8.33 times the rise.</p><p>Slide the street water down to a winter number. The tank is the same size and so is the flame. Yet each gallon now takes more heat, and the tank needs longer to catch up. A heater that kept up in August can run short in January with nothing broken. Measure the cold water before you blame a part.</p>",
+    "view": {
+     "at": [
+      0.12,
+      1.7,
+      0
+     ],
+     "yaw": 44,
+     "pitch": 10,
+     "dist": 4.6
+    },
+    "mark": [
+     "dipTube"
+    ],
+    "tags": {
+     "dipTube": "Cold goes down this tube"
+    },
+    "try": {
+     "key": "cold",
+     "label": "Water from the street",
+     "min": 40,
+     "max": 75,
+     "step": 1,
+     "unit": "°F"
+    },
+    "sum": {
+     "title": "Heat for one gallon",
+     "rows": [
+      [
+       "At the tap",
+       "tapT",
+       "°F"
+      ],
+      [
+       "From the street",
+       "cold",
+       "°F"
+      ],
+      [
+       "A gallon weighs",
+       8.33,
+       "pounds",
+       "lb"
+      ]
+     ],
+     "eq": "lb*(tapT-cold)",
+     "out": [
+      "Heat for each gallon",
+      "Btu",
+      0
+     ]
+    },
+    "job": "Let the cold tap run until it stops getting colder, then hold a thermometer in the stream. Do the same at the hot tap, and keep your hand out of it. The plate on a heater gives its gallons an hour for one rise, often 90 degrees. At a smaller rise it makes more.",
+    "src": [
+     [
+      "bw-238-51542",
+      "p. 7, cold inlet water"
+     ],
+     [
+      "bw-1101g",
+      "p. 2, recovery at 90°F rise"
+     ],
+     [
+      "sugarman-2007",
+      "p. 23"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The cold side runs strong at every tap in a house. The hot side is weak at every tap. Where do you look first?",
+     "a": [
+      "At the street valve and the water meter",
+      "At the heater and the valve above it",
+      "At the tub faucet and its washers"
+     ],
+     "c": 1,
+     "not": [
+      "Those feed the cold side as well. What does the strong cold side tell you?",
+      "",
+      "One faucet can only slow itself down. How many taps are weak here?"
+     ],
+     "why": "Street pressure pushes the hot water out too. Whatever slows only the hot side has to sit where only the hot water goes. A cold valve left half shut at the heater does just that.",
+     "src": [
+      [
+       "ao-100263112",
+       "p. 26, Low Water Pressure"
+      ]
+     ]
+    }
+   ]
   },
   "Hot water floats": {
-   "skill": "hot-06"
+   "skill": "hot-06",
+   "src": [
+    [
+     "cfr10-430-e",
+     "section 5.3.3.3, how a draw ends"
+    ],
+    [
+     "coolprop",
+     "weight of water at 55 and 120°F"
+    ]
+   ],
+   "deep": {
+    "title": "Flat, flat, then a cliff",
+    "say": "<p>The shower feels the same until the cold layer reaches the top. Then it is over within a few gallons. A higher dial does not move that cliff. It makes each gallon hotter, so you mix in more cold water and take less from the tank. Hotter water also burns faster.</p><p>The burner helps while you shower. So a heater is judged by its <b>first-hour rating</b>: the gallons of hot water it can give in one hour, starting full and hot. It counts the tank and the burner together. One maker’s 40 gallon model really holds 38 gallons, and it is rated at 75.</p>",
+    "view": {
+     "at": [
+      0.1,
+      2.75,
+      0
+     ],
+     "yaw": 40,
+     "pitch": 6,
+     "dist": 7.2
+    },
+    "set": {
+     "tap": 3,
+     "used": 28,
+     "minutes": 0,
+     "fire": 0,
+     "layers": null
+    },
+    "tags": {
+     "dipTube": null
+    },
+    "try": {
+     "key": "used",
+     "label": "Hot water used",
+     "min": 0,
+     "max": 44,
+     "step": 1,
+     "unit": " gallons"
+    },
+    "chart": {
+     "title": "At the tap, burner off",
+     "x": [
+      "Hot water used",
+      "gallons",
+      0,
+      44
+     ],
+     "y": [
+      "At the tap",
+      "°F",
+      40,
+      160
+     ],
+     "lines": [
+      {
+       "name": "Dial at 120",
+       "pts": [
+        [
+         0,
+         120
+        ],
+        [
+         32,
+         120
+        ],
+        [
+         34,
+         119.8
+        ],
+        [
+         35,
+         113.4
+        ],
+        [
+         36,
+         100.4
+        ],
+        [
+         37,
+         84.5
+        ],
+        [
+         38,
+         69.2
+        ],
+        [
+         39,
+         58.3
+        ],
+        [
+         40,
+         55
+        ],
+        [
+         44,
+         55
+        ]
+       ]
+      },
+      {
+       "name": "Dial at 140",
+       "pts": [
+        [
+         0,
+         140
+        ],
+        [
+         32,
+         140
+        ],
+        [
+         34,
+         139.8
+        ],
+        [
+         35,
+         131.3
+        ],
+        [
+         36,
+         114.3
+        ],
+        [
+         37,
+         93.5
+        ],
+        [
+         38,
+         73.6
+        ],
+        [
+         39,
+         59.3
+        ],
+        [
+         40,
+         55
+        ],
+        [
+         44,
+         55
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "used",
+      "tapT"
+     ]
+    },
+    "sum": {
+     "title": "How long the shower has run",
+     "rows": [
+      [
+       "Hot water used",
+       "used",
+       "gallons"
+      ],
+      [
+       "Hot water in each minute",
+       1.92,
+       "gallons",
+       "hot"
+      ]
+     ],
+     "eq": "used/hot",
+     "out": [
+      "In the shower for",
+      "minutes",
+      0
+     ],
+     "note": "A shower of 2.5 gallons a minute at 105°F, mixed from 120 and 55°F water. It holds until the tap turns cool."
+    },
+    "job": "When a family says the tank is too small, ask how many showers run back to back. Then compare that hour with the first-hour rating, not with the gallons on the front. Two heaters of the same size can be far apart.",
+    "src": [
+     [
+      "cfr10-430-e",
+      "sections 1.5 and 5.3.3.3"
+     ],
+     [
+      "bw-1101g",
+      "p. 2, first hour rating"
+     ],
+     [
+      "cfr10-430-32d",
+      "paragraph (p), showerheads"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Two gas heaters hold 38 gallons each. One has a first-hour rating of 64 gallons, the other 75. What is most likely different?",
+     "a": [
+      "The burner of the second one is bigger",
+      "The dial of the second one goes higher",
+      "The tank of the second one is taller"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "The test sets every heater to about the same water temperature. What else fills up the hour?",
+      "Both hold the same amount. So where do the extra gallons come from?"
+     ],
+     "why": "The rating counts the full tank plus what the burner heats during that hour. With the same tank, the bigger burner wins.",
+     "src": [
+      [
+       "bw-1101g",
+       "p. 2, 34,000 and 40,000 Btu/h models"
+      ],
+      [
+       "cfr10-430-e",
+       "sections 1.5 and 2.4"
+      ]
+     ]
+    }
+   ]
   },
   "You smell rotten eggs": {
    "skill": "saf-03",
@@ -18,20 +339,536 @@
     [
      "cfr49-192-625",
      "paragraph (a)"
+    ],
+    [
+     "bw-238-51012",
+     "p. 6"
     ]
+   ],
+   "deep": {
+    "title": "The smell is meant to come first",
+    "say": "<p>Natural gas cannot burn until there is enough of it in the air. That point is about 5 percent, the <b>lower explosive limit</b>. The smell has to be clear at one fifth of that. So a normal nose should catch it well before the air can burn.</p><p>Do not lean on it too hard. The smell can fade on its way to you. Some people cannot smell it well. Gas also gathers, so one corner can hold far more than the spot where you stand. Propane is heavier than air and lies along the floor. A faint smell is reason enough to leave. No smell does not prove the air is safe.</p>",
+    "view": {
+     "at": [
+      -0.6,
+      1.7,
+      0.3
+     ],
+     "yaw": -18,
+     "pitch": 12,
+     "dist": 5.2
+    },
+    "mark": [
+     "gasUnion"
+    ],
+    "tags": {
+     "gasUnion": "A joint like this can leak"
+    },
+    "sum": {
+     "title": "When the smell has to be clear",
+     "rows": [
+      [
+       "Natural gas can burn from",
+       5,
+       "% gas",
+       "low"
+      ],
+      [
+       "The law wants it at one part in",
+       5,
+       "",
+       "part"
+      ]
+     ],
+     "eq": "low/part",
+     "out": [
+      "Smell it by",
+      "% gas",
+      0
+     ]
+    },
+    "job": "Rotten eggs only when the hot tap runs can come from the water. Germs and the anode rod can make that smell in the tank. But do not sort that out inside a house that smells. Everyone goes out, and the gas company checks first.",
+    "rule": "Gas in the pipes to homes has to smell, by nature or because it is added. A person with a normal nose must notice it easily at one fifth of the lower explosive limit. Gas companies have to test for that.",
+    "src": [
+     [
+      "cfr49-192-625",
+      "paragraphs (a) and (f)"
+     ],
+     [
+      "epa-digester-safety",
+      "p. 11, explosive limits of methane"
+     ],
+     [
+      "bw-238-51012",
+      "p. 6, odorant fade and LP gas"
+     ],
+     [
+      "rheem-ap15696",
+      "p. 25, water odor"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Everyone is out on the sidewalk and the gas company is on its way. Your helper wants to go back in and open the basement windows. What do you say?",
+     "a": [
+      "Yes, but hold your breath and be quick",
+      "Yes, as long as the lights stay off",
+      "No, nobody goes in until they say so"
+     ],
+     "c": 2,
+     "not": [
+      "Breathing it is not the main danger. What happens if something in there makes a spark?",
+      "The lights are one spark. Can you be sure of the refrigerator, the furnace and the pilot flames?",
+      ""
+     ],
+     "why": "A spark can come from things you do not control, and opening windows is not worth a life. Tell the gas company what you smelled and where.",
+     "src": [
+      [
+       "oxbox-j951x",
+       "p. 1, What to do if you smell gas"
+      ],
+      [
+       "bw-238-51012",
+       "p. 6"
+      ]
+     ]
+    }
    ]
   },
   "Follow the heat": {
-   "skill": "hot-06"
+   "skill": "hot-06",
+   "src": [
+    [
+     "bw-238-51542",
+     "p. 21, thermocouple, magnet and cutoff"
+    ],
+    [
+     "bw-238-51012",
+     "p. 20, burner and pilot flames"
+    ]
+   ],
+   "deep": {
+    "title": "The pilot makes its own electricity",
+    "say": "<p>This heater has no plug. A small metal tip sits in the pilot flame, and the heat makes a tiny voltage in it. That is a <b>thermocouple</b>. One maker calls 20 to 30 <b>millivolts</b> good, thousandths of a volt. That can hold a small magnet inside the gas valve.</p><p>If the pilot blows out, the tip cools, the magnet lets go, and the gas stops. That is also why the button is held down for a while when a pilot is lit. The tip has to get hot first. Some valves use a <b>thermopile</b>, a stack of thermocouples. It can run a small circuit board.</p>",
+    "view": {
+     "part": [
+      "pilot",
+      "gasTube"
+     ],
+     "yaw": 30,
+     "pitch": 12,
+     "fill": 0.5
+    },
+    "mark": [
+     "pilot"
+    ],
+    "tags": {
+     "pilot": "Pilot flame",
+     "thermostat": null
+    },
+    "sum": {
+     "title": "How big the stack is",
+     "rows": [
+      [
+       "A thermopile",
+       600,
+       "millivolts",
+       "pile"
+      ],
+      [
+       "One thermocouple",
+       25,
+       "millivolts",
+       "one"
+      ]
+     ],
+     "eq": "pile/one",
+     "out": [
+      "Like this many in a row",
+      "",
+      0
+     ],
+     "note": "From one maker’s good readings: 350 to 850 for the stack, 20 to 30 for one."
+    },
+    "job": "Look at the flame through the window, with the door shut. Mostly blue is right. A lazy yellow flame or soot means shut the gas off, get everyone into fresh air and call a licensed tech. If an alarm sounds or somebody feels ill, everyone goes out first. Nobody turns a screw to make it blue.",
+    "src": [
+     [
+      "bw-238-51542",
+      "p. 16 and 17, millivolt readings, p. 21, magnet"
+     ],
+     [
+      "bw-1101g",
+      "p. 1, thermopile"
+     ],
+     [
+      "bw-238-51012",
+      "p. 9 and p. 21, yellow flame and soot"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The dial says 120. All morning people rinsed their hands for a few seconds at a time. The burner is off now, but the first water from the tap is far above 120. Why?",
+     "a": [
+      "Many short burns piled up heat at the top",
+      "The gas valve is stuck and will not shut",
+      "The water from the street has warmed up"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Then the burner would still be on. What does each small splash of cold water make the burner do?",
+      "Street water is far below 120. It cannot make the tap hotter than the dial."
+     ],
+     "why": "Each splash of cold wakes the probe, the burner fires, and the hottest water rises. It is called stacking. One maker warns that it can reach 30 degrees above the dial, enough to scald.",
+     "src": [
+      [
+       "ao-100263112",
+       "p. 4, stacking"
+      ],
+      [
+       "rheem-ap15696",
+       "p. 21"
+      ]
+     ]
+    }
+   ]
   },
   "Slow the gas down": {
-   "skill": "hot-06"
+   "skill": "hot-06",
+   "src": [
+    [
+     "cfr10-430-e",
+     "section 1.11, recovery efficiency"
+    ],
+    [
+     "rheem-ap15696",
+     "p. 24, flue and baffle"
+    ]
+   ],
+   "deep": {
+    "title": "Why not keep all the heat?",
+    "say": "<p>You can work out from the plate how much of the gas heats water. Take the gallons an hour, times 8.33 pounds, times the rise. Then divide by the gas it burns. The answer is called <b>recovery efficiency</b>. Most of the rest leaves through the vent.</p><p>A longer baffle could catch more of it. But this heater has no fan. The burned gas goes up only because it is hot and light. The cooler it leaves, the weaker it rises, and then it can spill into the room. So a baffle is a trade: slow enough to heat the water, warm enough to leave. A new one has to be the exact part for that heater.</p>",
+    "view": {
+     "at": [
+      0,
+      3.3,
+      0
+     ],
+     "yaw": 40,
+     "pitch": 5,
+     "dist": 3.7
+    },
+    "mark": [
+     "flueBaffle"
+    ],
+    "tags": {
+     "flueBaffle": "Flue baffle"
+    },
+    "sum": {
+     "title": "Work it out from the plate",
+     "rows": [
+      [
+       "Hot water in an hour",
+       36.4,
+       "gallons",
+       "gph"
+      ],
+      [
+       "Rise on the plate",
+       90,
+       "°F",
+       "rise"
+      ],
+      [
+       "Gas burned in an hour",
+       36000,
+       "Btu",
+       "gas"
+      ]
+     ],
+     "eq": "100*gph*8.33*rise/gas",
+     "out": [
+      "Gets into the water",
+      "%",
+      0
+     ]
+    },
+    "job": "At the yearly visit a licensed tech shuts off the gas, lets it cool, and looks at the baffle and the flue. They look for soot, scale and pieces that have rusted away. Soot means the flame is not burning clean. The heater stays off until somebody has found out why.",
+    "src": [
+     [
+      "cfr10-430-e",
+      "section 1.11"
+     ],
+     [
+      "bw-1101g",
+      "p. 2, recovery at 90°F rise"
+     ],
+     [
+      "bw-238-51617",
+      "p. 26, baffle inspection"
+     ],
+     [
+      "rheem-ap15696",
+      "p. 24"
+     ],
+     [
+      "bw-238-51012",
+      "p. 21, soot and exact replacement parts"
+     ],
+     [
+      "sugarman-2007",
+      "p. 27, weight of standard air"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "After a repair, somebody forgets to put the baffle back. The heater lights and seems to work. What changes for the family?",
+     "a": [
+      "The tap water gets hotter than the dial",
+      "The burner runs longer for the same shower",
+      "The pilot goes out when the burner starts"
+     ],
+     "c": 1,
+     "not": [
+      "The probe still shuts the gas off at the same number. What changes is where the heat goes.",
+      "",
+      "The pilot sits below, at the burner. What does the baffle do for the gas on its way up?"
+     ],
+     "why": "More heat races up the vent, so less gets into the water each minute. The bill goes up, and the vent pipe runs hotter than it should. A licensed tech shuts the heater off and puts the baffle back.",
+     "src": [
+      [
+       "cfr10-430-e",
+       "section 1.11"
+      ],
+      [
+       "rheem-ap15696",
+       "p. 24"
+      ],
+      [
+       "bw-238-51012",
+       "p. 21, never run it with parts missing"
+      ]
+     ]
+    }
+   ]
   },
   "The rod that goes first": {
-   "skill": "hot-06"
+   "skill": "hot-06",
+   "src": [
+    [
+     "bw-238-51012",
+     "p. 22, anode every 2 years"
+    ],
+    [
+     "bw-238-51542",
+     "p. 41, anode inspection"
+    ]
+   ],
+   "deep": {
+    "title": "The tank is a battery",
+    "say": "<p>Put two metals in water, join them, and you have a battery. A small current flows, and one metal pays for it. Here the magnesium or aluminum rod pays, not the steel. So while there is rod left, it dissolves, and the bare spots in the lining are mostly left alone.</p><p>How long that lasts depends on the water. A water softener can use up a rod faster. Makers do not agree on a date either. One says look every 2 years. Another says after 6 months, then every year. Go by the rod you see. One maker changes it at half its first thickness, or as soon as the steel wire inside shows.</p>",
+    "view": {
+     "at": [
+      0.05,
+      3.5,
+      0.1
+     ],
+     "yaw": 58,
+     "pitch": 6,
+     "dist": 4.2
+    },
+    "mark": [
+     "anode"
+    ],
+    "tags": {
+     "anode": "Dissolves first"
+    },
+    "set": {
+     "anode": 0.5,
+     "rust": 0
+    },
+    "try": {
+     "key": "anode",
+     "label": "Part of the rod that is gone",
+     "min": 0,
+     "max": 0.95,
+     "step": 0.05,
+     "unit": ""
+    },
+    "sum": {
+     "title": "How thick it still is",
+     "rows": [
+      [
+       "Rod used up",
+       "rod",
+       "%"
+      ]
+     ],
+     "eq": "100*sqrt(1-rod/100)",
+     "out": [
+      "Thickness left",
+      "%",
+      0
+     ],
+     "note": "For a rod that wears evenly. A rod half as thick has lost three quarters of its metal."
+    },
+    "job": "A plumber or trained tech does this one, because the rod can be stuck hard. Gas and power are off and locked, the tank is cool, the cold valve is shut and a hot tap is open. They drain it below the fitting first, and a helper holds the tank still. Afterward they fill it until the hot tap runs full. Only then is it lit.",
+    "src": [
+     [
+      "bw-238-51542",
+      "p. 41"
+     ],
+     [
+      "bw-238-51012",
+      "p. 5 and 22"
+     ],
+     [
+      "ao-100263112",
+      "p. 28, anode"
+     ],
+     [
+      "rheem-ap15696",
+      "p. 25, the rod is slowly consumed"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The hot water in a house smells of rotten eggs. The cold does not, and the gas company found no gas. The customer wants the anode rod out for good. What do you tell them?",
+     "a": [
+      "Fine, and put a plug in the hole",
+      "Keep a rod, but try another metal",
+      "Fine, and turn the dial down low"
+     ],
+     "c": 1,
+     "not": [
+      "The smell might go. What would the water start to work on next?",
+      "",
+      "Warm water suits germs. And what protects the steel with no rod?"
+     ],
+     "why": "Some rods and some water make that smell together. A rod of another metal can cut it down and still guard the tank. The maker can say which one fits.",
+     "src": [
+      [
+       "bw-238-51012",
+       "p. 5, odor and other anodes"
+      ],
+      [
+       "ao-100263112",
+       "p. 26, special zinc anode"
+      ]
+     ]
+    }
+   ]
   },
   "What is that popping?": {
-   "skill": "hot-06"
+   "skill": "hot-06",
+   "src": [
+    [
+     "rheem-ap15696",
+     "p. 23 and 27, sediment and rumbling"
+    ],
+    [
+     "ao-100263112",
+     "p. 28 and 29, draining, flushing and filling"
+    ]
+   ],
+   "deep": {
+    "title": "A pop, a sizzle and a roar",
+    "say": "<p>Grit is an <b>insulator</b>. It keeps the heat of the flame away from the water. If it buries the probe, the gas valve is fooled as well, and the water can run hotter than the dial says.</p><p>Not every noise is grit. A tank full of cold water sweats. Drops fall on the burner and sizzle, and that stops when the tank is warm. Rumbling with steam, very hot taps or a relief pipe that pours is a different thing. That tank is overheating. Do not flush it or touch it. Get everyone away, and have the gas shut off from a safe place.</p>",
+    "view": {
+     "at": [
+      0.05,
+      1.3,
+      0.35
+     ],
+     "yaw": 22,
+     "pitch": 15,
+     "dist": 3.7
+    },
+    "set": {
+     "sediment": 1
+    },
+    "mark": [
+     "sediment"
+    ],
+    "tags": {
+     "sediment": "Grit between flame and water"
+    },
+    "sum": {
+     "title": "How long this tank should take",
+     "rows": [
+      [
+       "Water in the tank",
+       38,
+       "gallons",
+       "gal"
+      ],
+      [
+       "From 55 to 120°F",
+       65,
+       "degrees",
+       "rise"
+      ],
+      [
+       "Heat into the water",
+       27000,
+       "Btu an hour",
+       "heat"
+      ]
+     ],
+     "eq": "gal*8.33*rise/heat*60",
+     "out": [
+      "From cold to hot",
+      "minutes",
+      0
+     ]
+    },
+    "job": "Time the burner after the hot water has run out. If it takes far longer than the sum says, grit is in the way or the burner is weak. How often to flush depends on the water. One maker says after 6 months and then every year. Another says a few quarts each month. After a full flush, the tank is filled until the hot tap runs full. Only then does the gas come back.",
+    "src": [
+     [
+      "rheem-ap15696",
+      "p. 23 and 27"
+     ],
+     [
+      "bw-238-51012",
+      "p. 20, sizzling"
+     ],
+     [
+      "ao-100263112",
+      "p. 28 and 29, flushing and filling"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A family fills a big tub, and the burner comes on. You hear sizzling and see a few drops under the heater. An hour later it is dry and quiet. What was it?",
+     "a": [
+      "A crack in the tank that closed up again",
+      "Water that boiled under a layer of grit",
+      "Damp air that turned to water on cold steel"
+     ],
+     "c": 2,
+     "not": [
+      "Cracked steel does not heal. What was special about the tank while it dripped?",
+      "That pops and rumbles, and it does not put drops on the floor. What was the steel like just then?",
+      ""
+     ],
+     "why": "Cold water had just filled the tank, so its steel was cold. Damp air left drops on it, the same as on a cold glass. Drops that keep coming with the tank hot point to a leak.",
+     "src": [
+      [
+       "bw-238-51012",
+       "p. 20, note on condensation"
+      ],
+      [
+       "ao-100263112",
+       "p. 24, condensation"
+      ]
+     ]
+    }
+   ]
   },
   "How hot is hot enough?": {
    "skill": "hot-06",
@@ -47,7 +884,189 @@
     [
      "cpscscald",
      "burn times"
+    ],
+    [
+     "bw-238-51012",
+     "p. 12, scald table"
     ]
+   ],
+   "deep": {
+    "title": "Minutes at 120, seconds at 140",
+    "say": "<p>From 120 to 130°F, the time for a deep burn drops from about 5 minutes to half a minute. At 140 it is a few seconds. Printed tables differ a little, and children and older people are at more risk. So the valve goes in first, and the dial goes up last.</p><p>For germs the coolest spot counts, not the dial. Cold water comes in at the bottom of the tank. A pipe nobody uses cools to the temperature of the room. So 140 on the dial is not 140 everywhere. That is why the <b>mixing valve</b> goes close to the tap. The hot water stays hot nearly all the way.</p>",
+    "view": {
+     "at": [
+      3.2,
+      3.7,
+      -0.9
+     ],
+     "yaw": -18,
+     "pitch": 12,
+     "dist": 4.4
+    },
+    "mark": [
+     "mixValve"
+    ],
+    "tags": {
+     "mixValve": "Blends cold into hot"
+    },
+    "set": {
+     "dial": 140,
+     "mix": 1,
+     "tap": 3,
+     "used": -3
+    },
+    "try": {
+     "key": "dial",
+     "label": "Water in the tank",
+     "min": 110,
+     "max": 150,
+     "step": 1,
+     "unit": "°F"
+    },
+    "chart": {
+     "title": "How long until a deep burn",
+     "x": [
+      "Water on skin",
+      "°F",
+      120,
+      150
+     ],
+     "y": [
+      "Time",
+      "seconds",
+      0,
+      300
+     ],
+     "lines": [
+      {
+       "name": "An adult",
+       "pts": [
+        [
+         120,
+         300
+        ],
+        [
+         125,
+         96
+        ],
+        [
+         130,
+         30
+        ],
+        [
+         135,
+         13
+        ],
+        [
+         140,
+         6
+        ],
+        [
+         145,
+         3
+        ],
+        [
+         150,
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    "sum": {
+     "title": "What the valve blends",
+     "rows": [
+      [
+       "Water in the tank",
+       "dial",
+       "°F"
+      ],
+      [
+       "At the tap",
+       "tapT",
+       "°F"
+      ],
+      [
+       "Cold water",
+       55,
+       "°F",
+       "cold"
+      ]
+     ],
+     "eq": "100*(tapT-cold)/(dial-cold)",
+     "out": [
+      "Hot water in the mix",
+      "%",
+      0
+     ]
+    },
+    "job": "A plumber sets the mixing valve with a thermometer in the stream, never with a hand. One maker says never above 120. EPA says to run taps that have stood unused for about 2 minutes. Keep the spray low and step back, because the drops can carry the germ.",
+    "src": [
+     [
+      "cpscscald",
+      "burn times"
+     ],
+     [
+      "bw-238-51012",
+      "p. 12, scald table"
+     ],
+     [
+      "ao-100263112",
+      "p. 25, mixing valve setting"
+     ],
+     [
+      "epa-legionella-iaq",
+      "Temperature Control, and Flushing the Water in Your Home"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A tank stands at 140°F. The only mixing valve is the one at the bathtub. A small child lives in the house. Where can the child still get burned?",
+     "a": [
+      "At the sinks in the kitchen and bathroom",
+      "At the tub, once the cold gets mixed in",
+      "Nowhere, because one valve is enough"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "That is the one place with a valve. Which taps get the water before anything is blended in?",
+      "Follow the hot pipe past the tub. What does the water meet on its way to the other taps?"
+     ],
+     "why": "The valve only protects what comes after it. At every other tap the water comes out close to tank temperature.",
+     "src": [
+      [
+       "ao-100263112",
+       "p. 4"
+      ],
+      [
+       "epa-legionella-iaq",
+       "Temperature Control"
+      ]
+     ]
+    },
+    {
+     "q": "A tank gives 30 gallons at 140°F. A mixing valve blends in 55°F water until it comes out at 120°F. How many gallons reach the tap?",
+     "a": [
+      "About 30",
+      "About 35",
+      "About 39"
+     ],
+     "c": 2,
+     "not": [
+      "Cold water is added on the way. Does that make more water or less?",
+      "That is 140 divided by 120, times 30. Count the degrees above the cold water, not above zero.",
+      ""
+     ],
+     "why": "The tank water is 85 degrees above the cold, and the mix is 65 above it. 85 divided by 65 is 1.31, and 30 times that is about 39 gallons.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 23"
+      ]
+     ]
+    }
    ]
   },
   "Water needs room": {
@@ -63,7 +1082,192 @@
     ],
     [
      "jlc-expansion"
+    ],
+    [
+     "amtrol-sizing",
+     "p. 2 to 3"
     ]
+   ],
+   "deep": {
+    "title": "Twenty degrees and nowhere to go",
+    "say": "<p>In the house of this lesson, about 20 degrees of warming open the relief valve when there is no expansion tank. Real pipes give a little more or less, so that number moves from house to house. The trade calls the growth <b>thermal expansion</b>.</p><p>The expansion tank only works while it has its air. If the rubber wall tears or the air leaks out, water fills the tank, and the pressure shoots up again. From outside it looks the same. A new tank needs care too. One maker ships it with just 20 psi of air, so somebody has to pump it up to the house pressure first.</p>",
+    "view": {
+     "at": [
+      1.0,
+      5.3,
+      0
+     ],
+     "yaw": 18,
+     "pitch": 6,
+     "dist": 3.7
+    },
+    "mark": [
+     "expansionTank"
+    ],
+    "tags": {
+     "expansionTank": "Air on one side"
+    },
+    "set": {
+     "warm": 120,
+     "exTank": 1,
+     "fire": 0
+    },
+    "try": {
+     "key": "warm",
+     "label": "Water in the tank",
+     "min": 50,
+     "max": 150,
+     "step": 5,
+     "unit": "°F"
+    },
+    "chart": {
+     "title": "The same water, with and without a tank",
+     "x": [
+      "Water in the tank",
+      "°F",
+      50,
+      150
+     ],
+     "y": [
+      "House pressure",
+      "psi",
+      40,
+      170
+     ],
+     "lines": [
+      {
+       "name": "With the tank",
+       "pts": [
+        [
+         50,
+         60
+        ],
+        [
+         60,
+         60.9
+        ],
+        [
+         70,
+         62.6
+        ],
+        [
+         80,
+         64.6
+        ],
+        [
+         90,
+         67.5
+        ],
+        [
+         100,
+         70.7
+        ],
+        [
+         110,
+         75.2
+        ],
+        [
+         120,
+         80.5
+        ],
+        [
+         130,
+         87
+        ],
+        [
+         140,
+         95
+        ],
+        [
+         150,
+         104.9
+        ]
+       ]
+      },
+      {
+       "name": "Without it",
+       "pts": [
+        [
+         50,
+         60
+        ],
+        [
+         60,
+         90
+        ],
+        [
+         70,
+         144
+        ],
+        [
+         71,
+         150
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "tank",
+      "psi"
+     ],
+     "limits": [
+      {
+       "y": 150,
+       "name": "Relief valve opens"
+      }
+     ]
+    },
+    "job": "A plumber or trained tech checks the air. Gas and power are off, the tank is cool, the cold valve is shut, and a hot tap is open so the gauge falls to zero. Then a tire gauge goes on the air valve. If water comes out there, the rubber wall is torn and the tank has to be replaced. The heater is full again before it is lit.",
+    "rule": "This one covers manufactured homes. Their pipes are designed for 80 psi, and the federal rule makes the builder say so. Where the water comes in higher, a pressure reducing valve should go in.",
+    "src": [
+     [
+      "watts-plt-1027",
+      "p. 2, 20 psi as shipped"
+     ],
+     [
+      "amtrol-9015-942",
+      "p. 2, precharge with the tank empty"
+     ],
+     [
+      "amtrol-sizing",
+      "p. 2 to 3 and p. 8 to 9"
+     ],
+     [
+      "coolprop",
+      "water from 50 to 150°F"
+     ],
+     [
+      "cfr24-3280-609",
+      "paragraph (a)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A new 2 gallon expansion tank still has the 20 psi it was shipped with. The house has 60 psi. Add 14.7 to each number. Before the burner ever fires, how much of the tank is already full of water?",
+     "a": [
+      "None of it",
+      "About a quarter",
+      "More than half"
+     ],
+     "c": 2,
+     "not": [
+      "The house pushes at 60 and the air pushes back at 20. Which side moves?",
+      "Air shrinks as the pressure on it grows. Divide 34.7 by 74.7 to see what is left of the air.",
+      ""
+     ],
+     "why": "34.7 divided by 74.7 is 0.46, so the air shrinks to less than half of the tank. Water already fills the rest, and little room is left for the growth.",
+     "src": [
+      [
+       "watts-plt-1027",
+       "p. 2"
+      ],
+      [
+       "amtrol-sizing",
+       "p. 8 to 9"
+      ]
+     ]
+    }
    ]
   },
   "A burner that will not stop": {
@@ -72,7 +1276,135 @@
     [
      "cfr24-3280-609",
      "paragraph (c)(1)(ii), manufactured homes"
+    ],
+    [
+     "watts-1429",
+     "p. 1, 210°F and 150 psi"
+    ],
+    [
+     "coolprop",
+     "steam and water at 212°F"
     ]
+   ],
+   "deep": {
+    "title": "Three guards stand in a row",
+    "say": "<p>The <b>thermostat</b> shuts the burner at the number on the dial. If the water gets far too hot, an <b>energy cutoff</b> stops the gas. One maker sets it at 188°F. The relief valve comes last. It works even when the gas valve is stuck open, because it does not touch the gas. It lets the heat out as hot water.</p><p>So it has to carry heat out faster than the burner puts it in. That is why a relief valve has a number in Btu an hour on its tag, and that number has to beat the heater’s. The sum shows how much time there is. It is not long when nobody is home.</p>",
+    "view": {
+     "at": [
+      -0.1,
+      2.7,
+      0
+     ],
+     "yaw": -34,
+     "pitch": 8,
+     "dist": 7.2
+    },
+    "mark": [
+     "relief",
+     "gasValve"
+    ],
+    "tags": {
+     "relief": "Last guard",
+     "gasValve": "The first two sit in here"
+    },
+    "sum": {
+     "title": "From the dial to the relief valve",
+     "rows": [
+      [
+       "Water in the tank",
+       38,
+       "gallons",
+       "gal"
+      ],
+      [
+       "From 120 to 210°F",
+       90,
+       "degrees",
+       "rise"
+      ],
+      [
+       "Heat into the water",
+       27000,
+       "Btu an hour",
+       "heat"
+      ]
+     ],
+     "eq": "gal*8.33*rise/heat*60",
+     "out": [
+      "Time with a stuck valve",
+      "minutes",
+      0
+     ]
+    },
+    "job": "If very hot water or steam pours from the relief pipe, keep everyone away from the heater. Shut off the gas, or the breaker of an electric one, only at a place well away from it. If there is none, get everyone out and call 911. Add no cold water, spray nothing, and leave the lever alone. A plumber looks for the cause after it has cooled.",
+    "rule": "This one covers manufactured homes. The relief valve must open at 210°F or below. It must also open at 150 psi or at the tank’s own limit, whichever is lower. Its sensing part has to sit in the top 6 inches of the tank.",
+    "src": [
+     [
+      "bw-238-51617",
+      "p. 6, energy cutoff at 188°F"
+     ],
+     [
+      "watts-1429",
+      "p. 1, Btu rating"
+     ],
+     [
+      "bw-238-51542",
+      "p. 21, cutoff in the gas valve"
+     ],
+     [
+      "bw-238-51012",
+      "p. 20, overheating"
+     ],
+     [
+      "cfr24-3280-609",
+      "paragraph (c)(1)(ii)"
+     ]
+    ],
+    "open": false
+   },
+   "more": [
+    {
+     "q": "The energy cutoff in a heater has opened. On this model it cannot be reset. The customer wants hot water tonight. What does a licensed tech do?",
+     "a": [
+      "Bridge the cutoff, just until morning",
+      "Change the gas valve and find the cause",
+      "Light it again and watch a thermometer"
+     ],
+     "c": 1,
+     "not": [
+      "Then only one guard is left between the burner and a burst tank.",
+      "",
+      "It opened for a reason. What will the water do if that reason is still there?"
+     ],
+     "why": "The cutoff is part of the gas valve on that model, so the whole valve gets changed. Something also made the water that hot, and that has to be found before the heater runs again.",
+     "src": [
+      [
+       "bw-238-51542",
+       "p. 21, step 3"
+      ]
+     ]
+    },
+    {
+     "q": "A water heater burns 75,000 Btu an hour. The spare relief valve in the truck fits the threads. Its tag says 150 psi, 210°F and 50,000 Btu an hour. Can it go in?",
+     "a": [
+      "Yes, 150 psi and 210°F are right",
+      "Yes, if the threads are sealed well",
+      "No, it lets out too little heat"
+     ],
+     "c": 2,
+     "not": [
+      "Two of the three numbers are right. What is the third one for?",
+      "A good seal stops a drip. It does not make the opening any bigger.",
+      ""
+     ],
+     "why": "The Btu number on the valve has to be higher than what the heater burns. With this one open, the water could go on getting hotter.",
+     "src": [
+      [
+       "watts-1429",
+       "p. 1, discharge capacity above heater input"
+      ]
+     ]
+    }
    ]
   },
   "A customer fixed the drip": {
@@ -80,34 +1412,566 @@
    "src": [
     [
      "cfr24-3280-609",
-     "paragraph (c)(1)(iii), manufactured homes"
+     "manufactured homes"
     ],
     [
      "nrel-spec-201031",
-     "within 6 inches of the floor"
+     "drain pipe"
     ],
     [
      "nationalboard-wh"
+    ],
+    [
+     "bw-238-51012",
+     "p. 11"
     ]
+   ],
+   "deep": {
+    "title": "A drip and a flood mean different things",
+    "say": "<p>A little water while the burner runs usually means pressure. The water grew and had no room, or the house pressure is too high. A lot of very hot water means the tank is overheating. That is an emergency. Nobody goes near it, and the gas or power is cut from a safe distance.</p><p>There is a third cause: the valve itself wears out. Minerals build up on the <b>seat</b>, the ring where it closes. Then it drips all day. Or it sticks shut, and nobody sees a thing. That is the worse one. One maker wants the pressure to stay at or below three quarters of the number on the tag.</p>",
+    "view": {
+     "part": [
+      "relief",
+      "reliefLever"
+     ],
+     "yaw": -48,
+     "pitch": 12,
+     "fill": 0.6
+    },
+    "mark": [
+     "relief"
+    ],
+    "tags": {
+     "relief": null,
+     "reliefLever": "Test lever, for a plumber"
+    },
+    "sum": {
+     "title": "Is the house pressure too high?",
+     "rows": [
+      [
+       "House pressure now",
+       "psi",
+       "psi"
+      ],
+      [
+       "The valve opens at",
+       150,
+       "psi",
+       "open"
+      ]
+     ],
+     "eq": "open*0.75",
+     "out": [
+      "One maker’s limit",
+      "psi",
+      1
+     ]
+    },
+    "job": "Lifting the lever once a year, and changing an old valve, is work for a plumber or a trained tech. Scalding water shoots out of the pipe. Makers also want the valve inspected by a pro: one says at least every 3 years, another every 2 to 4, a third every 5. Go by the tag.",
+    "rule": "This one covers manufactured homes. The relief pipe has to be full size, with no trap, no threads at its end, and the end where you can see it.",
+    "src": [
+     [
+      "ao-100263112",
+      "p. 26 and 29"
+     ],
+     [
+      "watts-1429",
+      "p. 1 and 2"
+     ],
+     [
+      "watts-1421",
+      "p. 2"
+     ],
+     [
+      "amtrol-sizing",
+      "p. 4 to 5"
+     ],
+     [
+      "cfr24-3280-609",
+      "paragraph (c)(1)(iii)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A plumber lifts the lever for the yearly test. The cold water is on and the tank is full, but no water comes out of the pipe. What does that mean?",
+     "a": [
+      "The valve closes tight, so it is fine",
+      "The valve is stuck, so the heater goes off",
+      "The tank is cool, so there is no pressure"
+     ],
+     "c": 1,
+     "not": [
+      "Tight is good when the lever is down. What should happen when it is up?",
+      "",
+      "A full tank on house pressure pushes water out, hot or cold. What is in the way?"
+     ],
+     "why": "Minerals can glue a valve shut, and then it cannot save anybody. The heater stays off until a plumber has put in a new one.",
+     "src": [
+      [
+       "watts-1429",
+       "p. 1, no water flows"
+      ]
+     ]
+    },
+    {
+     "q": "A relief valve opens at 150 psi, and it never drips. But a gauge left on the tank overnight shows that the pressure climbed to 135. Is that fine?",
+     "a": [
+      "Yes, because 135 is still less than 150",
+      "No, because the valve should have opened",
+      "No, because the pressure climbs too high"
+     ],
+     "c": 2,
+     "not": [
+      "The valve is the last guard, not the plan for every night. How much room is left for a bigger swing?",
+      "It is set for 150. Has it been asked to open yet?",
+      ""
+     ],
+     "why": "One maker’s limit is three quarters of 150, about 113 psi. Swings like this can wear out a tank long before the valve drips. Something has to take up the water that grows.",
+     "src": [
+      [
+       "watts-1429",
+       "p. 1, 75 percent of the set pressure"
+      ],
+      [
+       "amtrol-sizing",
+       "p. 5 and 6"
+      ]
+     ]
+    }
    ]
   },
   "Is it going up the chimney?": {
    "skill": "hot-02",
    "src": [
     [
-     "oxbox-j951x",
-     "p. 6, steps 3 to 8"
+     "oxbox-j951x"
     ],
     [
-     "bacombustion"
+     "bw-238-51012",
+     "p. 8"
     ]
+   ],
+   "deep": {
+    "title": "Hot air pushes gently, and fans win",
+    "say": "<p>Burned gas climbs because it is lighter than the cold air outside. That push is called <b>draft</b>, and it is tiny. The sum works it out for a 20 foot chimney. A fan that throws air out of the house needs new air from somewhere, and an open chimney is an easy way in.</p><p>Range hoods, dryers, fireplaces, leaky return ducts and wind can all do it. So can a chimney that is too big. When an old furnace leaves a shared chimney, one small heater may not keep it warm enough. That is why a heater that passed last year can spill after new windows or a new range hood.</p>",
+    "view": {
+     "at": [
+      0.15,
+      5.15,
+      0.15
+     ],
+     "yaw": 22,
+     "pitch": 7,
+     "dist": 4.4
+    },
+    "set": {
+     "gas": 1,
+     "pilot": 1,
+     "fire": 1,
+     "smoke": 2,
+     "fan": 0
+    },
+    "mark": [
+     "draftHood"
+    ],
+    "tags": {
+     "draftHood": "Smoke should go in here"
+    },
+    "try": {
+     "key": "fan",
+     "label": "Exhaust fan, 1 is full speed",
+     "min": 0,
+     "max": 1,
+     "step": 0.1,
+     "unit": ""
+    },
+    "sum": {
+     "title": "How weak the draft is",
+     "rows": [
+      [
+       "Height of the chimney",
+       20,
+       "feet",
+       "high"
+      ],
+      [
+       "Outside air at 40°F",
+       0.079,
+       "pounds a cubic foot",
+       "cold"
+      ],
+      [
+       "Flue gas at 200°F",
+       0.06,
+       "pounds a cubic foot",
+       "hot"
+      ]
+     ],
+     "eq": "high*(cold-hot)/5.2",
+     "out": [
+      "Pull with the fan off",
+      "inches of water",
+      2
+     ],
+     "note": "Near sea level. One inch of water is 5.2 pounds on each square foot. Counts flue gas as hot air."
+    },
+    "job": "This test is for a tech trained in it, with a carbon monoxide meter running and the gas joints checked for leaks first. Before they pack up, they run the exhaust fans and the dryer all at once. If the meter alarms, everyone goes out first and calls 911 from outside. If smoke spills, the heater and the fans go off. The heater stays off until a licensed tech has fixed the cause.",
+    "src": [
+     [
+      "oxbox-j951x",
+      "p. 6, steps 3 to 8"
+     ],
+     [
+      "bacombustion"
+     ],
+     [
+      "epa-remodel-iaq",
+      "Combustion Appliance Backdrafting"
+     ],
+     [
+      "bw-238-51012",
+      "p. 8 and 9"
+     ],
+     [
+      "sugarman-2007",
+      "p. 27, weight of standard air"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A furnace and a water heater shared one chimney. The new furnace vents through the wall with a plastic pipe. Now the water heater spills, with every fan off. What is the most likely reason?",
+     "a": [
+      "The new furnace pushes its gas into the chimney",
+      "The water heater needs a stronger gas flow",
+      "The chimney is too big for one small heater"
+     ],
+     "c": 2,
+     "not": [
+      "It has its own pipe through the wall. What did the old furnace do for the chimney that is now missing?",
+      "A stronger flame makes more burned gas, not more room or more pull.",
+      ""
+     ],
+     "why": "The old furnace kept the chimney warm. One small heater puts little heat into all that brick, so the gas cools and loses its push. Vents have to be sized again when one appliance leaves.",
+     "src": [
+      [
+       "bw-238-51012",
+       "p. 8, venting"
+      ]
+     ]
+    },
+    {
+     "q": "A trained tester has the fans and the dryer running, and smoke spills at the draft hood. They open a window beside the heater, and the smoke goes in again. What does that tell them?",
+     "a": [
+      "The house is short of air when the fans run",
+      "The chimney is blocked somewhere up high",
+      "The heater is safe if the window stays open"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "A blocked chimney would go on spilling. What did the window change?",
+      "Somebody will shut it on the first cold night. What happens then?"
+     ],
+     "why": "The window let in the air the fans were pulling down the chimney. The heater still stays off until a licensed tech has given the house a lasting way to get that air.",
+     "src": [
+      [
+       "epa-remodel-iaq",
+       "Combustion Appliance Backdrafting"
+      ],
+      [
+       "bw-238-51012",
+       "p. 9, exhaust fan in the same room"
+      ]
+     ]
+    }
    ]
   },
   "A heater with no flame": {
-   "skill": "hot-03"
+   "skill": "hot-03",
+   "src": [
+    [
+     "rheem-ap21937",
+     "p. 6 and 7, room air and condensate"
+    ]
+   ],
+   "deep": {
+    "title": "The room pays, and the tank waits",
+    "say": "<p>The heat the coil takes is gone from the room. A warm room gives it up easily. A cold one gives less for each unit of electricity, and the chart shows it. One maker wants more than 700 cubic feet around the heater, or louvers in the door, so fresh room air can get in.</p><p>The other price is time. The heat pump here puts in far less heat each hour than a gas burner does. So after a morning of showers it is slow to catch up. That is what the <b>electric elements</b> are for. They heat faster, but each unit of electricity makes only one unit of heat.</p>",
+    "view": {
+     "at": [
+      -0.1,
+      4.5,
+      0.2
+     ],
+     "yaw": -22,
+     "pitch": 12,
+     "dist": 3.9
+    },
+    "mark": [
+     "hpCoil"
+    ],
+    "tags": {
+     "hpCoil": "Takes heat from the room"
+    },
+    "set": {
+     "room": 68
+    },
+    "chart": {
+     "title": "Heat for each unit of electricity",
+     "x": [
+      "Air in the room",
+      "°F",
+      30,
+      90
+     ],
+     "y": [
+      "Heat into the water",
+      "units",
+      0,
+      6
+     ],
+     "smooth": true,
+     "lines": [
+      {
+       "name": "Heat pump",
+       "pts": [
+        [
+         45,
+         3.03
+        ],
+        [
+         50,
+         3.18
+        ],
+        [
+         60,
+         3.54
+        ],
+        [
+         68,
+         3.88
+        ],
+        [
+         75,
+         4.24
+        ],
+        [
+         80,
+         4.55
+        ],
+        [
+         90,
+         5.3
+        ]
+       ]
+      },
+      {
+       "name": "Elements",
+       "pts": [
+        [
+         30,
+         1
+        ],
+        [
+         90,
+         1
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "room",
+      "heat"
+     ]
+    },
+    "sum": {
+     "title": "From cold to hot on the heat pump alone",
+     "rows": [
+      [
+       "Heat for 38 gallons, 55 to 120°F",
+       20600,
+       "Btu",
+       "need"
+      ],
+      [
+       "The heat pump puts in",
+       4200,
+       "Btu an hour",
+       "heat"
+      ]
+     ],
+     "eq": "need/heat",
+     "out": [
+      "Time",
+      "hours",
+      1
+     ],
+     "note": "At 68°F in the room. The gas burner in this lesson needs about 46 minutes."
+    },
+    "job": "Look at the air filter and the drain first. Shut the power off at the breaker and lock it before the filter comes out. Wash it and let it dry. The water off the coil needs its own drain. It never goes into the relief valve’s pipe.",
+    "rule": "Most electric tank heaters of 20 to 55 gallons made from May 6, 2029 must score at least 2.30 in the federal test. That is the energy in the hot water for each unit used. Elements alone cannot do it.",
+    "src": [
+     [
+      "rheem-ap21937",
+      "p. 6, room size, p. 7 and 8, condensate, p. 19, modes, p. 23 and 28, filter"
+     ],
+     [
+      "cfr10-430-32d",
+      "paragraph (d)(2)"
+     ],
+     [
+      "cfr10-430-e",
+      "section 1.18"
+     ]
+    ],
+    "skill": "hot-06"
+   },
+   "more": [
+    {
+     "q": "Somebody puts a heat pump water heater in a closet of 300 cubic feet and shuts the solid door. What happens on a day with many showers?",
+     "a": [
+      "The closet gets cold, and the heater slows down",
+      "The closet gets damp, and the coil dries out",
+      "The closet gets hot, and the breaker trips"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "The coil takes water out of the air. Which way does that push the damp?",
+      "It takes heat from the air in there. Which way does the closet’s temperature go?"
+     ],
+     "why": "Nothing brings new heat in, so the same air gets colder each time around. One maker says a drop of more than 15 degrees while it runs means it needs more air.",
+     "src": [
+      [
+       "rheem-ap21937",
+       "p. 6, room size and p. 25, air temperature"
+      ]
+     ],
+     "skill": "hot-06"
+    }
+   ]
   },
   "Lukewarm from the start": {
-   "skill": "hot-06"
+   "skill": "hot-06",
+   "src": [
+    [
+     "bw-238-51542",
+     "p. 7, not enough hot water, and p. 40, dip tube"
+    ],
+    [
+     "ao-100263112",
+     "p. 25"
+    ]
+   ],
+   "deep": {
+    "title": "Try a second tap before the wrench",
+    "say": "<p>Hot at the kitchen sink and lukewarm in one shower? Then the tank is fine. Look at the <b>mixing valve</b> built into that shower. Lukewarm at every tap points back to the heater, or to a mixing valve right beside it.</p><p>There are three common stories at the heater. Hot at first and then cold means the tank is empty of heat, or too small. Lukewarm since the day it was put in can mean the hot and cold pipes are swapped. Lukewarm all of a sudden points to the dip tube. The sum shows how much cold gets into each gallon. That share stays about the same in winter, but the cold is colder, so the shower is too.</p>",
+    "view": {
+     "at": [
+      0.15,
+      3.5,
+      0
+     ],
+     "yaw": 34,
+     "pitch": 8,
+     "dist": 5.2
+    },
+    "mark": [
+     "dipTube"
+    ],
+    "tags": {
+     "dipTube": "Broken dip tube"
+    },
+    "set": {
+     "dip": 0,
+     "tap": 3,
+     "used": 2,
+     "water": 1,
+     "vent": 0,
+     "gas": 1,
+     "pilot": 1,
+     "fire": 0
+    },
+    "try": {
+     "key": "cold",
+     "label": "Water from the street",
+     "min": 40,
+     "max": 75,
+     "step": 1,
+     "unit": "°F"
+    },
+    "sum": {
+     "title": "How much cold slips in",
+     "rows": [
+      [
+       "The tank should be",
+       120,
+       "°F",
+       "dial"
+      ],
+      [
+       "At the tap",
+       "tapT",
+       "°F"
+      ],
+      [
+       "From the street",
+       "cold",
+       "°F"
+      ]
+     ],
+     "eq": "100*(dial-tapT)/(dial-cold)",
+     "out": [
+      "Cold water in the mix",
+      "%",
+      0
+     ]
+    },
+    "job": "One maker’s test, for a trained tech: gas off, then let 4 gallons run from the drain valve into a bucket, then catch 1 more and measure that one. It should be within about 10 degrees of the dial. The water can scald, so gloves and goggles on. A hot tank with a lukewarm tap points to mixing on the way out.",
+    "src": [
+     [
+      "ao-100263112",
+      "p. 25"
+     ],
+     [
+      "bw-238-51617",
+      "p. 20, tank temperature"
+     ],
+     [
+      "bw-238-51542",
+      "p. 40"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A plumber soldered new copper pipes with the fittings already screwed into the heater. The next day every tap is lukewarm. The burner lights and shuts off as it should. What most likely happened?",
+     "a": [
+      "Solder ran into the gas valve",
+      "The heat melted the dip tube",
+      "The rod broke off its wire"
+     ],
+     "c": 1,
+     "not": [
+      "Water and gas never share a pipe. What sits just below the cold fitting?",
+      "",
+      "The rod protects the steel. Does it have any part in where the cold water goes?"
+     ],
+     "why": "The tube is plastic and hangs right under that fitting. Solder the pipe on the bench first, let it cool, and then screw it into the heater.",
+     "src": [
+      [
+       "ao-100263112",
+       "p. 25, melted dip tube"
+      ],
+      [
+       "rheem-ap15696",
+       "p. 9"
+      ]
+     ]
+    }
+   ]
   }
  }
 }

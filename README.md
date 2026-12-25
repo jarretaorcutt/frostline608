@@ -28,7 +28,7 @@ It is made for trade students, for teachers with a projector, and for anyone get
 | | |
 | --- | --- |
 | ![An air conditioner in a backyard with the wall of the house cut open](assets/play/cycle-wide.webp) | ![A recovery cylinder on a scale with its liquid level showing](assets/play/exam-core-wide.webp) |
-| **25 lessons in 3D**, 324 steps in all. Each one is a machine you work on. 13 of them go a page deeper at every step, with charts, sums and sources. | **199 exam questions**: 78 for Core, 34 for Type I, 48 for Type II and 39 for Type III. The machine shows why each answer is right. |
+| **25 lessons in 3D**, 324 steps in all. Each one is a machine you work on. All of them go a page deeper at every step, with charts, sums and sources. | **199 exam questions**: 78 for Core, 34 for Type I, 48 for Type II and 39 for Type III. The machine shows why each answer is right. |
 | ![A school opened up to show its ducts, pipes, chillers and cooling towers](assets/system-school.webp) | ![A training lab seen from above, with benches, hoods, an eyewash and exits](assets/home-class.webp) |
 | **8 buildings to design**, from a house to a gold mine. Pick the equipment, test it, and take 24 service calls. Three of them you can walk through. | **A lab design studio** that checks a shop floor plan against 31 rules from OSHA, the ADA and good lab practice. |
 
@@ -39,7 +39,7 @@ There is more:
 - **Simulator.** Recovery calls on a split system, a window unit and a chiller, a pressure and temperature bench, and 24 volt controls.
 - **Class tools.** Hand out work with one link, see who is stuck, print a paper test with a key. Student work stays on your computers.
 - **132 skills.** The [skills map](https://jarretaorcutt.github.io/frostline608/skills.html) says where each one is taught and tested, and names the 23 we do not teach yet.
-- **335 sources right under a question, a step or a skill.** We have read 291 of them ourselves. The [list](https://jarretaorcutt.github.io/frostline608/sources.html) says what each one backs and which ones we have not read.
+- **424 sources right under a question, a step or a skill.** We have read 380 of them ourselves. The [list](https://jarretaorcutt.github.io/frostline608/sources.html) says what each one backs and which ones we have not read.
 
 ## What it is not
 

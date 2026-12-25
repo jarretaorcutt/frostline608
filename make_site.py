@@ -728,6 +728,7 @@ def course_pages():
         # The 3D lesson when there is one. Until then, the picture that stands for it on the wall.
         top = (f'<section class="play" data-play="{slug}" aria-label="{escape(m["title"])} in 3D"><p class="play-wait">Loading the 3D lesson.</p><noscript><p class="play-none">The 3D lesson needs JavaScript. Everything it teaches is written out below.</p></noscript></section>\n' if three
                else f'<div class="cover">{img(lesson_pics(slug, wide=True), eager=True) or blueprint(tone[slug])}</div>\n')
+        own = f'<span class="own">{escape(m["safe"])}</span>' if m.get('safe') else ''   # what counts in this lesson above all: "safe" at the top of the lesson in src/course/
         body = f"""<body class="read lesson{' has-play' if three else ''}" style="--tone:{tone[slug]}">
 {bar('course/' + slug + '.html')}
 {top}<div class="frame">
@@ -736,7 +737,7 @@ def course_pages():
 <p class="where">Lesson {i + 1} of {n}<span>{escape(group[slug])}</span></p>
 <h1>{escape(m['title'])}</h1>
 <p class="goal"><b>When you finish, you can:</b> {escape(m['goal'][0].lower() + m['goal'][1:])}</p>
-<p class="safe realWarn">{WARN}</p>
+<p class="safe realWarn">{WARN}{own}</p>
 {m['body'].replace('<table>', '<div class="tbl" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>').replace('</table>', '</table></div>')}
 <div class="do">{labs}</div>
 {built(slug)}{flat(slug) if three else ''}<section class="quiz" id="check" data-quiz="{slug}"><h2>Check yourself</h2><noscript><p>The answer check needs JavaScript.</p></noscript>{checks}<p class="tally" aria-live="polite"></p>{nxt}</section>

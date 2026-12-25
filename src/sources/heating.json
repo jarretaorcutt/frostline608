@@ -1,0 +1,93 @@
+{
+ "carrier-58mvp-ts": {
+  "title": "58MVP furnace troubleshooting guide (58MVP-8SM)",
+  "short": "Carrier 58MVP troubleshooting",
+  "by": "Carrier",
+  "kind": "maker",
+  "url": "https://ca-manufacturer-documents.s3.amazonaws.com/CarrierDocs/58MVP-8SM.pdf",
+  "opened": "2026-12-24",
+  "note": "How hard the draft has to pull before each pressure switch closes, how to measure it, and the flame signal"
+ },
+ "wayne-lc2300": {
+  "title": "LC2300 gas burner manual (63899-001, revision J)",
+  "short": "Wayne LC2300",
+  "by": "Wayne Combustion Systems",
+  "year": 2021,
+  "kind": "maker",
+  "url": "https://s3.us-east-2.amazonaws.com/assets.waynecombustion.com/media/downloads/LC2300-Manual-63899-001-Rev.pdf?v=1766074841",
+  "opened": "2026-12-24",
+  "note": "Why a flame turns alternating current into direct current, and what makes the signal weak"
+ },
+ "honeywell-5800co": {
+  "title": "5800CO carbon monoxide detector data sheet",
+  "short": "Honeywell 5800CO",
+  "by": "Honeywell",
+  "kind": "maker",
+  "url": "https://jmacfiles.s3.amazonaws.com/5800CO-Data-sheet.PDF",
+  "copy": "jmac files",
+  "opened": "2026-12-24",
+  "note": "How long an alarm tested to UL 2034 may wait at 30, 70, 150 and 400 ppm"
+ },
+ "kidde-copd": {
+  "title": "Carbon monoxide alarm COPD brochure (21033779)",
+  "short": "Kidde COPD",
+  "by": "Kidde",
+  "year": 2026,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Kidde_21033779_Brochure_Rev2026.pdf",
+  "copy": "supplyhouse.com files",
+  "opened": "2026-12-24",
+  "note": "Alarm times at 70, 150 and 400 ppm under UL 2034, 5th edition"
+ },
+ "epa-co-average": {
+  "title": "What is the average level of carbon monoxide in homes?",
+  "short": "EPA: carbon monoxide in homes",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/indoor-air-quality-iaq/what-average-level-carbon-monoxide-homes",
+  "opened": "2026-12-24",
+  "note": "0.5 to 5 ppm without a gas stove, 5 to 15 near a well-adjusted one, and the outdoor limits"
+ },
+ "danfoss-stf": {
+  "title": "4-way reversing valves, type STF and STF-H, data sheet",
+  "short": "Danfoss STF valves",
+  "by": "Danfoss",
+  "year": 2022,
+  "kind": "maker",
+  "url": "https://dahlprdcdnassets.s3.eu-north-1.amazonaws.com/documents/D1000012769267",
+  "copy": "Dahl files",
+  "opened": "2026-12-24",
+  "note": "The small pilot valve steers, and the difference in pressure moves the slider"
+ },
+ "cfr10-460-202": {
+  "title": "10 CFR 460.202: Thermostats and controls",
+  "short": "10 CFR 460.202",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-460/subpart-C/section-460.202",
+  "opened": "2026-12-24",
+  "note": "Backup electric heat stays off while the heat pump can carry the load. For manufactured homes, with the start date still open in section 460.1"
+ },
+ "cfr24-3280-709": {
+  "title": "24 CFR 3280.709: Installation of appliances",
+  "short": "24 CFR 3280.709",
+  "by": "U.S. Department of Housing and Urban Development",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-24/subtitle-B/chapter-XX/part-3280/subpart-H/section-3280.709",
+  "opened": "2026-12-24",
+  "note": "In a manufactured home a furnace may not burn air from the rooms"
+ },
+ "cfr10-430-32e": {
+  "title": "10 CFR 430.32(e): Energy standards for furnaces and boilers",
+  "short": "10 CFR 430.32(e)",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-10/section-430.32",
+  "opened": "2026-12-24",
+  "note": "Least efficiency for a home gas furnace: 80 percent now, 95 percent from December 18, 2028"
+ }
+}

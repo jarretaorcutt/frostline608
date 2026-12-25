@@ -1,0 +1,82 @@
+{
+ "afpam-32-7089": {
+  "title": "Air Force Pamphlet 32-7089: Refrigerant Management",
+  "short": "Air Force pamphlet 32-7089",
+  "by": "U.S. Air Force",
+  "year": 2013,
+  "kind": "government",
+  "url": "https://nibs-s3-wbdg3-production.s3.us-east-1.amazonaws.com/FFC/AF/AFP/ARCHIVES/afpam32_7089.pdf",
+  "opened": "2026-12-24",
+  "note": "Purge run time, leak tests on low-pressure chillers, and where a refrigerant detector belongs. An older guide, kept in an archive"
+ },
+ "ufm-3-230-13": {
+  "title": "UFM 3-230-13: Industrial Water Treatment Operation and Maintenance",
+  "short": "UFM 3-230-13, water treatment",
+  "by": "U.S. Department of Defense",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://nibs-s3-wbdg3-production.s3.us-east-1.amazonaws.com/FFC/DOD/UFC/ufm_3_230_13_2026.pdf",
+  "opened": "2026-12-24",
+  "note": "How towers cool, what plugs the fill, and how cycles of concentration work"
+ },
+ "ufgs-236410": {
+  "title": "UFGS 23 64 10: Water Chillers, Vapor Compression Type",
+  "short": "UFGS 23 64 10, water chillers",
+  "by": "U.S. Department of Defense",
+  "year": 2025,
+  "kind": "government",
+  "url": "https://nibs-s3-wbdg3-production.s3.us-east-1.amazonaws.com/FFC/DOD/UFGS/UFGS%2023%2064%2010.pdf",
+  "opened": "2026-12-24",
+  "note": "What a government building asks of a new chiller: a purge with a run time meter, and a relief valve with its rupture disc"
+ },
+ "peterson-tower-2016": {
+  "title": "Open cooling tower design considerations (Engineer’s Notebook, ASHRAE Journal, February 2016)",
+  "short": "ASHRAE Journal, Feb. 2016",
+  "by": "Kent Peterson, P2S",
+  "year": 2016,
+  "kind": "trade",
+  "url": "https://s3.us-east-1.amazonaws.com/p2s-production/uploads/2016-02-Engineers-Notebook_Peterson_Open-Cooling-Tower-Design.pdf",
+  "opened": "2026-12-24",
+  "note": "Approach, range, recirculation and drift in one engineer’s words"
+ },
+ "idea-district-cooling-2008": {
+  "title": "District Cooling Best Practice Guide",
+  "short": "District cooling guide",
+  "by": "International District Energy Association",
+  "year": 2008,
+  "kind": "trade",
+  "url": "https://higherlogicdownload.s3.amazonaws.com/DISTRICTENERGY/998638d1-8c22-4b53-960c-286248642360/UploadedImages/Conferences/District_Cooling_Best_Practice_Guide.pdf",
+  "opened": "2026-12-24",
+  "note": "Why water that comes back too cold wastes a plant, and how far a tower gets at a low wet bulb"
+ },
+ "cfr29-1910-134": {
+  "title": "29 CFR 1910.134: Respiratory protection",
+  "short": "29 CFR 1910.134",
+  "by": "U.S. Department of Labor, OSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-I/section-1910.134",
+  "opened": "2026-12-24",
+  "note": "The employer provides the right respirator and a program for it"
+ },
+ "cfr29-1910-146": {
+  "title": "29 CFR 1910.146: Permit-required confined spaces",
+  "short": "29 CFR 1910.146",
+  "by": "U.S. Department of Labor, OSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-J/section-1910.146",
+  "opened": "2026-12-23",
+  "note": "Plan the rescue ahead of time, and keep everybody else from trying one"
+ },
+ "suncam-302": {
+  "title": "HVAC Design: Cooling Towers",
+  "short": "SunCam course 302",
+  "by": "SunCam, Mike Ballew, P.E.",
+  "year": 2018,
+  "kind": "school",
+  "url": "https://s3.amazonaws.com/suncam/docs/302.pdf",
+  "opened": "2026-12-24",
+  "note": "A wall too close to a tower can send its damp air around again"
+ }
+}

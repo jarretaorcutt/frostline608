@@ -161,6 +161,7 @@
       ],
       [
        "Turns you made",
+       8,
        "turns",
        "turns"
       ]
@@ -571,8 +572,9 @@
       ],
       [
        "Flare now",
-       "made",
-       "in"
+       0.769,
+       "in",
+       "made"
       ]
      ],
      "eq": "(made/tube-1)*100",

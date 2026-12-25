@@ -1050,6 +1050,7 @@
      "rows": [
       [
        "Recovered",
+       4.4,
        "oz",
        "oz"
       ],
@@ -1163,8 +1164,9 @@
      "rows": [
       [
        "Test pressure",
-       "n2",
-       "psig"
+       250,
+       "psig",
+       "n2"
       ],
       [
        "Width of the cap",

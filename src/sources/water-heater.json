@@ -1,0 +1,152 @@
+{
+ "bw-238-51012": {
+  "title": "Gas-fired water heater installation and operation manual (238-51012, REV 01/24)",
+  "short": "Bradford White gas heater manual",
+  "by": "Bradford White",
+  "year": 2024,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/bradfordwhitecorp/wp-content/uploads/residential_gas_natural_atmospheric_vent_naeca_compliant_iomanual_51012.pdf",
+  "opened": "2026-12-24",
+  "note": "Gas smell, spillage check, relief pipe, scald table, filling, sizzling, soot and the anode"
+ },
+ "bw-238-51542": {
+  "title": "Residential gas atmospheric vent service manual (238-51542)",
+  "short": "Bradford White service manual 51542",
+  "by": "Bradford White",
+  "year": 2022,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/bradfordwhitecorp/wp-content/uploads/residential_gas_natural_atmospheric_vent_naeca_compliant_servicemanual_51542.pdf",
+  "opened": "2026-12-24",
+  "note": "Thermocouple and thermopile readings, energy cutoff, dip tube and anode"
+ },
+ "bw-238-51617": {
+  "title": "Residential gas fan-assisted service manual (238-51617)",
+  "short": "Bradford White service manual 51617",
+  "by": "Bradford White",
+  "year": 2020,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/bradfordwhitecorp/wp-content/uploads/residential_gas_natural_atmospheric_vent_high_efficiency_naeca_compliant_servicemanual_51617.pdf",
+  "opened": "2026-12-24",
+  "note": "Energy cutoff at 188°F, how to measure the tank, and what to look for on a flue baffle"
+ },
+ "bw-1101g": {
+  "title": "Atmospheric vent gas water heater specification sheet (1101-G)",
+  "short": "Bradford White spec sheet 1101-G",
+  "by": "Bradford White",
+  "year": 2022,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/bradfordwhitecorp/wp-content/uploads/residential_gas_natural_atmospheric_vent_naeca_compliant_specsheet_1101.pdf",
+  "opened": "2026-12-24",
+  "note": "Real gallons, first hour rating, recovery at 90°F rise and the thermopile"
+ },
+ "ao-100263112": {
+  "title": "Residential gas water heater installation and use guide (100263112)",
+  "short": "A. O. Smith gas heater guide",
+  "by": "A. O. Smith",
+  "year": 2015,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/AO-Smith-GCG-50-Install-Instructions.pdf",
+  "opened": "2026-12-24",
+  "note": "Stacking, lukewarm water, relief valve drips, flushing and the yearly test"
+ },
+ "rheem-ap15696": {
+  "title": "Gas water heater use and care manual (AP15696-3)",
+  "short": "Rheem gas heater manual",
+  "by": "Rheem",
+  "year": 2017,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/WebPartners/ProductDocuments/E87034AF-066D-4C62-875E-730C0CADA301.pdf",
+  "opened": "2026-12-24",
+  "note": "Thermal expansion, sediment on the sensor, water odor and rumbling"
+ },
+ "rheem-ap21937": {
+  "title": "Electric residential hybrid water heater use and care manual (AP21937 Rev 01)",
+  "short": "Rheem heat pump water heater manual",
+  "by": "Rheem",
+  "year": 2020,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/WebPartners/ProductDocuments/2679665F-4FDA-42AC-8DBF-A938F4CA2FAC.pdf",
+  "opened": "2026-12-24",
+  "note": "Room size, condensate, modes and the air filter"
+ },
+ "watts-1429": {
+  "title": "LF100XL temperature and pressure relief valve sheet (ES-LF100XL 1429)",
+  "short": "Watts LF100XL sheet",
+  "by": "Watts",
+  "year": 2014,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Watts-0556001-Product-Overview.pdf",
+  "opened": "2026-12-24",
+  "note": "Opening limits, Btu rating, 75 percent rule, yearly lever test and inspection every 3 years"
+ },
+ "watts-1421": {
+  "title": "Temperature and pressure relief valves sheet (ES-LF1L 1421)",
+  "short": "Watts LF1L sheet",
+  "by": "Watts",
+  "year": 2014,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Watts-0121325-LF1L.pdf",
+  "opened": "2026-12-24",
+  "note": "Inspection every 2 to 4 years"
+ },
+ "watts-plt-1027": {
+  "title": "Potable water expansion tanks sheet (ES-PLT 1027)",
+  "short": "Watts expansion tank sheet",
+  "by": "Watts",
+  "year": 2010,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/manuals/1339050956768/74980_PROD_FILE.pdf",
+  "opened": "2026-12-24",
+  "note": "Shipped with 20 psi of air, and what a tank accepts at each house pressure"
+ },
+ "amtrol-9015-942": {
+  "title": "Thermal expansion tank installation instructions (9015-942)",
+  "short": "Amtrol expansion tank instructions",
+  "by": "Amtrol",
+  "year": 2017,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Amtrol-140N43-Install-Instructions.pdf",
+  "opened": "2026-12-24",
+  "note": "Set the air to the cold water pressure with the tank empty"
+ },
+ "cfr10-430-32d": {
+  "title": "10 CFR 430.32: Energy conservation standards, water heaters (d) and showerheads (p)",
+  "short": "10 CFR 430.32(d)",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-10/section-430.32",
+  "opened": "2026-12-24",
+  "note": "Efficiency floor for tank water heaters, now and from May 6, 2029, and 2.5 gallons a minute for showerheads"
+ },
+ "cfr10-430-e": {
+  "title": "10 CFR 430, Subpart B, Appendix E: Test method for water heaters",
+  "short": "10 CFR 430 Appendix E",
+  "by": "U.S. Department of Energy",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-10/part-430/appendix-Appendix%20E%20to%20Subpart%20B%20of%20Part%20430",
+  "opened": "2026-12-24",
+  "note": "What first-hour rating, recovery efficiency and uniform energy factor mean"
+ },
+ "epa-remodel-iaq": {
+  "title": "Best practices for indoor air quality when remodeling your home",
+  "short": "EPA: remodeling and indoor air",
+  "by": "U.S. Environmental Protection Agency",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/indoor-air-quality-iaq/best-practices-indoor-air-quality-when-remodeling-your-home",
+  "opened": "2026-12-24",
+  "note": "What pulls burned gas back down the flue of a gas water heater"
+ },
+ "epa-digester-safety": {
+  "title": "Safety practices for on-farm anaerobic digestion systems",
+  "short": "EPA: digester safety",
+  "by": "U.S. Environmental Protection Agency",
+  "year": 2011,
+  "kind": "government",
+  "url": "https://www.epa.gov/sites/default/files/2014-12/documents/safety_practices.pdf",
+  "opened": "2026-12-24",
+  "note": "Methane burns between 5 and 15 percent in air"
+ }
+}

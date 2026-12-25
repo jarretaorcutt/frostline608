@@ -3,40 +3,2069 @@
  "title": "Motors and capacitors",
  "stops": {
   "Open one up": {
-   "skill": "ele-06"
+   "skill": "ele-06",
+   "src": [
+    [
+     "tractian-motors",
+     "p. 6 and 8"
+    ]
+   ],
+   "deep": {
+    "title": "What the two bearings are guarding",
+    "say": "<p>Between rotor and stator lies the <b>air gap</b>. It is thin, and it has to stay within set limits. The two <b>bearings</b> see to that. They carry the shaft and keep the rotor in the middle, turn after turn.</p><p>A worn bearing lets the shaft sag to one side. Then the gap is too thin there and too wide across from it. The magnets pull unevenly, and in the end the rotor can scrape the stator. One handbook on industrial motors blames bearing wear for a large part of all motor failures. Its list shows how the bearings themselves go bad.</p>",
+    "view": {
+     "part": [
+      "bearing",
+      "rotor"
+     ],
+     "yaw": -10,
+     "pitch": 10,
+     "fill": 0.62
+    },
+    "mark": [
+     "bearing"
+    ],
+    "tags": {
+     "bearing": "Holds the shaft centered",
+     "rotor": "Turns inside the gap"
+    },
+    "sum": {
+     "title": "Why bearings fail, one handbook",
+     "rows": [
+      [
+       "Too little or wrong grease",
+       34,
+       "%"
+      ],
+      [
+       "Out of line",
+       20,
+       "%"
+      ],
+      [
+       "Dirt and other contamination",
+       19,
+       "%"
+      ],
+      [
+       "Fitted badly",
+       18,
+       "%"
+      ]
+     ],
+     "note": "The rest is storage, handling and causes nobody found. These are industrial motors, not only fan motors."
+    },
+    "job": "With the power off, locked out and proved dead, and the capacitor drained, a trained tech turns the shaft by hand and rocks it from side to side. A good one turns freely and does not knock. Some play along its length can be normal. Sideways play, grit or a scrape points to worn bearings, whatever the capacitor reads.",
+    "src": [
+     [
+      "tractian-motors",
+      "p. 8, Bearing, and p. 14, Bearing Wear"
+     ],
+     [
+      "century-2800",
+      "p. 1, Inspect Before Installation and Belt-Drive Applications"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A fan motor ran for twelve years. The new one has the same plate, but it howls after four months. The tech had put the old blade back on, with a chip out of one tip. What most likely wore out the bearings?",
+     "a": [
+      "The run capacitor was a little weak",
+      "The blade pulls to one side on every turn",
+      "The new motor is too small for this blade"
+     ],
+     "c": 1,
+     "not": [
+      "That costs speed and push. What would shake the shaft itself?",
+      "",
+      "Its plate is the same as the old one’s. What else went onto the shaft that day?"
+     ],
+     "why": "A chipped blade is out of balance. It tugs on the shaft once every turn, and the bearings have to hold it. Power off, locked out and proved dead, then put on a new blade.",
+     "src": [
+      [
+       "tractian-motors",
+       "p. 15, Shaft Unbalance"
+      ]
+     ]
+    }
+   ]
   },
   "Be the magnet": {
-   "skill": "ele-06"
+   "skill": "ele-06",
+   "src": [
+    [
+     "keysan-induction",
+     "Slip"
+    ],
+    [
+     "tractian-motors",
+     "p. 5 and 9"
+    ]
+   ],
+   "deep": {
+    "title": "Why it can never catch up",
+    "say": "<p>Say the rotor did catch up. The bars would ride along with the poles, and nothing would sweep past them anymore. No sweep, no current. No current, no magnet, no pull. So the rotor drops back until the poles pass it again.</p><p>Current made by a moving field is called <b>induced</b>, and this is an <b>induction motor</b>. At the first moment the shaft stands still and the poles sweep past at full speed. The rotor current is at its highest then, and the windings draw their highest amps to match it. As the shaft picks up speed, the amps fall.</p>",
+    "view": {
+     "at": [
+      -0.72,
+      2.93,
+      0.1
+     ],
+     "yaw": -2,
+     "pitch": 4,
+     "dist": 1.1
+    },
+    "mark": [],
+    "set": {
+     "power": true,
+     "hand": null
+    },
+    "chart": {
+     "title": "Amps while the motor comes up to speed",
+     "x": [
+      "Shaft speed",
+      "rpm",
+      0,
+      1200
+     ],
+     "y": [
+      "Motor amps",
+      "A",
+      0,
+      2.5
+     ],
+     "lines": [
+      {
+       "name": "This motor",
+       "pts": [
+        [
+         0,
+         2.18
+        ],
+        [
+         200,
+         2.16
+        ],
+        [
+         400,
+         2.09
+        ],
+        [
+         600,
+         1.94
+        ],
+        [
+         800,
+         1.69
+        ],
+        [
+         900,
+         1.49
+        ],
+        [
+         1000,
+         1.23
+        ],
+        [
+         1050,
+         1.07
+        ],
+        [
+         1100,
+         0.9
+        ],
+        [
+         1150,
+         0.71
+        ],
+        [
+         1180,
+         0.6
+        ]
+       ]
+      }
+     ],
+     "smooth": true,
+     "dot": [
+      "rpm",
+      "amps"
+     ],
+     "dotName": "Now",
+     "note": "Worked out for the 1/6 hp motor in this lesson. Its poles go around at 1,200 rpm."
+    },
+    "job": "A motor that is held back draws starting amps for as long as it is stuck, and its power turns into heat. If a fan hums and will not turn, shut it off. Minutes of that can ruin a winding that was fine this morning.",
+    "src": [
+     [
+      "keysan-induction",
+      "Frequency of the induced rotor currents"
+     ],
+     [
+      "tractian-motors",
+      "p. 9 and 11"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A motor turns a fan at its plate speed. Somebody puts on a steeper blade that moves more air. What does the rotor do?",
+     "a": [
+      "It speeds up, because more air is moving",
+      "It drops back a little and draws more amps",
+      "It keeps the same speed, because the hertz are the same"
+     ],
+     "c": 1,
+     "not": [
+      "Moving more air is more work. Where would the extra pull come from?",
+      "",
+      "The hertz set the speed of the poles. Is the rotor locked to them?"
+     ],
+     "why": "Falling further behind makes the poles sweep the bars faster. That makes more current and more pull, until the pull matches the load again.",
+     "src": [
+      [
+       "keysan-induction",
+       "Slip"
+      ],
+      [
+       "suncam-motor-control",
+       "p. 3"
+      ]
+     ]
+    }
+   ]
   },
   "One winding is not enough": {
-   "skill": "ele-06"
+   "skill": "ele-06",
+   "src": [
+    [
+     "tractian-motors",
+     "p. 4"
+    ],
+    [
+     "mars-capacitor-basics",
+     "p. 4"
+    ]
+   ],
+   "deep": {
+    "title": "It hums at rest, yet it can keep spinning",
+    "say": "<p>Here is a way to see it. Poles that flip in place act like two weaker sets of poles, one turning left and one turning right. While the rotor stands still, both pull equally hard and cancel out. The push from rest is the <b>starting torque</b>, and here it is zero.</p><p>Give the shaft some speed, and the set that turns its way wins. So a fan that is already spinning can stay spinning on the run winding alone. It goes slower and hotter, but it goes. Then the thermostat stops it. At the next call it has to start from rest, and it only hums.</p>",
+    "view": {
+     "at": [
+      -0.72,
+      2.93,
+      0.1
+     ],
+     "yaw": -2,
+     "pitch": 4,
+     "dist": 1.1
+    },
+    "mark": [],
+    "tags": {
+     "poles": null
+    },
+    "chart": {
+     "title": "Push with only the run winding",
+     "x": [
+      "Shaft speed",
+      "rpm",
+      -1200,
+      1200
+     ],
+     "y": [
+      "Push",
+      "%",
+      -100,
+      100
+     ],
+     "lines": [
+      {
+       "name": "Run winding alone",
+       "pts": [
+        [
+         -1175,
+         -2
+        ],
+        [
+         -1150,
+         -15
+        ],
+        [
+         -1100,
+         -36
+        ],
+        [
+         -1000,
+         -65
+        ],
+        [
+         -900,
+         -78
+        ],
+        [
+         -800,
+         -81
+        ],
+        [
+         -700,
+         -77
+        ],
+        [
+         -600,
+         -70
+        ],
+        [
+         -500,
+         -60
+        ],
+        [
+         -400,
+         -48
+        ],
+        [
+         -300,
+         -37
+        ],
+        [
+         -200,
+         -24
+        ],
+        [
+         -100,
+         -12
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         100,
+         12
+        ],
+        [
+         200,
+         24
+        ],
+        [
+         300,
+         37
+        ],
+        [
+         400,
+         48
+        ],
+        [
+         500,
+         60
+        ],
+        [
+         600,
+         70
+        ],
+        [
+         700,
+         77
+        ],
+        [
+         800,
+         81
+        ],
+        [
+         900,
+         78
+        ],
+        [
+         1000,
+         65
+        ],
+        [
+         1100,
+         36
+        ],
+        [
+         1150,
+         15
+        ],
+        [
+         1175,
+         2
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "rpm",
+      0
+     ],
+     "dotName": "At rest",
+     "note": "Worked out for the motor in this lesson. 100% is the push it needs at full speed. Left of zero the shaft turns the other way."
+    },
+    "job": "The customer says the fan ran all afternoon and quit after supper. That fits a dead capacitor: the fan could run on without it, but not start. A stuck bearing gives the same hum, so a trained tech locks out, proves it dead, drains the capacitor and measures it. Never spin the blade to find out. With no capacitor the motor takes off whichever way you push.",
+    "src": [
+     [
+      "mars-capacitor-basics",
+      "p. 10"
+     ],
+     [
+      "tractian-motors",
+      "p. 4"
+     ],
+     [
+      "patent-3366167",
+      "column 1"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A condenser has two fans in one open cabinet. On cool days one shuts off while the other runs on. When it comes back on, it sometimes runs backward. What turned it around?",
+     "a": [
+      "The contactor swapped its two hot wires",
+      "Its capacitor drained while it stood still",
+      "The other fan pulled air down through it"
+     ],
+     "c": 2,
+     "not": [
+      "A contactor opens and closes. It cannot trade one wire for the other.",
+      "A run capacitor fills and empties 120 times a second. It needs no charge from before.",
+      ""
+     ],
+     "why": "The running fan draws air in through the idle opening, and that spins the blade backward. A PSC motor that is already turning backward when its power comes on will often keep going that way. A wall between the fans or a brake on the shaft stops it.",
+     "src": [
+      [
+       "patent-3366167",
+       "columns 1 and 2"
+      ]
+     ]
+    }
+   ]
   },
   "The second push": {
-   "skill": "ele-06"
+   "skill": "ele-06",
+   "src": [
+    [
+     "mars-capacitor-basics",
+     "p. 5"
+    ],
+    [
+     "carrier-service",
+     "p. 12"
+    ]
+   ],
+   "deep": {
+    "title": "Not quite five thousandths of a second",
+    "say": "<p>Inside the can are two layers of metal with a thin film between them. No current gets through the film. Charge runs in and out of the metal as the voltage swings. That makes the current come <b>ahead</b> of the voltage. In a winding it comes behind.</p><p>So one current reaches its peak while the other is near zero. In the motor of this lesson they are a bit more than a quarter of a cycle apart. That is about 4.7 thousandths of a second. One set of poles fades while the next one grows. The pull never stops, and it always moves on in the same direction.</p>",
+    "view": {
+     "at": [
+      -0.1,
+      2.95,
+      0.12
+     ],
+     "yaw": -3,
+     "pitch": 14,
+     "dist": 2.5
+    },
+    "mark": [
+     "runCap",
+     "brownLead"
+    ],
+    "tags": {
+     "runCap": "Shifts the timing",
+     "brownLead": "To the start winding"
+    },
+    "chart": {
+     "title": "The two currents over one cycle",
+     "x": [
+      "Time",
+      "ms",
+      0,
+      16.7
+     ],
+     "y": [
+      "Current",
+      "A",
+      -1.25,
+      1.25
+     ],
+     "lines": [
+      {
+       "name": "Start winding",
+       "pts": [
+        [
+         0,
+         0.98
+        ],
+        [
+         0.7,
+         0.9
+        ],
+        [
+         1.4,
+         0.76
+        ],
+        [
+         2.1,
+         0.56
+        ],
+        [
+         2.8,
+         0.33
+        ],
+        [
+         3.5,
+         0.07
+        ],
+        [
+         4.2,
+         -0.19
+        ],
+        [
+         4.9,
+         -0.43
+        ],
+        [
+         5.6,
+         -0.65
+        ],
+        [
+         6.3,
+         -0.83
+        ],
+        [
+         7,
+         -0.94
+        ],
+        [
+         7.7,
+         -1
+        ],
+        [
+         8.3,
+         -0.98
+        ],
+        [
+         9,
+         -0.9
+        ],
+        [
+         9.7,
+         -0.76
+        ],
+        [
+         10.4,
+         -0.56
+        ],
+        [
+         11.1,
+         -0.33
+        ],
+        [
+         11.8,
+         -0.07
+        ],
+        [
+         12.5,
+         0.19
+        ],
+        [
+         13.2,
+         0.43
+        ],
+        [
+         13.9,
+         0.65
+        ],
+        [
+         14.6,
+         0.83
+        ],
+        [
+         15.3,
+         0.94
+        ],
+        [
+         16,
+         1
+        ],
+        [
+         16.7,
+         0.98
+        ]
+       ]
+      },
+      {
+       "name": "Run winding",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         0.7,
+         0.3
+        ],
+        [
+         1.4,
+         0.58
+        ],
+        [
+         2.1,
+         0.82
+        ],
+        [
+         2.8,
+         1.01
+        ],
+        [
+         3.5,
+         1.13
+        ],
+        [
+         4.2,
+         1.16
+        ],
+        [
+         4.9,
+         1.13
+        ],
+        [
+         5.6,
+         1.01
+        ],
+        [
+         6.3,
+         0.82
+        ],
+        [
+         7,
+         0.58
+        ],
+        [
+         7.7,
+         0.3
+        ],
+        [
+         8.3,
+         0
+        ],
+        [
+         9,
+         -0.3
+        ],
+        [
+         9.7,
+         -0.58
+        ],
+        [
+         10.4,
+         -0.82
+        ],
+        [
+         11.1,
+         -1.01
+        ],
+        [
+         11.8,
+         -1.13
+        ],
+        [
+         12.5,
+         -1.16
+        ],
+        [
+         13.2,
+         -1.13
+        ],
+        [
+         13.9,
+         -1.01
+        ],
+        [
+         14.6,
+         -0.82
+        ],
+        [
+         15.3,
+         -0.58
+        ],
+        [
+         16,
+         -0.3
+        ],
+        [
+         16.7,
+         0
+        ]
+       ]
+      }
+     ],
+     "note": "One cycle at 60 hertz takes 16.7 thousandths of a second. Worked out for this motor at 240 volts."
+    },
+    "job": "On a dual can the fan’s brown lead belongs on FAN. On HERM the small motor gets about nine times the capacitor it was built for. It may even start, but the amps run far over the plate and the windings cook. Lock out, prove it dead, have the can drained, and take a photo before any wire comes off.",
+    "src": [
+     [
+      "mars-capacitor-basics",
+      "p. 3 to 5 and p. 7"
+     ],
+     [
+      "goodman-rs6200007",
+      "p. 72"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A new fan motor is in, with the right capacitor. It starts well, but the blade turns backward and hardly moves any air. What went wrong?",
+     "a": [
+      "Its start winding is hooked up in reverse",
+      "L1 and L2 are swapped at the contactor",
+      "The capacitor is wired in the wrong way around"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "House current changes direction 120 times a second. What would a swap of the two hot wires change?",
+      "A run capacitor has no plus or minus side. Turning it around changes nothing."
+     ],
+     "why": "Turn the start winding around, and the poles sweep the other way. Some replacement motors can be set for either direction and some turn only one way. Power off, locked out, proved dead and drained, then follow the drawing on the motor.",
+     "src": [
+      [
+       "usmotors-1296",
+       "p. 150, Reversible Rotation and note H16"
+      ],
+      [
+       "century-2800",
+       "p. 1, Electrical Connections, and p. 2, Start-up"
+      ]
+     ]
+    }
+   ]
   },
   "Make it round": {
-   "skill": "ele-06"
+   "skill": "ele-06",
+   "src": [
+    [
+     "mars-capacitor-basics",
+     "p. 5 and 7"
+    ],
+    [
+     "goodman-rs6200007",
+     "p. 72"
+    ]
+   ],
+   "deep": {
+    "title": "The clamp on the motor can fool you",
+    "say": "<p>From 4 to 5.5 microfarads the amps of the whole motor barely change. Inside, a lot is changing. The work moves from the run winding over to the start winding. Their currents peak at different moments, so they do not simply add up on the clamp.</p><p>Heat grows with the <b>square</b> of the current: twice the amps, four times the heat. The start winding is thinner wire with more turns, so it is the first to suffer. That is why more capacitor is no upgrade. The motor may start with more push and even turn a little faster, while its thin winding slowly cooks.</p>",
+    "view": {
+     "at": [
+      -0.05,
+      3.02,
+      0
+     ],
+     "yaw": -3,
+     "pitch": 7,
+     "dist": 2.6
+    },
+    "set": {
+     "uF": 5
+    },
+    "mark": [
+     "brownLead"
+    ],
+    "tags": {
+     "brownLead": "Feeds the start winding"
+    },
+    "chart": {
+     "title": "Who carries the current",
+     "x": [
+      "Capacitor",
+      "µF",
+      2,
+      10
+     ],
+     "y": [
+      "Amps",
+      "A",
+      0,
+      2
+     ],
+     "lines": [
+      {
+       "name": "Start winding",
+       "pts": [
+        [
+         2,
+         0.24
+        ],
+        [
+         3,
+         0.38
+        ],
+        [
+         4,
+         0.54
+        ],
+        [
+         5,
+         0.71
+        ],
+        [
+         6,
+         0.87
+        ],
+        [
+         7,
+         1.04
+        ],
+        [
+         8,
+         1.19
+        ],
+        [
+         9,
+         1.32
+        ],
+        [
+         10,
+         1.44
+        ]
+       ]
+      },
+      {
+       "name": "Run winding",
+       "pts": [
+        [
+         2,
+         1.26
+        ],
+        [
+         3,
+         1.12
+        ],
+        [
+         4,
+         0.97
+        ],
+        [
+         5,
+         0.82
+        ],
+        [
+         6,
+         0.68
+        ],
+        [
+         7,
+         0.53
+        ],
+        [
+         8,
+         0.42
+        ],
+        [
+         9,
+         0.34
+        ],
+        [
+         10,
+         0.33
+        ]
+       ]
+      },
+      {
+       "name": "Whole motor",
+       "pts": [
+        [
+         2,
+         1.23
+        ],
+        [
+         3,
+         1.09
+        ],
+        [
+         4,
+         1.0
+        ],
+        [
+         4.5,
+         0.97
+        ],
+        [
+         5,
+         0.98
+        ],
+        [
+         6,
+         1.04
+        ],
+        [
+         7,
+         1.15
+        ],
+        [
+         8,
+         1.34
+        ],
+        [
+         9,
+         1.53
+        ],
+        [
+         10,
+         1.73
+        ]
+       ]
+      }
+     ],
+     "smooth": true,
+     "dot": [
+      "uF",
+      "start"
+     ],
+     "dotName": "Start",
+     "note": "Worked out for the motor in this lesson at 240 volts."
+    },
+    "try": {
+     "key": "uF",
+     "label": "Capacitor",
+     "min": 2,
+     "max": 10,
+     "step": 0.5,
+     "unit": "µF"
+    },
+    "sum": {
+     "title": "Heat in the start winding",
+     "rows": [
+      [
+       "Start winding now",
+       "start",
+       "A",
+       "now"
+      ],
+      [
+       "With the right capacitor",
+       0.71,
+       "A",
+       "right"
+      ]
+     ],
+     "eq": "(now/right)^2",
+     "out": [
+      "times the normal heat",
+      "",
+      1
+     ]
+    },
+    "job": "After a capacitor swap, read the label of the new part once more before the power goes back on. With one that is a size too big, a clamp on the common lead can still look fine.",
+    "src": [
+     [
+      "mars-capacitor-basics",
+      "p. 4, for the thinner wire"
+     ],
+     [
+      "century-2800",
+      "p. 1, Installation, point 5"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The plate asks for 7.5 µF at 370 volts. All you have are two new 370 volt run capacitors, 5 µF and 2.5 µF. How could they make 7.5?",
+     "a": [
+      "In a line, one after the other",
+      "Side by side, both across the same two wires",
+      "They cannot. Only one can may be used"
+     ],
+     "c": 1,
+     "not": [
+      "In a line the total is always less than the smaller one. That gives about 1.7.",
+      "",
+      "A dual can holds two capacitors as well. How are they joined when both have to work together?"
+     ],
+     "why": "Side by side, or in parallel, the microfarads add: 5 plus 2.5 is 7.5. The lower of the two voltage ratings counts for the pair. Put in a single 7.5 as soon as you can get one.",
+     "src": [
+      [
+       "mars-capacitor-basics",
+       "p. 8, Parallel Connection"
+      ]
+     ],
+     "skill": "ele-07"
+    }
+   ]
   },
   "Count the poles": {
-   "skill": "ele-06"
+   "skill": "ele-06",
+   "src": [
+    [
+     "suncam-motor-control",
+     "p. 3"
+    ],
+    [
+     "usmotors-1296",
+     "p. 150"
+    ]
+   ],
+   "deep": {
+    "title": "The lost speed comes out as heat",
+    "say": "<p>The plate gives the speed at full load. With less work the rotor creeps up toward the poles. With more work it falls back. That gap, as a share of the field speed, is the <b>slip</b>. For common industrial motors it is 3 to 5 percent. The small fan motor here slips about twice that.</p><p>Slip has a price. The poles hand over power at their speed, and the shaft passes it on at its own. What is missing stays in the bars as heat. Slip a tenth, and a tenth of that power is lost. A weak capacitor, low voltage or a blade that is too steep all make a rotor fall back. So its real speed tells you how hard its life is.</p>",
+    "view": {
+     "at": [
+      -0.72,
+      2.93,
+      0.1
+     ],
+     "yaw": -2,
+     "pitch": 4,
+     "dist": 1.1
+    },
+    "mark": [],
+    "set": {
+     "poles": 6
+    },
+    "sum": {
+     "title": "Slip of this motor",
+     "rows": [
+      [
+       "Speed of the poles",
+       "field",
+       "rpm"
+      ],
+      [
+       "Speed of the shaft",
+       "rpm",
+       "rpm"
+      ]
+     ],
+     "eq": "(field-rpm)/field*100",
+     "out": [
+      "slip",
+      "%",
+      1
+     ]
+    },
+    "job": "Two plate speeds you will meet as well: about 1,625 means four poles and about 825 means eight. Match the speed when you replace a motor, not only the horsepower.",
+    "src": [
+     [
+      "suncam-motor-control",
+      "p. 3"
+     ],
+     [
+      "usmotors-1296",
+      "p. 150 to 151"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A six-pole fan motor made for 60 hertz ends up in a country with 50 hertz power. How fast do its poles go around there?",
+     "a": [
+      "1,440 rpm",
+      "1,200 rpm",
+      "1,000 rpm"
+     ],
+     "c": 2,
+     "not": [
+      "That is faster than before. The power now swings fewer times a second.",
+      "That would be right at 60 hertz. Which number in 120 × hertz ÷ poles has changed?",
+      ""
+     ],
+     "why": "120 × 50 ÷ 6 is 1,000 rpm. The shaft runs a bit below that. The blade moves less air, so the maker has to say if the unit may run on 50 hertz.",
+     "src": [
+      [
+       "suncam-motor-control",
+       "p. 3"
+      ]
+     ]
+    }
+   ]
   },
   "Read the plate": {
-   "skill": "ele-07"
+   "skill": "ele-07",
+   "src": [
+    [
+     "usmotors-1296",
+     "p. 150"
+    ],
+    [
+     "mars-capacitor-basics",
+     "p. 8 to 9"
+    ]
+   ],
+   "deep": {
+    "title": "Why a 230 volt motor needs 370",
+    "say": "<p>A running motor makes voltage of its own. Its windings pass that on, and it adds to what the line brings. So a run capacitor on a 230 volt motor sees well over 300 volts, hour after hour. When a blower is blocked, the motor speeds up and that voltage climbs even more.</p><p>The microfarads follow the windings inside, not the horsepower. One maker lists several 1/3 hp motors for 1,075 rpm and 208 to 230 volts. One takes 5 microfarads, some take 7.5 and one takes 10. So the plate decides. The capacitor you find in there does not. The last person may have guessed.</p>",
+    "view": {
+     "at": [
+      -0.68,
+      2.98,
+      0.12
+     ],
+     "yaw": -4,
+     "pitch": 9,
+     "dist": 1.05
+    },
+    "mark": [
+     "npCap"
+    ],
+    "sum": {
+     "title": "One maker’s list, all 1/3 hp, 1,075 rpm",
+     "rows": [
+      [
+       "Model 5455",
+       5,
+       "µF"
+      ],
+      [
+       "Model 1877",
+       7.5,
+       "µF"
+      ],
+      [
+       "Model 3322",
+       10,
+       "µF"
+      ]
+     ],
+     "note": "Three motors that look alike in a catalog. Each one needs its own capacitor."
+    },
+    "job": "Use the same microfarads, not more and not less. The volts may be the same or higher, never lower. Many new capacitors are marked 440/370, and they fit either job.",
+    "src": [
+     [
+      "mars-capacitor-basics",
+      "p. 7 to 9"
+     ],
+     [
+      "usmotors-1296",
+      "p. 151"
+     ],
+     [
+      "century-2800",
+      "p. 1, Installation, point 5"
+     ],
+     [
+      "mars-14248",
+      "p. 1"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The old motor was 1/6 hp and 1,075 rpm. Someone fits one with 1/6 hp and 1,625 rpm and keeps the same blade. What happens?",
+     "a": [
+      "The motor gets badly overloaded",
+      "The fan moves more air for the same amps",
+      "It settles at 1,075 rpm, because the blade is the same"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "More air at more speed is a lot more work. Who does that work?",
+      "A blade holds a motor back a little. Would four poles let it fall that far behind?"
+     ],
+     "why": "Power for a fan goes up with the cube of its speed. 1,625 is about 1.5 times 1,075. At that speed the blade would ask for almost three and a half times the power. The motor trips on heat or burns out.",
+     "src": [
+      [
+       "acca-qi-plan",
+       "p. 26, the fan laws"
+      ],
+      [
+       "usmotors-1296",
+       "p. 150 to 151"
+      ]
+     ],
+     "skill": "ele-06"
+    }
+   ]
   },
   "Let it fade": {
-   "skill": "ele-07"
+   "skill": "ele-07",
+   "src": [
+    [
+     "mars-capacitor-basics",
+     "p. 6 to 7"
+    ],
+    [
+     "carrier-service",
+     "p. 12"
+    ]
+   ],
+   "deep": {
+    "title": "Half gone, and the fan still looks fine",
+    "say": "<p>Take away half the microfarads, and the motor in this lesson still turns its blade at almost full speed. From across the yard nobody would notice. Then a little more is gone, and it does not turn at all. What really fades is the push from rest. One day it is smaller than the drag in the bearings.</p><p>Many run capacitors now are plastic film with a skin of metal, and they are <b>self-healing</b>. Where the film breaks down, a tiny arc burns the metal away around the hole, and the short clears. Each repair costs a little metal. Less metal means fewer microfarads.</p>",
+    "view": {
+     "at": [
+      -0.36,
+      3.02,
+      -0.05
+     ],
+     "yaw": -4,
+     "pitch": 9,
+     "dist": 3
+    },
+    "mark": [
+     "runCap"
+    ],
+    "tags": {
+     "runCap": "Wearing out"
+    },
+    "set": {
+     "uF": 2.5
+    },
+    "chart": {
+     "title": "The speed gives no warning",
+     "x": [
+      "Capacitor",
+      "µF",
+      0,
+      5
+     ],
+     "y": [
+      "Shaft speed",
+      "rpm",
+      0,
+      1200
+     ],
+     "lines": [
+      {
+       "name": "Starting from rest",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         0.5,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1.5,
+         0
+        ],
+        [
+         1.8,
+         0
+        ],
+        [
+         1.9,
+         1010
+        ],
+        [
+         2,
+         1010
+        ],
+        [
+         2.5,
+         1030
+        ],
+        [
+         3,
+         1039
+        ],
+        [
+         3.5,
+         1054
+        ],
+        [
+         4,
+         1063
+        ],
+        [
+         4.5,
+         1073
+        ],
+        [
+         5,
+         1078
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "uF",
+      "rpm"
+     ],
+     "dotName": "Now",
+     "note": "Worked out for this motor and this small fan. A stiffer bearing moves the cliff to the right."
+    },
+    "try": {
+     "key": "uF",
+     "label": "Capacitor",
+     "min": 0.5,
+     "max": 5,
+     "step": 0.5,
+     "unit": "µF"
+    },
+    "job": "A dry bearing gives the same hum with a good capacitor. With power off, locked, proved dead and the capacitor drained, a trained tech turns the blade slowly by hand. Stiff points to the bearings. Free points to the capacitor or a winding, and the meter tells which.",
+    "src": [
+     [
+      "mars-capacitor-basics",
+      "p. 5, plate area, and p. 7, self heal"
+     ],
+     [
+      "carrier-service",
+      "p. 9, turning the fan by hand"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A fan hums and will not start. After lockout and draining, its 5 µF capacitor reads 4.9. What is the best next check?",
+     "a": [
+      "Fit a 7.5 µF one for a stronger start",
+      "Put the power on and help the blade along",
+      "Turn the shaft, then test the windings"
+     ],
+     "c": 2,
+     "not": [
+      "4.9 is well within the label. Would more of a good thing fix what is wrong?",
+      "The blade can catch a hand. What can be checked while the power stays locked out?",
+      ""
+     ],
+     "why": "With a good capacitor, something may hold the shaft, or a winding or one of its wires is open. All of that can be checked with the power locked out.",
+     "src": [
+      [
+       "mars-capacitor-basics",
+       "p. 11, the chart"
+      ],
+      [
+       "carrier-service",
+       "p. 24"
+      ]
+     ]
+    },
+    {
+     "q": "A run capacitor shows no leak and no burn marks, but its flat top has popped up into a dome. What does that tell you?",
+     "a": [
+      "It is still hot, so test it again when it cools",
+      "Pressure inside pushed it up and cut it off",
+      "Nothing, as long as its microfarads are good"
+     ],
+     "c": 1,
+     "not": [
+      "Heat alone does not reshape the lid. What could push it up from the inside?",
+      "",
+      "A good number does not flatten the lid. Would you trust what pushed it up?"
+     ],
+     "why": "In a failing run capacitor the pressure can lift the lid and pull the terminals off the metal inside. That break is there so the can does not burst. Never put power on it again. It can still hold a charge, so a trained person drains it before it comes out.",
+     "src": [
+      [
+       "mars-capacitor-basics",
+       "p. 6"
+      ],
+      [
+       "carrier-service",
+       "p. 13"
+      ]
+     ]
+    }
+   ]
   },
   "Take the charge out": {
-   "skill": "saf-01"
+   "skill": "saf-01",
+   "src": [
+    [
+     "cfr29-1910-333",
+     "(b)(2)(ii)(C) and (b)(2)(iv)(B)"
+    ],
+    [
+     "carrier-service",
+     "p. 12"
+    ]
+   ],
+   "deep": {
+    "title": "Slow enough to be safe",
+    "say": "<p>A resistor is a narrow gate. The charge rushes out at first and then slows down, because the push behind it gets weaker. Every <b>time constant</b>, ohms times farads, takes away about 63 percent of what is left. After five of them less than 1 percent remains.</p><p>Makers do not agree on the resistor. One names 15,000 ohms, another 220,000 for run capacitors. A third names 20 to 30 ohms. That one is done in a blink, but more than 10 amps flow at the first touch. Use what your unit’s manual names. The clock is only a guess. The meter decides.</p>",
+    "view": {
+     "at": [
+      0.42,
+      2.86,
+      0.42
+     ],
+     "yaw": 4,
+     "pitch": 22,
+     "dist": 1.9
+    },
+    "mark": [
+     "bleeder"
+    ],
+    "tags": {
+     "bleeder": "The narrow gate"
+    },
+    "chart": {
+     "title": "318 volts leaving the HERM side",
+     "x": [
+      "Time",
+      "s",
+      0,
+      10
+     ],
+     "y": [
+      "Volts left",
+      "V",
+      0,
+      350
+     ],
+     "lines": [
+      {
+       "name": "15,000 ohms",
+       "pts": [
+        [
+         0,
+         318
+        ],
+        [
+         0.25,
+         218
+        ],
+        [
+         0.5,
+         149
+        ],
+        [
+         0.75,
+         102
+        ],
+        [
+         1,
+         70
+        ],
+        [
+         1.5,
+         33
+        ],
+        [
+         2,
+         15
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         4,
+         1
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         10,
+         0
+        ]
+       ]
+      },
+      {
+       "name": "20,000 ohms, in this lesson",
+       "pts": [
+        [
+         0,
+         318
+        ],
+        [
+         0.25,
+         240
+        ],
+        [
+         0.5,
+         180
+        ],
+        [
+         0.75,
+         136
+        ],
+        [
+         1,
+         102
+        ],
+        [
+         1.5,
+         58
+        ],
+        [
+         2,
+         33
+        ],
+        [
+         3,
+         11
+        ],
+        [
+         4,
+         3
+        ],
+        [
+         5,
+         1
+        ],
+        [
+         6,
+         0
+        ],
+        [
+         10,
+         0
+        ]
+       ]
+      },
+      {
+       "name": "220,000 ohms",
+       "pts": [
+        [
+         0,
+         318
+        ],
+        [
+         0.5,
+         302
+        ],
+        [
+         1,
+         287
+        ],
+        [
+         2,
+         259
+        ],
+        [
+         3,
+         233
+        ],
+        [
+         4,
+         211
+        ],
+        [
+         5,
+         190
+        ],
+        [
+         6,
+         171
+        ],
+        [
+         8,
+         139
+        ],
+        [
+         10,
+         113
+        ]
+       ]
+      }
+     ],
+     "note": "Worked out for 44.1 microfarads. The small fan side drains about nine times faster."
+    },
+    "job": "This is work for trained people, after the power is locked out and proved dead, with rated gloves and eye protection. While you learn, your instructor does it or stands beside you. Measure DC volts from C to HERM and from C to FAN before anyone touches a terminal.",
+    "rule": "OSHA, for people at work: stored electric energy has to be released, and capacitors are discharged when they could hurt someone. Until that is done they are handled as if they were live. 29 CFR 1910.333(b)(2)(ii)(C).",
+    "src": [
+     [
+      "carrier-service",
+      "p. 12"
+     ],
+     [
+      "mars-capacitor-basics",
+      "p. 10"
+     ],
+     [
+      "goodman-rs6200007",
+      "p. 72"
+     ],
+     [
+      "cfr29-1910-333",
+      "(b)(2)(ii)(C)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "On another unit the power is locked out. With the instructor watching, a trainee checks a capacitor before it is drained. The meter shows almost 0. The dial stands on AC volts. What does that prove?",
+     "a": [
+      "The capacitor is empty and safe",
+      "Nothing. The charge that is left is DC",
+      "The capacitor is bad, or it would hold a charge"
+     ],
+     "c": 1,
+     "not": [
+      "What kind of voltage sits still in a capacitor once the power is gone? Can that setting see it?",
+      "",
+      "It may be full. Look at what the dial was set to measure."
+     ],
+     "why": "A leftover charge does not swing back and forth. It is steady DC, and many meters leave that out on AC volts. Set DC volts, treat it as charged, drain it and measure again.",
+     "src": [
+      [
+       "bk-392",
+       "p. 23, AC Coupled True RMS"
+      ],
+      [
+       "cfr29-1910-333",
+       "(b)(2)(ii)(C)"
+      ]
+     ]
+    },
+    {
+     "q": "A trained tech holds a bleed resistor across C and HERM for ten seconds. The DC meter still reads 318 volts there. What is the likely reason?",
+     "a": [
+      "The resistor is broken or not making contact",
+      "A good capacitor needs longer than that to drain",
+      "The capacitor makes its own voltage"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "At 20,000 ohms this one would be close to empty in 5 seconds. It has not dropped by one volt.",
+      "It can only store what it was given. Nothing refills it with the power locked out."
+     ],
+     "why": "Not one volt has left, so no current is flowing. Treat it as fully charged, use another resistor with sound leads, and trust only the meter.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 12"
+      ]
+     ]
+    }
+   ]
   },
   "Measure what is left": {
-   "skill": "ele-07"
+   "skill": "ele-07",
+   "src": [
+    [
+     "carrier-service",
+     "p. 12 to 13"
+    ],
+    [
+     "mars-capacitor-basics",
+     "p. 7"
+    ]
+   ],
+   "deep": {
+    "title": "Six percent on the label, ten in a manual",
+    "say": "<p>Plus or minus 6 percent is the <b>tolerance</b>: how far a new one may be off its label. It is not a wear limit for every machine. One maker’s service manual accepts 10 percent. So a 5 that reads 4.6 misses its label and still passes that manual.</p><p>What do you do with it? Go by the unit’s manual, or by the label if there is none. Then think ahead. A run capacitor does not grow back. One that sits at the edge in May has to start that motor in August, when the can is hotter and the call is an emergency.</p>",
+    "view": {
+     "at": [
+      0.32,
+      2.95,
+      0.35
+     ],
+     "yaw": -4,
+     "pitch": 24,
+     "dist": 1.45
+    },
+    "mark": [
+     "runCap"
+    ],
+    "try": {
+     "key": "uF",
+     "label": "Fan side",
+     "min": 1,
+     "max": 5.5,
+     "step": 0.1,
+     "unit": "µF"
+    },
+    "sum": {
+     "title": "How much is left",
+     "rows": [
+      [
+       "Fan side, measured",
+       "uF",
+       "µF"
+      ],
+      [
+       "Fan side, on the label",
+       5,
+       "µF",
+       "label"
+      ]
+     ],
+     "eq": "uF/label*100",
+     "out": [
+      "of the label",
+      "%",
+      0
+     ],
+     "note": "The label lets it go down to 94 percent. One maker’s manual lets it go down to 90."
+    },
+    "job": "Write the reading and the date on the job sheet, even when it passes. 4.9 last spring and 4.7 now tells you more than either number alone.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 12, tolerance"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A 45 + 5 can, drained and off its wires, is brand new. A helper puts one lead on HERM and one on FAN, and reads 4.5 µF. What is wrong?",
+     "a": [
+      "The fan side is weak already",
+      "Nothing. They skipped C and read both in a line",
+      "The two sides are shorted together"
+     ],
+     "c": 1,
+     "not": [
+      "Would the fan side be measured without a lead on C?",
+      "",
+      "A short between them would not read like a small capacitor. Trace the path from one lead to the other."
+     ],
+     "why": "From HERM to FAN the meter goes through both capacitors in a line. 45 × 5 ÷ 50 is 4.5, always less than the smaller one. Read each side against C.",
+     "src": [
+      [
+       "mars-capacitor-basics",
+       "p. 7 to 8"
+      ]
+     ]
+    },
+    {
+     "q": "A trained tech measures a running fan motor: 0.4 amps in the wire to a 5 µF capacitor and 330 volts across it. The rule is 2,650 × amps ÷ volts. How is it doing?",
+     "a": [
+      "About 5 µF, as good as new",
+      "About 4.7 µF, just inside the label",
+      "About 3.2 µF, time to replace it"
+     ],
+     "c": 2,
+     "not": [
+      "Put the numbers in: 2,650 × 0.4 is 1,060. Now divide by the volts.",
+      "That would take almost 0.6 amps at 330 volts.",
+      ""
+     ],
+     "why": "1,060 ÷ 330 is about 3.2, or 64 percent of the label. This is a live test, only for trained people with rated gloves, eye protection and a CAT III 600 volt meter, never alone. The safer way is power off, can drained and out, meter on microfarads.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 13"
+      ]
+     ]
+    }
+   ]
   },
   "Name the leads": {
-   "skill": "ele-07"
+   "skill": "ele-07",
+   "src": [
+    [
+     "carrier-service",
+     "p. 24"
+    ],
+    [
+     "mars-capacitor-basics",
+     "p. 4"
+    ]
+   ],
+   "deep": {
+    "title": "When a reading to metal is still good",
+    "say": "<p>No path from the windings to the shell is what you want on a dry fan motor. A compressor is different. Its windings live among oil and refrigerant, and a sensitive meter may find a path to the shell of a healthy one. For some makers what counts is how low it reads.</p><p>They do not agree on it. One service manual accepts 1,000 ohms or more for each volt. Another calls any reading on the highest scale of an ohmmeter a failure. It also does not want small compressors judged with a <b>megohmmeter</b>, a tester that pushes with high voltage. So look up the maker of the unit in front of you.</p>",
+    "view": {
+     "at": [
+      -0.44,
+      2.86,
+      0.36
+     ],
+     "yaw": -6,
+     "pitch": 18,
+     "dist": 2.2
+    },
+    "mark": [
+     "testStrip"
+    ],
+    "tags": {
+     "testStrip": "One lead on each post"
+    },
+    "sum": {
+     "title": "One maker’s lowest good reading",
+     "rows": [
+      [
+       "Volts of the unit",
+       230,
+       "V",
+       "volts"
+      ],
+      [
+       "Ohms for each volt",
+       1000,
+       "ohms",
+       "each"
+      ]
+     ],
+     "eq": "volts*each",
+     "out": [
+      "to the shell, or more",
+      "ohms",
+      0
+     ],
+     "note": "Carrier’s limit for compressors. A reading far below it points to a grounded winding."
+    },
+    "job": "On a compressor only trained people do this: locked out, proved dead, drained, eye protection on, terminal cover on, face out of line, reading at the wire ends. A damaged pin can blow out. Liquid refrigerant in a cold shell can spoil the reading, so one maker leaves the crankcase heater on for several hours before the lockout and the test.",
+    "src": [
+     [
+      "carrier-service",
+      "p. 24 to 25"
+     ],
+     [
+      "goodman-rs6200007",
+      "p. 84 to 85"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The colors on three motor leads are gone. Between 1 and 2 you read 47 ohms, between 1 and 3 it is 15, and between 2 and 3 it is 62. Which lead is run?",
+     "a": [
+      "Lead 1",
+      "Lead 2",
+      "Lead 3"
+     ],
+     "c": 2,
+     "not": [
+      "Lead 1 is left out of the biggest reading. What does that make it?",
+      "From the shared lead, this one has the higher reading. Which winding has more ohms?",
+      ""
+     ],
+     "why": "2 to 3 is the biggest, so lead 1 is common. From there lead 3 reads less, and the run winding has the fewer ohms. 15 plus 47 makes 62, so the numbers fit. On a compressor run can be under 1 ohm, so subtract what the test leads read.",
+     "src": [
+      [
+       "carrier-service",
+       "p. 24 to 25"
+      ]
+     ]
+    },
+    {
+     "q": "A fan motor stopped a minute ago and is hot. Locked out and drained, its run winding reads 36 ohms. The maker lists 32 at 70°F. What do you make of it?",
+     "a": [
+      "Part of the winding is shorted",
+      "It is likely fine. Hot copper has more ohms",
+      "The winding is starting to break open"
+     ],
+     "c": 1,
+     "not": [
+      "A short leaves out some of the wire. Would the ohms go up or down?",
+      "",
+      "A broken wire reads OL, not a few ohms more. What else has changed since the maker measured it?"
+     ],
+     "why": "The list is for 70°F. Copper gains about a fifth of a percent for each degree, so 36 fits a winding near 130°F. One maker calls anything within 20 percent of the known number probably normal. Let it cool and read again.",
+     "src": [
+      [
+       "bk-2840",
+       "p. 110 to 111"
+      ],
+      [
+       "carrier-service",
+       "p. 25, Short Circuit"
+      ]
+     ]
+    }
+   ]
   },
   "A motor with a brain": {
-   "skill": "ele-06"
+   "skill": "ele-06",
+   "src": [
+    [
+     "higgins-ecm",
+     "p. 1"
+    ],
+    [
+     "goodman-rs6200007",
+     "p. 76"
+    ]
+   ],
+   "deep": {
+    "title": "One heat pump, three kinds of motor",
+    "say": "<p>ECM is short for <b>electronically commutated motor</b>: electronics switch the coils in turn. What the module is told to hold makes the difference. A <b>constant torque</b> motor keeps the same twist on the shaft. A <b>constant airflow</b> motor speeds up and draws more power to keep the same air moving.</p><p>One maker sells the same heat pump with a PSC and with both kinds of ECM. The chart has that maker’s own numbers. As the ducts push back harder, the PSC loses the most air. Constant torque loses less. Constant airflow holds on, all the way to the end of the table.</p>",
+    "view": {
+     "at": [
+      1.74,
+      2.9,
+      0.12
+     ],
+     "yaw": 4,
+     "pitch": 15,
+     "dist": 1.75
+    },
+    "mark": [
+     "module"
+    ],
+    "tags": {
+     "module": "Holds torque or air"
+    },
+    "chart": {
+     "title": "Same heat pump, three motors",
+     "x": [
+      "Pressure",
+      "in. wc",
+      0,
+      1
+     ],
+     "y": [
+      "Airflow",
+      "cfm",
+      800,
+      1600
+     ],
+     "lines": [
+      {
+       "name": "PSC, medium speed",
+       "pts": [
+        [
+         0.1,
+         1460
+        ],
+        [
+         0.2,
+         1450
+        ],
+        [
+         0.3,
+         1430
+        ],
+        [
+         0.4,
+         1390
+        ],
+        [
+         0.5,
+         1330
+        ],
+        [
+         0.6,
+         1250
+        ],
+        [
+         0.7,
+         1160
+        ]
+       ]
+      },
+      {
+       "name": "Constant torque, tap 3",
+       "pts": [
+        [
+         0.1,
+         1540
+        ],
+        [
+         0.2,
+         1530
+        ],
+        [
+         0.3,
+         1510
+        ],
+        [
+         0.4,
+         1500
+        ],
+        [
+         0.5,
+         1490
+        ],
+        [
+         0.6,
+         1470
+        ],
+        [
+         0.7,
+         1430
+        ],
+        [
+         0.8,
+         1350
+        ]
+       ]
+      },
+      {
+       "name": "Constant airflow",
+       "pts": [
+        [
+         0.1,
+         1400
+        ],
+        [
+         0.2,
+         1400
+        ],
+        [
+         0.3,
+         1400
+        ],
+        [
+         0.4,
+         1400
+        ],
+        [
+         0.5,
+         1400
+        ],
+        [
+         0.6,
+         1400
+        ],
+        [
+         0.7,
+         1400
+        ],
+        [
+         0.8,
+         1400
+        ],
+        [
+         0.9,
+         1400
+        ],
+        [
+         1,
+         1400
+        ]
+       ]
+      }
+     ],
+     "note": "Model SV-042, rated for 1,400 cfm. Each line stops where the maker’s table stops."
+    },
+    "job": "An ECM may rock back and forth as it starts. That alone is normal. One that never starts can have a dead module on a good motor. Locked out, proved dead, five minutes waited and zero proved, a trained tech can test the three coils on their own.",
+    "src": [
+     [
+      "bosch-sv",
+      "p. 24 to 28, tables 5 to 7"
+     ],
+     [
+      "acca-manual-d-2025",
+      "p. 1, section N1.3"
+     ],
+     [
+      "higgins-ecm",
+      "p. 1"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "An ECM is dead. After lockout, the wait and a zero reading, its module is off. Between its three motor leads you read 2.1, 1.3 and 1.3 ohms. What does that say?",
+     "a": [
+      "The motor half has a bad winding",
+      "The module has a bad switch",
+      "It is normal, one coil is the start winding"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "The module is already off. What are you measuring now?",
+      "An ECM has no start winding. How should three equal coils compare?"
+     ],
+     "why": "The three readings should match. One sheet allows 10 percent between them, and these are much further apart. So the motor half is bad, and a new module on it would not cure anything.",
+     "src": [
+      [
+       "goodman-rs6200007",
+       "p. 76"
+      ],
+      [
+       "higgins-ecm",
+       "p. 1"
+      ]
+     ],
+     "skill": "ele-07"
+    }
+   ]
   }
  }
 }

@@ -3,40 +3,1680 @@
  "title": "Filters and indoor air",
  "stops": {
   "What the air carries": {
-   "skill": "air-06"
+   "skill": "air-06",
+   "src": [
+    [
+     "epa-merv",
+     "the table, MERV 1 to 4"
+    ],
+    [
+     "epa-air-cleaners-3",
+     "p. 20 to 21"
+    ]
+   ],
+   "deep": {
+    "title": "A filter works only while the fan runs",
+    "say": "<p>A filter is a gate, not a magnet. It cleans only the air that passes through it. While the blower rests, nothing gets cleaned.</p><p>In most homes the blower runs only when the house calls for heat or cooling. The share of the time it runs is called <b>runtime</b>. EPA says the few studies so far found averages below 20 to 25 percent. So a very good filter in a system that seldom runs may clean less than a fair one that runs for hours. Big specks soon settle on the floor and the furniture. Smoke floats much longer, so it is the smoke that waits for the fan.</p>",
+    "view": {
+     "at": [
+      -1.5,
+      1.7,
+      0
+     ],
+     "yaw": -30,
+     "pitch": 9,
+     "dist": 6.4
+    },
+    "tags": {
+     "blower": "No fan, no cleaning"
+    },
+    "sum": {
+     "title": "How often does the house pass through?",
+     "rows": [
+      [
+       "Airflow",
+       "cfm",
+       "cfm"
+      ],
+      [
+       "Time the blower runs",
+       20,
+       "%",
+       "share"
+      ],
+      [
+       "Air in the house",
+       12800,
+       "cu ft",
+       "house"
+      ]
+     ],
+     "eq": "cfm*60*share/100/house",
+     "out": [
+      "All the air passes",
+      "times an hour",
+      1
+     ],
+     "note": "An example: 1,600 square feet with 8 foot ceilings. Air mixes on the way, so some of it passes twice and some not at all."
+    },
+    "job": "More runtime means more cleaning. For mild months, EPA’s guide for new homes suggests running the air handler for 20 to 30 percent of each day. The fan switch at On runs it all day. That costs more power, and in a damp summer the fan can blow water off the wet coil back into the rooms.",
+    "src": [
+     [
+      "epa-air-cleaners-3",
+      "p. 22 and p. 38"
+     ],
+     [
+      "harriman-2019",
+      "p. 18 and p. 20"
+     ],
+     [
+      "epa-iap2",
+      "advisory A4.11.4, p. 27"
+     ],
+     [
+      "acca-manual-zr",
+      "p. 25"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A family puts in a new MERV 13 filter in spring. The weather is mild, the thermostat is on Auto, and smoke from the kitchen hangs around as long as ever. What is the most likely reason?",
+     "a": [
+      "The filter has to load up before it can catch smoke",
+      "The blower hardly runs, so little air meets the filter",
+      "A MERV 13 filter is not tested on specks that small"
+     ],
+     "c": 1,
+     "not": [
+      "A clean MERV 13 has already earned its rating. What has to happen before it can catch a speck?",
+      "",
+      "A MERV 13 has to catch at least half of the specks as small as smoke. What has to happen first?"
+     ],
+     "why": "With no call for heat or cooling, the blower rests. The smoke stays in the rooms, and hardly any of it reaches the filter. A range hood that blows outdoors takes smoke away right at the stove.",
+     "src": [
+      [
+       "epa-air-cleaners-3",
+       "p. 38"
+      ],
+      [
+       "epa-merv",
+       "the table"
+      ],
+      [
+       "harriman-2019",
+       "p. 18, on range hoods"
+      ]
+     ]
+    }
+   ]
   },
   "Higher number, smaller specks": {
-   "skill": "air-06"
+   "skill": "air-06",
+   "src": [
+    [
+     "epa-merv",
+     "the table"
+    ],
+    [
+     "epa-air-cleaners-3",
+     "p. 20"
+    ]
+   ],
+   "deep": {
+    "title": "The number promises a minimum",
+    "say": "<p><b>MERV</b> stands for minimum efficiency reporting value. The word that counts is minimum. A lab sends specks of three size groups at the filter. The grade tells you the least share of each group it has to catch. Sizes are in <b>microns</b>, thousandths of a millimeter.</p><p>The curves show what each grade has to catch. Below MERV 11, the smallest size is not part of the score at all. That does not mean such a filter catches none of it. It means the grade promises you nothing. Some filters also carry an electric charge that pulls specks in. As dust covers it, the charge can fade, and the filter may catch less fine dust than it did new.</p>",
+    "view": {
+     "at": [
+      -1.35,
+      1.5,
+      0
+     ],
+     "yaw": -26,
+     "pitch": 8,
+     "dist": 4.6
+    },
+    "chart": {
+     "title": "The least each grade has to catch",
+     "x": [
+      "MERV",
+      "",
+      5,
+      16
+     ],
+     "y": [
+      "Caught",
+      "%",
+      0,
+      100
+     ],
+     "lines": [
+      {
+       "name": "3 to 10 microns",
+       "pts": [
+        [
+         5,
+         20
+        ],
+        [
+         6,
+         35
+        ],
+        [
+         7,
+         50
+        ],
+        [
+         8,
+         70
+        ],
+        [
+         9,
+         75
+        ],
+        [
+         10,
+         80
+        ],
+        [
+         11,
+         85
+        ],
+        [
+         12,
+         90
+        ],
+        [
+         13,
+         90
+        ],
+        [
+         14,
+         95
+        ],
+        [
+         15,
+         95
+        ],
+        [
+         16,
+         95
+        ]
+       ]
+      },
+      {
+       "name": "1 to 3 microns",
+       "pts": [
+        [
+         8,
+         20
+        ],
+        [
+         9,
+         35
+        ],
+        [
+         10,
+         50
+        ],
+        [
+         11,
+         65
+        ],
+        [
+         12,
+         80
+        ],
+        [
+         13,
+         85
+        ],
+        [
+         14,
+         90
+        ],
+        [
+         15,
+         90
+        ],
+        [
+         16,
+         95
+        ]
+       ]
+      },
+      {
+       "name": "0.3 to 1, smoke",
+       "pts": [
+        [
+         11,
+         20
+        ],
+        [
+         12,
+         35
+        ],
+        [
+         13,
+         50
+        ],
+        [
+         14,
+         75
+        ],
+        [
+         15,
+         85
+        ],
+        [
+         16,
+         95
+        ]
+       ]
+      }
+     ],
+     "note": "From the table EPA prints. A line starts at the first grade that is scored on that size."
+    },
+    "job": "Store shelves also show MPR and FPR numbers. Those are private scales, and neither one is MERV. Look for the MERV number on the frame before you compare two filters.",
+    "rule": "A new home that earns EPA’s Indoor airPLUS label needs MERV 11 or better in its duct system, and MERV 13 for the Gold level. With portable air cleaners in the two largest living spaces, MERV 8 is enough, or MERV 11 for Gold.",
+    "src": [
+     [
+      "epa-merv",
+      "the table"
+     ],
+     [
+      "epa-air-cleaners-3",
+      "p. 20 and p. 23"
+     ],
+     [
+      "epa-iap2",
+      "item 4.11.1, p. 26"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A filter catches half of the smoke each time air goes through. A room starts with 1,000 smoke specks, and all of its air passes the filter twice. How many specks are left?",
+     "a": [
+      "About 500",
+      "None",
+      "About 250"
+     ],
+     "c": 2,
+     "not": [
+      "That is what is left after the first pass. The air came around once more.",
+      "Half and half sounds like a whole. But the second pass takes half of what?",
+      ""
+     ],
+     "why": "The first pass leaves 500. The second takes half of those and leaves 250. That is why the hours a blower runs matter as much as the number on the frame.",
+     "src": [
+      [
+       "epa-merv",
+       "the table, MERV 13"
+      ],
+      [
+       "epa-air-cleaners-3",
+       "p. 38"
+      ]
+     ]
+    }
+   ]
   },
   "Nothing is free": {
-   "skill": "air-06"
+   "skill": "air-06",
+   "src": [
+    [
+     "epa-air-cleaners-3",
+     "p. 21, p. 24 and p. 39"
+    ],
+    [
+     "acca-manual-zr",
+     "p. 11 and p. 216"
+    ]
+   ],
+   "deep": {
+    "title": "The blower has only so much to spend",
+    "say": "<p>Think of pressure as money. A blower has only so much of it for everything the air has to pass: filter, coil, ducts and grilles. This house was planned for about 0.50 inch of water in all. What the filter takes, the rest cannot have.</p><p>So the question is never only how good the filter is. It is what the other parts have already spent. A house with wide ducts can pay for a finer filter. A house with tight ducts and a dirty coil is broke before you start. Then the air slows down. In summer the coil can get cold enough to ice. In winter the furnace can run too hot, until its <b>limit switch</b> shuts the burner off.</p>",
+    "view": {
+     "at": [
+      -1.2,
+      2.0,
+      0.3
+     ],
+     "yaw": -24,
+     "pitch": 7,
+     "dist": 6
+    },
+    "sum": {
+     "title": "This filter’s share of the plan",
+     "rows": [
+      [
+       "Planned for the whole system",
+       0.5,
+       "in. of water",
+       "plan"
+      ],
+      [
+       "Drop across the 1 inch MERV 13",
+       0.22,
+       "in. of water",
+       "drop"
+      ]
+     ],
+     "eq": "drop/plan*100",
+     "out": [
+      "The filter takes",
+      "% of it",
+      0
+     ],
+     "note": "The 1 inch MERV 8 it replaced took 0.11, which is 22 percent."
+    },
+    "job": "Before you sell a finer filter, read the total static pressure with the old one in. Then shut the power off, lock it out, prove it dead, and only then open the rack and swap. Close up, start the blower and read again. Hold both numbers against the limit on the unit’s plate or in its manual.",
+    "src": [
+     [
+      "acca-jsd",
+      "p. 34"
+     ],
+     [
+      "epa-air-cleaners-3",
+      "p. 39"
+     ],
+     [
+      "jci-rgf19",
+      "p. 34, 4 red flashes"
+     ],
+     [
+      "rheem-ra15",
+      "p. 43"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A unit’s plate allows 0.50 inch in total. It reads 0.47 with a clean MERV 8 that takes 0.11. A 1 inch MERV 13 would take about 0.22. What do you tell the owner?",
+     "a": [
+      "It fits, because 0.22 is well under 0.50",
+      "This system needs a deeper or larger filter for that",
+      "Put it in, and plan to change it twice as often"
+     ],
+     "c": 1,
+     "not": [
+      "The 0.50 has to pay for everything, not only the filter. What do the other parts already use?",
+      "",
+      "Even clean, on its first day, it takes 0.22. Where does that leave the total?"
+     ],
+     "why": "The other parts already use 0.36. With 0.22 more the total comes to about 0.58, or a little less because the air slows down. That is over the plate. A deeper or larger filter keeps the rating and takes less.",
+     "src": [
+      [
+       "acca-jsd",
+       "p. 34"
+      ],
+      [
+       "epa-air-cleaners-3",
+       "p. 24 and p. 39"
+      ]
+     ]
+    }
+   ]
   },
   "Same rating, easier air": {
-   "skill": "air-06"
+   "skill": "air-06",
+   "src": [
+    [
+     "epa-air-cleaners-3",
+     "p. 21 and p. 24"
+    ],
+    [
+     "epa-merv",
+     "the table, MERV 13"
+    ]
+   ],
+   "deep": {
+    "title": "Count the paper, not the frame",
+    "say": "<p>Unfold a pleated filter, and you get a long sheet. All of that sheet is at work. Its size is the <b>media area</b>, and it can be many times the size of the frame. Each fold adds two walls, and each wall is as wide as the filter is deep.</p><p>Four times the depth with the same folds is four times the sheet. The same air spreads over it, so it goes through at a quarter of the speed. The drop falls too, though not to a quarter, because the frame and the narrow folds hold air back as well. There is a second gain: the dust spreads out over more sheet, so a deep filter often lasts longer.</p>",
+    "view": {
+     "part": "filterRack",
+     "yaw": -34,
+     "pitch": 10,
+     "fill": 0.55
+    },
+    "tags": {
+     "fDeep": "4 inches of folds"
+    },
+    "sum": {
+     "title": "How fast does air go through the sheet?",
+     "rows": [
+      [
+       "Airflow",
+       "cfm",
+       "cfm"
+      ],
+      [
+       "Folds",
+       20,
+       "",
+       "folds"
+      ],
+      [
+       "Depth",
+       4,
+       "inches",
+       "deep"
+      ],
+      [
+       "Height",
+       20,
+       "inches",
+       "high"
+      ]
+     ],
+     "eq": "cfm/(2*folds*deep*high/144)",
+     "out": [
+      "Through the sheet",
+      "ft/min",
+      0
+     ],
+     "note": "An example. Count the folds on yours. Across the face of the frame, the same air goes about 286 feet per minute."
+    },
+    "job": "Do not trade a 1 inch filter for a 4 inch one unless the rack is made for it. A deep filter that sticks out leaves the door open, and air goes around it. Shut the power off, lock it out and prove it dead. Then measure the slot, before you order.",
+    "src": [
+     [
+      "epa-air-cleaners-3",
+      "p. 21, p. 24 and p. 39"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A MERV 8 and a MERV 13 are both 1 inch deep. On the makers’ sheets, the MERV 13 has the lower pressure drop at the same airflow. Can that be right?",
+     "a": [
+      "No, a higher MERV always takes more pressure",
+      "Yes, if it has more folds or an electric charge",
+      "Yes, because it lets more of the big specks through"
+     ],
+     "c": 1,
+     "not": [
+      "Often it does. But what else sets the drop, besides how fine the sheet is?",
+      "",
+      "A MERV 13 has to catch at least 90 percent of the big ones. What else could make it easy on the blower?"
+     ],
+     "why": "MERV tells you what a filter catches, not what it costs. More sheet lets the air go slower, and an electric charge can catch fine specks without a tighter weave. So compare the drops too, at your own airflow.",
+     "src": [
+      [
+       "epa-air-cleaners-3",
+       "p. 21"
+      ],
+      [
+       "epa-merv",
+       "the table, MERV 13"
+      ]
+     ]
+    }
+   ]
   },
   "How fast is too fast?": {
-   "skill": "air-05"
+   "skill": "air-05",
+   "src": [
+    [
+     "jci-rgf19",
+     "p. 8"
+    ],
+    [
+     "ge-nf96",
+     "p. 4"
+    ]
+   ],
+   "deep": {
+    "title": "Twice the air costs more than twice",
+    "say": "<p>Push twice the air through a duct, and it takes about four times the pressure. The filter in this lesson is a little kinder: twice the air costs it about three times the drop. The curves show what each step up costs, and how much steeper the thin filter climbs.</p><p>That is one reason makers give a top <b>face velocity</b>, the speed of the air across the front of the filter. One furnace maker allows 300 feet per minute through throwaway filters. Another sizes its washable ones for 600. The number belongs to the filter in your hand, so look it up on its sheet.</p>",
+    "view": {
+     "at": [
+      -1.15,
+      1.5,
+      0.2
+     ],
+     "yaw": -42,
+     "pitch": 8,
+     "dist": 4.4
+    },
+    "chart": {
+     "title": "What more air costs in this rack",
+     "x": [
+      "Airflow",
+      "cfm",
+      400,
+      900
+     ],
+     "y": [
+      "Drop across the filter",
+      "in. of water",
+      0,
+      0.3
+     ],
+     "lines": [
+      {
+       "name": "4 inch MERV 13",
+       "pts": [
+        [
+         400,
+         0.039
+        ],
+        [
+         450,
+         0.048
+        ],
+        [
+         500,
+         0.058
+        ],
+        [
+         550,
+         0.068
+        ],
+        [
+         600,
+         0.079
+        ],
+        [
+         650,
+         0.091
+        ],
+        [
+         700,
+         0.103
+        ],
+        [
+         750,
+         0.117
+        ],
+        [
+         800,
+         0.13
+        ],
+        [
+         850,
+         0.145
+        ],
+        [
+         900,
+         0.16
+        ]
+       ]
+      },
+      {
+       "name": "1 inch MERV 13",
+       "pts": [
+        [
+         400,
+         0.07
+        ],
+        [
+         450,
+         0.086
+        ],
+        [
+         500,
+         0.103
+        ],
+        [
+         550,
+         0.121
+        ],
+        [
+         600,
+         0.141
+        ],
+        [
+         650,
+         0.162
+        ],
+        [
+         700,
+         0.185
+        ],
+        [
+         750,
+         0.208
+        ],
+        [
+         800,
+         0.233
+        ],
+        [
+         850,
+         0.259
+        ],
+        [
+         900,
+         0.286
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "cfm",
+      "drop"
+     ],
+     "note": "Worked out by the machine in this lesson for a clean 20 by 20 filter. In this rack 833 cfm is 300 feet per minute."
+    },
+    "sum": {
+     "title": "Filter size for 300 feet per minute",
+     "rows": [
+      [
+       "Airflow",
+       "cfm",
+       "cfm"
+      ],
+      [
+       "Top speed",
+       300,
+       "ft/min",
+       "top"
+      ]
+     ],
+     "eq": "cfm/top*144",
+     "out": [
+      "At least",
+      "sq in.",
+      0
+     ],
+     "note": "This rack has 20 times 20, or 400 square inches."
+    },
+    "try": false,
+    "job": "A quick check for 300 feet per minute: take half of the cfm, and that is about how many square inches of filter you need. For 800 cfm that is 400, or one 20 by 20 filter.",
+    "src": [
+     [
+      "acca-manual-zr",
+      "p. 216, for ducts"
+     ],
+     [
+      "jci-rgf19",
+      "p. 8, the note under table 3"
+     ],
+     [
+      "ge-nf96",
+      "p. 4, filter requirement data"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A furnace moves 1,200 cfm. Its maker wants no more than 300 feet per minute through a throwaway filter. Which one filter is big enough?",
+     "a": [
+      "20 by 30 inches",
+      "20 by 25 inches",
+      "16 by 25 inches"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "That is 3.47 square feet. Divide 1,200 by it. How fast is that?",
+      "That is 2.78 square feet, the same area as the rack in this lesson. Can it take half again as much air?"
+     ],
+     "why": "1,200 divided by 300 is 4 square feet, or 576 square inches. 20 by 30 is 600. The 20 by 25 has only 500, and air would cross it at about 346 feet per minute.",
+     "src": [
+      [
+       "jci-rgf19",
+       "p. 8"
+      ],
+      [
+       "ge-nf96",
+       "p. 4, 576 square inches at size 12"
+      ]
+     ]
+    }
+   ]
   },
   "Follow the arrow": {
-   "skill": "air-06"
+   "skill": "air-06",
+   "src": [
+    [
+     "epa-air-cleaners-3",
+     "p. 21 and p. 39"
+    ]
+   ],
+   "deep": {
+    "title": "The air leans on the filter like a hand",
+    "say": "<p>A pressure drop is a push. One inch of water pushes with about 5 pounds on every square foot. That sounds like nothing until you add up a whole filter. Clean, this one feels a couple of pounds. Packed, it feels about eight, for as long as the blower runs.</p><p>The folds are only thin sheet, so something has to hold them apart and in place. That is the wire or the webbing on the side where the air leaves. Turned around, the folds have no support behind them. And if the push gets to be more than a filter can take, it gives way, and air rushes past it. Slide the dust up and see how the push grows.</p>",
+    "view": {
+     "at": [
+      -1.2,
+      1.55,
+      0.5
+     ],
+     "yaw": -30,
+     "pitch": 9,
+     "dist": 5
+    },
+    "open": true,
+    "xray": true,
+    "air": true,
+    "sum": {
+     "title": "The push on this filter",
+     "rows": [
+      [
+       "Drop across the filter",
+       "drop",
+       "in. of water"
+      ],
+      [
+       "One inch of water pushes",
+       5.2,
+       "lb on a sq ft",
+       "push"
+      ],
+      [
+       "Face of the filter",
+       2.78,
+       "sq ft",
+       "face"
+      ]
+     ],
+     "eq": "drop*push*face",
+     "out": [
+      "The air pushes with",
+      "pounds",
+      1
+     ]
+    },
+    "try": {
+     "key": "dirt",
+     "label": "Dust in the filter, 1 is packed",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "unit": ""
+    },
+    "job": "No arrow to be seen, or no blower? Follow the duct. Air comes from the rooms and goes to the blower, so the arrow points away from the return grille. Draw it on the outside of the rack for the next person.",
+    "src": [
+     [
+      "epa-air-cleaners-3",
+      "p. 21, p. 25 (figure 8) and p. 39"
+     ],
+     [
+      "jci-rgf19",
+      "p. 9, where 0.5 psi is 14 inches of water"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A house has no rack at the furnace. Its filter sits behind a big return grille in the hallway ceiling. Which way does the arrow point?",
+     "a": [
+      "Down, toward the hallway",
+      "Either way, there is no blower near",
+      "Up, into the duct"
+     ],
+     "c": 2,
+     "not": [
+      "Hold a tissue under the grille while the fan runs. Which way would it move?",
+      "The blower may be far off, but it still moves this air. Which way does the air go here?",
+      ""
+     ],
+     "why": "At a return grille the air leaves the room and goes into the duct. The arrow goes with it. The blower is at the other end of that duct.",
+     "src": [
+      [
+       "epa-air-cleaners-3",
+       "p. 24 and p. 39"
+      ]
+     ]
+    }
+   ]
   },
   "The easy way around": {
-   "skill": "air-06"
+   "skill": "air-06",
+   "src": [
+    [
+     "epa-air-cleaners-3",
+     "p. 24 to 25 and p. 39"
+    ],
+    [
+     "lbnl-dirty-coils-2002",
+     "the summary"
+    ]
+   ],
+   "deep": {
+    "title": "A better filter makes a gap worse",
+    "say": "<p>Air that slips past a filter is called <b>bypass</b>. It is not a fixed amount. Air splits between the filter and the gap, and it takes more of whichever is easier. Make the filter harder to pull through, and more air picks the gap.</p><p>Two things do that: a finer filter, and dust. The lines show the same 1 inch gap in this rack. With a clean MERV 8, about an eighth of the air goes around. With a packed MERV 13, it is over a third. So the filter with the best number on its frame needs the best seal. Without one, you pay for MERV 13 and get much less.</p>",
+    "view": {
+     "at": [
+      -1.2,
+      1.85,
+      0
+     ],
+     "yaw": -24,
+     "pitch": 5,
+     "dist": 3.8
+    },
+    "chart": {
+     "title": "Air that skips the filter through a 1 inch gap",
+     "x": [
+      "Dust, 1 is packed",
+      "",
+      0,
+      1
+     ],
+     "y": [
+      "Goes around",
+      "%",
+      0,
+      40
+     ],
+     "lines": [
+      {
+       "name": "MERV 13",
+       "pts": [
+        [
+         0,
+         17.4
+        ],
+        [
+         0.1,
+         18.8
+        ],
+        [
+         0.2,
+         20.2
+        ],
+        [
+         0.3,
+         21.8
+        ],
+        [
+         0.4,
+         23.4
+        ],
+        [
+         0.5,
+         25.2
+        ],
+        [
+         0.6,
+         27
+        ],
+        [
+         0.7,
+         28.9
+        ],
+        [
+         0.8,
+         30.9
+        ],
+        [
+         0.9,
+         33
+        ],
+        [
+         1,
+         35.2
+        ]
+       ]
+      },
+      {
+       "name": "MERV 8",
+       "pts": [
+        [
+         0,
+         12.6
+        ],
+        [
+         0.1,
+         13.7
+        ],
+        [
+         0.2,
+         14.8
+        ],
+        [
+         0.3,
+         16
+        ],
+        [
+         0.4,
+         17.3
+        ],
+        [
+         0.5,
+         18.6
+        ],
+        [
+         0.6,
+         20.1
+        ],
+        [
+         0.7,
+         21.6
+        ],
+        [
+         0.8,
+         23.3
+        ],
+        [
+         0.9,
+         25
+        ],
+        [
+         1,
+         26.8
+        ]
+       ]
+      }
+     ],
+     "note": "Worked out by the machine in this lesson, with 1 inch filters 20 inches wide. The one in the rack is sealed again now, so it reads 0."
+    },
+    "try": false,
+    "job": "With the power off, locked out and proved dead, open the rack and look at the side toward the blower. Gray streaks on clean metal are the tracks of air that went around. Close the gap with a filter of the right size and a gasket on the door, not with a rag. A rag can end up in the wheel.",
+    "rule": "For EPA’s Indoor airPLUS label, the door of the filter rack needs a gasket or a seal like it, so that it fits snugly against the filter and no air gets past.",
+    "src": [
+     [
+      "epa-air-cleaners-3",
+      "p. 24 to 25 and p. 39"
+     ],
+     [
+      "harriman-2019",
+      "p. 22"
+     ],
+     [
+      "epa-iap2",
+      "item 4.11.3, p. 27"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A very fine filter catches 99 percent of the smoke that reaches it. Its frame does not seal, and 20 percent of the air goes around. How much of the smoke does the system catch each time the air comes by?",
+     "a": [
+      "About 99 percent",
+      "About 79 percent",
+      "About 20 percent"
+     ],
+     "c": 1,
+     "not": [
+      "That is the filter on its own. Does all the air reach it?",
+      "",
+      "That is the share that goes around. Work out what happens to the rest."
+     ],
+     "why": "80 percent of the air meets the filter, and 99 percent of 80 is about 79. No filter can catch more than the share of the air that goes through it.",
+     "src": [
+      [
+       "epa-air-cleaners-3",
+       "p. 24"
+      ]
+     ]
+    }
+   ]
   },
   "When is it finished?": {
-   "skill": "air-06"
+   "skill": "air-06",
+   "src": [
+    [
+     "epa-air-cleaners-3",
+     "p. 23 to 24"
+    ],
+    [
+     "epa-merv",
+     "follow the maker on replacement"
+    ]
+   ],
+   "deep": {
+    "title": "The label knows the filter, not your house",
+    "say": "<p>Say a filter’s label allows 0.50. That number speaks for the filter alone. It cannot know what fan stands behind it. This blower is rated for 0.50 in total, and the coil, the ducts and the filter all share that.</p><p>Look at the upper line. When the filter alone reaches 0.50, the total is near 0.80, and about a seventh of the air is gone. At 0.25 the total is near 0.61, and only about 4 percent is gone. So in a house, read the <b>total static pressure</b>, all the pressure the blower works against. Write it down the day a new filter goes in. When it climbs, or the blower table says the air is too low, look at the filter first.</p>",
+    "view": {
+     "at": [
+      -1.4,
+      2.2,
+      0.3
+     ],
+     "yaw": -28,
+     "pitch": 7,
+     "dist": 6
+    },
+    "set": {
+     "dirt": 0.91
+    },
+    "chart": {
+     "title": "What the blower feels as dust builds up",
+     "x": [
+      "Dust, 1 is packed",
+      "",
+      0,
+      1
+     ],
+     "y": [
+      "Pressure",
+      "in. of water",
+      0,
+      1
+     ],
+     "lines": [
+      {
+       "name": "Whole system",
+       "pts": [
+        [
+         0,
+         0.517
+        ],
+        [
+         0.1,
+         0.535
+        ],
+        [
+         0.2,
+         0.556
+        ],
+        [
+         0.3,
+         0.58
+        ],
+        [
+         0.4,
+         0.608
+        ],
+        [
+         0.5,
+         0.639
+        ],
+        [
+         0.6,
+         0.674
+        ],
+        [
+         0.7,
+         0.713
+        ],
+        [
+         0.8,
+         0.755
+        ],
+        [
+         0.9,
+         0.799
+        ],
+        [
+         1,
+         0.845
+        ]
+       ]
+      },
+      {
+       "name": "This filter",
+       "vary": "dirt",
+       "read": "drop"
+      },
+      {
+       "name": "The plan for all of it",
+       "pts": [
+        [
+         0,
+         0.5
+        ],
+        [
+         1,
+         0.5
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "dirt",
+      "drop"
+     ],
+     "note": "Worked out by the machine in this lesson."
+    },
+    "sum": {
+     "title": "Air this house has lost",
+     "rows": [
+      [
+       "With a clean filter",
+       795,
+       "cfm",
+       "clean"
+      ],
+      [
+       "Now",
+       "cfm",
+       "cfm"
+      ]
+     ],
+     "eq": "(clean-cfm)/clean*100",
+     "out": [
+      "Lost",
+      "%",
+      0
+     ]
+    },
+    "try": {
+     "key": "dirt",
+     "label": "Dust in the filter, 1 is packed",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "unit": ""
+    },
+    "job": "A furnace that heats for a few minutes, stops with the blower still running, then tries again may be tripping its limit switch. One maker’s list of causes starts with a dirty filter. Shut the power off, lock it out, prove it dead, and look there first. Tight ducts and a wrong blower speed give the same sign, and those are for a licensed tech. Never bypass the switch.",
+    "src": [
+     [
+      "epa-air-cleaners-3",
+      "p. 23 to 24 and p. 39"
+     ],
+     [
+      "jci-rgf19",
+      "p. 32 to 33, and p. 34, 4 red flashes"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A house unit’s plate allows 0.50 inch in total. You read 0.78. The filter alone takes 0.40, and its label says to change it at 0.50. What do you do?",
+     "a": [
+      "Leave it in until the filter itself reads 0.50",
+      "Move the blower to a higher speed to make up for it",
+      "Power off, change it, then read the total again"
+     ],
+     "c": 2,
+     "not": [
+      "The label looks after the filter. Who looks after the blower?",
+      "The blower is already past its limit. Would more air through the same dirt raise the total or lower it?",
+      ""
+     ],
+     "why": "The total is far over the plate, and the filter is over half of it. A new one that takes 0.13 would bring the total to roughly 0.51. If it stays high after that, look at the coil and the ducts.",
+     "src": [
+      [
+       "epa-air-cleaners-3",
+       "p. 24 and p. 39"
+      ],
+      [
+       "acca-manual-zr",
+       "p. 216"
+      ]
+     ]
+    }
+   ]
   },
   "A full room": {
-   "skill": "air-07"
+   "skill": "air-07",
+   "src": [
+    [
+     "ashrae-pd-co2",
+     "p. 6 to 7"
+    ]
+   ],
+   "deep": {
+    "title": "The meter counts breath, not bad air",
+    "say": "<p>Carbon dioxide at this level is mostly a messenger. Each person adds some with every breath, so the number shows about how much outdoor air there is for each of them. If it is high, whatever else people and things give off is likely piling up too.</p><p>But the meter is blind to most of it. New carpet, fresh paint and dust do not move it, so a low number does not prove the air is good. Many people call 1,000 <b>ppm</b>, parts per million, ASHRAE’s limit. ASHRAE says its standard has no such limit. It ties 1,000 to about 16 cfm of outdoor air a person. For a conference room aired just as the standard asks, the number comes to more than 2,500.</p>",
+    "view": {
+     "part": "co2Meter",
+     "yaw": -14,
+     "pitch": 12,
+     "fill": 0.22
+    },
+    "sum": {
+     "title": "A rough guess at the outdoor air",
+     "rows": [
+      [
+       "The meter reads",
+       "co2",
+       "ppm"
+      ],
+      [
+       "Outdoors",
+       426,
+       "ppm",
+       "out"
+      ],
+      [
+       "Air for each person at 1,000 ppm",
+       16,
+       "cfm",
+       "know"
+      ]
+     ],
+     "eq": "know*(1000-out)/(co2-out)",
+     "out": [
+      "Each person gets about",
+      "cfm",
+      0
+     ],
+     "note": "Twice as far above outdoors means half the air. It holds only when the number has stopped climbing, for grown people sitting still."
+    },
+    "job": "Take the meter outside first. Outdoor air was about 426 ppm on average in 2024, and more near traffic. If yours is far off, set it the way its maker says. Then read in the middle of the room, not in front of somebody’s mouth.",
+    "rule": "OSHA’s limit for workers is 5,000 ppm, averaged over an 8 hour shift. That is a limit for safety at work. It is not a goal for fresh air.",
+    "src": [
+     [
+      "ashrae-pd-co2",
+      "p. 2, p. 6 to 10"
+     ],
+     [
+      "cfr29-1910-1000",
+      "table Z-1, carbon dioxide"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "An office has new carpet and fresh paint. All morning, people complain of a sharp smell and sore eyes. Your carbon dioxide meter reads a steady 620 ppm. What does that tell you?",
+     "a": [
+      "People get outdoor air, but this meter cannot see paint fumes",
+      "The air is clean, so the complaint must have some other cause",
+      "The meter must be broken, because the air is clearly not good"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "What does this meter count? Does paint breathe?",
+      "Outdoor air alone is about 426. Is 620 a strange number for a room with people in it?"
+     ],
+     "why": "The meter follows breath. 620 is not far above outdoor air, so there is a good deal of outdoor air for each person. Paint and glue give off other gases, and this meter does not see them.",
+     "src": [
+      [
+       "ashrae-pd-co2",
+       "p. 6 to 7 and p. 9"
+      ]
+     ]
+    }
+   ]
   },
   "Let some in": {
-   "skill": "air-07"
+   "skill": "air-07",
+   "src": [
+    [
+     "ashrae-pd-co2",
+     "p. 7"
+    ],
+    [
+     "epa-codes-iaq",
+     "p. 13 to 14"
+    ]
+   ],
+   "deep": {
+    "title": "Some for the people, some for the floor",
+    "say": "<p>Where does a number like 90 cfm come from? The usual way has two parts. One part is for the people, because they breathe and sweat. The other is for the floor area, because carpets, furniture and walls give off gases even when nobody is there. Add the two.</p><p>The curve shows what the damper buys. The first bit of outdoor air brings the number down fast. After that each turn does less, but every cubic foot still has to be heated, cooled and dried. That is why designers open it to the plan and stop. The damper’s mark does not tell you the airflow. What comes in depends on the hole and on how hard the return duct pulls.</p>",
+    "view": {
+     "at": [
+      -4.0,
+      5.1,
+      0.2
+     ],
+     "yaw": -16,
+     "pitch": 8,
+     "dist": 5.6
+    },
+    "tags": {
+     "freshDamper": "Set it by the airflow"
+    },
+    "chart": {
+     "title": "Six people in this room",
+     "x": [
+      "Outdoor air",
+      "cfm",
+      0,
+      150
+     ],
+     "y": [
+      "Carbon dioxide",
+      "ppm",
+      0,
+      5000
+     ],
+     "lines": [
+      {
+       "name": "Once it settles",
+       "pts": [
+        [
+         0,
+         4920
+        ],
+        [
+         5,
+         3736
+        ],
+        [
+         10,
+         3045
+        ],
+        [
+         15,
+         2592
+        ],
+        [
+         20,
+         2273
+        ],
+        [
+         30,
+         1852
+        ],
+        [
+         40,
+         1587
+        ],
+        [
+         50,
+         1404
+        ],
+        [
+         60,
+         1271
+        ],
+        [
+         75,
+         1128
+        ],
+        [
+         90,
+         1026
+        ],
+        [
+         105,
+         949
+        ],
+        [
+         120,
+         890
+        ],
+        [
+         135,
+         843
+        ],
+        [
+         150,
+         804
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "fresh",
+      "co2"
+     ],
+     "note": "Worked out by the machine in this lesson. It counts 14 cfm more that leaks in by itself."
+    },
+    "sum": {
+     "title": "One way to get to 90 cfm",
+     "rows": [
+      [
+       "People",
+       6,
+       "",
+       "folk"
+      ],
+      [
+       "For each person",
+       10,
+       "cfm",
+       "each1"
+      ],
+      [
+       "Floor",
+       250,
+       "sq ft",
+       "floor"
+      ],
+      [
+       "For each square foot",
+       0.12,
+       "cfm",
+       "area"
+      ]
+     ],
+     "eq": "folk*each1+floor*area",
+     "out": [
+      "Outdoor air",
+      "cfm",
+      0
+     ],
+     "note": "The rates are for a classroom in the 2010 edition of ASHRAE 62.1. An office had 5 and 0.06. Look up the current ones."
+    },
+    "job": "Set the outdoor air with a clean filter and the doors as they will be in use. Measure it in the duct, then mark the handle. Find out what stands near the intake too. A flue, a parked truck or a dumpster will come in with the air.",
+    "src": [
+     [
+      "epa-codes-iaq",
+      "p. 12 to 14"
+     ],
+     [
+      "ashrae-pd-co2",
+      "p. 7"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You set the outdoor air to 90 cfm with a clean filter. It joins the return duct before the filter. Months later the filter is packed, and nobody has touched the damper. How much outdoor air comes in now?",
+     "a": [
+      "More than 90, because the blower has to pull harder",
+      "Less than 90, because less air moves in the return",
+      "Still 90, because the damper stands where it stood"
+     ],
+     "c": 1,
+     "not": [
+      "It pulls harder after the filter. What happens to the pull in the duct ahead of it?",
+      "",
+      "The hole is the same. Is the pull behind it still the same?"
+     ],
+     "why": "The packed filter cuts the airflow, so the return duct in front of it pulls less. Less pull through the same hole brings in less outdoor air. A dirty filter can make a room stale as well as dusty.",
+     "src": [
+      [
+       "acca-manual-zr",
+       "p. 216"
+      ],
+      [
+       "epa-air-cleaners-3",
+       "p. 24"
+      ]
+     ]
+    }
+   ]
   },
   "The other gas": {
-   "skill": "saf-03"
+   "skill": "saf-03",
+   "src": [
+    [
+     "epa-co-indoor",
+     "Overview, and Sources of Carbon Monoxide"
+    ],
+    [
+     "epa-co-protect",
+     "Carbon Monoxide Can Be Deadly, and Play it Safe"
+    ]
+   ],
+   "deep": {
+    "title": "A quiet alarm does not prove safe air",
+    "say": "<p>Blood carries oxygen around the body. <b>Carbon monoxide</b> takes its place in the blood, so the body runs short while the lungs work as always. It builds up over time. That is why an alarm looks at two things: how much gas there is, and for how long.</p><p>One common home alarm may take from one to four hours to sound at 70 ppm. At a steady 30 ppm it is built to stay quiet for 30 days. Zero is the goal, but a meter often shows a little. EPA gives 0.5 to 5 ppm for homes without a gas stove, and often 5 to 15 near one that is set right. A number that climbs, or is higher than outdoors, has a source.</p>",
+    "view": {
+     "part": "coAlarm",
+     "yaw": -10,
+     "pitch": 5,
+     "fill": 0.3
+    },
+    "chart": {
+     "title": "How long this kind of alarm may wait",
+     "x": [
+      "Carbon monoxide",
+      "ppm",
+      50,
+      400
+     ],
+     "y": [
+      "Time until it sounds",
+      "minutes",
+      0,
+      240
+     ],
+     "lines": [
+      {
+       "name": "At the latest",
+       "pts": [
+        [
+         70,
+         240
+        ],
+        [
+         150,
+         50
+        ],
+        [
+         400,
+         15
+        ]
+       ]
+      },
+      {
+       "name": "At the earliest",
+       "pts": [
+        [
+         70,
+         60
+        ],
+        [
+         150,
+         10
+        ],
+        [
+         400,
+         4
+        ]
+       ]
+      }
+     ],
+     "note": "From one maker’s sheet, at 70, 150 and 400 ppm. The lines between are only a guide."
+    },
+    "try": false,
+    "job": "Headache, dizziness or an upset stomach that clears up outdoors is a warning, alarm or no alarm. Get everyone out, then call 911 from outside. Finding the source is for the fire department and a licensed tech with a meter, after the building is cleared.",
+    "rule": "OSHA’s limit for workers in general industry is 50 ppm, averaged over 8 hours. NIOSH, the federal research office, advises no more than 35. Both are for grown people at work. Neither says what is safe for a baby, an older person or somebody with a bad heart.",
+    "src": [
+     [
+      "brk-co7b01d",
+      "specification 7"
+     ],
+     [
+      "epa-co-level",
+      "Levels in Homes"
+     ],
+     [
+      "epa-co-indoor",
+      "Health Effects, and Exposure Limits"
+     ],
+     [
+      "epa-co-protect",
+      "Play it Safe"
+     ],
+     [
+      "cfr29-1910-1000",
+      "table Z-1, carbon monoxide"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You carry a meter of your own, and you checked it this morning. In a hallway it climbs to 30 ppm and stays there. The alarm on the wall is silent, and its test button works. What is going on?",
+     "a": [
+      "The alarm works, so your meter must be reading wrong",
+      "The gas is there, but the alarm stays quiet at that level",
+      "30 ppm is normal in a house, so there is nothing to find"
+     ],
+     "c": 1,
+     "not": [
+      "The test button checks the alarm’s horn and circuits. Does it say anything about the air?",
+      "",
+      "EPA gives 0.5 to 5 ppm for a home without a gas stove. How does 30 compare?"
+     ],
+     "why": "A home alarm of this kind ignores a steady 30 ppm. The gas still has a source, and it can get worse at any time. Get everyone out, call from outside, and let trained people find it.",
+     "src": [
+      [
+       "brk-co7b01d",
+       "specification 7"
+      ],
+      [
+       "epa-co-level",
+       "Levels in Homes"
+      ]
+     ]
+    }
+   ]
   },
   "Change it right": {
-   "skill": "air-06"
+   "skill": "air-06",
+   "src": [
+    [
+     "epa-air-cleaners-3",
+     "p. 38 to 39"
+    ]
+   ],
+   "deep": {
+    "title": "The thermostat does not know you are in there",
+    "say": "<p>A blower that stands still is not a blower that is off. The thermostat can call at any moment, and then the wheel starts with the rack wide open. It pulls in the dust you just shook loose, and maybe a loose bag or a sleeve. So shut the power off at the switch or the breaker, lock it, and prove it dead. Then open the rack.</p><p>The old filter is full of what you did not want to breathe. EPA suggests gloves and an <b>N95</b>, a mask made for fine dust. Move slowly, slide the filter straight into a bag, and close it there.</p>",
+    "view": {
+     "at": [
+      -2.2,
+      1.9,
+      0.4
+     ],
+     "yaw": -26,
+     "pitch": 8,
+     "dist": 6.6
+    },
+    "tags": {
+     "blowerSwitch": "This switch, not the thermostat"
+    },
+    "sum": {
+     "title": "What the new filter gave back",
+     "rows": [
+      [
+       "With the packed MERV 8",
+       695,
+       "cfm",
+       "old"
+      ],
+      [
+       "With the new one",
+       795,
+       "cfm",
+       "cfm"
+      ]
+     ],
+     "eq": "(cfm-old)/old*100",
+     "out": [
+      "More air",
+      "%",
+      0
+     ]
+    },
+    "job": "Write three things on the frame: the date, the drop, and the airflow or the blower speed. A drop means little without the airflow, because a slower blower makes a dirty filter look clean.",
+    "rule": "On the job, a worker who could be hurt if the machine starts has to lock out its power first. That is OSHA’s lockout rule for service work.",
+    "src": [
+     [
+      "epa-air-cleaners-3",
+      "p. 38"
+     ],
+     [
+      "cfr29-1910-147",
+      "paragraphs (a)(1)(i) and (a)(3)(i)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You fit a new 4 inch filter that should take about 0.13. The meter is zeroed and its tubes are tight. It reads 0.03, and the airflow is a little higher than you expected. What is the best guess?",
+     "a": [
+      "This filter is a better one than the label says",
+      "The filter went in with its arrow backward",
+      "Air is getting around the filter somewhere"
+     ],
+     "c": 2,
+     "not": [
+      "A drop this far below its sheet is too good to be true. What else would make it easy for the air?",
+      "The same sheet stands in the way, whichever side is in front. Would the drop fall this much?",
+      ""
+     ],
+     "why": "If air has an easy way past, the meter shows little drop and the blower moves more. Shut the power off, lock it out, and look for a wrong size, a bent frame or a door that does not close.",
+     "src": [
+      [
+       "epa-air-cleaners-3",
+       "p. 24 to 25"
+      ]
+     ]
+    }
+   ]
   }
  }
 }

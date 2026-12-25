@@ -3,46 +3,2222 @@
  "title": "Commercial cooling: chillers and towers",
  "stops": {
   "Where the heat goes": {
-   "skill": "big-01"
+   "skill": "big-01",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 13 to 14"
+    ],
+    [
+     "epa-towers",
+     "p. 6-8 to 6-9"
+    ]
+   ],
+   "deep": {
+    "title": "Why water climbs the building and air does not",
+    "say": "<p>For each degree, a pound of water holds about four times the heat of a pound of air. Water is also some 800 times as heavy for its size. Put the two together, and a cubic foot of water carries about 3,500 times what a cubic foot of air can.</p><p>That is why many tall buildings send water from floor to floor and use air only for the last stretch. The heat changes over at the <b>chilled water coil</b>, rows of finned tubes with water inside and room air outside. The sum shows how much air it would take to do the whole job.</p>",
+    "view": {
+     "part": [
+      "ahuCoil",
+      "ahuFan"
+     ],
+     "yaw": -22,
+     "pitch": 10,
+     "fill": 0.6
+    },
+    "mark": [
+     "ahuCoil"
+    ],
+    "tags": {
+     "ahuCoil": "Water in, air across"
+    },
+    "sum": {
+     "title": "Today’s heat, moved by air alone",
+     "rows": [
+      [
+       "Heat from the building",
+       "carried",
+       "tons"
+      ],
+      [
+       "Air cooled by",
+       20,
+       "°F",
+       "drop"
+      ]
+     ],
+     "eq": "carried*12000/(1.08*drop)",
+     "out": [
+      "Air needed",
+      "cubic feet a minute",
+      -3
+     ],
+     "note": "The 1.08 is for air near sea level. The water does it with 480 gallons a minute, about 64 cubic feet."
+    },
+    "job": "Look for the refrigerant alarm beside the machine room door before you go in. If it sounds or flashes, stay out, keep others out and call for help. Refrigerant vapor is heavier than air. It can fill a room from the floor up and push out the air you breathe.",
+    "rule": "ASHRAE Standard 15 asks for a refrigerant detector in each machinery room that sets off an alarm and starts the ventilation. Your local code says which edition counts.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 20 to 22"
+     ],
+     [
+      "kirkpatrick-2017",
+      "p. 30 and p. 75"
+     ],
+     [
+      "afpam-32-7089",
+      "p. 59"
+     ],
+     [
+      "ashraesafe",
+      "Introduction, on gas in a closed space"
+     ],
+     [
+      "ashrae15-2022-o",
+      "section 8.9.5"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The chiller and both pumps are running, but the fan on the cooling tower has stopped. What changes first?",
+     "a": [
+      "The rooms upstairs turn warm within a minute",
+      "The chilled water drops below its set point",
+      "The water going to the condenser gets warmer"
+     ],
+     "c": 2,
+     "not": [
+      "Count the loops of water between the tower and the rooms. Which one feels the fan first?",
+      "Less heat leaves at the tower. Would that make the cold end any colder?",
+      ""
+     ],
+     "why": "Without the fan, much less air passes through the tower and less water evaporates. The tower’s own loop warms up first, and then the pressure in the condenser climbs.",
+     "src": [
+      [
+       "epa-towers",
+       "p. 6-8 to 6-9"
+      ],
+      [
+       "sugarman-2007",
+       "p. 13 to 14"
+      ]
+     ]
+    }
+   ]
   },
   "Ride along with the heat": {
-   "skill": "big-01"
+   "skill": "big-01",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 13 to 14"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 72 and p. 75"
+    ]
+   ],
+   "deep": {
+    "title": "The tower gets more than the rooms gave",
+    "say": "<p>Nearly all the electricity that drives the compressor ends up as heat in the refrigerant. That heat has to leave the building too. So the tower gets two loads: what the rooms gave off, and the work it took to lift it.</p><p>One kilowatt for an hour is 3,412 Btu. The <b>lift</b> is the climb from the cold barrel to the hot one. More lift takes more power for each ton, and that sends still more heat to the tower. Slide the load and compare the two numbers. A centrifugal machine like this one is a thrifty type. In one textbook’s list, piston chillers take about a third more power for each ton.</p>",
+    "view": {
+     "at": [
+      -5,
+      6.6,
+      0
+     ],
+     "yaw": -12,
+     "pitch": 9,
+     "dist": 24
+    },
+    "mark": [
+     "chillerCompressor"
+    ],
+    "tags": {
+     "chillerCompressor": "Adds its own heat"
+    },
+    "set": {
+     "load": 200
+    },
+    "try": {
+     "key": "load",
+     "label": "Heat in the building",
+     "min": 100,
+     "max": 300,
+     "step": 10,
+     "unit": "tons"
+    },
+    "sum": {
+     "title": "What the tower has to get rid of",
+     "rows": [
+      [
+       "Heat from the building",
+       "carried",
+       "tons"
+      ],
+      [
+       "Power",
+       "power",
+       "kW per ton"
+      ]
+     ],
+     "eq": "carried*(1+power*3412/12000)",
+     "out": [
+      "Heat for the tower",
+      "tons",
+      0
+     ],
+     "note": "The pumps add a little more. They are left out here."
+    },
+    "job": "Use it to check your instruments. Work out the tons on the evaporator side and on the condenser side from flow and temperatures. The condenser side has to be the larger one, by about the power going in. If it is not, check the flow meters and thermometers before you judge the chiller.",
+    "src": [
+     [
+      "kirkpatrick-2017",
+      "p. 30 to 31 and p. 67"
+     ],
+     [
+      "sugarman-2007",
+      "p. 23"
+     ],
+     [
+      "peterson-surge",
+      "p. 60 to 61"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "By flow and temperatures, a running chiller takes in 200 tons and its condenser gives off 190. The motor draws 106 kilowatts. What do you make of it?",
+     "a": [
+      "The machine is running better than new",
+      "One of the readings must be wrong",
+      "The tower is losing heat on the way"
+     ],
+     "c": 1,
+     "not": [
+      "Even a perfect machine sends the motor’s work out through the condenser. Add it to the 200.",
+      "",
+      "The 190 was measured at the chiller itself, before the water reaches the tower."
+     ],
+     "why": "106 kilowatts is about 30 tons of heat, so the condenser should give off about 230. Heat does not disappear inside the machine. A meter or a thermometer is off.",
+     "src": [
+      [
+       "kirkpatrick-2017",
+       "p. 30 to 31 and p. 67"
+      ],
+      [
+       "sugarman-2007",
+       "p. 23"
+      ]
+     ]
+    }
+   ]
   },
   "Weigh the heat with water": {
-   "skill": "big-01"
+   "skill": "big-01",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 23"
+    ],
+    [
+     "kirkpatrick-2017",
+     "p. 30"
+    ]
+   ],
+   "deep": {
+    "title": "A small error, twenty tons wide",
+    "say": "<p>Say one of your two thermometers reads a degree too high. That counts, because each degree of difference is worth the flow divided by 24, in tons. With 480 gallons a minute, that is 20 tons.</p><p>The smaller the difference, the more the same mistake hurts. One degree wrong in ten is a tenth of the answer. One degree wrong in five is a fifth. The rule also counts on plain water, about 500 Btu an hour for each gallon a minute and degree. With 30 percent propylene <b>glycol</b>, an antifreeze, it is nearer 470. A loop that can freeze needs the number for its own mix.</p>",
+    "view": {
+     "part": [
+      "chilledOut",
+      "chilledBack"
+     ],
+     "yaw": -14,
+     "pitch": 6,
+     "fill": 0.7
+    },
+    "mark": [
+     "chilledOut",
+     "chilledBack"
+    ],
+    "tags": {
+     "chilledOut": null,
+     "chilledBack": "One probe on each pipe"
+    },
+    "set": {
+     "load": 200,
+     "gpm": 480
+    },
+    "try": {
+     "key": "load",
+     "label": "Heat in the building",
+     "min": 100,
+     "max": 300,
+     "step": 10,
+     "unit": "tons"
+    },
+    "chart": {
+     "title": "What one wrong degree does to the tons",
+     "x": [
+      "True difference",
+      "°F",
+      4,
+      16
+     ],
+     "y": [
+      "Error",
+      "%",
+      0,
+      30
+     ],
+     "lines": [
+      {
+       "name": "One degree off",
+       "pts": [
+        [
+         4,
+         25
+        ],
+        [
+         5,
+         20
+        ],
+        [
+         6,
+         16.7
+        ],
+        [
+         7,
+         14.3
+        ],
+        [
+         8,
+         12.5
+        ],
+        [
+         10,
+         10
+        ],
+        [
+         12,
+         8.3
+        ],
+        [
+         14,
+         7.1
+        ],
+        [
+         16,
+         6.25
+        ]
+       ]
+      }
+     ]
+    },
+    "sum": {
+     "title": "One degree off, right now",
+     "rows": [
+      [
+       "Difference",
+       "diff",
+       "°F"
+      ]
+     ],
+     "eq": "100/diff",
+     "out": [
+      "The tons are wrong by",
+      "percent",
+      0
+     ]
+    },
+    "job": "Before you trust a small difference, stir a bucket of ice and water and put both probes in it. Each should read 32°F. Write down how far each one is off, and correct your readings by that much.",
+    "src": [
+     [
+      "sugarman-2007",
+      "p. 23"
+     ],
+     [
+      "coolprop",
+      "water and 30 percent propylene glycol at 49°F; ice melts at 32°F"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A chiller moves 480 gallons a minute. Your probes read 54°F coming back and 44°F going out. In a bucket of ice water the first one reads 33 and the second reads 32. How many tons is it really?",
+     "a": [
+      "About 200 tons",
+      "About 180 tons",
+      "About 220 tons"
+     ],
+     "c": 1,
+     "not": [
+      "That trusts both probes. What should the first one have read in ice water?",
+      "",
+      "The first probe reads too high. Does that make the true difference bigger or smaller?"
+     ],
+     "why": "The water really comes back at 53°F, so the difference is 9 degrees. 480 × 9 ÷ 24 is 180 tons.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 23"
+      ],
+      [
+       "coolprop",
+       "ice melts at 32°F"
+      ]
+     ]
+    }
+   ]
   },
   "Gallons for each ton": {
-   "skill": "big-01"
+   "skill": "big-01",
+   "src": [
+    [
+     "sugarman-2007",
+     "p. 23"
+    ],
+    [
+     "idea-district-cooling-2008",
+     "p. 27, Table 5-1"
+    ]
+   ],
+   "deep": {
+    "title": "Fewer gallons, if they come back warm",
+    "say": "<p>Ten degrees is a habit, not a law of nature. If the water picks up 15 instead, the same tons need a third less of it. That means smaller pipes, a smaller pump and less pumping power.</p><p>The catch sits in the coils. Slower water gives up its cold less easily, so the design has to make up for it, often with colder water. A common trouble runs the other way and is called <b>low delta T</b>. Delta T is the difference between water going out and water coming back. When it shrinks, a flood of water does little work, and a second chiller may start just to keep up with the flow.</p>",
+    "view": {
+     "part": "chilledPump",
+     "yaw": -30,
+     "pitch": 14,
+     "fill": 0.62
+    },
+    "mark": [
+     "chilledPump"
+    ],
+    "set": {
+     "load": 300,
+     "gpm": 720
+    },
+    "try": {
+     "key": "gpm",
+     "label": "Chilled water",
+     "min": 480,
+     "max": 840,
+     "step": 20,
+     "unit": "gal/min"
+    },
+    "chart": {
+     "title": "300 tons, with more or less water",
+     "x": [
+      "Chilled water",
+      "gal/min",
+      480,
+      840
+     ],
+     "y": [
+      "Difference",
+      "°F",
+      0,
+      16
+     ],
+     "lines": [
+      {
+       "name": "Difference",
+       "vary": "gpm",
+       "read": "diff"
+      }
+     ],
+     "dot": [
+      "gpm",
+      "diff"
+     ]
+    },
+    "sum": {
+     "title": "Water for each ton",
+     "rows": [
+      [
+       "Chilled water",
+       "gpm",
+       "gal/min"
+      ],
+      [
+       "Heat carried",
+       "carried",
+       "tons"
+      ]
+     ],
+     "eq": "gpm/carried",
+     "out": [
+      "Each ton gets",
+      "gal/min",
+      2
+     ]
+    },
+    "job": "A difference of 5 degrees on a hot afternoon usually means water is getting by without doing its work. Look for dirt on a coil, or a control valve that leaks or lets water bypass it. A trained person locks out the air handler’s fan and proves it dead before the door opens. Do not choke the chiller to fix it: below the maker’s smallest flow the tubes can freeze.",
+    "src": [
+     [
+      "idea-district-cooling-2008",
+      "p. 18 to 20, p. 27 and p. 29"
+     ],
+     [
+      "sugarman-2007",
+      "p. 23"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A plant has two chillers. Each is made for 300 tons and 720 gallons a minute. Today the building needs 300 tons, but the water comes back only 5 degrees warmer. How much water does it draw?",
+     "a": [
+      "About 2,880 gallons a minute",
+      "About 720 gallons a minute",
+      "About 1,440 gallons a minute"
+     ],
+     "c": 2,
+     "not": [
+      "Put that back into the rule with 5 degrees. How many tons would it carry?",
+      "That is the flow at 10 degrees. How much does each gallon carry now?",
+      ""
+     ],
+     "why": "300 × 24 ÷ 5 is 1,440. That is the full flow of both chillers for the load of one, so the second one may have to run.",
+     "src": [
+      [
+       "idea-district-cooling-2008",
+       "p. 18 to 19"
+      ],
+      [
+       "sugarman-2007",
+       "p. 23"
+      ]
+     ]
+    }
+   ]
   },
   "Inside the barrel": {
-   "skill": "big-01"
+   "skill": "big-01",
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 72"
+    ],
+    [
+     "peterson-surge",
+     "p. 60"
+    ]
+   ],
+   "deep": {
+    "title": "Straight tubes are made to be brushed",
+    "say": "<p>Whatever settles out of the water ends up inside a straight tube, where a brush can reach it. On the outside, down between hundreds of tubes, nobody could clean it well. So the outside is left to the refrigerant, which boils there and leaves no scale.</p><p>You judge this barrel by its <b>evaporator approach</b>: the water leaving, minus the temperature where the refrigerant boils. A film on the tube wall holds heat back. Then the refrigerant has to boil colder to do the same work, and the gap opens. More load widens it as well. So can a low charge, because these tubes are meant to lie under liquid refrigerant.</p>",
+    "view": {
+     "part": "evapSheet",
+     "yaw": 48,
+     "pitch": 10,
+     "fill": 1.15
+    },
+    "mark": [
+     "evapSheet"
+    ],
+    "tags": {
+     "evapSheet": "Water turns back here"
+    },
+    "set": {
+     "load": 200,
+     "gpm": 480
+    },
+    "try": {
+     "key": "load",
+     "label": "Heat in the building",
+     "min": 100,
+     "max": 300,
+     "step": 10,
+     "unit": "tons"
+    },
+    "chart": {
+     "title": "Clean tubes, more or less load",
+     "x": [
+      "Load",
+      "tons",
+      100,
+      300
+     ],
+     "y": [
+      "Temperature",
+      "°F",
+      38,
+      48
+     ],
+     "lines": [
+      {
+       "name": "Water leaving",
+       "pts": [
+        [
+         100,
+         44
+        ],
+        [
+         300,
+         44
+        ]
+       ]
+      },
+      {
+       "name": "Refrigerant boils at",
+       "vary": "load",
+       "read": "evap"
+      }
+     ],
+     "dot": [
+      "load",
+      "evap"
+     ],
+     "note": "Worked out by the machine in this lesson."
+    },
+    "sum": {
+     "title": "Evaporator approach",
+     "rows": [
+      [
+       "Chilled water out",
+       "out",
+       "°F"
+      ],
+      [
+       "Refrigerant boils at",
+       "evap",
+       "°F"
+      ]
+     ],
+     "eq": "out-evap",
+     "out": [
+      "Approach",
+      "°F",
+      0
+     ]
+    },
+    "job": "Write the gap down on every visit, at about the same load and flow. If it creeps up, have a certified tech check the charge before anyone blames the tubes. An end comes off only after that. First lock out the chiller and its pumps, prove them dead, and drain the water.",
+    "src": [
+     [
+      "peterson-surge",
+      "p. 60 and p. 66"
+     ],
+     [
+      "ufm-3-230-13",
+      "p. 111"
+     ],
+     [
+      "cfr29-1910-147",
+      "paragraphs (c)(1) and (d)(6)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "One of these copper tubes wears through while the chiller and its pumps are running. Which way does the leak go?",
+     "a": [
+      "Water is pushed in among the refrigerant",
+      "Refrigerant is pushed out into the water",
+      "Neither, as long as the purge is running"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "The pump pushes on the water. What does the gauge say about the refrigerant side?",
+      "The purge takes gas off the condenser. Does that close a hole in a tube down here?"
+     ],
+     "why": "The refrigerant side is in a vacuum and the pumped water is above the pressure of the air. So water goes in, where it makes acid and rust. Shut the machine down and call a tech who knows chillers.",
+     "src": [
+      [
+       "afpam-32-7089",
+       "p. 73"
+      ]
+     ],
+     "skill": "big-08"
+    }
+   ]
   },
   "Pressure below zero": {
-   "skill": "big-08"
+   "skill": "big-08",
+   "src": [
+    [
+     "cfr82-152",
+     "Low-pressure appliance"
+    ],
+    [
+     "epatopics",
+     "Type 3, Leak Detection"
+    ],
+    [
+     "afpam-32-7089",
+     "p. 73"
+    ]
+   ],
+   "deep": {
+    "title": "The same leak can run both ways",
+    "say": "<p>Refrigerant pushes less when it is colder. Down near 42°F this one, <b>R-1233zd(E)</b>, pushes with about 9 pounds on each square inch. The air around the machine pushes with nearly 15. That is why air wins. A count that starts at a perfect vacuum is called <b>absolute pressure</b>, or psia.</p><p>Stop the machine in a warm room and the picture can turn around. At about 65°F this refrigerant pushes as hard as the air outside. Above that it leaks out through the same bad gasket. R-123, found in many older machines, gets there only at 82°F. So it usually pulls air in even while it rests.</p>",
+    "view": {
+     "at": [
+      -4.8,
+      3.4,
+      1.0
+     ],
+     "yaw": 38,
+     "pitch": 10,
+     "dist": 8
+    },
+    "mark": [
+     "headGasket"
+    ],
+    "set": {
+     "load": 200,
+     "leak": 0,
+     "air": 0
+    },
+    "try": false,
+    "chart": {
+     "title": "How hard each one pushes",
+     "x": [
+      "Temperature",
+      "°F",
+      30,
+      100
+     ],
+     "y": [
+      "Absolute pressure",
+      "psia",
+      0,
+      30
+     ],
+     "lines": [
+      {
+       "name": "R-1233zd(E)",
+       "pts": [
+        [
+         30,
+         6.7
+        ],
+        [
+         40,
+         8.5
+        ],
+        [
+         50,
+         10.7
+        ],
+        [
+         60,
+         13.3
+        ],
+        [
+         70,
+         16.4
+        ],
+        [
+         80,
+         20.1
+        ],
+        [
+         90,
+         24.3
+        ],
+        [
+         100,
+         29.2
+        ]
+       ]
+      },
+      {
+       "name": "R-123",
+       "pts": [
+        [
+         30,
+         4.5
+        ],
+        [
+         40,
+         5.8
+        ],
+        [
+         50,
+         7.3
+        ],
+        [
+         60,
+         9.2
+        ],
+        [
+         70,
+         11.4
+        ],
+        [
+         80,
+         14.1
+        ],
+        [
+         90,
+         17.2
+        ],
+        [
+         100,
+         20.8
+        ]
+       ]
+      }
+     ],
+     "limits": [
+      {
+       "y": 14.7,
+       "name": "Air at sea level"
+      }
+     ],
+     "dot": [
+      "evap",
+      9.0
+     ],
+     "dotName": "Now"
+    },
+    "sum": {
+     "title": "From the gauge to absolute",
+     "rows": [
+      [
+       "Air at sea level",
+       14.7,
+       "psia",
+       "air"
+      ],
+      [
+       "Evaporator",
+       "vac",
+       "in. Hg vacuum"
+      ]
+     ],
+     "eq": "air-vac/2.036",
+     "out": [
+      "Inside the barrel",
+      "psia",
+      1
+     ],
+     "note": "About 2.04 inches of mercury make one pound on a square inch."
+    },
+    "job": "A quiet machine room is not proof of clean air. Vapor from an idle chiller sinks and spreads along the floor, so one Air Force guide puts the detector 18 inches up. If the alarm has gone off, stay out until trained people have aired the room and tested it.",
+    "src": [
+     [
+      "coolprop",
+      "the curves on the chart"
+     ],
+     [
+      "afpam-32-7089",
+      "p. 59 and p. 73 to 74"
+     ],
+     [
+      "sugarman-2007",
+      "p. 24"
+     ],
+     [
+      "ashraesafe",
+      "Introduction, on gas in a closed space"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Two chillers stand idle side by side, each with the same bad gasket. One gauge reads 5 inches of vacuum, the other 2 psig. What do the leaks do?",
+     "a": [
+      "Air goes into the first, refrigerant leaves the second",
+      "Air goes into both, because both are low-pressure machines",
+      "Refrigerant leaves both, because neither one is running"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Look at the second gauge again. Which side pushes harder there?",
+      "Look at the first gauge again. Is it above or below the pressure of the room?"
+     ],
+     "why": "A leak runs from the higher pressure to the lower one. The kind of machine does not decide it, and neither does the switch. The gauge does.",
+     "src": [
+      [
+       "afpam-32-7089",
+       "p. 73 to 74"
+      ],
+      [
+       "coolprop",
+       "R-123 and R-1233zd(E) at room temperature"
+      ]
+     ]
+    }
+   ]
   },
   "The box that hides a leak": {
-   "skill": "big-08"
+   "skill": "big-08",
+   "src": [
+    [
+     "epatopics",
+     "Type 3, Leak Detection"
+    ],
+    [
+     "afpam-32-7089",
+     "p. 59 and p. 72"
+    ],
+    [
+     "ufgs-236410",
+     "section 2.6.14"
+    ]
+   ],
+   "deep": {
+    "title": "When a few minutes become an hour",
+    "say": "<p>A little air gets into nearly any machine that works in a vacuum, so a few minutes of purging is no reason to worry. One Air Force guide draws the line at about an hour a week. Above that, look for a leak. It calls this a guideline: the chiller’s maker has the number for yours.</p><p>On this chart the line is crossed in the first week, long before anyone upstairs feels a thing. Waiting costs refrigerant, because some vapor leaves with the air. The same guide says older units lost up to 7 pounds for each pound of air. A <b>high-efficiency purge</b> can lose as little as a twentieth of a pound.</p>",
+    "view": {
+     "at": [
+      -4.5,
+      5.4,
+      -2.1
+     ],
+     "yaw": 36,
+     "pitch": 13,
+     "dist": 5.8
+    },
+    "mark": [
+     "purgeUnit"
+    ],
+    "try": false,
+    "chart": {
+     "title": "A leak that grows, week by week",
+     "x": [
+      "Weeks since it began",
+      "",
+      0,
+      10
+     ],
+     "y": [
+      "Purge run time",
+      "hours a week",
+      0,
+      12
+     ],
+     "lines": [
+      {
+       "name": "This machine",
+       "pts": [
+        [
+         0,
+         0.4
+        ],
+        [
+         1,
+         1.5
+        ],
+        [
+         2,
+         2.6
+        ],
+        [
+         3,
+         3.7
+        ],
+        [
+         4,
+         4.8
+        ],
+        [
+         5,
+         5.9
+        ],
+        [
+         6,
+         7
+        ],
+        [
+         7,
+         8.1
+        ],
+        [
+         8,
+         9.2
+        ],
+        [
+         9,
+         10.3
+        ],
+        [
+         10,
+         11.4
+        ]
+       ]
+      }
+     ],
+     "limits": [
+      {
+       "y": 1,
+       "name": "One guide’s mark"
+      }
+     ],
+     "note": "Worked out by the machine in this lesson. A real leak grows at its own pace."
+    },
+    "sum": {
+     "title": "Refrigerant lost with 20 pounds of air",
+     "rows": [
+      [
+       "Air thrown out, as an example",
+       20,
+       "pounds",
+       "air"
+      ],
+      [
+       "Older purge loses",
+       7,
+       "pounds per pound",
+       "old"
+      ],
+      [
+       "High-efficiency purge loses",
+       0.05,
+       "pounds per pound",
+       "new"
+      ]
+     ],
+     "eq": "air*(old-new)",
+     "out": [
+      "The old one loses more by",
+      "pounds",
+      0
+     ],
+     "note": "7 is the high end for older units, .05 the low end for new ones."
+    },
+    "job": "Read the purge’s run time meter on every visit and write it in the log with the date. A meter that has not moved at all deserves a second look. A purge that is switched off or broken also reads zero, and then air builds up in the condenser.",
+    "rule": "On a comfort cooling chiller with 50 pounds or more of an ozone-depleting refrigerant such as R-123, a leak rate above 10 percent a year means the owner has to act. A repair normally has 30 days. What the purge throws out counts too, unless it is caught and destroyed the way paragraph (k) of 40 CFR 82.157 asks.",
+    "src": [
+     [
+      "afpam-32-7089",
+      "p. 59, p. 72, p. 74 and p. 83"
+     ],
+     [
+      "ufgs-236410",
+      "section 2.6.14"
+     ],
+     [
+      "cfr82-157",
+      "paragraphs (a), (b), (c)(2)(iii), (d) and (k)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A chiller has run all summer. On July 1 the purge’s run time meter reads 412 hours. On July 29 it reads 418. What goes in the log?",
+     "a": [
+      "6 hours a week, so shut the chiller down today",
+      "1.5 hours a week, so start looking for a leak",
+      "Under 1 hour a week, so there is nothing to do"
+     ],
+     "c": 1,
+     "not": [
+      "Six hours is the whole difference. How many weeks lie between the two dates?",
+      "",
+      "Subtract the two readings. How many hours would the meter gain in that time at 1 hour a week?"
+     ],
+     "why": "6 hours in 4 weeks is 1.5 hours a week. One guide takes more than about 1 as a sign of a leak. If the chiller’s maker gives another number, go by that one.",
+     "src": [
+      [
+       "afpam-32-7089",
+       "p. 59 and p. 83"
+      ]
+     ]
+    }
+   ]
   },
   "Before you open it up": {
-   "skill": "big-10"
+   "skill": "big-10",
+   "src": [
+    [
+     "cfr82-156",
+     "Table 1"
+    ],
+    [
+     "epatopics",
+     "Type 3, Recovery Techniques"
+    ],
+    [
+     "idea-district-cooling-2008",
+     "p. 20"
+    ]
+   ],
+   "deep": {
+    "title": "Colder than ice, long before the end",
+    "say": "<p>Liquid refrigerant boils colder as the pressure drops. R-123 reaches 32°F at about 20 inches of vacuum, and R-1233zd(E) at about 16. The job ends near 29. So for the last part of it, any liquid left behind is cold enough to freeze water.</p><p>That goes for <b>both</b> barrels. The evaporator gets the attention, but the condenser holds refrigerant and water-filled tubes too. Keep water moving through each one, or drain it, before the recovery starts. At the end, stop the machine and wait a few minutes. If the pressure climbs again, some liquid is still boiling off, or air is leaking in. You are not done yet.</p>",
+    "view": {
+     "at": [
+      -8.6,
+      3.7,
+      0
+     ],
+     "yaw": -14,
+     "pitch": 20,
+     "dist": 12
+    },
+    "mark": [
+     "evapTubes",
+     "condTubes"
+    ],
+    "tags": {
+     "evapTubes": "Water moving or drained",
+     "condTubes": "This one too"
+    },
+    "try": false,
+    "chart": {
+     "title": "Falling pressure, falling boiling point",
+     "x": [
+      "Vacuum",
+      "in. Hg",
+      0,
+      29
+     ],
+     "y": [
+      "Boils at",
+      "°F",
+      -60,
+      90
+     ],
+     "lines": [
+      {
+       "name": "R-1233zd(E)",
+       "pts": [
+        [
+         0,
+         64.6
+        ],
+        [
+         5,
+         56.1
+        ],
+        [
+         10,
+         46
+        ],
+        [
+         15,
+         33.7
+        ],
+        [
+         20,
+         17.4
+        ],
+        [
+         22,
+         9
+        ],
+        [
+         24,
+         -1.4
+        ],
+        [
+         26,
+         -15.2
+        ],
+        [
+         27,
+         -24.5
+        ],
+        [
+         28,
+         -36.9
+        ],
+        [
+         28.94,
+         -55.1
+        ]
+       ]
+      },
+      {
+       "name": "R-123",
+       "pts": [
+        [
+         0,
+         82.1
+        ],
+        [
+         5,
+         73.2
+        ],
+        [
+         10,
+         62.7
+        ],
+        [
+         15,
+         50
+        ],
+        [
+         20,
+         33.1
+        ],
+        [
+         22,
+         24.4
+        ],
+        [
+         24,
+         13.6
+        ],
+        [
+         26,
+         -0.6
+        ],
+        [
+         27,
+         -10.2
+        ],
+        [
+         28,
+         -23.1
+        ],
+        [
+         28.94,
+         -42
+        ]
+       ]
+      }
+     ],
+     "limits": [
+      {
+       "y": 32,
+       "name": "Water freezes"
+      }
+     ]
+    },
+    "job": "Goggles and gloves on and fresh air moving, before a hose goes on. Prove the flow through both barrels, or drain them. If a pump trips, stop the recovery at once. This is work for a tech with Section 608 Type III or Universal certification, or a registered apprentice with that tech watching the whole time.",
+    "rule": "For a major repair on a low-pressure appliance, 40 CFR 82.156, Table 1, asks for 25 mm Hg absolute, no matter when the recovery machine was built. The tech has to check that level before opening it. Paragraph (a)(2) says what to do when a leak keeps the machine from getting there.",
+    "src": [
+     [
+      "coolprop",
+      "the curves on the chart"
+     ],
+     [
+      "cfr82-156",
+      "paragraphs (a), (a)(1) and (a)(2), and Table 1"
+     ],
+     [
+      "epatopics",
+      "Type 3, Recovery Techniques and Recovery Requirements; Core, Safety"
+     ],
+     [
+      "cfr82-161",
+      "paragraphs (a)(1)(iii), (a)(1)(iv) and (a)(2)"
+     ],
+     [
+      "ashraesafe",
+      "Personal protection"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Recovery is well along, and the gauge shows 22 inches of vacuum. A breaker trips and both water pumps stop. What do you do first?",
+     "a": [
+      "Speed the recovery up, to finish before ice can form",
+      "Stop the recovery, then restore the flow or drain it",
+      "Carry on, because the water in the tubes is still at 50°F"
+     ],
+     "c": 1,
+     "not": [
+      "Pulling harder drops the pressure faster. What does that do to the liquid still in there?",
+      "",
+      "How cold is refrigerant that boils at 22 inches? How long will still water last against it?"
+     ],
+     "why": "At 22 inches the liquid boils far below freezing, and water that stands still can turn to ice and split the tubes. Stopping the recovery stops the cold.",
+     "src": [
+      [
+       "epatopics",
+       "Type 3, Recovery Techniques"
+      ],
+      [
+       "coolprop",
+       "R-123 and R-1233zd(E) at 22 inches"
+      ]
+     ]
+    }
+   ]
   },
   "Test it gently": {
-   "skill": "big-09"
+   "skill": "big-09",
+   "src": [
+    [
+     "epatopics",
+     "Type 3"
+    ],
+    [
+     "afpam-32-7089",
+     "p. 73"
+    ],
+    [
+     "ashrae-ic15-5",
+     "Question 2"
+    ],
+    [
+     "ufgs-236410",
+     "2.7.2"
+    ]
+   ],
+   "deep": {
+    "title": "Ten pounds grow into six tons",
+    "say": "<p>A small pressure becomes a big push on a big plate, because it presses on every square inch of it. The sum works it out for an end 40 inches wide. Nobody stands in front of an end plate during a test.</p><p>Nitrogen goes in only when the refrigerant is out. With a charge inside, the machine is warmed instead, with warm water or a heater made for it. The refrigerant raises its own pressure, and nothing has to be purged out later. After the nitrogen comes a second test, in a deep vacuum. The pump is shut off, and the gauge is watched for hours. A slow climb means a small leak or leftover water.</p>",
+    "view": {
+     "at": [
+      -5.8,
+      4.2,
+      1.8
+     ],
+     "yaw": 16,
+     "pitch": 10,
+     "dist": 7.4
+    },
+    "mark": [
+     "ruptureDisc"
+    ],
+    "tags": {
+     "ruptureDisc": "Lets go before the shell"
+    },
+    "try": false,
+    "sum": {
+     "title": "Push on one end of the barrel",
+     "rows": [
+      [
+       "Nitrogen",
+       10,
+       "psig",
+       "psi"
+      ],
+      [
+       "Width of the end, as an example",
+       40,
+       "inches",
+       "wide"
+      ]
+     ],
+     "eq": "psi*0.7854*wide*wide",
+     "out": [
+      "Total push",
+      "pounds",
+      -2
+     ],
+     "note": "A ton of weight is 2,000 pounds."
+    },
+    "job": "The chiller stays locked out. Goggles on, cylinder strapped. Use a regulator with a relief valve after it, set no higher than the chiller maker’s limit. Open slowly, then shut the tank valve while you wait. Let the nitrogen out through a valve, outdoors or with fresh air moving. This takes a certified tech, or a registered apprentice with one watching the whole time.",
+    "rule": "A repair that is not major can be done with the charge inside, once the machine is brought up to 0 psig. If the refrigerant boils at or below 85°F, 40 CFR 82.156(a)(1)(ii) forbids nitrogen for that. R-123 and R-1233zd(E) both boil below 85.",
+    "src": [
+     [
+      "afpam-32-7089",
+      "p. 73 to 74"
+     ],
+     [
+      "cfr82-156",
+      "paragraph (a)(1)(ii)"
+     ],
+     [
+      "epatopics",
+      "Type 3, Leak Detection; Core, Safety"
+     ],
+     [
+      "coolprop",
+      "boiling points of R-123 and R-1233zd(E)"
+     ],
+     [
+      "cfr82-161",
+      "paragraphs (a)(1)(iii), (a)(1)(iv) and (a)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "In the evening an empty chiller holds 10 psig of nitrogen at 65°F, and the tank valve is shut. By morning the room is at 85°F and the gauge reads nearly 11. What does that tell you?",
+     "a": [
+      "Air has leaked in through the new gasket overnight",
+      "The gasket is sealing better as it settles into place",
+      "The gas got warmer, so correct for that before you judge"
+     ],
+     "c": 2,
+     "not": [
+      "Which side has the higher pressure? Air cannot flow uphill into 10 psig.",
+      "A better seal can stop a loss. Can it add pressure?",
+      ""
+     ],
+     "why": "Warm gas pushes harder: 24.7 psia grows by about 4 percent, to 25.6. That is also over the 10 psig limit, so let some out, and start lower when the room will warm up.",
+     "src": [
+      [
+       "afpam-32-7089",
+       "p. 74"
+      ],
+      [
+       "sugarman-2007",
+       "p. 24"
+      ],
+      [
+       "coolprop",
+       "nitrogen at 65°F and 85°F"
+      ]
+     ]
+    }
+   ]
   },
   "Rain in a box": {
-   "skill": "big-02"
+   "skill": "big-02",
+   "src": [
+    [
+     "epa-towers",
+     "p. 6-8 to 6-9"
+    ],
+    [
+     "ufm-3-230-13",
+     "p. 101 and p. 105"
+    ],
+    [
+     "peterson-tower-2016",
+     "p. 53"
+    ]
+   ],
+   "deep": {
+    "title": "One pound leaves, a thousand pounds cool",
+    "say": "<p>Evaporating takes far more heat than warming does, about 1,000 Btu for each pound. So one pound of water that turns to vapor can cool a thousand other pounds by a degree. The loss stays small: about 1 percent of the water for 10 degrees of range.</p><p>Extra load does two things here. It widens the range, and it also widens the <b>approach</b>, the gap between the water leaving and the wet bulb. Push the slider and watch both lines climb, with the same clean tower and the same weather. A full building on a busy afternoon can make a healthy tower look tired.</p>",
+    "view": {
+     "at": [
+      12.6,
+      10.6,
+      1
+     ],
+     "yaw": -26,
+     "pitch": 8,
+     "dist": 22
+    },
+    "mark": [
+     "towerFill"
+    ],
+    "set": {
+     "load": 200,
+     "wb": 78,
+     "fill": 1,
+     "fan": 1,
+     "towerGpm": 900
+    },
+    "try": {
+     "key": "load",
+     "label": "Heat from the building",
+     "min": 100,
+     "max": 300,
+     "step": 10,
+     "unit": "tons"
+    },
+    "chart": {
+     "title": "Load moves both numbers",
+     "x": [
+      "Load",
+      "tons",
+      100,
+      300
+     ],
+     "y": [
+      "Degrees",
+      "°F",
+      0,
+      10
+     ],
+     "lines": [
+      {
+       "name": "Range",
+       "vary": "load",
+       "read": "range"
+      },
+      {
+       "name": "Approach",
+       "vary": "load",
+       "read": "app"
+      }
+     ],
+     "dot": [
+      "load",
+      "app"
+     ],
+     "dotName": "Now",
+     "note": "Worked out by the machine in this lesson, at 78°F wet bulb."
+    },
+    "sum": {
+     "title": "How little water does the work",
+     "rows": [
+      [
+       "Evaporates",
+       "smoke",
+       "gal/min"
+      ],
+      [
+       "Water over the fill",
+       "towerGpm",
+       "gal/min"
+      ]
+     ],
+     "eq": "100*smoke/towerGpm",
+     "out": [
+      "Share that leaves",
+      "percent",
+      2
+     ]
+    },
+    "job": "A wide range is no medal for the tower. When less water flows, each gallon arrives hotter and the range grows as well. Compare the pump’s two pressure gauges with last season’s before you praise or blame the tower.",
+    "src": [
+     [
+      "ufm-3-230-13",
+      "p. 105 and p. 110"
+     ],
+     [
+      "epa-towers",
+      "p. 6-9"
+     ],
+     [
+      "peterson-tower-2016",
+      "p. 50 and p. 53"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A tower’s range went from 6 degrees to 12, while the building’s load stayed the same. What happened?",
+     "a": [
+      "The tower water slowed to about half its flow",
+      "The outdoor wet bulb fell by about 6 degrees",
+      "The fan began to pull twice as much air"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "A lower wet bulb cools the water coming in as well as the water going out. What happens to the gap between them?",
+      "More air lowers both temperatures. Who decides how many degrees the heat adds?"
+     ],
+     "why": "Heat is gallons times degrees. With the same heat and twice the degrees, only half the gallons are moving. A plugged strainer or a closing valve can do that.",
+     "src": [
+      [
+       "sugarman-2007",
+       "p. 23"
+      ],
+      [
+       "peterson-tower-2016",
+       "p. 53"
+      ]
+     ]
+    }
+   ]
   },
   "The coldest it can get": {
-   "skill": "big-02"
+   "skill": "big-02",
+   "src": [
+    [
+     "kirkpatrick-2017",
+     "p. 12 and p. 75"
+    ],
+    [
+     "sugarman-2007",
+     "p. 26"
+    ],
+    [
+     "peterson-tower-2016",
+     "p. 50 and p. 53"
+    ]
+   ],
+   "deep": {
+    "title": "Hot and dry beats warm and damp",
+    "say": "<p>Phoenix plans for air at 110°F with a wet bulb near 69. Houston plans for 97°F with a wet bulb near 78. The hotter city gets the colder tower water. The <b>dry bulb</b>, the ordinary air temperature, hardly matters to a tower.</p><p>Now look at the space between the two lines on the chart. It opens up toward the dry end, with the same tower and the same load. Cool air takes up less vapor for each degree it warms, so each pound of it carries off less heat. One design guide has a tower built for a 7 degree approach reach only about 75°F water at a 60°F wet bulb. That is a gap of 15.</p>",
+    "view": {
+     "at": [
+      11,
+      9.6,
+      1.4
+     ],
+     "yaw": -24,
+     "pitch": 6,
+     "dist": 20
+    },
+    "mark": [
+     "wetSock"
+    ],
+    "set": {
+     "load": 200,
+     "wb": 78,
+     "fill": 1,
+     "fan": 1
+    },
+    "try": {
+     "key": "wb",
+     "label": "Outdoor wet bulb",
+     "min": 60,
+     "max": 80,
+     "step": 1,
+     "unit": "°F"
+    },
+    "chart": {
+     "title": "Same tower, same load, drier air",
+     "x": [
+      "Outdoor wet bulb",
+      "°F",
+      60,
+      80
+     ],
+     "y": [
+      "Temperature",
+      "°F",
+      55,
+      90
+     ],
+     "lines": [
+      {
+       "name": "Water leaving",
+       "vary": "wb",
+       "read": "tout"
+      },
+      {
+       "name": "Wet bulb",
+       "pts": [
+        [
+         60,
+         60
+        ],
+        [
+         80,
+         80
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "wb",
+      "tout"
+     ],
+     "note": "Worked out by the machine in this lesson, at 200 tons."
+    },
+    "sum": {
+     "title": "Approach at this wet bulb",
+     "rows": [
+      [
+       "Out of the tower",
+       "tout",
+       "°F"
+      ],
+      [
+       "Outdoor wet bulb",
+       "wb",
+       "°F"
+      ]
+     ],
+     "eq": "tout-wb",
+     "out": [
+      "Approach",
+      "°F",
+      0
+     ]
+    },
+    "job": "Take the wet bulb twice: upwind of the tower, and where its air goes in. Use a clean wick, moving air and no sun. Keep out of the mist and away from the roof’s edge. If the reading is higher at the tower, the tower is breathing in its own damp air. That is called recirculation. A wall or a screen close by can cause it.",
+    "src": [
+     [
+      "kirkpatrick-2017",
+      "p. 14"
+     ],
+     [
+      "idea-district-cooling-2008",
+      "p. 81"
+     ],
+     [
+      "peterson-tower-2016",
+      "p. 50 and p. 53"
+     ],
+     [
+      "suncam-302",
+      "p. 18 to 19"
+     ],
+     [
+      "sugarman-2007",
+      "p. 26"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Upwind of a tower the wet bulb is 74°F. At its air inlet it is 78°F, beside a new privacy wall. The water leaves at 82°F. What is going on?",
+     "a": [
+      "The tower does well with the air it gets, but that air is its own",
+      "The fill is dirty, because 8 degrees is too wide for any tower",
+      "The water has gone below the wet bulb, so a reading is wrong"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Which wet bulb does the tower feel? Work out the gap from there.",
+      "Compare 82 with both wet bulbs. Which way is it off?"
+     ],
+     "why": "From the air it breathes, the tower is only 4 degrees away. The wall sends damp air around again and costs it the other 4. The cure is at the wall, not at the fill.",
+     "src": [
+      [
+       "peterson-tower-2016",
+       "p. 50 and p. 53"
+      ],
+      [
+       "suncam-302",
+       "p. 18 to 19"
+      ]
+     ]
+    }
+   ]
   },
   "Same weather, worse tower": {
-   "skill": "big-02"
+   "skill": "big-02",
+   "src": [
+    [
+     "peterson-surge",
+     "p. 62"
+    ],
+    [
+     "epa-legion",
+     "p. 1"
+    ],
+    [
+     "cfr29-1910-147"
+    ],
+    [
+     "cfr29-1910-146"
+    ]
+   ],
+   "deep": {
+    "title": "A fair test holds three things still",
+    "say": "<p>Load, water flow and wet bulb each move the approach, even in a perfect tower. Compare two days only when all three match. If the gap has grown then, the tower itself has changed.</p><p>Half-plugged fill still cools, which is what keeps this fault quiet. At a light load the extra gap is small and easy to miss. With the whole building running it is at its widest, and the chiller pays for each degree. A fan that turns too slowly gives the same picture. So do plugged <b>nozzles</b> or distribution holes, the openings that spread the water. Check those two before you order new fill.</p>",
+    "view": {
+     "at": [
+      11.8,
+      9.9,
+      2.4
+     ],
+     "yaw": -22,
+     "pitch": 7,
+     "dist": 17
+    },
+    "mark": [
+     "towerFill"
+    ],
+    "set": {
+     "load": 200,
+     "wb": 78,
+     "fan": 1,
+     "fill": 0.5,
+     "towerGpm": 900
+    },
+    "try": {
+     "key": "fill",
+     "label": "Share of the fill that is open",
+     "min": 0.5,
+     "max": 1,
+     "step": 0.05,
+     "unit": "",
+     "digits": 2
+    },
+    "chart": {
+     "title": "What half the fill costs",
+     "x": [
+      "Load",
+      "tons",
+      100,
+      300
+     ],
+     "y": [
+      "Approach",
+      "°F",
+      0,
+      14
+     ],
+     "lines": [
+      {
+       "name": "Half plugged",
+       "pts": [
+        [
+         100,
+         4.7
+        ],
+        [
+         125,
+         5.7
+        ],
+        [
+         150,
+         6.7
+        ],
+        [
+         175,
+         7.6
+        ],
+        [
+         200,
+         8.5
+        ],
+        [
+         225,
+         9.4
+        ],
+        [
+         250,
+         10.3
+        ],
+        [
+         275,
+         11.1
+        ],
+        [
+         300,
+         11.6
+        ]
+       ]
+      },
+      {
+       "name": "Clean",
+       "pts": [
+        [
+         100,
+         2.6
+        ],
+        [
+         125,
+         3.1
+        ],
+        [
+         150,
+         3.7
+        ],
+        [
+         175,
+         4.2
+        ],
+        [
+         200,
+         4.7
+        ],
+        [
+         225,
+         5.2
+        ],
+        [
+         250,
+         5.7
+        ],
+        [
+         275,
+         6.2
+        ],
+        [
+         300,
+         6.6
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "load",
+      "app"
+     ],
+     "dotName": "Now",
+     "note": "Worked out by the machine in this lesson, at 78°F wet bulb and the same water flow."
+    },
+    "job": "Climbing in is a job for trained people. First the fan and the pump are locked out and proved dead. Then come fall protection, the respirator the site’s plan names, and a trained person who stays outside. Never go in alone. Old fill can hold germs, and people catch Legionnaires’ disease by breathing in the mist.",
+    "rule": "The employer has to find out which spaces need an entry permit, under 29 CFR 1910.146(c)(1). A tower may be one, so ask before you open the door. At an open side 4 feet or more up, 29 CFR 1910.28(b)(1)(i) asks for fall protection.",
+    "src": [
+     [
+      "peterson-surge",
+      "p. 62"
+     ],
+     [
+      "ufm-3-230-13",
+      "p. 104, p. 105 and p. 140"
+     ],
+     [
+      "epa-legion",
+      "p. 1"
+     ],
+     [
+      "cfr29-1910-146",
+      "paragraphs (b), (c)(1) and (d)(6)"
+     ],
+     [
+      "cfr29-1910-28",
+      "paragraph (b)(1)(i)"
+     ],
+     [
+      "cfr29-1910-134",
+      "paragraph (a)(2)"
+     ],
+     [
+      "cfr29-1910-147",
+      "paragraphs (c)(1) and (d)(6)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "In May a tower’s approach was 5 degrees at 200 tons. In August it is 7 degrees at 300 tons. The wet bulb and the water flow are the same. What do you tell the owner?",
+     "a": [
+      "The fill is plugging up, so book a cleaning right away",
+      "The extra load alone could do that, so compare at 200 tons",
+      "The tower has improved, since it now carries more heat"
+     ],
+     "c": 1,
+     "not": [
+      "Three things had to match for a fair test. Did they all?",
+      "",
+      "More heat went in. Did the water come any closer to the wet bulb?"
+     ],
+     "why": "A clean tower’s approach widens with the load. On this lesson’s machine it goes from about 5 to about 7 over the same step. Only a test at the same load can show a fault.",
+     "src": [
+      [
+       "peterson-tower-2016",
+       "p. 50 and p. 53"
+      ]
+     ]
+    },
+    {
+     "q": "A helper is halfway through a tower’s access door, with a respirator on. The fan and the pump are locked out and proved dead. Nobody else is on the roof. What is still missing?",
+     "a": [
+      "Nothing, since the locks and tests come first",
+      "A second lock, placed on the chiller’s motor",
+      "An answer about the permit, and a person outside"
+     ],
+     "c": 2,
+     "not": [
+      "The locks stop the machines. What helps if the helper falls or passes out in there?",
+      "The chiller cannot reach into the tower. What else can hurt somebody in a closed box?",
+      ""
+     ],
+     "why": "A tower can count as a permit space. The employer decides that beforehand, and a permit entry needs an attendant outside. The helper also needs protection against a fall.",
+     "src": [
+      [
+       "cfr29-1910-146",
+       "paragraphs (c)(1) and (d)(6)"
+      ],
+      [
+       "cfr29-1910-28",
+       "paragraph (b)(1)(i)"
+      ]
+     ]
+    }
+   ]
   },
   "What stays behind": {
-   "skill": "big-02"
+   "skill": "big-02",
+   "src": [
+    [
+     "epa-towers",
+     "p. 6-9 to 6-11"
+    ],
+    [
+     "ufm-3-230-13",
+     "p. 105 to 106 and p. 111"
+    ],
+    [
+     "epa-legion",
+     "p. 1"
+    ]
+   ],
+   "deep": {
+    "title": "How many times around before the drain",
+    "say": "<p>Minerals are counted against the fresh water. Tower water with four times as much dissolved in it is at four <b>cycles of concentration</b>. The bleed sets that number. Drain less, and it goes up.</p><p>The first steps save a lot of water, and the later ones very little. Meanwhile the risk of scale keeps rising. How far a tower can go depends on its fresh water and its treatment. EPA says many run at 2 to 4 cycles. A Defense Department manual says most run at 3 to 10. Some water also leaves as fine drops, called <b>drift</b>. The eliminators catch most drops but not all, and those that get away can carry Legionella into the air people breathe.</p>",
+    "view": {
+     "part": [
+      "bleedLine",
+      "towerPump"
+     ],
+     "yaw": -14,
+     "pitch": 10,
+     "fill": 0.7
+    },
+    "mark": [
+     "bleedLine"
+    ],
+    "tags": {
+     "bleedLine": "Bleed"
+    },
+    "set": {
+     "load": 200,
+     "cycles": 3
+    },
+    "try": {
+     "key": "cycles",
+     "label": "Cycles of concentration",
+     "min": 2,
+     "max": 8,
+     "step": 0.5,
+     "unit": "",
+     "digits": 1
+    },
+    "chart": {
+     "title": "Water down the drain",
+     "x": [
+      "Cycles of concentration",
+      "",
+      2,
+      8
+     ],
+     "y": [
+      "Water",
+      "gal/min",
+      0,
+      7
+     ],
+     "lines": [
+      {
+       "name": "Bleed",
+       "vary": "cycles",
+       "read": "bleed"
+      },
+      {
+       "name": "Evaporates",
+       "pts": [
+        [
+         2,
+         5.5
+        ],
+        [
+         8,
+         5.5
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "cycles",
+      "bleed"
+     ],
+     "note": "Worked out by the machine in this lesson, at 200 tons. Drift is left out."
+    },
+    "sum": {
+     "title": "How much has to be drained",
+     "rows": [
+      [
+       "Evaporates",
+       "smoke",
+       "gal/min"
+      ],
+      [
+       "Cycles",
+       "cycles",
+       ""
+      ]
+     ],
+     "eq": "smoke/(cycles-1)",
+     "out": [
+      "Bleed",
+      "gal/min",
+      1
+     ]
+    },
+    "job": "There are two ways to find the cycles. Divide the make-up meter by the bleed meter, or divide the tower’s conductivity by the fresh water’s. If the meters come out more than a tenth higher, water may be leaving some other way: a leak, an overflow or drift. Your water treater sets the target.",
+    "src": [
+     [
+      "epa-towers",
+      "p. 6-9 to 6-13"
+     ],
+     [
+      "ufm-3-230-13",
+      "p. 105 to 106 and p. 109"
+     ],
+     [
+      "epa-legion",
+      "p. 1"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Last week a tower took in 12,000 gallons of fresh water, and the bleed meter counted 2,000. The tower water is 4 times as concentrated as the fresh. How much water left as liquid some other way?",
+     "a": [
+      "About 2,000 gallons",
+      "About 1,000 gallons",
+      "About 9,000 gallons"
+     ],
+     "c": 1,
+     "not": [
+      "That is what the bleed meter already counted. How much must leave in all, to hold 4 times?",
+      "",
+      "That is the part that evaporated. Vapor carries no minerals away."
+     ],
+     "why": "At 4 cycles a quarter of the fresh water has to leave as liquid. That is 3,000 gallons, and the bleed took 2,000. Look for a leak, an overflow or drift.",
+     "src": [
+      [
+       "epa-towers",
+       "p. 6-10 to 6-11"
+      ]
+     ]
+    }
+   ]
   },
   "The power bill went up": {
-   "skill": "big-02"
+   "skill": "big-02",
+   "src": [
+    [
+     "peterson-surge",
+     "p. 60 to 62"
+    ],
+    [
+     "ufm-3-230-13",
+     "p. 103, 111"
+    ]
+   ],
+   "deep": {
+    "title": "Every degree of gap costs power",
+    "say": "<p>Scale does not stop the heat. It only makes the refrigerant run hotter to push the same heat through, and the compressor has to lift it that much higher. On this machine each extra degree of gap costs about 2 percent more power.</p><p>Past a point the compressor cannot hold the pressure it has built. Vapor falls back through the wheel, over and over. That is <b>surge</b>: banging or screeching, with amps that swing. Scale is not the only road to it. Low water flow, a poor tower and trapped air raise the condenser pressure as well. So compare the flow, the tower water and the purge’s run time before you open an end.</p>",
+    "view": {
+     "at": [
+      -13.6,
+      3.5,
+      -1.4
+     ],
+     "yaw": -52,
+     "pitch": 9,
+     "dist": 6
+    },
+    "mark": [
+     "condSheet"
+    ],
+    "tags": {
+     "condSheet": "Scale inside the tubes"
+    },
+    "set": {
+     "load": 200,
+     "wb": 78,
+     "fill": 1,
+     "fan": 1,
+     "scale": 1,
+     "air": 0
+    },
+    "try": {
+     "key": "scale",
+     "label": "Scale, 1 is a thick crust",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "unit": "",
+     "digits": 2
+    },
+    "chart": {
+     "title": "The gap and the meter",
+     "x": [
+      "Approach",
+      "°F",
+      0,
+      10
+     ],
+     "y": [
+      "Power",
+      "kW per ton",
+      0.5,
+      0.65
+     ],
+     "lines": [
+      {
+       "name": "This machine",
+       "pts": [
+        [
+         1.6,
+         0.53
+        ],
+        [
+         2.9,
+         0.545
+        ],
+        [
+         4.3,
+         0.561
+        ],
+        [
+         5.6,
+         0.576
+        ],
+        [
+         7,
+         0.591
+        ],
+        [
+         8.3,
+         0.606
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      "gap",
+      "power"
+     ],
+     "dotName": "Now",
+     "note": "Worked out by the machine in this lesson, at 200 tons."
+    },
+    "sum": {
+     "title": "What the scale costs right now",
+     "rows": [
+      [
+       "Heat carried",
+       "carried",
+       "tons"
+      ],
+      [
+       "Power now",
+       "power",
+       "kW per ton"
+      ],
+      [
+       "Power with clean tubes",
+       0.53,
+       "kW per ton",
+       "clean"
+      ]
+     ],
+     "eq": "carried*(power-clean)",
+     "out": [
+      "Extra power",
+      "kilowatts",
+      0
+     ],
+     "note": "Worked out from the rounded readings, so it can be off by about a kilowatt."
+    },
+    "job": "First come the lockout, the dead test and draining the water. Then ask the maker which brush fits. Many newer tubes have fine ridges inside. The ridges move heat better, but they also trap dirt, and the metal can rot away under it. Write down any pits you see.",
+    "src": [
+     [
+      "peterson-surge",
+      "p. 60 to 62 and p. 66"
+     ],
+     [
+      "peterson-tower-2016",
+      "p. 54"
+     ],
+     [
+      "ufm-3-230-13",
+      "p. 103 and p. 111"
+     ],
+     [
+      "cfr29-1910-147",
+      "paragraphs (c)(1) and (d)(6)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "On the hottest day of the year a chiller starts to bang and screech, and its motor amps swing up and down. The condenser approach has crept up all summer. What is happening?",
+     "a": [
+      "Vapor is falling back through the compressor wheel",
+      "Chilled water is freezing inside the evaporator",
+      "The purge is pulling too much air off the top"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Ice splits tubes. Would it make the motor’s load jump back and forth?",
+      "Taking air out lowers the condenser pressure. Does the story sound like a low pressure?"
+     ],
+     "why": "That is surge. The hot day and the scaled tubes raise the lift until the compressor cannot hold it. If it goes on, shut the machine down and call a chiller tech, because surge can wreck it.",
+     "src": [
+      [
+       "peterson-surge",
+       "p. 61 to 62"
+      ]
+     ]
+    }
+   ]
   }
  }
 }

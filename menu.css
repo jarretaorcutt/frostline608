@@ -65,6 +65,7 @@ html{scroll-padding-top:var(--bar)}
 /* A page with a bar of its own, such as the lab design: this one waits out of sight until that page's Menu link opens it. */
 .mn.mnHid:not(.mnUp){display:none}.mnDock{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 12px 0 4px;color:#eaf6fc;font:700 .97rem/1 var(--head);text-decoration:none;cursor:pointer}.mnDock img{display:block;width:28px;height:28px}
 /* The one warning about real equipment. This file is on every page, so the look is here. Keep it easy to read: it is not small print. */
+p.realWarn .own{display:block;margin-top:.5em}
 p.realWarn.realWarn{max-width:78ch;margin:14px 0;padding:10px 14px;border-left:4px solid #ffb648;border-radius:6px;background:#2e240f;color:#ffe9c2;font-size:.95rem;font-weight:600;line-height:1.42;text-wrap:pretty}
 .heroTxt p.realWarn.realWarn,.leadTxt p.realWarn.realWarn{max-width:62ch;margin:16px 0 0}.siteFoot .fine p.realWarn.realWarn{margin:0 0 16px;max-width:84ch}
 .play-body p.realWarn.realWarn{margin:0 0 10px;padding:7px 11px;font-size:.88rem;line-height:1.35}.play-body p.realWarn.realWarn:last-child{margin:12px 0 0}

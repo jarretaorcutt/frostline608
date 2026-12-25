@@ -140,7 +140,7 @@ per = [sum(q['section'] == k for q in bank) for k in ('core', 'type1', 'type2', 
 deep = sum(any(t.get('deep') for t in load(f'src/extra/{k.split("/")[1]}.json')['stops'].values()) for k in lessons)
 gaps, calls = sum(bool(k.get('gap')) for k in skills), [k for k in catalog if k.startswith('fault/system-')]
 says = {
-    'README.md': [f'**{len(lessons)} lessons in 3D**, {sum(map(len, STEPS.values()))} steps in all', f'{deep} of them go a page deeper', f'**{len(bank)} exam questions**: {per[0]} for Core, {per[1]} for Type I, {per[2]} for Type II and {per[3]} for Type III',
+    'README.md': [f'**{len(lessons)} lessons in 3D**, {sum(map(len, STEPS.values()))} steps in all', f'{"All" if deep == len(lessons) else deep} of them go a page deeper', f'**{len(bank)} exam questions**: {per[0]} for Core, {per[1]} for Type I, {per[2]} for Type II and {per[3]} for Type III',
                   f'**{len({k.split("-")[1] for k in calls})} buildings to design**', f'take {len(calls)} service calls', f'**{len(skills)} skills.**', f'names the {gaps} we do not teach yet', f'**{named} sources right under a question, a step or a skill.** We have read {read} of them'],
     'INSTRUCTOR.md': [f'There are {len(lessons)}, about', f'{len(bank)} questions', f'names {len(skills)} skills', f'which {gaps} are not taught here yet', f'of the {len(lessons)} lessons end with a task'],
 }
