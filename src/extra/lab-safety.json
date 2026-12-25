@@ -485,20 +485,24 @@
    },
    "more": [
     {
-     "q": "One torch maker says to take no more than a seventh of an acetylene cylinder out in one hour. Yours holds 40 cubic feet. Your tip burns 12 cubic feet an hour. How much may that cylinder give?",
+     "q": "Older charts let you take a seventh of an acetylene cylinder out in one hour. Harris, a torch maker, says the newer rule is a tenth. Yours holds 40 cubic feet. Your tip burns 12 cubic feet an hour. How much may that cylinder give by the newer rule?",
      "a": [
       "About 40 cubic feet an hour",
       "About 12 cubic feet an hour",
-      "About 6 cubic feet an hour"
+      "About 4 cubic feet an hour"
      ],
      "c": 2,
      "not": [
-      "That would empty it in an hour. What share of it does the maker allow?",
+      "That would empty it in an hour. What share of it does the rule allow?",
       "That is what the tip wants. What does the cylinder allow?",
       ""
      ],
-     "why": "40 divided by 7 is 5.7. This tip wants about twice that, so use a smaller tip or a bigger cylinder. Pulled too fast, a cylinder can lose its solvent.",
+     "why": "40 divided by 10 is 4. This tip wants three times that, so use a smaller tip or a bigger cylinder. If the torch burns without a break, take no more than a fifteenth. Pulled too fast, a cylinder can lose its solvent.",
      "src": [
+      [
+       "harris-seventh",
+       "citing CGA G-1, 5.3.3.13"
+      ],
       [
        "victor-tips",
        "p. 43"
@@ -1158,6 +1162,10 @@
    "skill": "saf-04",
    "src": [
     [
+     "nfpa-51b-2019",
+     "one hour, up from a half hour"
+    ],
+    [
      "cfr29-1910-252",
      "paragraph (a)(2)(iii)(B)"
     ],
@@ -1168,7 +1176,7 @@
    ],
    "deep": {
     "title": "Wood can burn without a flame",
-    "say": "<p>Heat a stud long enough and it can <b>smolder</b>. It glows from the inside, slowly, with little smoke and no flame to see. A federal guide on how wildfires start says that sparks from hot work can do this without the worker knowing. The flames may come only after the crew has left.</p><p>Often it only waits for air. A door opens, a fan comes on, the wind picks up, and the glow turns into a flame. One safety standard warns that wood dust can go on like this for days. So the half hour is the shortest watch, not a promise. Old dust, hollow walls and sparks that went out of sight all call for more.</p>",
+    "say": "<p>Heat a stud long enough and it can <b>smolder</b>. It glows from the inside, slowly, with little smoke and no flame to see. A federal guide on how wildfires start says that sparks from hot work can do this without the worker knowing. The flames may come only after the crew has left.</p><p>Often it only waits for air. A door opens, a fan comes on, the wind picks up, and the glow turns into a flame. One safety standard warns that wood dust can go on like this for days. So OSHA’s half hour is only the legal minimum, and even the full hour is not a promise. Old dust, hollow walls and sparks that went out of sight all call for more.</p>",
     "view": {
      "at": [
       0.33,
@@ -1198,15 +1206,15 @@
    },
    "more": [
     {
-     "q": "Your thirty minutes are up. The wall looks fine and feels cool. Then you catch a faint smell of burning wood, and you cannot find where it comes from. What now?",
+     "q": "Your hour is up. The wall looks fine and feels cool. Then you catch a faint smell of burning wood, and you cannot find where it comes from. What now?",
      "a": [
-      "Pack up, because the half hour is over",
+      "Pack up, because the hour is over",
       "Open the windows to clear the smell",
       "Get people out and call the fire department"
      ],
      "c": 2,
      "not": [
-      "The half hour is the least you owe. What is your nose telling you?",
+      "The hour is the least you owe. What is your nose telling you?",
       "The smell would go. What would the fresh air do for something that glows?",
       ""
      ],

@@ -22,7 +22,7 @@ Rig.lesson({
  done:'You found where the voltage stopped.',
  end:'<p><b>Volts</b> push across two points. <b>Amps</b> flow through a wire. <b>Ohms</b> hold it back, and you measure them with the power off.</p><p>Leave one lead on C and hop the other along the path. The fault sits between the last good reading and the first dead one. Then ask why it opened.</p>',
  stops:[
- {title:'Nothing is running',say:'<p>It is hot, the thermostat is calling, and nothing outside has started. The panel is off this unit and you are about to reach in.</p>',
+ {title:'Nothing is running',say:'<p>It is hot, the thermostat is calling, and nothing outside has started. Before the panel comes off a unit like this, the power has to go. We drew it without the panel so you can see inside.</p>',
   scene:{set:set()},start:c=>stand(c),
   pick:{ask:'First, tap the part that cuts the 240 volts right here.',want:['pullout','disconnect'],hint:'Look for the box the power comes in through.',hints:{thermostat:'That only switches 24 volts. The 240 would still be there.',contactor:'Even when it is open, its top screws stay live.',transformer:'It makes the 24 volts. The 240 feeds it.'},list:['pullout','thermostat','contactor','transformer']},
   async play(c){await c.fly({at:[-1.1,2.12,.3],yaw:-20,pitch:8,dist:3.7});c.sys.set({disconnect:false});c.tell('Pull it straight out. Both legs open at once.');await c.wait(2600);c.sys.lock(true);c.tell('Lock it and tag it. You keep the key.');await c.wait(2600)},
