@@ -201,7 +201,7 @@ const CALLS={
   {id:'valve',T:25,say:'“The heat is on, and it’s blowing cold air.”',part:'outdoor',layer:'refrig',
    rows:[['Compressor','Running','Running'],['Air at the registers','96°F','55°F'],['Outdoor coil','14°F, cold','48°F, warm'],['Blower','1,150 cfm','1,150 cfm']],
    pick:['The blower motor failed','The filter is plugged','The reversing valve is stuck in cooling','The duct is too small'],right:2,
-   why:'In heating, the outdoor coil should be colder than the weather because it is picking up heat. This one is warm, so the machine is moving heat out of the house. Check the valve’s 24-volt coil first, then the valve.',fx:o=>hot(o,58)},
+   why:'In heating, the outdoor coil should be colder than the weather because it is picking up heat. This one is warm, so the machine is moving heat out of the house. Lock out the power and prove it dead before you open the unit. Check the valve’s 24-volt coil first, then the valve.',fx:o=>hot(o,58)},
   {id:'fan',T:95,say:'“It cools for five minutes, then the outside unit shuts off.”',part:'outdoor',layer:'equip',
    rows:[['Compressor','Running','Stops and starts'],['High-side pressure, R-410A','390 psig','580 psig'],['Outdoor fan motor','1.1 amps','0 amps'],['Air from the blower','1,150 cfm','1,150 cfm']],
    pick:['The refrigerant leaked out','The outdoor fan stopped','The return is blocked','The house needs a bigger unit'],right:1,
@@ -218,7 +218,7 @@ const CALLS={
   {id:'damper',T:95,say:'“We added no students, but the school can’t keep up this week.”',part:'intake',layer:'air',
    rows:[['Outdoor air','9,800 cfm','24,000 cfm'],['Air reaching the coil','82°F','91°F'],['Carbon dioxide in rooms','1,000 ppm','620 ppm'],['Chilled water flow','180 gpm','180 gpm']],
    pick:['A chiller is low on refrigerant','The outdoor air damper is stuck open','The filters are plugged','A pump is running backward'],right:1,
-   why:'Carbon dioxide dropped, so the rooms are getting far more fresh air than they need. On a 95°F day, every extra cubic foot has to be cooled. Check the damper motor and its linkage.',fx:o=>({...o,short:40,inside:80,oaNow:24000})}]},
+   why:'Carbon dioxide dropped, so the rooms are getting far more fresh air than they need. On a 95°F day, every extra cubic foot has to be cooled. Lock out the fan and the damper motor, then check the motor and its linkage.',fx:o=>({...o,short:40,inside:80,oaNow:24000})}]},
  data:{design:{it:1250,liquid:false,wrap:true,supply:74,n:4,reject:'tower'},list:[
   {id:'door',T:95,say:'“One row is alarming. The rest of the hall is fine.”',part:'aisle',layer:'air',
    rows:[['Air under the floor','74°F','74°F'],['Inlets at the end of row 5','76°F','91°F'],['Inlets in other rows','76°F','76°F'],['Chilled water','60°F','60°F']],

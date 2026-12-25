@@ -3276,10 +3276,29 @@
   "kind": "law",
   "url": "https://www.ecfr.gov/current/title-30/chapter-I/subchapter-M/part-60",
   "opened": "2026-12-23",
-  "note": "The 50 microgram limit on silica dust for miners, and the 25 microgram action level",
+  "note": "MSHA’s 2024 limit on silica dust for miners, 50 micrograms, and the 25 microgram action level. A court has put it on hold",
   "also": [
    "library:silica60"
   ]
+ },
+ "cfr30-57-5001": {
+  "title": "30 CFR 57.5001: Exposure limits for airborne contaminants",
+  "short": "30 CFR 57.5001",
+  "by": "U.S. Department of Labor, MSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.ecfr.gov/current/title-30/chapter-I/subchapter-K/part-57/section-57.5001",
+  "opened": "2026-12-25",
+  "note": "The older dust limits, from 1973, that metal and nonmetal mines still answer to while the 2024 silica rule is on hold"
+ },
+ "fr-2026-06584": {
+  "title": "Lowering Miners’ Exposure to Respirable Crystalline Silica: delay of effective date of conforming amendments",
+  "short": "91 FR 17143",
+  "by": "U.S. Department of Labor, MSHA",
+  "year": 2026,
+  "kind": "law",
+  "url": "https://www.federalregister.gov/documents/2026/04/06/2026-06584/lowering-miners-exposure-to-respirable-crystalline-silica-and-improving-respiratory-protection-delay",
+  "note": "The court stay of the 2024 silica rule, and the delay with no end date. We read the official summary, not the whole notice"
  },
  "cfr36-1191": {
   "title": "36 CFR part 1191: ADA accessibility guidelines",
@@ -4872,7 +4891,7 @@
   "by": "Ferguson",
   "kind": "trade",
   "url": "https://www.ferguson.com/content/ideas-and-learning-center/trade-talk/ac-capacitor-guide/",
-  "note": "Tolerance, the 440 and 370 volt rule, and safe discharge"
+  "note": "Tolerance, and the 440 and 370 volt rule. Do not copy how it drains a capacitor, with a screwdriver. Use a resistor"
  },
  "ferguson-driers": {
   "title": "HVAC accumulator and filter drier guide",

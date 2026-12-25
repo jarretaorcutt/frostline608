@@ -200,6 +200,13 @@ furnace won't light > symptom:the-furnace-will-not-light
 no heat > symptom:the-furnace-will-not-light
 furnace lights then shuts off > symptom:the-furnace-lights
 smell gas > symptom:you-smell-gas
+can i fix it myself > symptom:can-i-fix-it-myself
+diy > symptom:can-i-fix-it-myself
+do it yourself > symptom:can-i-fix-it-myself
+electric shock > symptom:someone-got-a-shock
+electrocuted > symptom:someone-got-a-shock
+capacitor shock ~ step:take-the-charge-out | part:dual-run-capacitor
+ladder safety > word:ladders-roofs
 rotten eggs > symptom:you-smell-gas
 co alarm > symptom:a-carbon-monoxide-alarm
 ac leaking water > symptom:water-on-the-floor
