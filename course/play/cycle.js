@@ -14,7 +14,7 @@ Rig.lesson({
   scene:{set:{outdoor:95,indoor:75,wet:63}},
   ask:{q:'The house is 75°F and it is 95°F outside. When this runs, where does the heat in the house go?',a:['The cold coil destroys it','Outside, through the unit on the left','It stays in the refrigerant'],c:1,why:['Heat cannot be destroyed. It can only be moved. So where is it moved to?','','The refrigerant only carries it. It has to drop the heat off somewhere, every trip around.']},
   async play(c){c.scene({air:true});await c.fly({at:[3,2.6,0],yaw:-20,pitch:8,dist:9});c.tell('Warm room air goes in at the bottom. Cool air comes out at the top.');await c.wait(3600);await c.fly({at:[-4.4,2.7,0],yaw:-24,pitch:10,dist:10});c.tell('The heat it lost is blowing out of the top of this unit.');await c.wait(3400)},
-  why:'<p>Nothing in here makes cold. It picks heat up in one place and drops it in another. The air leaving the outdoor unit is hotter than the air going in. That extra heat came from the house.</p>'},
+  why:'<p>Nothing in here makes cold. It picks heat up in one place and drops it in another. The air leaving the outdoor unit is hotter than the air going in. Most of that extra heat came from the house. The rest comes from the power the compressor uses.</p>'},
 
  {title:'Find the pump',say:'<p>Now the covers are glass, and you can see refrigerant moving in the pipes. <b>Red is hot, amber is warm, blue is cold.</b> One part drives the whole loop.</p>',
   scene:{open:true,xray:true,air:false},view:{at:[-4.55,1.75,0],yaw:-26,pitch:14,dist:7.4},

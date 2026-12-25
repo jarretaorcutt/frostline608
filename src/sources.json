@@ -8673,5 +8673,32 @@
   "kind": "trade",
   "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20901105/dont-get-burned-by-the-necs-spaceheating-equipment-rules",
   "note": "Fixed electric heat: size the circuit at 125 percent of the load. The code itself was not opened"
+ },
+ "epa-mvac-brochure": {
+  "title": "New climate-friendly motor vehicle air conditioning refrigerants",
+  "short": "EPA: new car refrigerants",
+  "by": "U.S. EPA",
+  "kind": "government",
+  "url": "https://www.epa.gov/sites/default/files/2015-08/documents/new_climate-friendly_motor_vehicle_air_conditioning_refrigerants.pdf",
+  "opened": "2026-12-25",
+  "note": "R-1234yf: no sparks or flames, a well-ventilated area, safety glasses and insulated gloves"
+ },
+ "epa-mvac-hc": {
+  "title": "Questions and answers about the safety risks of using hydrocarbons in MVACs",
+  "short": "EPA: hydrocarbons in cars",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/mvac/questions-and-answers-about-safety-risks-using-hydrocarbons-hcs-motor-vehicle-air-conditioners",
+  "opened": "2026-12-25",
+  "note": "Propane and other hydrocarbons are not allowed in car air conditioners. They can cause a fire or an explosion"
+ },
+ "idq-recharge-kit": {
+  "title": "A/C Pro type R-134a recharge kit instructions",
+  "short": "A/C Pro recharge kit",
+  "by": "IDQ Holdings",
+  "kind": "maker",
+  "url": "https://images-na.ssl-images-amazon.com/images/I/91+WiLrVMpL.pdf",
+  "note": "How a car owner uses a small can: the low side port, eye protection and gloves"
  }
 }

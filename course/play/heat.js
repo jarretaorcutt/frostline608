@@ -14,7 +14,7 @@ const L={
  done:'You took a pound of ice all the way to steam.',
  end:'<p>Heat moves from warm to cool. It either changes a temperature or changes a state. Pressure decides the temperature where that change happens. Every air conditioner, freezer and heat pump is built on those three facts.</p>',
  stops:[
- {title:'Which way does heat go?',say:'<p>This thick glass vessel holds one pound of ice at 0°F. The room is 72°F. The burner under it is off.</p>',
+ {title:'Which way does heat go?',say:'<p>This thick glass vessel holds one pound of ice at 0°F. The room is 72°F. The burner under it is off. <b>Do these experiments only on the screen.</b> A sealed jar or pot can burst.</p>',
   scene:{set:{...WATER,heat:0,vent:1},read:['temp']},
   ask:{q:'Nobody touches anything. What moves?',a:['Cold moves out of the ice into the room','Heat moves from the room into the ice','Nothing moves until you light the burner'],c:1,why:['It can feel that way. But cold is not a thing that moves. It is only less heat. So what does move?','','Watch the red column of the thermometer. It creeps up with the burner off. Where is that heat coming from?']},
   async play(c){c.scene({air:true});await c.fly(GLASS);c.tell('Warm room air gives up heat to the cold glass, then sinks away cooler.');await c.set({heat:8},5200);await c.wait(900)},
@@ -57,7 +57,7 @@ const L={
   async play(c){await c.fly(BOTH);c.tell('Time runs fast here. See how long the flat part gets.');await c.set({heat:1296},10500);await c.wait(1500)},
   why:'<p>Boiling one pound takes about <b>970 Btu</b>. That is why refrigeration works. A pound of liquid that boils soaks up far more heat than a pound that only gets warmer.</p>'},
 
- {title:'Close the vent',say:'<p>A fresh pound, boiling again. The vent on top is open, so the steam gets out and the gauge reads zero. Zero means the same pressure as the room.</p>',
+ {title:'Close the vent',say:'<p>A fresh pound, boiling again. The vent on top is open, so the steam gets out and the gauge reads zero. Zero means the same pressure as the room. <b>Only on the screen:</b> never seal boiling water or steam, or pull a vacuum, in a jar or pot. It can burst.</p>',
   scene:{set:{heat:360,flame:1,vent:1,vacuum:0},read:['press','boils']},view:TOP,start(c){c.sys.held=true},
   turn:{ask:'Turn the red wheel to close the vent, until the gauge reads 10 psig.',part:'ventValve',axis:'z',turns:2.2,label:'Vent',min:0,max:1,step:.01,from:1,show:v=>+v===0?'shut':Math.round(v*100)+'% open',on:(v,c)=>c.set({vent:+v},420),settle:700,best:.31,goal:(v,n)=>n.psig>=9.9||(v>.6?'Keep closing. The last part of the turn does most of the work.':'Pressure is building. A little more.')},
   async play(c){await c.fly({at:[-.1,1.22,0],yaw:-12,pitch:8,dist:4.3});c.tell('Steam is trapped now. Pressure is up, and so is the boiling point.');await c.wait(3600)},

@@ -50,7 +50,7 @@ Rig.lesson({
   scene:{read:[]},view:{at:F(72,45,8),yaw:30,pitch:40,dist:5},start:c=>shop(c,{open:true,mach:false}),
   pick:{ask:'Tap what tells you which one is in this truck.',want:'acLabel',hint:'Look near the front, above the radiator.',hints:{receiverDrier:'The drier looks the same with either one.',compressor:'You cannot tell from the compressor.',lowPort:'The shape of the port is a good clue. But something here says it in words.',highPort:'The shape of the port is a good clue. But something here says it in words.'},list:['battery','acLabel','receiverDrier']},
   async play(c){await c.fly({at:F(80,47,13),yaw:78,pitch:56,dist:1.7});c.tell('R-134a, and it holds 1.75 pounds.');await c.wait(3000)},
-  why:'<p>Newer cars mostly use R-1234yf. It burns slowly (class A2L) and costs far more. Each refrigerant has its own fittings, and adapters that change one into another are not allowed.</p>'},
+  why:'<p>Newer cars mostly use R-1234yf. <b>It can burn</b> (class A2L), so work where air moves and keep sparks and flames away. Each refrigerant has its own fittings, and adapters that change one into another are not allowed.</p>'},
 
  {title:'Hook up the low side',say:'<p>Glasses and gloves on before you connect a hose. The shop machine recovers, cleans and recharges. It has a blue coupler for the low side and a red one for the high side.</p>',
   scene:{read:['low','high']},view:{at:F(71,40,40),yaw:22,pitch:25,dist:8.2},start:c=>{shop(c,{open:true});c.data.low.position.set(...F(58,61,40));hose(c,'low')},

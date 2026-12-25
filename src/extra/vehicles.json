@@ -367,6 +367,10 @@
     [
      "epamvac",
      "HFO-1234yf"
+    ],
+    [
+     "epa-mvac-brochure",
+     "Make Safety a Priority: no sparks or flames, and a well-ventilated area"
     ]
    ],
    "deep": {
@@ -533,7 +537,7 @@
       "Letting it out on purpose is against the law. Would it tell you what is left inside?",
       ""
      ],
-     "why": "At 70°F, R-134a should read about 71. More than that means air or another refrigerant may be in there. Find out before it gets into the shop machine.",
+     "why": "At 70°F, R-134a should read about 71. More than that means air or another refrigerant may be in there. Some cans hold propane or a gas like it, which can burn or explode. Keep sparks and flames away, and find out before it gets into the shop machine.",
      "src": [
       [
        "coolprop",
@@ -546,6 +550,10 @@
       [
        "cfr82-b-appc",
        "6.1.2"
+      ],
+      [
+       "epa-mvac-hc",
+       "questions 1 to 5"
       ]
      ]
     }
@@ -1574,7 +1582,7 @@
       "",
       "The rule is about the sale of the can. What makes this can special?"
      ],
-     "why": "Substitutes such as R-134a may be sold to anybody for a vehicle, in cans of 2 pounds or less with their own fitting and a self-sealing valve. That does not go for R-12, and it does not let anybody work for pay.",
+     "why": "Substitutes such as R-134a may be sold to anybody for a vehicle, in cans of 2 pounds or less with their own fitting and a self-sealing valve. That does not go for R-12, and it does not let anybody work for pay. Legal is not the same as safe: low side port only, goggles and gloves on, clear of the belt and fan.",
      "src": [
       [
        "cfr82-154",
@@ -1583,6 +1591,10 @@
       [
        "cfr82-34",
        "paragraph (b)"
+      ],
+      [
+       "idq-recharge-kit",
+       "how to use a can"
       ]
      ]
     }
