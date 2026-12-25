@@ -722,7 +722,7 @@
      "note": "Read off UL’s graphs by eye. Measured in front of the return grille."
     },
     "job": "Closed registers, a matted filter or a blower set too slow all cut the air that has to handle a leak. Makers print the least airflow for each charge. One asks for 227 cfm with 8 pounds 6 ounces. Check the airflow at startup against the table for your unit.",
-    "rule": "ASHRAE 15.2 gives the equipment 15 seconds after the signal: fans on, zone dampers open, and electric duct heaters off unless their airflow is proven and fast enough.",
+    "rule": "ASHRAE 15.2 gives the equipment 15 seconds after the signal: fans on, zone dampers starting to open, and electric duct heaters off unless their airflow is proven and fast enough.",
     "src": [
      [
       "ul-release-2021",
@@ -734,6 +734,10 @@
      ],
      [
       "ashrae152",
+      "section 5.3.4"
+     ],
+     [
+      "ashrae152-2024-i",
       "section 5.3.4"
      ]
     ]
@@ -1453,11 +1457,15 @@
     ],
     [
      "mitsubishi-mszgx",
-     "p. EN-11"
+     "p. EN-2 and EN-11"
     ],
     [
      "aspen-a2l-rds",
      "p. 2 to 3"
+    ],
+    [
+     "cfr29-1910-147",
+     "paragraph (f)(1)"
     ]
    ],
    "deep": {

@@ -2095,6 +2095,16 @@
   "opened": "2026-12-23",
   "note": "Which rooms count toward the floor area in a home, and when a leak detection system is required"
  },
+ "ashrae152-2024-i": {
+  "title": "Addendum i to ANSI/ASHRAE Standard 15.2-2024, Safety Standard for Refrigeration Systems in Residential Applications",
+  "short": "ASHRAE 15.2-2024, addendum i",
+  "by": "ASHRAE",
+  "year": 2026,
+  "kind": "standard",
+  "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/15_2_2024_i_20260424.pdf",
+  "opened": "2026-12-25",
+  "note": "A change to the 2024 edition: fans on, and zone dampers starting to open, within 15 seconds of a leak signal"
+ },
  "ashrae169": {
   "title": "ASHRAE Standard 90.1, normative appendix D: climatic data (copy on UpCodes)",
   "short": "ASHRAE 90.1, appendix D",
