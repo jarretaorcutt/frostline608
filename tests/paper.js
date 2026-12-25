@@ -7,13 +7,15 @@ for(let mask=1;mask<16;mask++)for(const per of [10,25,0])for(const seed of [0,1,
  const secs=SECS.filter((_,i)=>mask>>i&1),t=P.make({secs,per,seed}),r=P.read(t.code);
  eq(r,{secs,per,seed,fits:true},t.code);eq(P.make(r),t,'the number alone brings it back');ok(!codes.has(t.code));codes.add(t.code);eq(t.secs.map(s=>s.key),secs);
  for(const s of t.secs){
-  const all=B.questions.filter(q=>q.section===s.key);eq(s.list.length,per?Math.min(per,all.length):all.length);eq(new Set(s.list.map(q=>q.id)).size,s.list.length,'no question twice');
+  const all=B.questions.filter(q=>q.section===s.key&&!q.job);eq(s.list.length,per?Math.min(per,all.length):all.length);eq(new Set(s.list.map(q=>q.id)).size,s.list.length,'no question twice');
   const topics=new Set(s.list.map(q=>by.get(q.id).topic)),whole=new Set(all.map(q=>q.topic));eq(topics.size,Math.min(whole.size,s.list.length),'topics take turns');
   for(const q of s.list){const o=by.get(q.id);used.add(q.id);eq(q.a[q.c],o.a[o.c],q.id+' key');eq([...q.a].sort(),[...o.a].sort());eq(q.q,o.q);}}}
 for(let seed=0;seed<300;seed++)for(const s of P.make({secs:SECS,per:25,seed}).secs)for(const q of s.list)counts[q.c]++;
-ok(used.size===B.questions.length,'every question can come up');const all=counts.reduce((a,b)=>a+b);for(const c of counts)ok(c/all>.22&&c/all<.28,'answers are spread over A, B, C and D: '+counts);
+ok(used.size===B.questions.filter(q=>!q.job).length,'every question can come up, but none about the AIM Act');const all=counts.reduce((a,b)=>a+b);for(const c of counts)ok(c/all>.22&&c/all<.28,'answers are spread over A, B, C and D: '+counts);
 /* Two deals are different tests. */
 const a=P.make({secs:['core'],per:25,seed:1}),b=P.make({secs:['core'],per:25,seed:2}),same=a.secs[0].list.filter(q=>b.secs[0].list.some(x=>x.id===q.id)).length;ok(same<16,same+' of 25 the same');
+/* A number from before December 25, 2026 still opens the test it was printed with, AIM Act questions and all. */
+for(const secs of [['core'],['type3'],SECS])for(const per of [10,25,0])for(const seed of [2,417]){const t=P.make({secs,per,seed,old:true}),r=P.read(t.code);if(P.make({secs,per,seed}).code===t.code)continue;eq(r,{secs,per,seed,old:true,fits:true},t.code);eq(P.make(r),t);const ids=t.secs.flatMap(s=>s.list.map(q=>q.id));ok(!ids.some(id=>['core-79','type3-40','type3-41'].includes(id)),'nothing newer than the paper');if(!per&&secs.includes('core'))ok(ids.includes('core-30'),'the old questions are still in it')}
 /* What a person types. */
 const code=P.make({secs:['core','type2'],per:25,seed:4817}).code;ok(/^E25-4817-[0-9A-F]{2}$/.test(code),code);
 eq(P.read(code.toLowerCase().replace(/-/g,' ')).fits,true);eq(P.read(code.slice(0,-3)).fits,true,'without the check digits');for(const bad of ['','hello','P25-4817','E30-4817','E25-481','E25-4817-3FF',null,undefined,'<b>'])eq(P.read(bad),null,String(bad));

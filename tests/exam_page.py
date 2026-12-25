@@ -101,6 +101,15 @@ def practice(b):
     g.locator('.progress summary').first.click()
     check('right' in g.inner_text('.progress details[open]'), 'progress shows by topic')
 
+    print('The AIM Act')
+    go(g, '#q=core-30')
+    check('not on the 608 test' in g.inner_text('.job'), 'a question about the AIM Act says it is not on the test')
+    g.keyboard.press(key_for(g)[0])
+    g.wait_for_selector('#reason h3')
+    check('AIM Act' in g.inner_text('#reason .why') and 'list of 608 test topics' in g.inner_text('#reason .why'), 'and the reason says so too')
+    go(g, '#q=core-28')
+    check(not g.locator('.job').count(), 'the others have no such tag')
+
     print('Sliding a value')
     go(g, '#q=type2-44')
     check(g.locator('.dial').is_hidden(), 'no slider before the answer')
@@ -123,6 +132,8 @@ def mock(b):
     g.click('[data-do=all]')
     g.wait_for_selector('.sheet h2.ask')
     check(g.locator('.map li').count() == 100 and g.locator('.map ol').count() == 4, 'all four sections make 100')
+    dealt = [next(q for q in BANK['questions'] if q['id'] == i) for i in g.evaluate('Frost608.store.run.ids')]
+    check(not any(q.get('job') for q in dealt) and {q['topic'] for q in dealt} == {q['topic'] for q in BANK['questions'] if not q.get('job')}, 'every topic comes up, and nothing about the AIM Act')
     check(not g.locator('.stage').is_visible() and not g.locator('#reason').count(), 'no pictures and no answers during the exam')
     g.wait_for_timeout(1100)
     check(g.inner_text('.clock b') != '0:00', 'the clock runs')
@@ -177,7 +188,7 @@ def mock(b):
 def small(b):
     print('Small screens, reduced motion, no script')
     m = watch(b.new_context(viewport={'width': 320, 'height': 640}, has_touch=True, is_mobile=True, reduced_motion='reduce').new_page())
-    for where in ('', '#practice', '#walk', '#mock', '#walk=paper', '#q=core-28', '#misses'):
+    for where in ('', '#practice', '#walk', '#mock', '#walk=paper', '#q=core-28', '#q=core-30', '#misses'):
         go(m, where)
         check(sideways(m) <= 0, f'no sideways scroll at 320 px: {where or "front page"}')
     go(m, '#q=core-28')

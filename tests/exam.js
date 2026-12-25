@@ -73,6 +73,15 @@ for(const s in SCENES)assert(scenes[s]>=2&&scenes[s]<=questions.length/10,`scene
 // Someone who always takes the longest answer, or always the shortest, does no better than someone who guesses.
 for(const s of sections){const list=questions.filter(q=>q.section===s.key),most=w=>list.filter(q=>q.a.every((x,i)=>i===q.c||w*(q.a[q.c].length-x.length)>0)).length;for(const [w,name] of [[1,'longest'],[-1,'shortest']])assert(most(w)/list.length<.3,`${s.key}: the right answer is the ${name} in ${most(w)} of ${list.length} questions`)}
 
+// Questions about the AIM Act say so, and the mock exam leaves them out. It has every other topic, whichever way the cards fall.
+const {deal}=require('../exam/exam.js'),job=questions.filter(q=>q.job).map(q=>q.id);
+assert.deepStrictEqual(job,['core-30','core-31','core-32','type2-10','type2-13','type2-14','type2-19'],'the questions about the AIM Act');
+for(const q of questions){assert(!('job' in q)||q.job===true,q.id+': job')}
+let seed=1;const roll=()=>(seed=seed*48271%2147483647)/2147483647,shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(roll()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+for(const s of sections){const list=questions.filter(q=>q.section===s.key),may=list.filter(q=>!q.job),want=new Set(may.map(q=>q.topic)),came=new Set;assert(may.length>=test.perSection&&want.size<=test.perSection,s.key+': enough for a mock exam');
+ for(let n=0;n<400;n++){const d=deal(list,test.perSection,shuffle);assert.strictEqual(new Set(d.map(q=>q.id)).size,test.perSection,s.key+': 25 different questions');assert(d.every(q=>q.section===s.key&&!q.job),s.key+': no AIM Act question in the mock');assert.strictEqual(new Set(d.map(q=>q.topic)).size,want.size,s.key+': every topic comes up');for(const q of d)came.add(q.id)}
+ assert.strictEqual(came.size,may.length,s.key+': every question can come up')}
+
 // Wording and privacy.
 for(const [name,t] of [['the bank',text],['the exam’s sources',JSON.stringify(own).replace(/https:[^"]+/g,'')]]){assert(!/[\u2013\u2014]|--/.test(t),'no em or en dashes in '+name);assert(!/[a-z]'[a-z]/.test(t),'use a curly apostrophe in '+name)}
 for(const [name,bad] of Object.entries({email:/[\w.+-]+@[\w-]+\.\w+/,phone:/\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b/,'local path':/\/(home|tmp|root|Users)\/|scratchpad|localhost/i,'note to self':/\b(TODO|FIXME|WIP|TBD|lorem)\b|claude|\bagent\b/i})){const m=(text+JSON.stringify(own)).replace(/https:[^"]+/g,'').match(bad);assert(!m,name+' in the bank: '+m)}

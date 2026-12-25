@@ -3,26 +3,29 @@
    The check digits are made from the questions themselves, so a typing slip is caught, and so is a test from before the questions were edited.
 
    PaperTest.make({secs:['core','type2'],per:25,seed:4817})   {code,secs:[{key,title,list:[{id,q,a:[four answers in printed order],c}]}],n}    per: 10, 25 or 0 for all of them
-   PaperTest.read('E25-4817-3F')   {secs,per,seed,fits}, or null when it is not a version number.   tests/paper.js runs this half in Node */
+   PaperTest.read('E25-4817-3F')   {secs,per,seed,fits}, or null when it is not a version number. A test from before December 25, 2026 also has old:true, and make() deals it as it was.   tests/paper.js runs this half in Node */
 (function(root){
 'use strict';
-const B=()=>root.ExamBank,SECS=['core','type1','type2','type3'],SIZES=[10,25,0],LETTERS='ABCD';
+const B=()=>root.ExamBank,SECS=['core','type1','type2','type3'],SIZES=[10,25,0],LETTERS='ABCD',LATER=['core-79','type3-40','type3-41'];
+/** What a test is dealt from. A question marked "job" is about a law the 608 test does not cover. Tests printed before December 25, 2026 had those, and not the ones in LATER. */
+const pool=old=>B().questions.filter(q=>old?!LATER.includes(q.id):!q.job);
 /** A well mixed number from a text. */
 function hash(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),0x01000193);h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);return(h^h>>>16)>>>0}
 /** Numbers stay in order, up in one deal and down in another, so that the last letter is right as often as the first. Everything else is shuffled. */
 function order(q,seed){const n=q.a.map(t=>parseFloat((/^[^\d]{0,2}(-?[\d,]+(\.\d+)?)/.exec(t)||[])[1]?.replace(/,/g,''))),i=[0,1,2,3],k=x=>hash(`${seed}|${q.id}|${x}`);return n.every(Number.isFinite)&&new Set(n).size===4?i.sort((a,b)=>(n[a]-n[b])*(k('up')&1?1:-1)):i.sort((a,b)=>k(a)-k(b))}
 /** The questions of one section. Topics take turns, so a short test still covers all of them. */
-function deal(sec,per,seed){
- const h=q=>hash(seed+'|'+q.id),by=new Map;for(const q of B().questions)if(q.section===sec)by.has(q.topic)?by.get(q.topic).push(q):by.set(q.topic,[q]);
+function deal(sec,per,seed,old){
+ const h=q=>hash(seed+'|'+q.id),by=new Map;for(const q of pool(old))if(q.section===sec)by.has(q.topic)?by.get(q.topic).push(q):by.set(q.topic,[q]);
  const all=[];for(const [t,l] of by)l.sort((a,b)=>h(a)-h(b)).forEach((q,r)=>all.push([r,hash(seed+'|'+sec+t),q]));all.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
  return all.slice(0,per||all.length).map(x=>x[2]).sort((a,b)=>h(a)-h(b)).map(q=>{const o=order(q,seed);return{id:q.id,q:q.q,a:o.map(i=>q.a[i]),c:o.indexOf(q.c)}})}
-function make({secs,per,seed}){
- secs=SECS.filter(s=>secs.includes(s));per=SIZES.includes(+per)?+per:25;seed=Math.abs(Math.round(+seed||0))%10000;const list=secs.map(key=>({key,title:B().sections.find(s=>s.key===key).title,list:deal(key,per,seed)}));
+function make({secs,per,seed,old}){
+ secs=SECS.filter(s=>secs.includes(s));per=SIZES.includes(+per)?+per:25;seed=Math.abs(Math.round(+seed||0))%10000;const list=secs.map(key=>({key,title:B().sections.find(s=>s.key===key).title,list:deal(key,per,seed,old)}));
  const mask=secs.reduce((a,s)=>a|1<<SECS.indexOf(s),0),sum=(hash(JSON.stringify(list))&255).toString(16).toUpperCase().padStart(2,'0');
  return{code:mask?`${String.fromCharCode(64+mask)}${per||99}-${String(seed).padStart(4,'0')}-${sum}`:'',secs:list,per,seed,n:list.reduce((a,s)=>a+s.list.length,0)}}
 function read(code){
  const m=/^([A-O])(10|25|99)(\d{4})([0-9A-F]{2})?$/.exec(String(code).toUpperCase().replace(/[\s-]+/g,''));if(!m)return null;
- const bits=m[1].charCodeAt(0)-64,o={secs:SECS.filter((_,i)=>bits>>i&1),per:+m[2]===99?0:+m[2],seed:+m[3]};return{...o,fits:!m[4]||make(o).code.endsWith(m[4])}}
+ const bits=m[1].charCodeAt(0)-64,o={secs:SECS.filter((_,i)=>bits>>i&1),per:+m[2]===99?0:+m[2],seed:+m[3]};
+ if(!m[4]||make(o).code.endsWith(m[4]))return{...o,fits:true};const was={...o,old:true};return make(was).code.endsWith(m[4])?{...was,fits:true}:{...o,fits:false}}
 const api={make,read,LETTERS,SIZES};root.PaperTest=api;if(typeof module==='object'&&module.exports)module.exports=api;
 
 /* ---------- the page ---------- */
@@ -59,21 +62,22 @@ function keySheet(){
 const hand=()=>[on.test&&[T('The test'),testSheet()],on.sheet&&[T('The answer sheet'),answerSheet()]].filter(Boolean),many=(n,low=n)=>n>9||low<n-1?T('about {n} pages',{n}):low<n?T('{a} or {n} pages',{a:low,n}):P.plural(n,'1 page','{n} pages'),name=()=>`Frostline test ${test.code}`;
 
 function draw(){
- test=make(want);const bank=k=>B().questions.filter(q=>q.section===k).length,ok=test.n>0;
+ test=make(want);const bank=k=>pool(want.old).filter(q=>q.section===k).length,ok=test.n>0;
  for(const i of $$('[name=sec]'))i.checked=want.secs.includes(i.value);for(const i of $$('[name=per]'))i.checked=+i.value===want.per;for(const e of $$('[data-n]'))e.textContent=T('{n} questions to draw from',{n:bank(e.dataset.n)});
  part('code').textContent=ok?test.code:'';part('sum').textContent=ok?T('{n} questions, about {n} minutes',{n:test.n}):T('Pick at least one section.');const l=ok?hand():[],all=ok?[...l,[T('The key, printed by itself'),keySheet()]]:[],n=all.map(([,h])=>P.pages(h,SHEET)),low=n.map((k,i)=>k>1&&k<10?P.pages(all[i][1],[SHEET[0],SHEET[1]+.2]):k),sum=l=>l.slice(0,-1).reduce((a,b)=>a+b,0),each=many(sum(n),sum(low)),key=n.length?many(n.at(-1),low.at(-1)):'';
  const go=$('[data-do=print]');go.disabled=!l.length;go.textContent=on.test||!on.sheet?T('Print the test'):T('Print the answer sheet');$('[data-do=key]').disabled=!ok;
  part('pages').textContent=!n.at(-1)?'':l.length?T('For each student: {n}. The key, for you: {k}.',{n:each,k:key}):T('The key, for you: {k}.',{k:key});
  if(ok)history.replaceState(null,'','#v='+test.code);part('look').innerHTML=all.map(([t,h],i)=>`<p class="cap"><b>${t}</b>${n[i]?` ${many(n[i],low[i])}`:''}</p>${h}`).join('')}
+const OLD='This is that test again. It was dealt before December 25, 2026, so it can hold questions about the AIM Act, which are not on EPA’s list of 608 test topics.';
 const note=t=>{part('note').textContent=t};
-function back(){const v=$('[data-in=code]').value,r=read(v);if(!r||!r.secs.length)return note(T('That is not a version number. It looks like this: {v}',{v:test.code||'E25-4817-3F'}));want={secs:r.secs,per:r.per,seed:r.seed};draw();note(r.fits?T('This is that test again, with the same questions in the same order.'):T('The last two digits do not fit. Either there is a slip in the number, or some questions were changed after that test was printed. Check it against your paper copy before you use this key.'))}
-const DO={again(){want.seed=roll();draw();note(T('A new version. The questions and the order of the answers are different.'))},back,print:()=>P.print(hand().map(x=>x[1]).join(''),name(),true),key:()=>P.print(keySheet(),name()+' key')};
+function back(){const v=$('[data-in=code]').value,r=read(v);if(!r||!r.secs.length)return note(T('That is not a version number. It looks like this: {v}',{v:test.code||'E25-4817-3F'}));want={secs:r.secs,per:r.per,seed:r.seed,old:r.old};draw();note(r.old?T(OLD):r.fits?T('This is that test again, with the same questions in the same order.'):T('The last two digits do not fit. Either there is a slip in the number, or some questions were changed after that test was printed. Check it against your paper copy before you use this key.'))}
+const DO={again(){want.seed=roll();want.old=false;draw();note(T('A new version. The questions and the order of the answers are different.'))},back,print:()=>P.print(hand().map(x=>x[1]).join(''),name(),true),key:()=>P.print(keySheet(),name()+' key')};
 host.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b)DO[b.dataset.do]?.()});
-host.addEventListener('change',e=>{const i=e.target;if(i.name==='sec'){want.secs=$$('[name=sec]:checked').map(x=>x.value);note('');draw()}else if(i.name==='per'){want.per=+i.value;note('');draw()}else if(i.name==='on'){on[i.value]=i.checked;draw()}});
+host.addEventListener('change',e=>{const i=e.target;if(i.name==='sec'){want.old=false;want.secs=$$('[name=sec]:checked').map(x=>x.value);note('');draw()}else if(i.name==='per'){want.old=false;want.per=+i.value;note('');draw()}else if(i.name==='on'){on[i.value]=i.checked;draw()}});
 let wait=0;host.addEventListener('input',e=>{if(e.target.dataset.in==='title'){title=e.target.value.slice(0,80);clearTimeout(wait);wait=setTimeout(draw,250)}});
 host.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.in==='code'){e.preventDefault();back()}});
 /* The browser's own Print gives the students' pages, never the key with them. */
 addEventListener('beforeprint',()=>{if(!document.body.classList.contains('printing')&&test.n)P.sheetIn(hand().map(x=>x[1]).join('')||keySheet(),name(),true)});
-const old=from();if(old){want={secs:old.secs,per:old.per,seed:old.seed}}draw();if(old&&!old.fits)note(T('The last two digits do not fit. Either there is a slip in the number, or some questions were changed after that test was printed. Check it against your paper copy before you use this key.'));
-addEventListener('hashchange',()=>{const r=from();if(r&&make(r).code!==test.code){want={secs:r.secs,per:r.per,seed:r.seed};draw()}});
+const old=from();if(old){want={secs:old.secs,per:old.per,seed:old.seed,old:old.old}}draw();if(old?.old)note(T(OLD));if(old&&!old.fits)note(T('The last two digits do not fit. Either there is a slip in the number, or some questions were changed after that test was printed. Check it against your paper copy before you use this key.'));
+addEventListener('hashchange',()=>{const r=from();if(r&&make(r).code!==test.code){want={secs:r.secs,per:r.per,seed:r.seed,old:r.old};draw();note(r.old?T(OLD):'')}});
 })(typeof window!=='undefined'?window:globalThis);

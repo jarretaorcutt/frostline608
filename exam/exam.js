@@ -2,6 +2,9 @@
    Questions come from exam/bank.js, the machines from exam/scenes*.js. Progress stays in this browser. */
 (function(){
 'use strict';
+/** The questions of a mock exam, for one section: one from every topic first, then the rest at random. Questions marked "job" are about a law the 608 test does not cover, so they stay in practice. tests/exam.js runs this in Node. */
+function deal(list,per,shuffle){const topics=new Set,first=[],rest=[];for(const q of shuffle(list.filter(q=>!q.job)))topics.has(q.topic)?rest.push(q):(topics.add(q.topic),first.push(q));return shuffle([...first,...rest].slice(0,per))}
+if(typeof module==='object'&&module.exports){module.exports={deal};return}
 /** The one warning, in the same words everywhere: see make_site.py and tests/warning.js. */
 const WARN='Practice here, not on a real machine. A real unit can shock, burn, poison or suffocate you, even switched off. Do not open one without training and a supervisor with you. If you are not trained, call a licensed technician.';
 const B=window.ExamBank,X=window.ExamScenes,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -9,6 +12,7 @@ const room=$('#main'),page=$('#page'),view=$('#view'),desk=$('.desk'),say=$('#sa
 if(!B||!X||!page)return;
 const esc=X.esc,Q=new Map(B.questions.map(q=>[q.id,q])),SEC=new Map(B.sections.map(s=>[s.key,s])),PER=B.test.perSection||25,PASS=B.test.pass||18;
 const pictured=q=>!X.of(q).none,topicOf=q=>SEC.get(q.section).topics.find(t=>t.key===q.topic),idsOf=f=>B.questions.filter(f).map(q=>q.id),plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const topicName=(s,p)=>esc(p.title)+(B.questions.every(q=>q.job||q.section!==s.key||q.topic!==p.key)?' (not on the 608 test)':'');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,flat=new URLSearchParams(location.search).has('flat');
 const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',CROSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
@@ -67,7 +71,7 @@ function home(focus){
  <section class="fine"><h2>About the real test</h2><ul>${(B.test.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p class="small">Sources: ${cites(B.test.src||[])}. Questions checked ${when(B.asof)}. This is practice. It does not certify anyone.</p></section>`,focus);
  open();if(stage)stage.visit('loop');else draw({q:'',see:{scene:'loop'}},false);cap.textContent='';where.hidden=true;again.hidden=true}
 const when=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-function progress(s){const all=idsOf(q=>q.section===s.key),t=tally(all);return `<details><summary><b>${s.key==='core'?'Core: rules for everyone':esc(s.title)}</b>${meter(t)}<span>${t.seen?`${t.right} of ${t.all} right`:plural(t.all,'question')}</span></summary><ul class="topics">${s.topics.map(p=>{const k=tally(idsOf(q=>q.section===s.key&&q.topic===p.key));return k.all?`<li><a href="#topic=${s.key}.${p.key}">${esc(p.title)}</a>${meter(k)}<span>${k.seen?`${k.right} of ${k.all} right`:k.all+' new'}</span></li>`:''}).join('')}</ul></details>`}
+function progress(s){const all=idsOf(q=>q.section===s.key),t=tally(all);return `<details><summary><b>${s.key==='core'?'Core: rules for everyone':esc(s.title)}</b>${meter(t)}<span>${t.seen?`${t.right} of ${t.all} right`:plural(t.all,'question')}</span></summary><ul class="topics">${s.topics.map(p=>{const k=tally(idsOf(q=>q.section===s.key&&q.topic===p.key));return k.all?`<li><a href="#topic=${s.key}.${p.key}">${topicName(s,p)}</a>${meter(k)}<span>${k.seen?`${k.right} of ${k.all} right`:k.all+' new'}</span></li>`:''}).join('')}</ul></details>`}
 function lastMock(){const m=D.mocks.at(-1);return m?`<p class="last"><a href="#result">Your last mock exam</a>: ${Object.entries(m.sec).map(([k,[r,n]])=>`${esc(SEC.get(k)?.title||k)} ${r} of ${n}`).join(', ')}</p>`:''}
 
 /* ---------- choosing what to practice ---------- */
@@ -77,7 +81,7 @@ function chooser(tab='topic'){
  put(`${back()}<h1 tabindex="-1">Practice</h1>
  <div class="seg" role="group" aria-label="Choose by"><a href="#practice" ${walk?'':'aria-current="true"'}>Section or topic</a><a href="#walk" ${walk?'aria-current="true"':''}>Walk around a machine</a></div>
  ${walk?`<p class="lede">Pick a machine. The camera takes you around it, one question at a time.</p><ul class="machines">${scenes().sort((a,b)=>b.ids.length-a.ids.length).map(s=>{const t=tally(s.ids);return `<li><a href="#walk=${s.k}"><b>${esc(s.title)}</b><span>${plural(s.ids.length,'question')}</span>${meter(t)}</a></li>`}).join('')}</ul>`
- :B.sections.map(s=>{const all=idsOf(q=>q.section===s.key);return `<section class="pickSec"><h2>${esc(s.title)}</h2><p>${esc(s.who||'')}</p><a class="way slim" href="#section=${s.key}"><b>All of ${esc(s.title)}</b><span>${plural(all.length,'question')}</span></a><ul class="topics">${s.topics.map(p=>{const t=tally(idsOf(q=>q.section===s.key&&q.topic===p.key));return t.all?`<li><a href="#topic=${s.key}.${p.key}">${esc(p.title)}</a>${meter(t)}<span>${t.all}</span></li>`:''}).join('')}</ul></section>`}).join('')}`);
+ :B.sections.map(s=>{const all=idsOf(q=>q.section===s.key);return `<section class="pickSec"><h2>${esc(s.title)}</h2><p>${esc(s.who||'')}</p><a class="way slim" href="#section=${s.key}"><b>All of ${esc(s.title)}</b><span>${plural(all.length,'question')}</span></a><ul class="topics">${s.topics.map(p=>{const t=tally(idsOf(q=>q.section===s.key&&q.topic===p.key));return t.all?`<li><a href="#topic=${s.key}.${p.key}">${topicName(s,p)}</a>${meter(t)}<span>${t.all}</span></li>`:''}).join('')}</ul></section>`}).join('')}`);
  open();preview('loop')}
 /** While you choose, the machine that your topic is mostly about stands on the stage. */
 let later=0,shown='';
@@ -116,6 +120,7 @@ function reason(q,d){
  const others=q.a.map((a,k)=>[a,q.not[k],k]).filter(([,n,k])=>n&&k!==d.k);
  return `<div class="why"><h3 class="${d.ok?'good':'bad'}" tabindex="-1">${d.ok?TICK+'Right':d.k===undefined?'No answer':CROSS+'Not quite'}</h3>
  ${!d.ok&&d.k!==undefined&&q.not[d.k]?`<p class="yours"><b>${esc(q.a[d.k])}</b> ${esc(q.not[d.k])}</p>`:''}<p>${esc(q.why)}</p>
+ ${q.job?'<p>This one is about the AIM Act. It matters at work, but it is not on EPA’s list of 608 test topics.</p>':''}
  ${pictured(q)?`<p class="look-for"><b>In the picture</b> ${esc(q.see.say)}</p>`:''}
  ${q.remember?`<p class="keep"><b>Remember</b> ${esc(q.remember)}</p>`:''}
  ${others.length?`<details><summary>Why not the other${others.length>1?'s':''}</summary><ul>${others.map(([a,n])=>`<li><b>${esc(a)}</b> ${esc(n)}</li>`).join('')}</ul></details>`:''}
@@ -127,7 +132,7 @@ function ask(){
  const left=run.stops.length-run.s-1;
  put(`<div class="head"><p><span class="sr">${esc(title)}, question ${run.i+1} of ${st.list.length}. </span>${esc(s.title)}: ${esc(topicOf(q).title)}</p><a class="end" href="#${run.back||''}">${run.mode==='review'?'Back to the result':'Stop'}</a></div>
  ${run.went&&!d?`<p class="small went">Going on from last time: ${run.went} of ${run.ids.length} done. <button type="button" class="link" data-do="afresh">Start again</button></p>`:''}
- <h2 class="ask" tabindex="-1">${esc(q.q)}</h2>${answers(q,d)}<div id="reason">${d?reason(q,d):''}</div>
+ ${q.job?'<p class="job">On the job, not on the 608 test</p>':''}<h2 class="ask" tabindex="-1">${esc(q.q)}</h2>${answers(q,d)}<div id="reason">${d?reason(q,d):''}</div>
  <div class="foot">${d?nextButton():`<p class="hint">${left?plural(left,'more machine')+' after this one. ':''}Press 1 to 4 to answer.</p>`}</div>`);
  if(d)credit(q);again.hidden=!d||!pictured(q);cap.textContent=!pictured(q)?'':d?q.see.say:X.idle(q);room.classList.toggle('told',!!d);room.classList.toggle('none',!pictured(q));slider(q,!!d);
  draw(q,!!d);if(!stage)return;
@@ -173,16 +178,16 @@ function startClock(){stopClock();clock=Date.now();tick=setInterval(()=>{const c
 addEventListener('pagehide',stopClock);
 function setup(want=''){
  run=null;mode('start');where.hidden=true;again.hidden=true;cap.textContent='';
- put(`${back()}<h1 tabindex="-1">Mock exam</h1><p class="lede">Like the real one: ${PER} questions a section, and no answers until the end. Everyone takes Core. Pick at least one type to go with it.</p>
+ put(`${back()}<h1 tabindex="-1">Mock exam</h1><p class="lede">Like the real one: ${PER} questions a section, and no answers until the end. Every topic comes up. Everyone takes Core. Pick at least one type to go with it.</p>
  <fieldset class="secs"><legend class="sr">Sections</legend>${B.sections.map((s,i)=>`<label><input type="checkbox" value="${s.key}" ${i<1?'checked disabled':want.split('+').includes(s.key)?'checked':''}><b>${esc(s.title)}</b><span>${esc(s.who||'')}</span></label>`).join('')}</fieldset>
  <p class="total" aria-live="polite"></p><div class="acts"><button type="button" class="button" data-do="begin">Start the exam</button><button type="button" class="button quiet" data-do="all">All four (Universal)</button></div>
  ${D.run?'<p class="small">You have a mock exam open. Starting a new one replaces it. <a href="#exam">Go on with it</a></p>':''}`);
  total();open()}
 const chosen=()=>$$('.secs input:checked').map(i=>i.value);
-const share=k=>Math.min(PER,idsOf(q=>q.section===k).length),mark=n=>n===PER?PASS:Math.ceil(n*PASS/PER);
+const share=k=>Math.min(PER,idsOf(q=>q.section===k&&!q.job).length),mark=n=>n===PER?PASS:Math.ceil(n*PASS/PER);
 function total(){const k=chosen(),n=k.reduce((a,s)=>a+share(s),0);$('.total').textContent=k.length>1?`${n} questions. To pass a section, get ${mark(share(k[0]))} of ${share(k[0])} right. Each section counts on its own.`:'Pick at least one type.';$('[data-do=begin]').disabled=k.length<2}
 function begin(keys){
- const ids=[];for(const s of B.sections)if(keys.includes(s.key))ids.push(...shuffle(idsOf(q=>q.section===s.key)).slice(0,PER));
+ const ids=[];for(const s of B.sections)if(keys.includes(s.key))ids.push(...deal(B.questions.filter(q=>q.section===s.key),PER,shuffle).map(q=>q.id));
  D.run={ids,secs:keys,order:Object.fromEntries(ids.map(id=>[id,mix(Q.get(id))])),pick:{},flag:{},at:0,used:0};mockLog(newLog());location.hash==='#exam'?sit():location.hash='exam'}
 /** The mock exam in the record: where it stands now, and the whole paper in a few characters, so a file saved in the middle goes on with it on another computer. */
 const keysOf=()=>B.sections.filter(s=>D.run.secs.includes(s.key)).map(s=>s.key).join('+'),newLog=()=>R?.begin({kind:'mock',ref:keysOf(),title:'Mock exam: '+keysOf().split('+').map(k=>SEC.get(k).title.split(':')[0]).join(' and '),of:D.run.ids.length});
