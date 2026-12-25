@@ -8620,5 +8620,30 @@
   "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-L/section-192.625",
   "opened": "2026-12-24",
   "note": "Gas in the street has to smell strong enough to notice at one fifth of the amount that can burn"
+ },
+ "harris-seventh": {
+  "title": "What is the 1/7 acetylene rule?",
+  "short": "Harris: the acetylene rule",
+  "by": "Harris Products Group",
+  "kind": "maker",
+  "url": "https://prodcd.harrisproductsgroup.com/en/Resources/Knowledge-Center/Tech-Tips/Tech-Tips-OLD/What-is-the-1-7-acetylene-rule",
+  "note": "How much acetylene a cylinder may give in one hour: a tenth now, not a seventh"
+ },
+ "nfpa-51b-2019": {
+  "title": "NFPA 51B-2019: fire prevention during welding, cutting and other hot work",
+  "short": "ANSI on NFPA 51B",
+  "by": "American National Standards Institute",
+  "year": 2018,
+  "kind": "trade",
+  "url": "https://blog.ansi.org/2018/12/nfpa-51b-2019-standard-fire-welding-hot-work/",
+  "note": "The fire watch went from a half hour to an hour. The standard itself was not opened"
+ },
+ "ecm-space-heating": {
+  "title": "Don’t get burned by the NEC’s space-heating equipment rules",
+  "short": "EC&M: electric heat",
+  "by": "EC&M",
+  "kind": "trade",
+  "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20901105/dont-get-burned-by-the-necs-spaceheating-equipment-rules",
+  "note": "Fixed electric heat: size the circuit at 125 percent of the load. The code itself was not opened"
  }
 }

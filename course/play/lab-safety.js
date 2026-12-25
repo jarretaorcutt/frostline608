@@ -20,7 +20,7 @@ Rig.lesson({
  reads:{line:['In the pipe',c=>c.B.now.line,0,'psig','high'],fuel:['Fuel hose',c=>c.B.now.psi.ac,1,'psig',''],oxy:['Oxygen hose',c=>c.B.now.valves.ox?c.B.now.psi.ox:0,1,'psig',''],flame:['Flame',c=>Rig.Gear.flameWord(c.B.now.ox),0,'',''],heat:['Joint',c=>c.B.now.heat,0,'°F','high'],mins:['Since the last flame',c=>c.B.now.minutes,0,'min','']},
  build(c){const b=Rig.Gear.brazing();c.B=b.userData;c.rig.add(b);c.B.attach(c.rig);shop(c,{set:{line:71,capped:'brass',cloth:0},clutter:1});Rig.place(c.rig,'shop')},
  done:'You can light it, and you can leave it.',
- end:'<p>System open, area clear, cylinders chained, extinguisher close, nitrogen flowing. Then light it. After the last flame, stay at least 30 minutes, or longer if your shop, permit or fire code says so.</p>',
+ end:'<p>System open, area clear, cylinders chained, extinguisher close, nitrogen flowing. Then light it. After the last flame, stay a full hour, or longer if your shop or permit says so.</p>',
  stops:[
  {title:'Are you ready to light it?',say:'<p>You are here to braze a joint in this line. The filler rods are out. The cylinders are full. The striker is on the table.</p>',
   scene:{read:['line']},start:c=>shop(c,{set:{line:71,capped:'brass',cloth:0,chain:0},clutter:1}),
@@ -90,9 +90,9 @@ Rig.lesson({
 
  {title:'The fire watch',say:'<p>The flame is out and your joint looks great. But heat went into that wall, and wood can smolder a long time before it shows.</p>',
   scene:{read:['mins']},view:{at:F(5,54,-10),yaw:-8,pitch:4,dist:4.4},start:c=>shop(c,{set:{cloth:0,open:false,fill:1}}),
-  slide:{ask:'Move the clock to when you can leave.',label:'Minutes after the last flame',min:0,max:60,step:1,from:0,best:30,unit:'min',digits:0,on(v,c){c.B.set({minutes:v,ember:ember(v),char:step(9,18,v)})},goal:v=>v>=30||(v<11?'Nothing yet. That proves nothing. Keep watching.':v<=26?'<b>Look at the stud on the right.</b>':'It is out, because you were here. Not time to go yet.')},
-  async play(c){c.B.set({minutes:18,ember:1,char:1});c.refresh();await c.fly({at:F(13.6,46,-12.6),yaw:-14,pitch:4,dist:1.25});c.tell('18 minutes after the flame went out. You were still here to stop it.');await c.wait(3200);await to(c,1200,t=>({minutes:18+12*t,ember:1-t}));await c.wait(600)},
-  why:'<p>OSHA calls for a fire watch of at least <b>30 minutes</b> after the last flame. Your shop, permit or fire code may ask for an hour. Follow the longest one. Feel the wall, look behind it, and check once more before you lock up.</p>'},
+  slide:{ask:'Move the clock to when you can leave.',label:'Minutes after the last flame',min:0,max:60,step:1,from:0,best:60,unit:'min',digits:0,on(v,c){c.B.set({minutes:v,ember:ember(v),char:step(9,18,v)})},goal:v=>v>=60||(v>=30?'OSHA’s legal minimum is 30. The national hot work standard asks for an hour. Stay.':v<11?'Nothing yet. That proves nothing. Keep watching.':v<=26?'<b>Look at the stud on the right.</b>':'It is out, because you were here. Not time to go yet.')},
+  async play(c){c.B.set({minutes:18,ember:1,char:1});c.refresh();await c.fly({at:F(13.6,46,-12.6),yaw:-14,pitch:4,dist:1.25});c.tell('18 minutes after the flame went out. You were still here to stop it.');await c.wait(3200);await to(c,1200,t=>({minutes:18+42*t,ember:1-t}));await c.wait(600)},
+  why:'<p>Stay <b>an hour</b>. That is what the national hot work standard, NFPA 51B, has asked since 2019. OSHA’s legal minimum is 30 minutes. If your shop or permit asks for longer, stay longer. Feel the wall, look behind it, and check once more before you lock up.</p>'},
 
  {title:'One thing is still wrong',say:'<p>A helper set up your next job while you ate. The wall is covered. The chain is on. Nitrogen is hooked up and open. But the gauge on the pipe is not at zero.</p>',
   scene:{read:['line']},view:{at:F(7,47.5,0),yaw:-13,pitch:9,dist:4.1},start:c=>shop(c,{set:{...READY,capped:true,open:false,line:6},gas:1}),

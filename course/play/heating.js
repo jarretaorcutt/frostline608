@@ -50,7 +50,7 @@ Rig.lesson({
   scene:{air:true,set:{...OK,cfm:700},read:['cfm','back','sup','rise']},view:{at:[FX-.35,2.3,0],yaw:-20,pitch:8,dist:9},
   slide:{ask:'Set the blower for a rise in the middle of the range, about 50°F.',label:'Air flow',min:600,max:1800,step:50,from:700,unit:'cfm',best:1400,on:(v,c)=>c.sys.set({cfm:+v},160),goal:v=>{const r=Math.round(76000/(1.08*v));return Math.abs(r-50)<=4||(r>50?`A ${r}°F rise. More air would carry the heat off faster.`:`Only a ${r}°F rise. That is more air than it needs.`)}},
   async play(c){await c.fly({at:[FX-.1,1.9,0],yaw:-30,pitch:10,dist:7.2});c.tell(c.sys.F.now&&`76,000 ÷ (1.08 × ${whole(c.sys.F.now.cfm)} cfm) = ${Math.round(c.sys.F.now.rise)}°F.`);await c.wait(4200)},
-  why:'<p>Measure the air going in and coming out, subtract, and compare with the nameplate. Too little air and the metal overheats until the <b>limit switch</b> shuts the gas. A dirty filter does the same thing.</p>'},
+  why:'<p>Measure the air going in and coming out, subtract, and compare with the nameplate. Too little air and the metal overheats until the <b>limit switch</b> shuts the gas. A dirty filter does the same thing. The 1.08 in that sum is for air near sea level. Higher up it is smaller.</p>'},
 
  {title:'Lights, then quits',m:'F',say:'<p>This one lights every time. A few seconds later the gas shuts off. It tries four times, then locks out.</p>',
   scene:{air:false,set:{...OK,fault:'sensor',stage:'locked'},read:['board']},view:FLAME,
@@ -62,7 +62,7 @@ Rig.lesson({
   scene:{set:{...OK,starve:.9},read:[]},view:{at:[FX+.55,3,.7],yaw:-37,pitch:21,dist:3.4},
   slide:{ask:'Open them until the flame burns clean and blue.',label:'Each opening',min:0,max:160,step:10,from:10,unit:'sq in',best:120,on:(v,c)=>{c.sys.F.door(true,+v);c.sys.set({starve:Math.max(0,1-v/100)},160)},goal:v=>v>=100||(v>=70?'Almost. This size needs at least 100 square inches at each opening.':'Yellow and lazy means it is short of air. Open them more.')},
   async play(c){await c.fly({at:[FX+.1,2.88,.5],yaw:-38,pitch:22,dist:2});c.tell('Short, sharp and blue. That is a clean flame.');await c.wait(3000)},
-  why:'<p>Starved fire makes <b>carbon monoxide</b>. When air comes from inside, each opening needs 1 square inch for every 1,000 Btu per hour, and never less than 100. Do not store boxes against these. Many newer furnaces bring in outdoor air through a pipe.</p>'},
+  why:'<p>Starved fire makes <b>carbon monoxide</b>. On a real furnace a yellow, lazy flame means <b>stop</b>. Shut it off. If an alarm sounds or anyone feels ill, get everyone out first and call 911 from outside. A licensed tech finds out why before it runs again.</p><p>Add up all that burns fuel in the closet. Each opening needs 1 square inch of <b>free area</b> per 1,000 Btu per hour, never under 100. The rooms outside need 50 cubic feet per 1,000, or use outdoor air. Never block the openings.</p>'},
 
  {title:'The alarm goes off',m:'F',say:'<p>You cannot see or smell carbon monoxide. It is late, everyone is asleep, and the alarm in the hall is sounding.</p>',
   scene:{set:{...OK,co:150},read:['co']},view:{at:[FX+2.5,3.6,-.6],yaw:-13,pitch:4,dist:3.1},
