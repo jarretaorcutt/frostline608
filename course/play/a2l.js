@@ -27,11 +27,11 @@ Rig.lesson({
   async play(c){c.tell('R-410A is 2,088, about three times the limit.');await c.wait(2800);await c.fly({at:[-2.45,3.95,0],yaw:14,pitch:9,dist:5.9});c.tell('R-32 is 675 and R-454B is 465. Both fit under it.');await c.wait(3000)},
   why:'<p>That is why new equipment changed on January 1, 2025. <b>R-32</b> fits at 675 and <b>R-454B</b> fits at 465. Lower is not zero, so venting any of them is still illegal.</p>'},
 
- {title:'How much does it take?',say:'<p>A clear box, a strong spark in the middle, and a valve that lets in R-454B. We colored the gas so you can see it. The spark never stops. For a while, nothing happens.</p>',
+ {title:'How much does it take?',say:'<p>A clear box, a strong spark in the middle, and a valve that lets in R-454B. We colored the gas so you can see it. The spark never stops. For a while, nothing happens. <b>On the screen only. Never light refrigerant.</b></p>',
   start:start({spark:1}),view:{at:[2.6,3.55,0],yaw:15,pitch:10,dist:4.2},
   slide:{ask:'Let gas in until it lights.',label:'R-454B in the air',min:0,max:16,step:.1,from:0,digits:1,unit:'%',on:(v,c)=>c.data.B.set({share:+v,fire:0}),goal:v=>v>=11.5||'Sparks, and no fire. The mix is still too thin.',settle:260},
   async play(c){c.tell('It lit. The flame eats outward about 2 inches a second.');await c.go(7000,t=>c.data.B.set({fire:14*t}),even);await c.data.B.set({share:11.5,fire:0,spark:0},500);c.tell('This is all it takes: 11.5 percent.');await c.wait(1400)},
-  why:'<p>R-454B has to be <b>11.5%</b> of the air before it can burn. R-32 has to be 14.4%. Propane needs only 2.1%. Below that level even a flame will not light it, so keep it from collecting.</p>'},
+  why:'<p>R-454B has to be <b>11.5%</b> of the air before it can burn. R-32 has to be 14.4%. Propane needs only 2.1%. Below that level a fire cannot spread through the air, so keep it from collecting. But a flame can still turn a thin leak into <b>poison gas</b>. Any leak means no flame.</p>'},
 
  {title:'Race the flames',say:'<p>Four gases, each lit at the left end. The class tells you most of it: A3 burns fastest, then A2L, and A1 does not burn. Of the two A2Ls, R-32 is a little faster.</p>',
   start:start(),view:{at:[5.85,3.75,0],yaw:-5,pitch:4,dist:4.7},scene:{read:['clock']},

@@ -262,6 +262,10 @@
     [
      "ashrae34-2022-a",
      "Tables 4-1 and 4-2, LFL: 115,000, 144,000 and 21,000 parts per million"
+    ],
+    [
+     "mitsubishi-ocd940",
+     "p. 4, items 6 and 8"
     ]
    ],
    "deep": {

@@ -29,7 +29,7 @@ Rig.lesson({
   async play(c){c.scene({read:['db','wb'],tags:{dryThermo:'Dry bulb 105',wetThermo:'Wet bulb 68'}});c.tell('The gap between them is 37 degrees. This pad covers 80% of it.');await c.wait(3400);c.scene({read:['db','wb','out']});c.tell('105 − 0.80 × 37 = 75°F');await c.wait(3600)},
   why:'<p><b>Air out = dry bulb − effectiveness × (dry bulb − wet bulb).</b> Effectiveness is how much of the gap a pad covers. No pad covers all of it, so the air never gets below the wet bulb.</p>'},
 
- {title:'Around and around',say:'<p>The door is off. The same water goes around in here all day, and fresh water joins it to replace what evaporates.</p>',
+ {title:'Around and around',say:'<p>The door is off so you can see in. Never run a real one that way. The same water goes around in here all day, and fresh water joins it to replace what evaporates.</p>',
   scene:{...gone,air:false,read:[],tags:{dryThermo:null,wetThermo:null}},view:{at:[-2.9,4.1,.4],yaw:-27,pitch:9,dist:10},start(c){tidy(c)},
   order:{ask:'Tap the water’s path, from where it comes in to where it meets the air.',want:['coolerFloat','coolerSump','coolerPump','waterHeader','coolerPad'],list:['coolerFloat','coolerSump','coolerPump','waterHeader','coolerPad','coolerBlower'],hint:'In at the float, down to the pan, then up to the top of the pad.',
    hints:{waterSupply:'House water arrives here. Tap the valve that opens by itself when the pan runs low.',riserTube:'Water does climb this tube. Tap the part at each end of it.',coolerDrain:'That is for emptying the pan.',bleedValve:'That lets water out. We will get to it.',bleedKnob:'That lets water out. We will get to it.',coolerBlower:'That moves air, not water.',coolerWheel:'That moves air, not water.'},
