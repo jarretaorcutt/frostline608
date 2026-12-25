@@ -20,7 +20,7 @@ Two plans are ready to print: [20 minutes on superheat](https://jarretaorcutt.gi
 | Hand out lessons, calls and tests with one link | [Class page](https://jarretaorcutt.github.io/frostline608/class.html) |
 | See who is done and what the class is weak on | [Class page](https://jarretaorcutt.github.io/frostline608/class.html). Students save a file and send it to you. Drop the files in. |
 | Give a test you can grade | [Print a test](https://jarretaorcutt.github.io/frostline608/paper.html), with an answer sheet and a key that gives the reasons |
-| Practice for the 608 test | [Practice exam](https://jarretaorcutt.github.io/frostline608/exam.html), 199 questions |
+| Practice for the 608 test | [Practice exam](https://jarretaorcutt.github.io/frostline608/exam.html), 202 questions |
 
 Scores on the site are practice. Nobody checked who sat at the computer, so do not use them alone for a grade. The files carry the name a student typed, so handle them like other student work. On a shared computer, have each student save their file and then start over in [My record](https://jarretaorcutt.github.io/frostline608/report.html).
 

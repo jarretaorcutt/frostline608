@@ -4,6 +4,72 @@
 
 **Found something?** [Fill in the form](https://github.com/jarretaorcutt/frostline608/issues/new?template=mistake.yml). Say where it is, what is right, and where you saw it. If somebody could get hurt by following what we wrote, say that first. If you want credit, add your name.
 
+## December 25, 2026: the rest of the AI review
+
+The same AI review had 77 more items: smaller safety gaps, and lines that were true but needed more. AI agents checked each one and made these fixes. Many of the pages named by the review could not be opened from where they worked. Where that is so, the line says **not opened**, and we want a person to check it. No working HVAC instructor has reviewed these changes yet.
+
+**Safety:**
+
+1. **A boiler that ran dry.** We said it was safe to fill once cool. A qualified boiler tech checks it first (HydroStat 4200 manual, page 8).
+2. **Closing up an A2L unit.** We put the covers on with the power on. Shut it off and lock it out first (29 CFR 1910.147). Then leave the breaker on, because the leak guard needs power.
+3. **Check the air first.** The A2L lesson locked out the power before it tested the air for refrigerant. The air check now comes first. That order is our judgment.
+4. **A small leak near a flame.** We said a flame will not light a thin mix. A flame can still turn it into poison gas (Mitsubishi OCD940, page 4).
+5. **R-1234yf can burn.** The car lesson only talked about its price. It now says to work where air moves, with no sparks or flames, and to treat an unknown can as flammable (EPA).
+6. **Small cans for cars.** We said who may buy one and not how to be safe. Low side port only, goggles and gloves, and keep the can cool (maker's instructions, not opened).
+7. **Compressor terminals.** A damaged one can blow out, and the spray can catch fire (Goodman RS6200007, page 84).
+8. **Power before panel.** The 3D lesson had the panel off before the power. Power goes first (Lennox 14HPX, page 18). Three building calls skipped the lockout too.
+9. **A yellow flame.** We treated it as something to tune. On a real furnace it means stop, and a licensed tech finds out why.
+10. **Combustion air.** We sized the openings for the furnace alone. Count everything that burns fuel, count only free area, and give the rooms outside enough volume (OxBox J951X, pages 7 and 8).
+11. **A quiet carbon monoxide alarm.** It does not prove the air is safe. One common alarm can take one to four hours to sound at 70 ppm (First Alert CO7B01D).
+12. **Target superheat has a floor.** At 6°F or less, or a dash on the chart, do not charge by superheat, because liquid could reach the compressor. The calculator stops there too (Carrier 24ABB, table 3).
+13. **Water heaters.** We never said to test the relief valve, or to fill the tank before the heat goes back on (Watts; A. O. Smith 100263112, page 29).
+14. **Boiler safeties need tests.** A trained tech tests the low-water cutoff and the relief valve as the manual says (Weil-McLain CGi, pages 36 and 47).
+15. **Swamp coolers.** Shut off and unplug before you open one, and never run it open (maker's manual, not opened).
+16. **Fire watch.** We said 30 minutes. That is OSHA's minimum. The national standard, NFPA 51B, has asked for an hour since 2019 (not opened).
+17. **Acetylene.** We gave a seventh of the cylinder an hour. The newer rule is a tenth, or a fifteenth for steady use (Harris, not opened).
+18. **Brazing fumes.** If you breathed them, see a doctor now, even if you feel fine (CDC, not opened).
+19. **Refrigerators that burn.** Three exam questions did not say to read the plate. With R-600a or R-290: no torch, no ordinary pump (40 CFR 82, subpart G, appendix R). Another one went from bubble to torch. Recover the charge first.
+20. **Nitrogen.** An exam answer and a search card made it sound safe. In a closed room it can suffocate you.
+21. **The bench.** The nitrogen line needs a relief valve, which our picture does not show. Burnout oil can burn skin (both not opened).
+22. **Live amps.** The service call had no warning. Trained people only, with rated gloves and glasses (29 CFR 1910.333).
+23. **Flammable cylinders.** We said one may lie down if held tight. Its relief valve must be in the vapor (49 CFR 177.840).
+24. **Isolation room.** We called it safe after the CDC time. That is the least time, and infection control decides (not opened).
+25. **Goggles, gloves and gauges.** They are now named next to the steps where liquid moves, along with who may connect a hose (40 CFR 82.152).
+26. **Condenser tubes freeze too.** Keep water moving through both barrels, or drain them (EPA's Type III topics). Tower mist can carry Legionella.
+27. **Search answers.** Bleeding a radiator can scald you, the capacitor card now warns about its charge, only a certified technician may add refrigerant, and there is an answer to "Can I fix it myself?"
+28. **Capacitor source.** Our list pointed to a page that uses a screwdriver to discharge one. The note now says to use a resistor.
+29. **The glass jar.** The warning not to seal boiling water came in step 12. It is now in step 1.
+
+**The exam:**
+
+1. **Laws the test does not ask.** Seven questions are about the AIM Act, a separate law. They are tagged and stay in practice, and they are out of the mock exam and the printed tests (EPA test topics).
+2. **The mock exam.** It could skip a topic. Now every topic comes up.
+3. **The test is changing.** We now pass on what ESCO and trade news report about the new questions for 2027 (not opened).
+4. **Leak rate.** The formula left out the full charge (40 CFR 82.152). For old limits, we now say only that study guides printed before 2019 still show them.
+5. **Leak alarms.** Air sensors alarm at 100 ppm. The 50 lb limit is for systems that watch the equipment (40 CFR 84.108).
+6. **Three new questions.** Recovery gear for refrigerants that burn, the leak limit for a process chiller, and the oxygen sensor. There are 202 now.
+
+**True, but it needed more:**
+
+1. **1.08 and 4.5.** These are for air near sea level. We now give numbers for higher up.
+2. **Weather and charging.** One maker trusts the subcooling check only from 70 to 100°F outside (Carrier 24ABB).
+3. **A good winding under 1 ohm.** We called a reading close to zero a short. Compare with the maker's number (Carrier service manual, pages 24 and 25).
+4. **Open overload.** Voltage and no current can also be a wire, a terminal or a winding (the same manual, page 24).
+5. **Heater circuit.** We said 20.8 amps decides the wire and breaker. Code adds 25 percent for fixed electric heat (EC&M, not opened).
+6. **Carbon monoxide at home.** We said the right amount is zero. None is best, but EPA finds 0.5 to 5 ppm in homes without a gas stove.
+7. **How deep to swage.** We taught one tube width. ASHRAE 15 wants 0.22 to 0.33 inches for a brazed cup on ⅝ tube (15-2019, addendum e).
+8. **Aquastats.** We said one is not a safety. On many home boilers the same box is also the high limit (EFM DF520, page 9).
+9. **Tower approach.** A bigger load widens it too.
+10. **Heat at the outdoor unit.** Some of it comes from the power the compressor uses, not from the house.
+11. **A dead refrigerator compressor.** Fit one access valve on the high side and one on the low side (EPA Type I topics).
+12. **New dates.** Limits for store walk-ins and cold storage since July 27, 2026, and a rule for empty cylinders from 2028 (40 CFR 84.54 and 84.116).
+13. **Leak test gas.** On the job, use nitrogen alone. EPA's topics still list a trace of R-22 as a second choice.
+14. **Mine dust.** We gave 50 and 25 µg/m³ as in force. A court has that rule on hold (91 FR 17143).
+15. **Air in the system.** Wait at least 15 minutes and use the coldest coil's temperature. The repair now includes a new drier. After a dirty filter, thaw the coil before new readings.
+16. **Buildings.** The welding shop now says it welds stainless, and the hospital heat loop has antifreeze in it.
+17. **ASHRAE 15.2.** The 2024 edition says dampers start to open within 15 seconds (addendum i).
+18. **Not taught here.** Ladders, roofs and working alone. The search and the teacher page now say so.
+
 ## December 24, 2026: an AI review of the whole site
 
 An AI tool read every page and listed what could hurt somebody and what was wrong. Each item was then checked, also with AI, against the page and against the source it named, before anything changed. The review is AI work, and so are these fixes.

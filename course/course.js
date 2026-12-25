@@ -189,10 +189,10 @@ ratio:{title:'How many times over?',hint:'The top bar is the suction pressure. C
 
 target:{title:'Does the superheat match the weather?',hint:'For a fixed orifice or capillary tube. Set the two air temperatures, then the superheat you measured.',
  fields:[{k:'wb',label:'Return air, wet bulb',min:54,max:76,val:67,unit:'°F'},{k:'db',label:'Outdoor air, dry bulb',min:65,max:110,val:95,unit:'°F'},{k:'sh',label:'Superheat you measured',min:0,max:45,val:28,unit:'°F'}],
- run({wb,db,sh}){const t=M.target(wb,db),d=sh-t,none=t<5,ok=Math.abs(d)<=5;
+ run({wb,db,sh}){const t=M.target(wb,db),d=sh-t,none=t<=6,ok=Math.abs(d)<=5;
   return{view:none?ruler(0,50,[],[[sh,`measured ${f(sh)}°`,C.cool,92]]):ruler(0,50,[[t-5,t+5,C.good],...(ok?[]:[[d>0?t+5:t-5,sh,C.hot]])],[[t,`target ${f(t)}°`,C.good,26],[sh,`measured ${f(sh)}°`,ok?C.good:C.hot,92]]),
    read:none?[['Target superheat','Too low to use','','text'],['You measured',f(sh)+'°F']]:[['Target superheat',f(t)+'°F'],['You measured',f(sh)+'°F'],['Difference',(d>.5?'+':'')+f(d)+'°F','',ok?'good':'bad']],
-   say:none?'The target is under 5°F here, and charts leave these conditions blank. Weigh the charge in, or come back when the weather is different.':ok?'Within 5°F of the target. Leave the charge alone.':d>0?'The evaporator is short of refrigerant. A low charge does this. So does a blocked line. Find out which before you add any.':'Too much liquid is getting through the coil. Check the filter, the coil and the blower, then look for an overcharge.'}}},
+   say:none?'The target is 6°F or less here. Do not charge by superheat, because liquid could reach the compressor. Weigh the charge in, or come back when the weather is different.':ok?'Within 5°F of the target. Leave the charge alone.':d>0?'The evaporator is short of refrigerant. A low charge does this. So does a blocked line. Find out which before you add any.':'Too much liquid is getting through the coil. Check the filter, the coil and the blower, then look for an overcharge.'}}},
 
 capacitor:{title:'Is the run capacitor still good?',hint:'Enter two live readings taken by a trained person, then what the label says.',
  fields:[{k:'a',label:'Amps in the start winding wire',min:.5,max:15,step:.1,val:5,dp:1,unit:' A'},{k:'v',label:'Volts across the capacitor',min:200,max:480,step:2,val:370,unit:' V'},{k:'c',label:'Label rating',min:5,max:80,step:2.5,val:40,dp:1,unit:' µF'},{k:'t',label:'Label tolerance',options:[[5,'± 5%'],[6,'± 6%'],[10,'± 10%']],val:6}],

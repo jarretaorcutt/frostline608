@@ -19,7 +19,7 @@ FREE = 'Free, in your browser. No account.'
 PAGES = {
     'index': ('home', '', 'Free HVAC training in 3D', '25 lessons, an EPA 608 practice exam and whole buildings. No account.', 'An air conditioner with glass covers, its refrigerant moving in the pipes', '25'),
     'course': ('cycle', 'Learn the trade', 'All 25 lessons', 'Open the machine, work on it, answer. ' + FREE, 'An air conditioner in a backyard, opened up', '25'),
-    'exam': ('exam', 'Pass the 608', 'EPA 608 practice exam', '199 questions. Every answer shown on a machine, with its source.', 'A machine from the practice exam', '199'),
+    'exam': ('exam', 'Pass the 608', 'EPA 608 practice exam', '202 questions. Every answer shown on a machine, with its source.', 'A machine from the practice exam', '202'),
     'bench': ('bench', 'Learn the trade', 'The recovery bench', 'Hook it up, pull the vacuum, find the leak. ' + FREE, 'A service bench with gauges, pump, scale and cylinder', ''),
     'faults': ('faults', 'Learn the trade', 'Find the fault', 'Read the gauges, name the fault, prove it. ' + FREE, 'A machine with gauges on it, ready to be checked', ''),
     'simulator': ('recovery', 'Learn the trade', 'Run a service call', FREE, 'An outdoor unit with a recovery machine, a vacuum pump and refrigerant cylinders', ''),

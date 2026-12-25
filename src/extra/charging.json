@@ -786,7 +786,7 @@
       "",
       "The detector is just as silent there. Why?"
      ],
-     "why": "The detector looks for refrigerant, and there is only nitrogen in the pipes. Keep testing with dry nitrogen alone, and use soap solution. Some manuals describe a trace of refrigerant, but ASHRAE Standard 15 does not allow it in the test gas.",
+     "why": "The detector looks for refrigerant, and there is only nitrogen in the pipes. Keep testing with dry nitrogen alone, and use soap solution. EPA’s test topics still list a trace of R-22 as a second choice, but ASHRAE Standard 15 does not allow it in the test gas.",
      "src": [
       [
        "carrier-service",
