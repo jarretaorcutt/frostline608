@@ -84,7 +84,7 @@ Rig.lesson({
   scene:{set:FRESH,read:[]},view:{at:at(46,51,22),yaw:-8,pitch:6,dist:9},start:c=>{kit(c,'m13deep',{room:true,fresh:.53});F.haze(false);c.data.beep=true},
   ask:{q:'What do you do first?',a:['Open the outdoor air damper all the way','Get everyone out, then call for help from outside','Put in a finer filter'],c:1,why:['It may still be filling the building faster than you can clear it, and you are still breathing it.','','No particle filter takes out carbon monoxide.']},
   async play(c){c.tell('Everybody out. Count heads outside.');for(let i=5;i>=0;i--){F.people(i);await c.wait(380)}await c.wait(2600)},
-  why:'<p>The right amount of carbon monoxide indoors is <b>zero</b>. Do not stay to look for the source, and do not go back in until the fire department says it is safe.</p>'},
+  why:'<p>No carbon monoxide is best. <b>A quiet alarm does not prove the air is safe.</b> If people feel ill, get everyone out and call anyway. Do not stay to look for the source, and do not go back in until the fire department says it is safe.</p>'},
 
  {title:'Change it right',say:'<p>Back to work. This MERV 8 is packed solid, and the 4-inch filter is waiting on the stand. Do the whole job in order.</p>',
   scene:{set:{...FRESH,dirt:.95},open:false,xray:false,read:['drop','cfm']},view:{at:at(-42,22,0),yaw:-20,pitch:9,dist:9},start:c=>kit(c,'m8',{low:'after',high:'before',bin:true}),

@@ -1491,7 +1491,7 @@
      ],
      "note": "One maker’s example. Your motor has numbers of its own."
     },
-    "job": "Power off, locked out, proven dead. Discharge the capacitors, pull the three leads, then read the ohms. Keep your face out of line with the terminals. If common reads open and the shell is hot, let it cool and read again. Skip that, and you may throw out a good compressor.",
+    "job": "For trained people only. Power off, locked out, proven dead. Discharge the capacitors, pull the three leads, then read the ohms. Safety glasses on, face out of line with the terminals. A damaged one can blow out, and the spray can catch fire. If common reads open and the shell is hot, let it cool and read again. Skip that, and you may throw out a good compressor.",
     "rule": "OSHA, for people at work: live parts have to be shut off before anyone works on or near them, with a few exceptions. Capacitors have to be discharged if their charge could hurt someone.",
     "src": [
      [
@@ -1501,6 +1501,10 @@
      [
       "carrier-service",
       "p. 24, motor windings and the terminal warning, and p. 21, the protector opens common"
+     ],
+     [
+      "goodman-rs6200007",
+      "p. 84, terminal venting"
      ],
      [
       "cfr29-1910-333",
