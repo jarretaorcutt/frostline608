@@ -14,8 +14,8 @@ const CSS=`.hq{margin-top:12px}.hq button{font:inherit;cursor:pointer}.in-card .
 .hq-say:not(:empty){margin-top:10px;padding:10px 13px;border-radius:10px;border:1px solid #2c7a68;background:#0f3a35;color:#d8f3ea;line-height:1.45}.hq-say.no{border-color:#7c4640;background:#2b1a1c;color:#ffd6cc}.hq-say b{color:#8ff5c8}.hq-say.no b{color:#ffb9a8}
 .hq-next{margin-top:10px;width:100%;min-height:46px;padding:8px 14px;border:0;border-radius:10px;background:#ffc759;color:#1b1405;font-weight:750}.hq-next:hover{background:#ffd57f}.hq button:focus-visible{outline:3px solid #ffb648;outline-offset:2px}
 /* Once you have it, only the right answer stays, so the reason and the way on are in sight. */
-.hq-a.done :not(.right){display:none}@media (min-width:1181px){.in-card.hq-tall{width:min(372px,calc(100% - 232px))}}
-@media (max-width:899px){.in-card.hq-tall{max-height:58%}}@media (max-width:899px) and (max-height:520px){.in-card.hq-tall{max-height:none;width:min(360px,56%)}}`;
+.hq-a.done :not(.right){display:none}
+@media (max-width:899px){.in-card.hq-tall{max-height:58%}}@media (max-width:899px) and (max-height:520px){.in-card.hq-tall{max-height:none}}`;
 let card=null,watch=null,was='',top=0,held='',flat=null;   // flat: the place as text, for a browser with no 3D
 const place=()=>flat&&In.now&&In.now.flat?flat:In.now&&In.now.walk?In.now.walk.place:null;
 
