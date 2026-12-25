@@ -31,8 +31,13 @@ GROUPS = [
 ]
 
 
+# The one warning. It stands on every page and in every 3D lesson, in these words. In src/ it is written <!--WARN-->. The scripts carry their own copy, and tests/warning.js checks that every copy is the same.
+WARN = 'Practice here, not on a real machine. A real unit can shock, burn, poison or suffocate you, even switched off. Do not open one without training and a supervisor with you. If you are not trained, call a licensed technician.'
+SAFE = f'<p class="realWarn">{WARN}</p>'
+
+
 def read(name):
-    return (SRC / name).read_text(encoding='utf-8')
+    return (SRC / name).read_text(encoding='utf-8').replace('<!--WARN-->', WARN)
 
 
 def write(name, text):
@@ -627,7 +632,7 @@ def door_page(key):
     body = f"""<body class="hub choices">
 {bar(key + '.html')}
 <main id="main">
-{lead(d['h1'], d['say'], img(d['pic'], eager=True))}
+{lead(d['h1'], d['say'], img(d['pic'], eager=True), SAFE if key == 'practice' else '')}
 <div class="wall">{walls}</div>
 </main>
 {FOOT}
@@ -645,7 +650,7 @@ def foot():
     columns = (column('Lessons', 'course.html', [(g[0], 'course.html#' + slugged(g[0])) for g in GROUPS] + [('My record', 'report.html')]) + column('Practice', 'practice.html', behind['practice'][:6]) + column('Build', 'build.html', build)
                + column('Go inside', 'inside.html', behind['inside']) + column('Teachers', 'instructor.html', [('Class page', 'class.html'), ('Print a test', 'paper.html'), ('Skills map', 'skills.html'), ('Library', 'library.html'), ('All sources', 'sources.html'), ('About the author', 'instructor.html#about')]))
     return f"""<footer class="siteFoot"><nav class="map" aria-label="Site map">{columns}</nav>
-<div class="fine"><p class="made">Created by <a href="{HOME}" rel="author me">Jarret Orcutt</a>, instructional designer. I turn complex concepts into usable tools. <a href="{LINKEDIN}" rel="me">LinkedIn</a></p>
+<div class="fine"><p class="realWarn">{WARN}</p><p class="made">Created by <a href="{HOME}" rel="author me">Jarret Orcutt</a>, instructional designer. I turn complex concepts into usable tools. <a href="{LINKEDIN}" rel="me">LinkedIn</a></p>
 <p>Frostline is an independent teaching project by <a href="{{up}}instructor.html#about">Jarret A. Orcutt</a>, EPA Section 608 Universal certified technician. It was built with AI-assisted development.</p>
 <p>© 2026 Jarret A. Orcutt, all rights reserved. It is free to learn and teach with. When you teach with it, print it or quote it, <a href="{{up}}instructor.html#cite">cite the author</a>. Copying, hosting or selling it needs permission: <a href="https://github.com/jarretaorcutt/frostline608/blob/main/LICENSE">the terms</a>.</p>
 <p>It does not issue credentials, and no agency, college or publisher endorses it. Simulated readings are for practice. On a real job, follow the equipment’s own documents, your instructor and your local code.</p>
@@ -731,6 +736,7 @@ def course_pages():
 <p class="where">Lesson {i + 1} of {n}<span>{escape(group[slug])}</span></p>
 <h1>{escape(m['title'])}</h1>
 <p class="goal"><b>When you finish, you can:</b> {escape(m['goal'][0].lower() + m['goal'][1:])}</p>
+<p class="safe realWarn">{WARN}</p>
 {m['body'].replace('<table>', '<div class="tbl" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>').replace('</table>', '</table></div>')}
 <div class="do">{labs}</div>
 {built(slug)}{flat(slug) if three else ''}<section class="quiz" id="check" data-quiz="{slug}"><h2>Check yourself</h2><noscript><p>The answer check needs JavaScript.</p></noscript>{checks}<p class="tally" aria-live="polite"></p>{nxt}</section>
@@ -773,9 +779,9 @@ def course_index():
     body = f"""<body class="hub choices lessons">
 {bar('course.html')}
 <main id="main">
-{lead('HVAC/R lessons', whole if FACTS['three'] == len(MODULES) else mixed, img(lesson_pics(first['slug'], wide=True) + ['assets/garage.webp'], eager=True), start)}
+{lead('HVAC/R lessons', whole if FACTS['three'] == len(MODULES) else mixed, img(lesson_pics(first['slug'], wide=True) + ['assets/garage.webp'], eager=True), f'<p class="realWarn">These lessons teach the thinking. They do not replace supervised shop time. {WARN}</p>' + start)}
 <div class="wall piped">{keep}{bays}</div>
-<section class="after"><h2>Before real equipment</h2><p>These lessons teach the thinking. They cannot certify you, and they do not replace supervised shop time. The <a href="library.html">library</a> lists the books and rules behind every one.</p><p><a class="button quiet" href="practice.html">Now practice</a></p></section>
+<section class="after"><h2>Behind the lessons</h2><p>These lessons cannot certify you. The <a href="library.html">library</a> lists the books and rules behind every one.</p><p><a class="button quiet" href="practice.html">Now practice</a></p></section>
 </main>
 {FOOT}
 <script src="progress.js"></script>

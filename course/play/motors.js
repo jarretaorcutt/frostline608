@@ -82,7 +82,7 @@ Rig.lesson({
  {title:'Name the leads',say:'<p>Now the windings. The motor’s three leads are off and spread out on a test strip. The meter is on ohms and black is on the <b>brown</b> lead.</p>',
   scene:{set:set({cap:false,loose:true}),read:['mohm']},view:{at:[-.44,2.86,.36],yaw:-6,pitch:20,dist:2.4},start:c=>stand(c,{mode:'ohms',meter:[1.5,34.2,4.4],yaw:-14,pitch:12,black:'BN'}),
   place:{ask:'Drag red to find the pair with the biggest reading.',tool:c=>B.grab('red',[-7.6,35.4,8.6]),turn:(k,t)=>t.userData.touch(k),move:t=>t.userData.pull(),spots:()=>({WH:B.at('WH'),BK:B.at('BK'),SH:B.at('SH')}),names:{WH:'White lead',BK:'Black lead',SH:'Bare metal on the motor'},want:'WH',
-   hints:{BK:'89.5 ohms. That is one winding. Is there a pair that reads more?',SH:'OL means no path to the metal. That is what you want. Any reading here would mean the motor is grounded.'}},
+   hints:{BK:'89.5 ohms. That is one winding. Is there a pair that reads more?',SH:'OL means no path to the metal. That is what you want. Millions of ohms would be fine too. A low reading, under about 1,000 ohms for each volt, would mean the motor is grounded.'}},
   async play(c){await say(c,'122.1 ohms. That is both windings in a row, so the lead left over is common: black.',3700);await B.lead('black','BK');await say(c,'Black to white: 32.6. The run winding is heavier wire.',2700);await B.lead('red','BN');await say(c,'Black to brown: 89.5. The start winding. 32.6 + 89.5 = 122.1.',3300)},
   why:'<p>White to brown goes through <b>both</b> windings in a row, so it reads the most. The lead left out is <b>common</b>. From common, the smaller reading is <b>run</b> and the larger is <b>start</b>. The two add up to the big one. It works on a compressor too.</p>'},
 

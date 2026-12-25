@@ -4,6 +4,39 @@
 
 **Found something?** [Fill in the form](https://github.com/jarretaorcutt/frostline608/issues/new?template=mistake.yml). Say where it is, what is right, and where you saw it. If somebody could get hurt by following what we wrote, say that first. If you want credit, add your name.
 
+## December 24, 2026: an AI review of the whole site
+
+An AI tool read every page and listed what could hurt somebody and what was wrong. Each item was then checked, also with AI, against the page and against the source it named, before anything changed. The review is AI work, and so are these fixes.
+
+**Somebody could have been hurt:**
+
+1. **Testing a capacitor without training.** The motors page told readers who had no training or protective gear to take the capacitor out and test it. A capacitor can shock you after the power is off. The page now says to stop, not open the unit and call a licensed technician.
+2. **One warning, everywhere.** Most pages never said to stay off a real machine without training. The same warning now stands on every page, on the first step and the last card of every 3D lesson, on the bench, and where the service calls, the exam and the simulator start.
+3. **Letting test nitrogen out.** The bench taught students to ease a hose nut loose under pressure. The 3D regulator now has a bleed valve. Shut the tank, open the bleed valve with its outlet pointed away from people, and take no hose off until every gauge reads 0. We found no maker that spells out these exact steps, so follow your instructor and the maker of your regulator.
+4. **Live circuits.** We named the gloves and the glasses and did not say who may do the work. It is for trained, qualified people (29 CFR 1910.333). The meter and its leads have to be rated for the job.
+5. **The bench power.** We said it was off and locked out. It now also says that a trained person tested it dead and drained the capacitor.
+6. **Search answers.** Four of them sent anybody with a humming motor, a dead compressor, a tripped breaker or a cold furnace straight to the parts inside. They now say when to stop and call, and to get out first if you smell gas.
+7. **A relief valve that is pouring.** We said to find out why. Stay away first, cut off the heat from a distance, and call a plumber.
+8. **The chimney test on a water heater.** It can pull carbon monoxide into the house. The page now says it is for trained testers and what to do if burned gas comes back.
+9. **The furnace door switch.** The 3D lesson said ours was taped down. Never tape one. The lesson now says so.
+10. **A1 refrigerant.** We did not say that a big leak in a closed space can push the air out and suffocate you.
+11. **Walk-in boxes and cooling towers.** Tell somebody before you step into a freezer. A tower may count as a confined space, and you can fall (29 CFR 1910.146).
+12. **An overheated boiler that is full of water.** We shut the pump off with the gas. The pump should keep running so the water can carry the heat out (Weil-McLain CGa manual).
+13. **Old silver brazing rods.** Some contain cadmium, and its fumes are poisonous (29 CFR 1910.252).
+
+**The facts were wrong:**
+
+1. **Nitrogen test pressure.** We gave a range of 150 to 375 psig next to a rule that 375 would break. The weakest part that the nitrogen can reach sets the limit. New lines with the outdoor valves shut and an old system with its valves open are not the same test (Trane COR-SVN006C, page 18). In the A2L lesson the regulator read 300 psig on a unit with 250 on its plate. It now reads 240.
+2. **A grounded compressor.** We said any path to the shell means a grounded compressor. A good one can read millions of ohms. A low reading is what counts.
+3. **A new capacitor.** We said to match or beat the voltage and not go below either number. That let the microfarads go up. They have to be the same.
+4. **Airflow from static pressure.** Measure on both sides of what was in the box when the maker tested it. That is not always the whole air handler.
+5. **When to change a filter.** We used 0.50 inches of water for a house. That is all that many home blowers can give, with the coil and the ducts counted too.
+6. **Furnace lockout.** We said the board will not open the gas again. Many boards try again by themselves after about 3 hours (Carrier 58MCA).
+7. **R-134a chillers.** We called R-134a high-pressure. It is a medium-pressure refrigerant. The answer, Type II, was right.
+8. **Kitchen ducts.** NFPA 96 says how often to inspect them, by fuel and by how much is cooked. We said how often to clean them, by hood duty.
+9. **MERV 8 and the smallest dust.** We said it is not tested on dust that small. It is, and there is no passing score.
+10. **A dirty filter in the 3D system.** The model made the supply air up to 38°F colder than the room. Air that cold would have to hold more water than it can. It now stops near 31°F. In the model, the readings of a healthy system on the rated day did not change.
+
 ## December 2026: we checked the lessons and the exam against their sources
 
 Before the 3D lessons and the deeper pages went out, each claim in them was compared with the page we named for it, and the sums were worked out again. Some of what we found had been on the public site. Most of it was caught in new pages before anybody saw them. The ones that matter most:

@@ -39,7 +39,7 @@ There is more:
 - **Simulator.** Recovery calls on a split system, a window unit and a chiller, a pressure and temperature bench, and 24 volt controls.
 - **Class tools.** Hand out work with one link, see who is stuck, print a paper test with a key. Student work stays on your computers.
 - **132 skills.** The [skills map](https://jarretaorcutt.github.io/frostline608/skills.html) says where each one is taught and tested, and names the 23 we do not teach yet.
-- **334 sources right under a question, a step or a skill.** We have read 290 of them ourselves. The [list](https://jarretaorcutt.github.io/frostline608/sources.html) says what each one backs and which ones we have not read.
+- **335 sources right under a question, a step or a skill.** We have read 291 of them ourselves. The [list](https://jarretaorcutt.github.io/frostline608/sources.html) says what each one backs and which ones we have not read.
 
 ## What it is not
 

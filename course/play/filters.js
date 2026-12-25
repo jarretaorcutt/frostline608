@@ -62,9 +62,9 @@ Rig.lesson({
   async play(c){c.tell('Now every speck has to face the filter.');await c.wait(4400)},
   why:'<p>With that 1-inch gap, 17% of the air never touched the filter, and it carried its dust straight to the coil. Use the size printed on the rack, seal the edges, and close the door.</p>'},
 
- {title:'When is it finished?',say:'<p>Put one probe before the filter and one after it, and the meter shows what the filter costs. The label on this one says to change it at <b>0.50</b>.</p>',
+ {title:'When is it finished?',say:'<p>Put one probe before the filter and one after it, and the meter shows what the filter costs. This home blower is rated for 0.50 in all, with the coil and the ducts counted too. So the plan here is a new filter at <b>0.25</b>.</p>',
   scene:{set:FRESH,open:true,xray:true,read:['drop','cfm']},view:{at:at(-20,28,4),yaw:-26,pitch:7,dist:7},start:c=>kit(c,'m13deep',{low:'after',high:'before'}),
-  slide:{ask:'Let it load up. Stop when it is time to change it.',label:'Dust in the filter',min:0,max:1,step:.01,from:0,key:'dirt',show:v=>Math.round(v*100)+'%',best:.91,goal:(v,n)=>drop(n)>=.495&&drop(n)<=.54||(drop(n)<.5?`The drop is ${drop(n).toFixed(2)}. It still has some life left.`:'That is past its limit. Go back a little.')},
+  slide:{ask:'Let it load up. Stop when it is time to change it.',label:'Dust in the filter',min:0,max:1,step:.01,from:0,key:'dirt',show:v=>Math.round(v*100)+'%',best:.41,goal:(v,n)=>drop(n)>=.245&&drop(n)<=.285||(drop(n)<.25?`The drop is ${drop(n).toFixed(2)}. It still has some life left.`:'That is past its limit. Go back a little.')},
   async play(c){c.tell(`Airflow is down to ${n0(c.now().cfm)} cfm. Time for a new one.`);await c.wait(4200)},
   why:'<p>The pressure drop tells you when. A calendar can only guess. A house with two dogs fills a filter much sooner than an empty one.</p>'},
 

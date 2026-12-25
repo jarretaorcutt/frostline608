@@ -37,9 +37,9 @@ const PLACES={
   pick('Cylinder',S=>S.tank||'',v=>['tank',v],()=>[['A','A: R-410A, 12.4 lb in it'],['B','B: R-410A, 37.4 lb in it'],['C','C: R-22, 8.2 lb in it']],S=>!S.mac.t0&&!S.hose.out),
   go('Zero the scale',[['zero']],S=>!!S.tank&&!S.mac.t0,['scaleZero']),on('Vapor valve','tankVapor',S=>S.valve.vapor>.05,v=>['valve','vapor',v?1:0],undefined,S=>!!S.tank),on('Liquid valve','tankLiquid',S=>S.valve.liquid>.05,v=>['valve','liquid',v?1:0],undefined,S=>!!S.tank),
   go('Write down the weight',[['weigh']],S=>S.drier==='old'&&!!S.did.zero&&S.mac.t0!==undefined&&!S.mac.on)]},
- nitrogen:{name:'Nitrogen',eye:'n2',only:'nitrogen',parts:['n2Body','n2Valve','n2Reg','n2Screw','oxBody','oxReg','oxValve','oxScrew'],hoses:['yellow'],controls:[
+ nitrogen:{name:'Nitrogen',eye:'n2',only:'nitrogen',parts:['n2Body','n2Valve','n2Reg','n2Screw','n2Bleed','oxBody','oxReg','oxValve','oxScrew'],hoses:['yellow'],controls:[
   on('Tank valve','n2Valve',S=>S.n2.valve>.05,v=>['n2valve',v?1:0]),slide('Regulator','n2Screw',S=>S.n2.screw,v=>['screw',v],v=>v<.004?'Backed out':`${Math.round(v*400)} psig`),
-  on('Yellow hose at the regulator','n2Reg',S=>S.n2.loose,v=>['loose',v],['Snug','Loose'],S=>S.hose.yellow==='n2')]},
+  on('Bleed valve at the regulator','n2Bleed',S=>S.n2.loose,v=>['loose',v],['Shut','Open'],S=>S.hose.yellow==='n2')]},
  pump:{name:'Vacuum pump',eye:'vac',only:'evacuate',parts:['pumpBody','pumpSwitch','pumpSight','pumpBallast','pumpValve','pumpIntake','micron','hoseVac','gripVac'],hoses:['vac'],controls:[
   pick('1/2 inch hose',S=>S.hose.vac||'',v=>['hose','vac',v||null],()=>[['','Off'],['pump','On the suction core tool']]),pick('Micron gauge',S=>S.hose.gauge||'',v=>['hose','gauge',v||null],()=>[['','Off'],['system','On the core tool'],['pump','On the pump']]),
   on('Pump','pumpSwitch',S=>S.pump.on,v=>['pump',v],['Off','On']),on('Valve at the pump','pumpValve',S=>S.pump.valve>.05,v=>['pumpValve',v?1:0]),on('Gas ballast','pumpBallast',S=>S.pump.ballast>.05,v=>['ballast',v?1:0]),on('Suction tool valve','coreValve',S=>S.ball.suction>.05,v=>['ball','suction',v?1:0]),

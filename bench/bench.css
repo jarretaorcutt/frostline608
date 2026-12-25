@@ -6,14 +6,14 @@
 .chapters{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.chapters:empty{display:none}
 .chapters button{min-height:40px;padding:7px 14px;border-radius:10px;border:1px solid #2c4c60;background:none;font-weight:650;font-size:.95rem}
 .chapters button:hover{border-color:#55eafa}.chapters button[aria-current]{background:#123a4a;border-color:#55eafa;color:#fff}.chapters button.done::before{content:"";display:inline-block;width:9px;height:5px;margin:0 8px 3px 0;border:solid #68edb0;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
-.benchPage .play{height:min(calc(100svh - 134px),960px)}
+.benchPage .play{height:min(calc(100svh - 198px),960px)}
 .benchPage .play .play-reads[hidden]{display:none}.benchPage .rig-tag span{text-align:center}
 .benchPage .play .play-body .onward{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:9px 16px;border:0;border-radius:10px;background:#55eafa;color:#06222b;font-weight:700}
 .benchText{max-width:1180px;margin:0 auto;padding:46px 28px 30px;color:#d3e2eb;line-height:1.6}.benchText h2{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 .5em;color:#fff}.benchText h3{font-size:1.2rem;margin:1.8em 0 .5em;color:#fff}.benchText p{max-width:74ch;margin:0 0 .8em}.benchText ol{max-width:78ch;padding-left:1.5em}.benchText li{margin:.45em 0}.benchText a{color:#8fe6f5}
 /* A low laptop screen: the bar gives up some height, so the whole question fits without scrolling. */
 /* On a window between a tablet and a laptop the name and both rows of buttons stay in one line, or the readings slide off the bottom of the screen. */
 @media(min-width:900px) and (max-width:1219px){.benchTop{gap:10px;padding-inline:18px;flex-wrap:nowrap}.benchTop h1{font-size:1rem}.benchTop .modes button,.benchTop .chapters button{padding-inline:8px;font-size:.84rem;white-space:nowrap}.benchTop .chapters{gap:4px;flex-wrap:nowrap}}@media(min-width:900px) and (max-width:979px){.benchTop{gap:6px;padding-inline:12px}.benchTop h1{font-size:.86rem}.benchTop .modes button,.benchTop .chapters button{padding-inline:6px;font-size:.78rem}}
-@media(min-width:900px) and (max-height:700px){.benchTop{padding:0 28px 8px}.benchTop h1{font-size:1.2rem}.modes{padding:3px}.benchTop .modes button{min-height:34px;padding:4px 14px}.benchTop .chapters button{min-height:36px;padding:5px 12px}.benchPage .play{height:calc(100svh - 114px);min-height:0}.benchPage .play .play-card{top:48px;max-height:calc(100% - 54px)}}
+@media(min-width:900px) and (max-height:700px){.benchTop{padding:0 28px 8px}.benchTop h1{font-size:1.2rem}.modes{padding:3px}.benchTop .modes button{min-height:34px;padding:4px 14px}.benchTop .chapters button{min-height:36px;padding:5px 12px}.benchPage .play{height:calc(100svh - 178px);min-height:0}.benchPage .play .play-card{top:48px;max-height:calc(100% - 54px)}}
 /* Low screens: the lines under an answer run on, one after the other. */
 @media(min-width:900px) and (max-height:740px){.benchPage .play .dig .cite p{display:inline}.benchPage .play .dig .cite{margin-top:6px}}
 @media(min-width:900px) and (max-height:640px){.benchPage .play-head{padding-top:8px}.benchPage .play-body{padding:3px 20px 0}.benchPage .play .why{margin-top:7px;padding:8px 14px}.benchPage .play .dig{margin-top:6px}.benchPage .play .dig-row button{min-height:38px;padding:4px 8px}.benchPage .play-foot{padding:6px 20px 8px}}

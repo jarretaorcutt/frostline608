@@ -11,7 +11,7 @@
    pump()                        two-stage vacuum pump. set({on,oil:0 clear..1 milky,level:.5,ballast:0..1,valve:0..1})
    micron()                      digital vacuum gauge. set({microns:480,trend:'down'|'up'|'hold',note:'10:00'})
    coreTool()                    valve core removal tool; it screws onto a port at its origin and points along +z. set({valve:0..1,rod:0..1,core:true})
-   nitrogen({gas:'nitrogen'})    high pressure cylinder and regulator. set({tank:2000,out:150,valve:0..1,screw:0..1}). gas:'oxygen' is the wrong one.
+   nitrogen({gas:'nitrogen'})    high pressure cylinder and regulator. set({tank:2000,out:150,valve:0..1,screw:0..1}). gas:'oxygen' is the wrong one. bleed:true adds a bleed valve on the hose side, set({bleed:0..1}).
    line(a,b,{color,bore})        a hose. reach(a,b,{wa,wb}) moves its ends; flow({on,q,temp,speed,back}) turns it to glass with refrigerant running inside.
    machine({cord}) and pump({cord}) take the way of the power cord over the floor, in inches from where it leaves the machine, so a page can plug it in somewhere.
    machine and pump also have g.userData.tick(dt,time): call it every frame to run the fan, the oil and the shake. */
@@ -337,10 +337,12 @@ G.nitrogen=(o={})=>{
   const sc=g.part(id+'Screw',2.75,0,2.3);sc.cyl(STL,.17,1.3,0,0,.35,{axis:'z'});sc.cyl(STL,.13,2.1,0,0,.95,{axis:'x'});for(const s of [-1,1])sc.ball(STL,.19,s*1.05,0,.95,{seg:14});refs.screw=sc.group;
   for(const [n,x,max,step,name,minor] of [['tank',2,4000,1000,'TANK',5],ox?['out',3.95,100,20,'HOSE',4]:['out',3.95,800,200,'OUT',4]]){const s=g.at(x+.0,0,0,[0,0,n==='tank'?.3:-.3]);s.cyl('brass',.2,1.1,0,1.1,0);s.add(hexGeo(.32,.3),'brass',0,1.45,0);const q=g.at(x+(n==='tank'?-.72:.66),2.68,.1);refs[n]=gauge(q,1.1,{max,step,minor,tint:n==='tank'?'#30383e':'#c47a00',name,deep:.55,rim:'brass',case:'brass',num:max>999?40:48,skip:max>999?[1000,3000]:[]})}
   g.cyl('brass',.3,.8,4.1,0,0,{axis:'x'});const f=g.at(4.3,0,0,[0,0,-PI/2]);flare(f,.22,.9);refs.port=V(1.25+4.3+.95,vy+1.35,0);const rv=g.at(3.1,-1,0,[PI,0,0]);rv.add(hexGeo(.3,.4),'brass',0,.15,0);rv.cyl('brass',.2,.5,0,.5,0);
+  // A bleed valve on the hose side: a little ball valve with its outlet open and pointing down, away from the person at the gauges
+  if(o.bleed){const v=g.part(id+'Bleed',4.3,-.3,0);v.cyl('brass',.24,.7,0,-.35,0);v.add(hexGeo(.42,.75),'brass',0,-1.05,0);v.cyl('brass',.2,.7,0,-1.75,0);v.cyl('chrome',.16,.5,0,-1.05,.55,{axis:'z'});const h=v.at(0,-1.05,.85);h.group.userData.keep=true;h.box(['plastic',{color:'#e7b008',rough:.5}],.34,1.5,.16,0,-.55,0,{r:.07});refs.bleed=h.group;refs.vent=V(1.25+4.3,vy+1.35-.3-2.15,0)}
   if(o.stand!==false){// A weighted stand with a strap, because a loose cylinder can fall and break its valve
    const st=part(id+'Stand');st.lathe(BLK,[[R+.12,2],[R+.42,1.95,.1],[R+.5,.6,.2],[R+2.1,.25,.2],[R+2.1,0,.08],[R+.1,0]],0,0,0,{seg:64});st.box(BLK,1.1,14.5,.5,0,7.3,-R-.62,{r:.12});st.add(once('strap'+R,()=>form.sleeve(R+.09,1,.09,{seg:56,bevel:.02})),['cloth',{color:'#c8361f'}],0,13.4,0);st.box(STL,1.5,1.2,.3,0,13.4,R+.12,{r:.06})}
   return refs}),r=m.userData.refs,now={tank:ox?2000:2000,out:0,valve:0,screw:0};
- m.userData.set=(v={})=>{Object.assign(now,v);r.valve.rotation.y=now.valve*PI*4;r.screw.rotation.z=-now.screw*PI*5;r.screw.position.z=2.3-now.screw*.35;r.tank.userData.to(now.valve>.02?now.tank:0);r.out.userData.to(now.out);return now};m.userData.now=now;m.userData.ports={out:r.port.multiplyScalar(1/12)};m.userData.ways={out:V(1,0,0)};m.userData.set();return m};
+ m.userData.set=(v={})=>{Object.assign(now,v);r.valve.rotation.y=now.valve*PI*4;r.screw.rotation.z=-now.screw*PI*5;r.screw.position.z=2.3-now.screw*.35;r.tank.userData.to(now.valve>.02?now.tank:0);r.out.userData.to(now.out);if(r.bleed)r.bleed.rotation.z=(1-(now.bleed||0))*PI/2;return now};m.userData.now=now;m.userData.ports={out:r.port.multiplyScalar(1/12)};m.userData.ways={out:V(1,0,0)};if(r.vent){m.userData.ports.bleed=r.vent.multiplyScalar(1/12);m.userData.ways.bleed=V(0,-1,0)}m.userData.set();return m};
 
 /* ---------- hoses ---------- */
 /* Outside radius in feet for each bore, in inches. A wide, short hose moves far more vapor at low pressure than a long 1/4 inch one. */

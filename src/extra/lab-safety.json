@@ -882,7 +882,12 @@
      "note": "Slush is what lies between the lines. Three rods of one maker. Look up yours."
     },
     "job": "If the filler makes a ball and sits there, the copper is too cold or not clean. If it runs down the tube, the tube got hotter than the cup. Filler goes where the heat is, so move the flame, not the rod.",
+    "rule": "Read both labels first. Some old silver rods contain cadmium, and its fumes are poisonous. Do not use a rod that lists cadmium, or one with no label. Buy cadmium-free. Flux fumes can hurt your lungs too, so keep your head out of the smoke and the exhaust running.",
     "src": [
+     [
+      "cfr29-1910-252",
+      "paragraphs (c)(1), (c)(5) and (c)(9)"
+     ],
      [
       "harris-service-guide",
       "p. 6, p. 10, p. 12 and p. 25 to 33"
@@ -924,8 +929,12 @@
       "Nitrogen looks after the inside. Where is the filler beading up?",
       ""
      ],
-     "why": "The phosphorus cleans copper, but it is not enough for brass. Use the flux that goes with the rod, and keep it off the inside. Read the unit’s manual first: one maker asks for a rod with 45 percent silver here.",
+     "why": "The phosphorus cleans copper, but it is not enough for brass. Use the flux that goes with the rod, and keep it off the inside. Read the unit’s manual first: one maker asks for a rod with 45 percent silver here. Read both labels first, and never use a rod that lists cadmium or has no label.",
      "src": [
+      [
+       "cfr29-1910-252",
+       "paragraphs (c)(1), (c)(5) and (c)(9)"
+      ],
       [
        "harris-service-guide",
        "p. 6, p. 7 and p. 25"

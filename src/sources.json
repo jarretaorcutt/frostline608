@@ -6521,7 +6521,7 @@
   "by": "CHDCA",
   "kind": "trade",
   "url": "https://chdca.com/nfpa-96/",
-  "note": "How often a grease duct gets cleaned for each kind of cooking"
+  "note": "How often a grease duct gets inspected for each kind of cooking"
  },
  "nfpa99-a2023-record": {
   "title": "NFPA 99 committee record, electrical systems, annual 2023",
@@ -8049,6 +8049,16 @@
   "kind": "maker",
   "url": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Sales/RT-PRB041B-EN_12122023.pdf",
   "note": "A worked example with 11,500 cubic feet of space"
+ },
+ "trane-svn006c": {
+  "title": "Replacement coils: installation (COR-SVN006C-EN)",
+  "short": "Trane COR-SVN006C",
+  "by": "Trane",
+  "year": 2026,
+  "kind": "maker",
+  "url": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/COR-SVN006C-EN_07272026.pdf",
+  "opened": "2026-12-24",
+  "note": "What limits the nitrogen test pressure with the outdoor valves shut, and with them open"
  },
  "trane-tech-transition": {
   "title": "What HVAC technicians need to know about the refrigerant transition",

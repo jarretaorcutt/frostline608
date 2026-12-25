@@ -2,6 +2,8 @@
    Questions come from exam/bank.js, the machines from exam/scenes*.js. Progress stays in this browser. */
 (function(){
 'use strict';
+/** The one warning, in the same words everywhere: see make_site.py and tests/warning.js. */
+const WARN='Practice here, not on a real machine. A real unit can shock, burn, poison or suffocate you, even switched off. Do not open one without training and a supervisor with you. If you are not trained, call a licensed technician.';
 const B=window.ExamBank,X=window.ExamScenes,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const room=$('#main'),page=$('#page'),view=$('#view'),desk=$('.desk'),say=$('#say'),cap=$('.caption'),where=$('.where'),again=$('[data-look=again]'),dial=$('.dial');
 if(!B||!X||!page)return;
@@ -51,6 +53,7 @@ function home(focus){
  run=null;sync();mode('start');const t=tally([...Q.keys()]),m=missed().length,going=D.run;
  put(`<h1 tabindex="-1">Section 608 practice exam</h1>
  <p class="lede">${B.questions.length} questions. Answer one, and the machine shows you why.</p>
+ <p class="realWarn">${WARN} A 608 card lets you handle refrigerant. It does not train you to work around electricity or gas.</p>
  ${going?`<a class="way go" href="#exam"><b>Go on with your mock exam</b><span>${Object.keys(going.pick).length} of ${going.ids.length} answered</span></a>`:''}
  <div class="ways">
   <a class="way" href="#practice"><b>Practice</b><span>See the picture and the reason right after each answer.</span></a>

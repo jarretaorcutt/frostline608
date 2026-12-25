@@ -900,7 +900,7 @@
    ],
    "deep": {
     "title": "Squeezed gas is a loaded spring",
-    "say": "<p>Press on water and it hardly gives, so it hardly springs back. Gas gives a lot. All the work that went into squeezing it is still in the pipe, and it comes out at once if a joint lets go. That is <b>stored energy</b>. Fifty feet of line set at 602 psig, one maker’s test pressure, holds enough to lift a 200 pound person more than 60 feet.</p><p>It also climbs faster than the gauge. That maker makes you stop on the way, first at 73 psig. From there to 602 the pressure goes up about eight times, and the energy about sixteen times. A bad joint should show itself while the spring is still weak.</p>",
+    "say": "<p>Press on water and it hardly gives, so it hardly springs back. Gas gives a lot. All the work that went into squeezing it is still in the pipe, and it comes out at once if a joint lets go. That is <b>stored energy</b>. Fifty feet of line set at 602 psig, one maker’s test pressure for new lines with the outdoor valves shut, holds enough to lift a 200 pound person more than 60 feet.</p><p>It also climbs faster than the gauge. That maker makes you stop on the way, first at 73 psig. From there to 602 the pressure goes up about eight times, and the energy about sixteen times. A bad joint should show itself while the spring is still weak.</p>",
     "view": {
      "at": [
       2.292,
@@ -982,9 +982,13 @@
      "dotName": "One maker’s test",
      "note": "Worked out for ⅝ and ⅜ in tube together, if it all lets go at once."
     },
-    "job": "Go no higher than the unit’s plate and manual allow, wear eye protection, and stand to the side of the end caps. Never snug a nut or tap a joint that is under pressure. Let the nitrogen out first, with fresh air in the room, and then fix it.",
+    "job": "The weakest part that the nitrogen can reach sets the limit. New lines with the outdoor valves shut: use the test pressure in the manual, and never more than the lower of the two plates, indoor and outdoor. That can be 150 psig on one unit and 600 on another. Wear eye protection and stand to the side. Never snug a nut under pressure. Let the nitrogen out first, with fresh air in the room.",
     "rule": "ASHRAE 15, for the systems it covers: test with nitrogen or another inert gas, never with oxygen or air. The source needs a regulator or another device that limits the pressure.",
     "src": [
+     [
+      "trane-svn006c",
+      "p. 18, pressure test"
+     ],
      [
       "mitsubishi-ocd940",
       "p. 25, nitrogen test"
@@ -1013,8 +1017,12 @@
       "",
       "That joint is part of the line set. Where did the nitrogen go?"
      ],
-     "why": "The shut valves keep the nitrogen in the lines and the indoor coil. Behind them the outdoor unit holds its own charge, so check that side with a refrigerant detector.",
+     "why": "The shut valves keep the nitrogen in the lines and the indoor coil. Behind them the outdoor unit holds its own charge, so check that side with a refrigerant detector. Old system, or valves open: the low side number on the plate is the ceiling, because the compressor shell and the coil are in the test too. If the manual gives less, stop there.",
      "src": [
+      [
+       "trane-svn006c",
+       "p. 18, pressure test"
+      ],
       [
        "mitsubishi-mszgx",
        "p. EN-10, 3-4"

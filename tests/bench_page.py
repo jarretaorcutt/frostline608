@@ -294,7 +294,7 @@ def job(browser, part='job'):
     h.go('Unit and ports'); h.do('Soap the joints you touched')
     assert 'Not a bubble' in page.locator('.play-body .note').inner_text()
     print('  tested at', page.evaluate('Math.round(Rig.current.J.read().sys)'), 'psig | next', h.next(), '|', h.events())
-    h.go('Nitrogen'); h.switch('Tank valve'); h.switch('Yellow hose at the regulator'); h.slide('Regulator', 0); h.go('Gauge set'); h.slide('Blue valve', .3); h.run(6); assert h.next() == 'vac', h.next()
+    h.go('Nitrogen'); h.switch('Tank valve'); h.switch('Bleed valve at the regulator'); h.slide('Regulator', 0); h.go('Gauge set'); h.slide('Blue valve', .3); h.run(6); assert h.next() == 'vac', h.next()
     h.slide('Blue valve', 0); h.choose('Blue hose', '')
     h.go('Unit and ports'); h.switch('Suction tool valve'); h.switch('Liquid tool valve')
     h.go('Truck'); h.choose('What is out on the slab', 'evacuate')

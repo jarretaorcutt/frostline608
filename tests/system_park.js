@@ -31,7 +31,7 @@ if(M.TEST.mine){const g=M.GOOD_mine,ok=(d,id)=>M.TEST.mine(d).find(t=>t.id===id)
 if(M.TEST.kitchen){const g=M.GOOD_kitchen,t=(d,id)=>M.TEST.kitchen(d).find(x=>x.id===id),chk=(c,m)=>{if(!c)fail('kitchen: '+m)};
  chk(t({...g,hood:'back',rate:400},'capture').ok,'a backshelf hood at 400 cfm/ft is allowed over heavy duty');chk(!t({...g,hood:'back',rate:375},'capture').ok,'a backshelf hood under 400 over heavy duty should fail');
  chk(!t({...g,hood:'back',duty:'xheavy',rate:700},'capture').ok,'a backshelf hood over solid fuel is not allowed');chk(t({...g,duty:'xheavy',rate:550,clean:'month'},'capture').ok,'550 cfm/ft wall canopy over extra-heavy duty passes');
- chk(!t({...g,duty:'xheavy',rate:550,clean:'quarter'},'grease').ok,'solid fuel needs monthly cleaning')}
+ chk(!t({...g,duty:'xheavy',rate:550,clean:'quarter'},'grease').ok,'solid fuel needs a monthly inspection');chk(!t({...g,duty:'light',clean:'year'},'grease').ok&&t({...g,duty:'light',clean:'half'},'grease').ok,'once a year is only for low-volume places, not for a restaurant open every day')}
 // Cold storage: EPA leak rules, propane circuits, CO2 transcritical point.
 if(M.TEST.cold){const g=M.GOOD_cold,K=M.COLDSTORE,t=(d,id)=>M.TEST.cold(d).find(x=>x.id===id),chk=(c,m)=>{if(!c)fail('cold: '+m)};
  const big={...g,refr:'r448a',sys:'rack',built:'now'};chk(K.charge(big)>=1500,'the R-448A rack holds 1,500 lb or more');

@@ -23,6 +23,12 @@ const wetH=t=>{t/=100;return 10.903+t*(46.258+t*(8.8592*t-14.514))},dryH=t=>{t/=
 function leaves(Te,Tc,SH,liquidT,Q,W,outdoor){
  const one=dryH(Te)+over(Te,SH),lb=Math.max(20,Q/(one-wetH(liquidT)));let t=Tc+50;for(let i=0;i<6;i++){const x=Math.max(1,one+(W*3.412-8.6*Math.max(0,t-outdoor))/lb-dryH(Tc));t+=(Tc+warmer(Tc,Math.min(x,60))-t)*.7}return t}
 
+/* Moist air at sea level. holds: pounds of water in a pound of air that can hold no more. airH: Btu in a pound of dry air and its water. */
+const holds=t=>{const c=(t-32)/1.8,p=6.112*Math.exp(17.62*c/(243.12+c));return .62198*p/(1013.25-p)},airH=(t,w)=>.24*t+w*(1061+.444*t),water=(db,wb)=>Math.max(0,((1093-.556*wb)*holds(wb)-.24*(db-wb))/(1093+.444*db-wb));
+/** The coldest the supply air can be. Q comes out of the air as cooling and as water, and air off a wet coil is nearly full of water. If it left any colder, it would have to hold more water than air can. */
+const DAMP=.92;
+function coldest(s,Q,cfm){const h=airH(s.indoor,water(s.indoor,Math.min(s.wet,s.indoor)))-Q/(4.5*cfm);let a=-60,b=s.indoor;for(let i=0;i<40;i++){const t=(a+b)/2;airH(t,DAMP*holds(t))<h?a=t:b=t}return a}
+
 const BASE={outdoor:95,indoor:80,wet:67,air:1,condAir:1,charge:1,meter:'txv',restrict:0,valves:1,trapped:0,tons:3,on:true,bulb:1,stuck:null};
 function run(given){
  const s={...BASE,...given},Q0=12000*s.tons,W0=2750*s.tons/3,cfm=400*s.tons*s.air,air=Math.max(.05,s.air),cair=Math.max(.04,s.condAir);
@@ -53,8 +59,9 @@ function run(given){
   const room=clamp(1-.024*(held-10)*(held>10?1:.25),.35,1.1),want=s.outdoor+(Q+W*3.413)/(KC*Math.pow(cair,.72)*room);
   Tc+=(clamp(want,s.outdoor+1,154)-Tc)*.22}
  const head=psat(Tc)+s.trapped,suction=psat(Te),seenTc=tsat(head),liquidT=Tc-SC,suctionT=Te+SH,discharge=leaves(Te,Tc,SH,liquidT,Q,W,s.outdoor)+s.trapped*.12;
- const shr=clamp(.75+.026*((s.indoor-s.wet)-13),.5,1),supply=Math.max(Te+3,s.indoor-shr*Q/(1.08*Math.max(60,cfm)));
- return{on:true,...s,suction,head,evap:Te,cond:Tc,seenCond:seenTc,superheat:SH,subcool:seenTc-liquidT,trueSubcool:SC,suctionT,liquidT,discharge,afterValve:Te,btuh:Q,tons:Q/12000,watts:W,amps:W/(230*.95),supply,split:s.indoor-supply,ratio:(head+14.7)/(suction+14.7),
+ // About three quarters of the cooling lowers the temperature at the rated point. Slow air over a cold coil gives up more water, so that share falls.
+ const flowing=Math.max(60,cfm),usual=clamp(.75+.026*((s.indoor-s.wet)-13),.5,1),supply=Math.min(s.indoor,Math.max(Te+3,s.indoor-usual*Q/(1.08*flowing),coldest(s,Q,flowing))),shr=clamp((s.indoor-supply)*1.08*flowing/Q,.05,1);
+ return{on:true,...s,suction,head,evap:Te,cond:Tc,seenCond:seenTc,superheat:SH,subcool:seenTc-liquidT,trueSubcool:SC,suctionT,liquidT,discharge,afterValve:Te,btuh:Q,tons:Q/12000,watts:W,amps:W/(230*.95),supply,shr,split:s.indoor-supply,ratio:(head+14.7)/(suction+14.7),
   freezing:Te<=30,flooding:SH<1.5,quality:clamp(.18+(liquidT-Te-60)*.004+flash*.6,.08,.75),flash,flow:Q/Q0,eer:(Q)/(W+440*s.tons/3),drierDrop:s.restrict>.35?clamp((s.restrict-.3)*34,2,24):0,cutout:head>610?'high':suction<50?'low':null}}
 /** Switched off long enough to settle: both sides sit at one pressure set by the coolest coil. */
 function rest(s){const t=Math.min(s.outdoor,s.indoor),p=psat(t)+s.trapped;return{on:false,...s,suction:p,head:p,evap:t,cond:t,seenCond:tsat(p),superheat:0,subcool:0,trueSubcool:0,suctionT:s.indoor,liquidT:s.outdoor,discharge:s.outdoor,afterValve:s.indoor,btuh:0,tons:0,watts:0,amps:0,supply:s.indoor,split:0,ratio:1,freezing:false,flooding:false,quality:.3,flash:0,flow:0,eer:0,drierDrop:0,cutout:null}}

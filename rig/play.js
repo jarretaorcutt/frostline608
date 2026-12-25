@@ -36,6 +36,8 @@
    lesson.html#find-the-pump opens a lesson at that step, #find-the-pump/deeper on its second page, #find-the-pump/more-1 at the follow-up. On the bench its part comes first: bench.html#recover/name-of-the-step. */
 (function(){
 'use strict';
+/** The one warning, in the same words everywhere: see make_site.py and tests/warning.js. */
+const WARN='Practice here, not on a real machine. A real unit can shock, burn, poison or suffocate you, even switched off. Do not open one without training and a supervisor with you. If you are not trained, call a licensed technician.';
 const Rig=window.Rig,STOP={},KEY='frostline-play-1',COURSE='frostline-course-1';
 addEventListener('unhandledrejection',e=>{if(e.reason===STOP)e.preventDefault()});   // STOP only means the student moved on, so nobody has to catch it
 const h=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e},btn=(cls,html,f)=>{const b=h('button',cls,html);b.type='button';if(f)b.onclick=f;return b};
@@ -256,7 +258,7 @@ function open(host,L,first){
   const last=body.querySelector('.dig-row')||body.querySelector('.why'),start=()=>{hold();n.style.setProperty('--wait',ms+'ms');requestAnimationFrame(()=>timer&&n.classList.add('count'));timer=setTimeout(()=>{timer=null;go(ahead())},ms)};
   if(!last||typeof IntersectionObserver!=='function')return start();watch=new IntersectionObserver(l=>{if(l[l.length-1].isIntersecting)start()},{threshold:.6,rootMargin:wide.matches?'0px':`${-Math.round(stage.offsetHeight-pane.offsetHeight+pic)}px 0px ${-foot.offsetHeight}px 0px`});watch.observe(last)}
  /** An answered card holds more than a small screen. What was read before the question gives way first, so nothing has to be scrolled. */
- function fit(){window.T?.whole?.(card);if(seat())return true;const over=()=>body.scrollHeight-body.clientHeight>2;card.classList.remove('tight','bare','lean');if(body.querySelector('.dig')&&over()){card.classList.add('tight');if(over())card.classList.add('lean')}return false}
+ function fit(){window.T?.whole?.(card);card.classList.remove('aside');if(seat())return true;const over=()=>body.scrollHeight-body.clientHeight>2;card.classList.remove('tight','bare','lean');if(innerWidth>=900&&body.querySelector('.realWarn')&&over())card.classList.add('aside');if(body.querySelector('.dig')&&over()){card.classList.add('tight');if(over())card.classList.add('lean')}return false}
  for(const e of ['pointerdown','wheel','keydown'])hear(host,e,ev=>{if(e!=='wheel'||ev.target!==rig.canvas)learned();if(ev.target.closest?.('.onward'))return;touched=true;if(timer||watch)hold()},{passive:true});
  hear(host,'focusin',ev=>{if(ev.target.closest?.('.dig')){touched=true;hold()}});
  /* How to turn the picture. Long enough to read, once a visit. After that it would only print across the machine. */
@@ -312,7 +314,7 @@ function open(host,L,first){
   const next=onward&&!cut&&!review?{only:null,...s.scene}:{open:false,xray:false,air:false,read:[],only:null,...sum(i)};if(due)next.set={...due,...next.set};due=null;
   for(const k in tags)if(!next.tags?.[k]){tags[k].remove();delete tags[k]}apply(next,onward&&!cut&&!review?undefined:500);
   if(!linked){keep();if(!put&&asked(location.hash))write('')}shout('step',{step:i,id:idOf(i)});   // the # has done its work once they move on by themselves
-  const begun=s.start?.(c);quiet(begun);fill();begun?.then?.(()=>{if(id===run)fill()},()=>{});paintBar();task=make(s);topic(`Step ${i+1} of ${many}`,s.title);card.classList.remove('tight','bare','lean');body.textContent='';body.append(h('div','say',text(s.say,c)));if(task){body.append(task.el);task.el.hidden=review}else body.append(...list(deep?.after(i)));
+  const begun=s.start?.(c);quiet(begun);fill();begun?.then?.(()=>{if(id===run)fill()},()=>{});paintBar();task=make(s);topic(`Step ${i+1} of ${many}`,s.title);card.classList.remove('tight','bare','lean');body.textContent='';if(!i)body.append(h('p','realWarn',T(WARN)));body.append(h('div','say',text(s.say,c)));if(task){body.append(task.el);task.el.hidden=review}else body.append(...list(deep?.after(i)));
   if(task&&!review){blind=secrets(s);fill()}fresh();footer(!task||review);if(had||onward||linked)titleEl.focus({preventScroll:true});card.scrollTop=0;body.scrollTop=0;
   const top=(!wide.matches||innerHeight<=500)&&prev>=0;if(top)home=true;drawing=false;if(!fit())layout();
   if(top)host.scrollIntoView({block:'start',behavior:rig.calm?'auto':'smooth'});else if(prev>=0)backUp();
@@ -400,7 +402,7 @@ function open(host,L,first){
    const all=missed('all').length,rest=missed('left'),best=Rec?.tries?.({kind,ref:L.slug}).filter(t=>!t.open&&!t.left).pop()?.score;topic('Practice',!all?'That was practice':rest.length?'Getting there':'Every miss is fixed');
    body.innerHTML=(all?`<p class="tallyPlay">${T('<b>{n} of {of}</b> missed steps fixed',{n:all-rest.length,of:all})}</p>`:'')+(Number.isFinite(best)?`<p class="say">${T('Practice does not change your lesson score. It is still {n}%. For a new score, go through the whole lesson again.',{n:best})}</p>`:'');
    if(rest.length)body.append(h('p','play-do',T('Still to fix')));visit(rest)}
-  else{topic('Lesson finished',L.done||'You ran the whole thing.');body.innerHTML=(result?`<p class="tallyPlay">${T(`<b>${result.first} of ${result.of}</b> on the first try`)}</p>`:'')+text(L.end,c);const miss=score.map((v,i)=>v===false?i:-1).filter(i=>i>=0);if(miss.length)body.append(h('p','play-do',T('Worth another look')));visit(miss)}
+  else{topic('Lesson finished',L.done||'You ran the whole thing.');body.innerHTML=(result?`<p class="tallyPlay">${T(`<b>${result.first} of ${result.of}</b> on the first try`)}</p>`:'')+text(L.end,c)+`<p class="realWarn">${T(WARN)}</p>`;const miss=score.map((v,i)=>v===false?i:-1).filter(i=>i>=0);if(miss.length)body.append(h('p','play-do',T('Worth another look')));visit(miss)}
   body.append(...list(deep?.pages()),h('p','say',T('Now it is yours. Turn it, zoom in, and tap any part to see what it is.')));Rec?.after?.(body,{kind,ref:L.slug});foot.append(btn('back words',T('Start over'),restart));const nx=document.querySelector('.turns a:last-child');if(nx&&/\.html$/.test(nx.getAttribute('href'))&&L.next!==false){const a=h('a','onward',T('Next lesson'));a.href=nx.getAttribute('href');foot.append(a)}
   paintBar();titleEl.focus({preventScroll:true});body.scrollTop=0;fit();seeCard();rig.fly(view(L.view)||{part:rig.world,yaw:-20,pitch:14})}
 

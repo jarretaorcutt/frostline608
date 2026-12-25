@@ -562,7 +562,7 @@
      "pitch": 12,
      "fill": 0.45
     },
-    "job": "Shut the tank before you loosen anything. Then only the system empties, and you do not lose a full cylinder of gas. Stand to one side and ease the hose loose until the hiss stops. Leave the nut on its threads. Open the blue valve slowly, so the hose does not whip.",
+    "job": "Shut the tank first. Then only the system empties, and you do not lose a full cylinder of gas. Let the gas out slowly through a valve with an open outlet, never past a loose nut. Point the outlet away from people, outdoors. Take no hose off until every gauge reads 0.",
     "rule": "Section 608 forbids knowingly venting refrigerant while you service or scrap a unit. Nitrogen is on the short list of what the ban leaves out.",
     "src": [
      [

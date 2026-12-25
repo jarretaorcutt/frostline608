@@ -863,7 +863,7 @@
      ]
     },
     "try": false,
-    "job": "Use a regulator, and the test pressure in the manual. One maker tests new pipes at 150 psig, another a leaking system at 150 to 375. Never go over the low side number on the plate. Close the tank before you wait. Never use oxygen or compressed air: oxygen and oil can explode. After the repair, put in a new filter drier.",
+    "job": "Use a regulator, and the test pressure in the unit’s manual. On a system with its valves open, never go over the low side number on the plate: the coil and the compressor shell are in the test. Close the tank before you wait. Never use oxygen or compressed air: oxygen and oil can explode. After the repair, put in a new filter drier.",
     "rule": "Before you open a home unit like this one, recover down to 0 psig. That is the federal level for high-pressure refrigerant when the charge is under 200 pounds. The law also says to check that you have reached that level before you open anything.",
     "src": [
      [

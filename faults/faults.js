@@ -3,6 +3,8 @@
    The faults, what each check shows and the answers to wrong names are in cases.js. The readings come from rig/cycle.js. */
 (()=>{
 'use strict';
+/** The one warning, in the same words everywhere: see make_site.py and tests/warning.js. */
+const WARN='Practice here, not on a real machine. A real unit can shock, burn, poison or suffocate you, even switched off. Do not open one without training and a supervisor with you. If you are not trained, call a licensed technician.';
 const host=document.querySelector('[data-faults]');if(!host||!window.Rig?.faults)return;
 const X=Rig.faults,C=Rig.cycle,F=C.FAULTS,R=Math.round,KEY='frostline-faults-1',rush=/[?&]rush\b/.test(location.search);
 const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.innerHTML=x;return e},btn=(c,x,f)=>{const b=h('button',c,x);b.type='button';b.onclick=f;return b};
@@ -82,7 +84,7 @@ function paint(){
  body.textContent='';foot.textContent='';head.innerHTML=`<p class="where">Service call ${c.call}<span class="clock" title="Practice minutes used">${time()}</span></p>`;const t=h('h2','',phase==='done'?F[c.key].name:phase==='fix'?'Now fix it':phase==='name'?'Name the fault':`“${c.said}”`);t.tabIndex=-1;head.append(t);
  if(went){const w=h('div','went','<p>You left this call halfway. What you found is still here.</p>');w.append(btn('','Start it again',()=>{const n=c.call;log?.end({left:true});start(n)}),btn('','Take a new call',()=>start()));body.append(w)}
  if(phase==='check'){
-  if(!taken.length)body.append(h('div','say',`<p>It is ${c.day.outdoor}°F outside and ${c.day.indoor}°F in the house. The thermostat is calling for cooling and both fans run. One thing is wrong. Choose what to check, or tap a part.</p>`));
+  if(!taken.length)body.append(h('p','realWarn',WARN),h('div','say',`<p>It is ${c.day.outdoor}°F outside and ${c.day.indoor}°F in the house. The thermostat is calling for cooling and both fans run. One thing is wrong. Choose what to check, or tap a part.</p>`));
   const e=evidence();if(e)body.append(e);for(const [g,name] of [['look','Look'],['measure','Measure']]){const l=X.CHECKS.filter(q=>q.group===g&&!on(q.key));if(!l.length)continue;const d=h('div','tray');d.append(h('h3','',name));const b=h('div','kit');for(const q of l){const need=q.key==='settle'&&!on('gauges'),k=btn('',`<span>${q.name}</span><small>${need?'needs gauges':MIN[q.key]+' min'}</small>`,()=>check(q.key));k.disabled=busy||need;k.dataset.k=q.key;b.append(k)}d.append(b);body.append(d)}
   const n=btn('onward','Name the fault',()=>{phase='name';note='';clear();paint();head.querySelector('h2').focus()});n.disabled=busy||!taken.length;foot.append(n)}
  if(phase==='name'){
