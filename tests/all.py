@@ -79,6 +79,8 @@ def jobs():
         if f.stem not in HELPERS:
             yield f.stem, ['node', str(f)] + (['--so-far'] if f.stem == 'extra' else []), False, 300, 'quick'
     for name, (parts, most) in BROWSER.items():
+        if not (TESTS / f'{name}.py').is_file():
+            continue   # a copy may hold fewer tests than this list
         file = [sys.executable, '-u', str(TESTS / f'{name}.py')]
         for part in (parts() if callable(parts) else parts) or [None]:
             yield name + (f':{part}' if part else ''), file + ([part] if part else []), name not in NO_ADDRESS, most, 'browser'

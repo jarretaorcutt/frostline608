@@ -1,5 +1,5 @@
 /* The small file for a school's own system (pack.js): the zip, its manifest, and the script of its one page, against a stand-in for SCORM 1.2 that refuses what the strictest real one refuses.
-   Run: node tests/pack.js      The same page with a real lesson in it: python tests/school_page.py package */
+   Run: node tests/pack.js */
 'use strict';
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm'),zlib=require('zlib');
 let checks=0;const ok=(v,m)=>{checks++;assert.ok(v,m)},home=x=>x&&typeof x==='object'?structuredClone(x):x,eq=(a,b,m)=>{checks++;assert.deepStrictEqual(home(a),home(b),m)};
