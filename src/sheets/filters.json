@@ -1,0 +1,32 @@
+{
+"name": "See what a loaded filter costs",
+"goal": "Read the pressure a filter takes, clean and loaded, and the air the house loses.",
+"min": 60, "team": "In pairs", "power": "covers",
+"skills": ["air-05", "air-06"],
+"need": ["A unit with a filter rack, a blower table and three ready test holes", "A clean filter, and a loaded one in a bag", "A manometer with two static probes", "A tape measure and a marker", "Gloves and an N95 mask", "A lock and a tag for each of you"],
+"first": ["Lock out before the filter door opens: switch off, everybody’s own lock and tag on. Try the fan. It must stay off.", "Take off only your own, with the door closed and all clear.", "Gloves and N95 on for the loaded filter. Do not shake it."],
+"pic": {"stop": "change-it-right", "view": {"at": [-2.9, 2.1, 0.2], "yaw": 4, "pitch": 8, "dist": 11}, "hide": ["outWall", "freshHood", "freshDuct", "freshDamper", "freshHandle", "trashBin", "coAlarm", "co2Meter", "table", "branch1", "damper1", "handle1", "register1"], "at": [[1, "holeBefore", -8, 9], [2, "holeAfter", 3, 13], [3, "holeBlower", -10, -6], [4, "filterDoor", 2, -14], [5, "fDeep", 8, -10]], "alt": "A blower with a filter rack beside it, a manometer on the return duct, and a stand with filters. Numbers show three test holes, the filter door and a clean filter", "w": 1200, "h": 800, "dots": [[1, 53.4, 74.4, 61.4, 65.4], [2, 77.2, 78.7, 74.2, 65.7], [3, 80.5, 32.8, 90.5, 38.8], [4, 71, 51.8, 69, 65.8], [5, 46.2, 49.2, 38.2, 59.2]]},
+"do": [
+ ["Measure the clean filter (5) and read its frame. Your teacher has its top air speed.", [["w", "Width", "inches"], ["h", "Height", "inches"], ["merv", "Rating", "MERV"], ["top", "Top air speed", "ft/min"]], [["w*h/144", "<0.5", "That is too small for a filter. Measure both sides in inches."], ["w*h/144", ">12", "That is too big for a filter. Measure both sides in inches."]]],
+ ["Lock out. Slide the filter in, arrow toward the blower. Close the door (4).", [["lim", "Plate’s limit", "in. wc"]], [["lim", "<0.05", "The limit is on the plate of the unit, next to static pressure. Read it again."]]],
+ ["Your teacher turns the fan on. High tube at (1), low at (2): the filter. High at (3): the total. Find it in the blower table.", [["d1", "Filter, clean", "in. wc"], ["t1", "Total, clean", "in. wc"], ["a1", "Air, clean", "cfm"]], [["d1", "<0.01", "Nothing across the filter? Check the fan, the door and the zero. A minus sign means that the tubes are swapped."], ["t1-d1", "<0", "The total counts the filter too, so it is the bigger number."]]],
+ ["Lock out. Put in the loaded filter and close the door. Locks off. Your teacher turns the fan on. Read the same three.", [["d2", "Filter, loaded", "in. wc"], ["t2", "Total, loaded", "in. wc"], ["a2", "Air, loaded", "cfm"]], [["d2-d1", "<0.01", "A loaded filter takes more than a clean one. Check the tubes and the door."], ["t2-t1", "<0", "The total goes up with a loaded filter. Check the tubes and the door."]]],
+ ["Lock out again. Slide the loaded filter into its bag. Put the clean one back, with the date and its first reading on the frame.", []]
+],
+"sum": [
+ ["fpm", "Air speed, clean", "a1/(w*h/144)", "ft/min", [["<50", "That is hardly any air. Check the sizes and the row of the table."], [">top", "Faster than its maker allows. A bigger filter slows the air down."], ["50..top", "No faster than its maker allows."]]],
+ ["share", "Share of the limit", "t2/lim*100", "%", [["<10", "That is hardly any pressure. Check the fan and the tubes."], [">99", "At the plate’s limit, or over it. If the clean filter was close too, the ducts are to blame as well."], ["10..99", "Still under the plate’s limit with this filter."]]],
+ ["lost", "Air lost", "(a1-a2)/a1*100", "%", [["<1", "A loaded filter can’t bring the same air, or more. Check both totals and the row."], [">60", "That is most of the air. Check both totals and the row."], ["1..60", "That much air is missing in the rooms."]]],
+ ["faster", "Faster fan to get it back", "a1/a2", "times", [["<1.01", "A loaded filter can’t bring the same air, or more. Check both totals and the row."], [">2.5", "That is too much. Check both totals and the row."], ["1.01..2.5", "The fan would have to turn that much faster. Question b asks what it costs."]], 2]
+],
+"ask": [
+ ["A filter’s label says to change it at 0.50 in. wc. Would you wait that long in this unit? Why?", "Take your clean total, less the clean filter, plus 0.50. If that is over the plate’s limit, change it sooner. The label speaks for the filter alone. The plate’s limit counts the ducts and the rest too."],
+ ["Fan power grows with speed × speed × speed. What would it cost to get the lost air back? What is cheaper?", "Multiply your last number by itself, then once more by itself. 1.2 becomes about 1.7, so the fan needs 70% more power. A clean filter is cheaper."]
+],
+"teacher": {
+ "set": ["Make the holes with the power locked out, and look behind the metal first. Hole 3 sits between the blower and the coil. Plug them after class. Plate behind a door? Take a photo of it before class.", "A clean filter with cardboard taped over half of it works as the loaded one, and it makes no dust. Tape it on the side the air hits first, so it can’t come off into the blower.", "Read the note under the blower table. Some tables already count a clean filter. Then they take the clean filter’s number off both totals before they write them.", "Take a unit with a plain motor. A constant airflow motor speeds up instead, and its table hides the loss."],
+ "good": ["Look up the top air speed on the filter’s own sheet. One furnace maker allows 300 ft/min through throwaway filters. Another sizes washable ones for 600.", "For 300 ft/min, half of the cfm is about the face you need in square inches. 800 cfm needs about 400, a 20 by 20 filter.", "On one furnace’s table, the total goes from 0.5 to 0.8 in. wc and the airflow falls from 1,035 to 870 cfm. That is 16% less.", "To get that air back, its fan would turn 1.19 times faster and need about 1.7 times the power."],
+ "watch": ["They turn off only the thermostat. The fan can still start.", "They swap the tubes, and the reading gets a minus sign.", "They read the wrong row of the blower table.", "The arrow points away from the blower. Then nothing holds the folds up."]
+},
+"src": [["epa-air-cleaners-3", "p. 21, 24, 25, 38 and 39"], ["jci-rgf19", "p. 8 and 32"], ["ge-nf96", "p. 4"], ["acca-jsd", "p. 20"], ["bosch-sv", "p. 27 and 28"], ["acca-qi-plan", "p. 26"], ["cfr29-1910-147", "paragraphs (a)(1)(i), (a)(3)(i), (d)(6) and (f)(3)"]]
+}

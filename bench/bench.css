@@ -62,4 +62,9 @@
 @media(max-width:899px){.modes{width:100%}.modes button{flex:auto;min-height:44px;padding:7px 6px;font-size:.93rem;white-space:nowrap}.free .places{position:static;z-index:1;pointer-events:auto;flex-wrap:nowrap;overflow-x:auto;padding:10px 14px 4px}.free .places button{flex:none;min-height:44px}.free .play-tools{top:30px}.free .play-foot{gap:6px;padding-inline:14px}.free .play-foot button{padding:8px 11px;font-size:.92rem;white-space:nowrap}}
 /* No picture to show: the stage is as high as its note, and the written job follows right under it. */
 .benchPage .play.off{height:auto;min-height:0}
+/* No 3D in this browser: the message and the written version, and no buttons that have nothing to show. The written version starts with the same warning. */
+.benchPage .benchFirst>.play.off{flex:none;height:auto}.benchFirst:has(>.play.off) .benchTop nav,.benchFirst:has(>.play.off)>.realWarn{display:none}.benchFirst:has(>.play.off)>.benchTop{max-width:1236px;padding:30px 28px 0}.benchPage .play.off .play-none{max-width:1236px;box-sizing:border-box;padding:10px 28px 0}
+/* The deeper pages, written out under the job. rig/deep.css has the drawers. */
+.benchDeep{max-width:1236px;box-sizing:border-box;margin:0 auto;padding:0 28px 60px;color:#d3e2eb;line-height:1.6}.benchDeep h2{font-size:1.7rem;letter-spacing:-.02em;margin:0;color:#fff}.benchDeep>p{margin:.3em 0 0}.benchDeep>.flat{max-width:900px}.benchDeep .flat>h3{margin:1.7em 0 .2em;font-size:1.2rem;color:#fff}
+@media print{.benchDeep:not(:has(details[open])),.benchDeep .flat:not(:has(details[open])),.benchDeep .flat>details:not([open]){display:none}.benchDeep{padding:0;color:#000}}
 @media(scripting:none){.benchPage .play#yard{height:auto;min-height:0}.benchPage .play noscript{position:static}}

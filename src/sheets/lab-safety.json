@@ -1,0 +1,33 @@
+{
+"name": "Braze one joint and keep the fire watch",
+"goal": "Get the spot ready, braze one joint with nitrogen flowing, and stay until it is safe.",
+"min": 120, "team": "In pairs, one torch at a time", "power": "flame",
+"skills": ["saf-02", "saf-04", "shp-03"],
+"need": ["Extinguisher, flameproof cloth", "Glasses with side shields, gloves", "Shade 3 or 4 goggles, leather gloves", "Torch, striker, cutter, reamer, ruler", "Copper tube, coupling and rod", "Nitrogen, regulator, clock, infrared thermometer"],
+"first": ["New, empty copper only. Nothing with refrigerant or pressure in it.", "Your teacher works the cylinders and stays while a torch burns.", "Braze in goggles and leather gloves. Fan on, face out of the smoke.", "Fire? Everybody out, call 911. Fight only a small one, if you know how."],
+"pic": {"stop": "within-reach", "view": {"at": [0.78, 2.68, 0], "yaw": -13, "pitch": 11, "dist": 13.1}, "run": "c.B.show(['solvent','carton'],false);c.B.set({valves:{ac:.5,ox:1},psi:{ac:5,ox:5},open:false,line:0,capped:false,purge:1,cloth:1,chain:1});c.B.refs.n2.userData.set({valve:1,screw:.12,out:2});c.B.pose('extinguisher',{x:11,y:0,z:19,ry:-.1});rig.shade()", "at": [[1, "extinguisher", -8, -6], [2, [0.78, 3.6, -0.95], 8, 2], [3, "n2Reg", -6, -12], [4, "joint", -9, -9], [5, [1.02, 4.5, 0], 12, 8]], "alt": "A brazing bench ready for work: extinguisher close by, dark cloth over the wood wall, nitrogen tied to the pipe, and the far end of the pipe open", "w": 1200, "h": 800, "dots": [[1, 47.3, 80.2, 55.3, 86.2], [2, 56.1, 36.3, 48.1, 34.3], [3, 15.4, 55.4, 21.4, 67.4], [4, 35.2, 26.5, 44.2, 35.5], [5, 64.2, 29.9, 52.2, 21.9]]},
+"do": [
+ ["Dress for refrigerant: glasses, gloves, long sleeves. Write what it does to skin, in a closed room and in a flame.", [["skin", "Skin", ""], ["room", "Room", ""], ["flame", "Flame", ""]]],
+ ["Clear or cover (2) what burns for 35 feet. One watches with the extinguisher (1).", [["cover", "We covered", ""]]],
+ ["Cut and ream the tube. Clean its end and the cup bright. Push them together (4).", [["roda", "Rod before", "in."]]],
+ ["Set the nitrogen to 1 or 2 psi (3). Feel it come out of the open end (5).", [["n2", "Nitrogen", "psi"]], [["n2", ">2", "Turn it down to 1 or 2."], ["n2", "<0.5", "No flow? Air stays in."]]],
+ ["Clear each hose, light with a striker. Heat the tube, then the cup, until the copper melts the rod.", [["rodb", "Rod after", "in."]]],
+ ["Flame out, torch cylinders shut. Nitrogen stays on, hands off until it is cool.", [["out", "Flame out at", ""]]],
+ ["Watch for a full hour: high, low, behind the cloth (2).", [["end", "Over at", ""], ["mins", "Lasted", "min"]], [["mins-60", "<0", "Go back and watch. The national hot work standard asks for an hour after the last flame."]]],
+ ["Measure the wall behind the joint and far away. Warmer? Stay. If not, cut the cold joint open.", [["wallb", "Behind", "°F"], ["farb", "Far away", "°F"], ["inside", "Inside, bright or black", ""]]]
+],
+"sum": [
+ ["rod", "Rod you used", "roda-rodb", "in.", [["<0", "The rod cannot grow. Measure both again."], ["<0.3", "Hardly any rod. Did it flow all the way around?"], ["0.3..3", "One maker’s chart: about 1 inch for ½ or ¾ inch tube."], [">3", "A lot for one joint. Did some run into the tube?"]], 1],
+ ["warm", "Wall still warmer by", "wallb-farb", "°F", [[">5", "Still warm from the flame. Stay and keep looking."], ["<-5", "Colder? Aim it at your warm hand, then read again."], ["-5..5", "No difference. Does it read your warm hand too?"]]]
+],
+"ask": [
+ ["The hour is over, and the wall behind your joint is still 20 degrees warmer than the rest. What do you do, and why?", "Stay, look on both sides and get your teacher. Wood can glow inside a wall for a long time before you see a flame. Smoke? Everybody out, call 911."],
+ ["Was your copper bright or black inside? What does that tell you about the nitrogen?", "Bright: it flowed the whole time and kept the air out. Black: air was in the hot tube, so the flow was off, too weak or had no way out. Those flakes can plug a small opening later."]
+],
+"teacher": {
+ "set": ["Inspect the spot before anybody lights: an ABC extinguisher, both sides of the wall, the floor below. A written hot work permit is good practice.", "You open and shut the cylinders. Acetylene never goes over 15 psig. Did you set the torch or the nitrogen for them? Then sign “With help”.", "Whoever watches must know how to use the extinguisher and how to sound the alarm. If class ends first, somebody who knows both finishes the hour.", "Read the rod’s label with them: no cadmium. One maker wants at least 5 percent silver for copper to copper."],
+ "good": ["Refrigerant: frostbite on skin, no air left to breathe in a closed room, poison and acid in a flame.", "Nitrogen: 1 to 2 psi, with the far end open. One maker asks for a regulator that goes down that far.", "Rod, by one maker’s chart: about 0.9 inch for a ½ inch tube and 1.1 for ¾ inch, with a flat ⅛ inch rod.", "Fire watch: a full hour after the last flame. The national hot work standard has asked for that since 2019. OSHA’s legal minimum is 30 minutes. Inside: bright copper, no black."],
+ "watch": ["They melt the rod in the flame. It balls up or sits outside, because the copper is not hot enough.", "They plug the far end to save gas. Then pressure builds and pushes the filler out.", "They shut the nitrogen when the flame goes out. Hot copper still turns black.", "Both cut the joint open and nobody looks at the wall. One of them has to keep watching."]
+},
+"src": [["cfr29-1910-252", "(a)(2), (b)(2) and (c)"], ["ufgs-013526", "p. 27"], ["lennox-14hpx", "p. 11 to 13"], ["harris-service-guide", "p. 9 to 12 and 23"], ["ansi-z49-2012", "p. 15, 16 and 25"], ["cfr29-1910-253", "(a)(2) and (b)(5)"], ["ashraesafe", "Introduction"], ["gtz-natural-refrigerants", "p. 76"]]
+}

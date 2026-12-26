@@ -4,6 +4,38 @@
 
 **Found something?** [Fill in the form](https://github.com/jarretaorcutt/frostline608/issues/new?template=mistake.yml). Say where it is, what is right, and where you saw it. If somebody could get hurt by following what we wrote, say that first. If you want credit, add your name.
 
+## Next release: the exam again, and working without a mouse
+
+<!-- Not live yet. On release day put the date in the heading, as in the entries below, and take this line out. -->
+
+**The exam:**
+
+1. **Heating a chiller up to 0 psig.** The question left out that no vacuum follows the repair. The rule only allows 0 psig in that case (40 CFR 82.156). The question says so now.
+2. **The nitrogen regulator.** One source under this question was about testing pipe and did not back the answer. We now name Carrier's service manual (page 33) and ASHRAE 15-2022, addendum q (page 11).
+3. **Eight more questions.** They cover test topics we had only touched: the size of a fine, the relief valve on nitrogen, telling the refrigerant families apart, how long to keep leak records, and four on low-pressure chillers. There are 210 now. Tests you printed before still open.
+
+**The pictures:**
+
+1. **The bench.** The relief valve on the nitrogen line is there now. Turn the regulator past the data plate, and you see it open.
+2. **A dead refrigerator.** It now shows both clamp-on valves, one on the high side and one on the low side, with a gauge set between them (Whirlpool R-112, page 6).
+3. **The rubber mallet.** It used to go through the cabinet wall. It now comes in from the open back.
+
+**Working without a mouse:** Some steps on the bench, in the lessons and in the exam could not be done with the keyboard alone, or gave a computer without 3D graphics no picture and no numbers. Now they can, and the bench writes its numbers out.
+
+**The lessons:**
+
+1. **Water heaters.** We told you to check the anode rod every 3 years. Makers ask for it sooner, often every year or two, so go by the manual. Steam takes up about 1,600 times the room of water at 212°F. We had said 1,700. Makers also differ on where the relief pipe ends, so go by yours and by your local code.
+2. **Walk-ins.** The pressures for R-404A now come from the dew column, the right one for a coil. They used to be about 1 psi higher. Test the door release with the door open. We had said “before the door closes behind you”.
+3. **Loads.** The usual limit for a unit with one speed is 15 to 20% over the load, not a flat 15% (ACCA, 2025 proposal for Manual S). The 4 p.m. for west windows is sun time. A quiet carbon monoxide alarm does not prove the air is safe.
+4. **Electricity.** A trained person drains the capacitor through a resistor before anyone touches its wires. Take one wire off a coil before you read its ohms.
+5. **Wiring diagrams.** 0.0 amps clears the capacitor, because a dead one makes the motor hum and draw a lot. We had left it on the list of suspects.
+6. **Chillers.** One Air Force guide starts looking for a leak when the purge runs about 1 hour a week. Drift eliminators catch most drops, not all of them.
+7. **Evaporative coolers.** We took out “about 70% less energy”. We had not read a source for that number.
+8. **Superheat and charging, “go deeper”.** We had copied the 67°F column of one maker’s table. Its numbers don’t fit between the columns beside it. Both pages use the 68°F column now, and the shortcut stays within a degree of it.
+9. **The relief pipe.** Our water heater in 3D drained this pipe into the pan. One maker forbids that: it needs a drain of its own (A. O. Smith gas heater guide, page 19). It ends over the floor drain now.
+10. **A yellow flame.** The furnace lesson told you to stop only after you had done the task. The warning comes first now.
+11. **The fire watch.** The lab planner asked for 30 minutes, OSHA’s legal minimum. It asks for a full hour now, like the brazing lesson and like the national hot work standard, NFPA 51B, since 2019. The military’s own building spec asks for the hour too (UFGS 01 35 26, page 27).
+
 ## December 25, 2026: the rest of the AI review
 
 The same AI review had 77 more items: smaller safety gaps, and lines that were true but needed more. AI agents checked each one and made these fixes. Many of the pages named by the review could not be opened from where they worked. Where that is so, the line says **not opened**, and we want a person to check it. No working HVAC instructor has reviewed these changes yet.

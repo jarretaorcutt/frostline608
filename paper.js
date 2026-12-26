@@ -1,14 +1,18 @@
 /* Print a test: a paper test from the practice exam's questions with an answer sheet, and a key with reasons and sources. The key has a button of its own, so it never lies in the pile for the students.
    A version number holds everything: E25-4817-3F is Core and Type II, 25 questions a section, deal 4817, and two check digits. The same number deals the same test again, on any computer.
-   The check digits are made from the questions themselves, so a typing slip is caught, and so is a test from before the questions were edited.
+   The check digits are made from the questions themselves, so a typing slip is caught. When questions are added or reworded, write it down in SINCE, or the tests that teachers have on paper no longer open.
 
    PaperTest.make({secs:['core','type2'],per:25,seed:4817})   {code,secs:[{key,title,list:[{id,q,a:[four answers in printed order],c}]}],n}    per: 10, 25 or 0 for all of them
-   PaperTest.read('E25-4817-3F')   {secs,per,seed,fits}, or null when it is not a version number. A test from before December 25, 2026 also has old:true, and make() deals it as it was.   tests/paper.js runs this half in Node */
+   PaperTest.read('E25-4817-3F')   {secs,per,seed,fits}, or null when it is not a version number. A test printed when there were fewer questions also has old, the steps back to it (see SINCE), and make() deals it as it was.   tests/paper.js runs this half in Node */
 (function(root){
 'use strict';
-const B=()=>root.ExamBank,SECS=['core','type1','type2','type3'],SIZES=[10,25,0],LETTERS='ABCD',LATER=['core-79','type3-40','type3-41'];
-/** What a test is dealt from. A question marked "job" is about a law the 608 test does not cover. Tests printed before December 25, 2026 had those, and not the ones in LATER. */
-const pool=old=>B().questions.filter(q=>old?!LATER.includes(q.id):!q.job);
+const B=()=>root.ExamBank,SECS=['core','type1','type2','type3'],SIZES=[10,25,0],LETTERS='ABCD';
+/** What changed since, a line for each day the questions did, the newest first: the ones that were added, and the old words of the ones that were rewritten. A test from an earlier day is dealt from what there was then. */
+const SINCE=[
+ {added:['core-80','core-81','core-82','type2-49','type3-42','type3-43','type3-44','type3-45'],was:{'type3-27':{q:"An R-123 chiller sits in a vacuum, and you have to open it for a small repair that is not a major one. What do you do first?"}}},
+ {added:['core-79','type3-40','type3-41'],was:{'type2-17':{q:"You add 10 lb to bring a rooftop unit back to its full charge of 100 lb of R-22. The last top-off was 73 days ago. If it keeps leaking at that pace, what is its yearly leak rate?",a:["10 percent", "20 percent", "50 percent", "73 percent"],why:"10 ÷ 100 is 10 percent in 73 days. A year holds five stretches of 73 days, so 10 × 5 is 50 percent a year. The limit for comfort cooling is 10."}}}];
+/** What a test is dealt from. A question marked "job" is about a law the 608 test does not cover. Tests printed before December 25, 2026, two steps back, had those too. */
+const pool=(old=0)=>{const gone=SINCE.slice(0,old),late=gone.flatMap(x=>x.added),was=Object.assign({},...gone.map(x=>x.was));return B().questions.filter(q=>!late.includes(q.id)&&(old===SINCE.length||!q.job)).map(q=>was[q.id]?{...q,...was[q.id]}:q)};
 /** A well mixed number from a text. */
 function hash(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),0x01000193);h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);return(h^h>>>16)>>>0}
 /** Numbers stay in order, up in one deal and down in another, so that the last letter is right as often as the first. Everything else is shuffled. */
@@ -25,7 +29,8 @@ function make({secs,per,seed,old}){
 function read(code){
  const m=/^([A-O])(10|25|99)(\d{4})([0-9A-F]{2})?$/.exec(String(code).toUpperCase().replace(/[\s-]+/g,''));if(!m)return null;
  const bits=m[1].charCodeAt(0)-64,o={secs:SECS.filter((_,i)=>bits>>i&1),per:+m[2]===99?0:+m[2],seed:+m[3]};
- if(!m[4]||make(o).code.endsWith(m[4]))return{...o,fits:true};const was={...o,old:true};return make(was).code.endsWith(m[4])?{...was,fits:true}:{...o,fits:false}}
+ if(!m[4]||make(o).code.endsWith(m[4]))return{...o,fits:true};
+ for(let old=1;old<=SINCE.length;old++)if(make({...o,old}).code.endsWith(m[4]))return{...o,old,fits:true};return{...o,fits:false}}
 const api={make,read,LETTERS,SIZES};root.PaperTest=api;if(typeof module==='object'&&module.exports)module.exports=api;
 
 /* ---------- the page ---------- */
@@ -51,7 +56,7 @@ function answerSheet(){
  <div class="${test.per?test.secs.length<3?'side few':'side':'long'}">${test.secs.map(s=>`<section><h3>${esc(secOf(s))}</h3><ol class="bub">${s.list.map((q,i)=>`<li><b>${i+1}</b>${bubbles}</li>`).join('')}</ol><p class="score">${T('Right')} <u></u> ${T('of {n}',{n:s.list.length})}<br>${T('To pass: {n}',{n:need(s.list.length)})}</p></section>`).join('')}</div></article>`}
 /** The key: letters first, for quick grading. Then each answer with its reason and the numbers of its sources. */
 function keySheet(){
- const by=new Map(B().questions.map(q=>[q.id,q])),S={...root.Sources,...B().sources},src=[];
+ const by=new Map(pool(want.old).map(q=>[q.id,q])),S={...root.Sources,...B().sources},src=[];
  // A source is an id, or an id and the place in it.
  const refs=q=>q.src.map(c=>[].concat(c)).filter(([k])=>S[k]).map(([k,at])=>{let i=src.findIndex(x=>x.k===k);if(i<0)i=src.push({k,at:new Set})-1;if(at)src[i].at.add(at);return i+1}).join(', ');
  const body=test.secs.map(s=>`<section><h3>${esc(secOf(s))}</h3><ol class="why">${s.list.map((q,i)=>{const o=by.get(q.id);return`<li><span class="qn">${i+1}</span><b>${LETTERS[q.c]}</b><p><strong>${txt(q.a[q.c])}${/[.?!]$/.test(q.a[q.c])?'':'.'}</strong> ${txt(o.why)} <span class="ref">[${refs(o)}]</span></p></li>`}).join('')}</ol></section>`).join(''),seen=src.map(({k})=>S[k].opened).filter(Boolean).sort().map(d=>new Date(d+'T12:00').getTime());
@@ -70,14 +75,14 @@ function draw(){
  if(ok)history.replaceState(null,'','#v='+test.code);part('look').innerHTML=all.map(([t,h],i)=>`<p class="cap"><b>${t}</b>${n[i]?` ${many(n[i],low[i])}`:''}</p>${h}`).join('')}
 const OLD='This is that test again. It was dealt before December 25, 2026, so it can hold questions about the AIM Act, which are not on EPA’s list of 608 test topics.';
 const note=t=>{part('note').textContent=t};
-function back(){const v=$('[data-in=code]').value,r=read(v);if(!r||!r.secs.length)return note(T('That is not a version number. It looks like this: {v}',{v:test.code||'E25-4817-3F'}));want={secs:r.secs,per:r.per,seed:r.seed,old:r.old};draw();note(r.old?T(OLD):r.fits?T('This is that test again, with the same questions in the same order.'):T('The last two digits do not fit. Either there is a slip in the number, or some questions were changed after that test was printed. Check it against your paper copy before you use this key.'))}
-const DO={again(){want.seed=roll();want.old=false;draw();note(T('A new version. The questions and the order of the answers are different.'))},back,print:()=>P.print(hand().map(x=>x[1]).join(''),name(),true),key:()=>P.print(keySheet(),name()+' key')};
+function back(){const v=$('[data-in=code]').value,r=read(v);if(!r||!r.secs.length)return note(T('That is not a version number. It looks like this: {v}',{v:test.code||'E25-4817-3F'}));want={secs:r.secs,per:r.per,seed:r.seed,old:r.old};draw();note(r.old===2?T(OLD):r.fits?T('This is that test again, with the same questions in the same order.'):T('The last two digits do not fit. Either there is a slip in the number, or some questions were changed after that test was printed. Check it against your paper copy before you use this key.'))}
+const DO={again(){want.seed=roll();want.old=0;draw();note(T('A new version. The questions and the order of the answers are different.'))},back,print:()=>P.print(hand().map(x=>x[1]).join(''),name(),true),key:()=>P.print(keySheet(),name()+' key')};
 host.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b)DO[b.dataset.do]?.()});
-host.addEventListener('change',e=>{const i=e.target;if(i.name==='sec'){want.old=false;want.secs=$$('[name=sec]:checked').map(x=>x.value);note('');draw()}else if(i.name==='per'){want.old=false;want.per=+i.value;note('');draw()}else if(i.name==='on'){on[i.value]=i.checked;draw()}});
+host.addEventListener('change',e=>{const i=e.target;if(i.name==='sec'){want.old=0;want.secs=$$('[name=sec]:checked').map(x=>x.value);note('');draw()}else if(i.name==='per'){want.old=0;want.per=+i.value;note('');draw()}else if(i.name==='on'){on[i.value]=i.checked;draw()}});
 let wait=0;host.addEventListener('input',e=>{if(e.target.dataset.in==='title'){title=e.target.value.slice(0,80);clearTimeout(wait);wait=setTimeout(draw,250)}});
 host.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.in==='code'){e.preventDefault();back()}});
 /* The browser's own Print gives the students' pages, never the key with them. */
 addEventListener('beforeprint',()=>{if(!document.body.classList.contains('printing')&&test.n)P.sheetIn(hand().map(x=>x[1]).join('')||keySheet(),name(),true)});
-const old=from();if(old){want={secs:old.secs,per:old.per,seed:old.seed,old:old.old}}draw();if(old?.old)note(T(OLD));if(old&&!old.fits)note(T('The last two digits do not fit. Either there is a slip in the number, or some questions were changed after that test was printed. Check it against your paper copy before you use this key.'));
-addEventListener('hashchange',()=>{const r=from();if(r&&make(r).code!==test.code){want={secs:r.secs,per:r.per,seed:r.seed,old:r.old};draw();note(r.old?T(OLD):'')}});
+const old=from();if(old){want={secs:old.secs,per:old.per,seed:old.seed,old:old.old}}draw();if(old?.old===2)note(T(OLD));if(old&&!old.fits)note(T('The last two digits do not fit. Either there is a slip in the number, or some questions were changed after that test was printed. Check it against your paper copy before you use this key.'));
+addEventListener('hashchange',()=>{const r=from();if(r&&make(r).code!==test.code){want={secs:r.secs,per:r.per,seed:r.seed,old:r.old};draw();note(r.old===2?T(OLD):'')}});
 })(typeof window!=='undefined'?window:globalThis);

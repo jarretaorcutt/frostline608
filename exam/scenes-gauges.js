@@ -5,7 +5,7 @@
 'use strict';
 if(typeof THREE==='undefined')return;
 const X=window.ExamScenes,Rig=window.Rig,T=THREE,G=Rig.Gear,P=Rig.prints,PI=Math.PI,{PEN,DARK,AMBER,clamp,mix,ease}=X.board,{psat,tsat}=Rig.cycle,n0=v=>Math.round(v),psig=v=>n0(v)+' psig',deg=v=>n0(v)+'°F',V3=(...a)=>new T.Vector3(...a);
-Object.assign(Rig.PARTS,{hoseLow:['Blue hose','Belongs to the blue gauge.'],hoseHigh:['Red hose','Belongs to the red gauge.'],hoseMid:['Yellow hose','The center hose. It goes to a vacuum pump, a cylinder or a nitrogen regulator.'],svcPipes:['Refrigerant lines','Each has a valve where the hoses go on.']});
+Object.assign(Rig.PARTS,{hoseLow:['Blue hose','Belongs to the blue gauge.'],hoseHigh:['Red hose','Belongs to the red gauge.'],hoseMid:['Yellow hose','The center hose. It goes to a vacuum pump, a cylinder or a nitrogen regulator.'],svcPipes:['Refrigerant lines','Each has a valve where the hoses go on.'],n2Relief:['Relief valve','Opens by itself if the regulator ever lets too much through.']});
 
 /* ---------- the faces ---------- */
 /** Readings are psig above zero and inches of mercury below it. On a normal blue face the first sixth of the sweep is vacuum. A red gauge has no vacuum scale: it starts at 0 and its needle rests there. */
@@ -67,6 +67,12 @@ const PLAY={
  async 'core-50'(b,o){await b.fly(o.dial('low'),900);o.s.band('low',-30,0,'#9ff0c0');b.tag(o.s.spot('low',-10,1.8),'Below zero: inches of mercury',{top:true,dy:-34});o.s.flag('low',-10);b.panel([['Blue gauge','10 in. Hg vacuum','','good']])},
  async 'core-51'(b,o){const {s}=o;await b.fly(o.near,800);await o.to(b,{low:143,high:418});await b.fly(o.dial('high'),900);s.band('high',500,800,'#ff9d8a');s.flag('high',500,'#ff5b43');b.tag(s.spot('high',500,1.8),'An old R-22 gauge<b>stops at 500</b>',{top:true,dx:56,dy:-30});b.panel([['R-410A, 105°F day',psig(418),'','bad']])},
  async 'core-65'(b,o){await b.fly(o.wide,900);b.mark('want',['n2Reg']);b.tag('n2Valve','In the cylinder<b>2,000 psi</b>',{top:true,dy:-40});await o.gas(b,150);b.tag(o.s.spot('low',150,1.9),'In the system<b>150 psig</b>',{top:true,dy:-34});b.panel([['Before the regulator','2,000 psi','','bad'],['After it','150 psig','','good']])},
+ async 'core-81'(b,o){
+  const {s}=o;await b.fly(o.wide,900);await o.gas(b,150);b.panel([['Regulator set to','150 psig'],['In the system','150 psig','','good']]);await b.wait(1100);
+  // The regulator sticks open. The needle climbs until the relief valve lets go, and there it stays.
+  await b.fly({at:[-.72,1.86,1.32],yaw:8,pitch:9,dist:b.rig.size()[0]<560?3.1:2.1},1200);b.mark('bad',['n2Reg']);b.tag('n2Screw','It sticks open',{top:true,dy:64,dx:-30});
+  await b.go(2400,t=>{const v=150+28*t;s.turn({low:v,high:v});o.tank.userData.set({valve:1,screw:1,out:v});b.panel([['Regulator set to','150 psig','it does not hold','bad'],['In the system',psig(v)]])},'line');
+  o.blow(true);b.mark('bad',['n2Screw']);b.mark('good',['n2Relief']);b.tag('n2Relief','It opens by itself<b>and lets the gas out</b>',{top:true,dy:-46,dx:40});b.panel([['Regulator set to','150 psig','it does not hold','bad'],['Relief valve','open','the needle stops climbing','good']])},
  async 'type1-12'(b,o){await b.fly(o.near,800);o.s.flag('low',-4);b.tag(o.s.spot('low',-4,1.7),'The goal: 4 in. Hg',{top:true,dx:-30,dy:-36});await b.wait(900);b.panel([['Blue gauge','4 in. Hg vacuum, holding','','good'],['Red gauge','stays at 0','it cannot read a vacuum'],['Scale','60 percent out','it does not have to say 80 as well']])},
  async 'type1-17'(b,o){await b.fly(o.near,800);o.s.flag('low',REST.R134a_72);b.tag(o.s.spot('low',REST.R134a_72,1.75),'With a charge<b>over 70 psig</b>',{top:true,dx:-34,dy:-34});await b.wait(900);b.panel([['Now','0 psig','the same as the room','bad'],['Charged, at 72°F','over 70 psig']])},
  async 'type2-16'(b,o){await b.fly(o.wide,900);await o.gas(b,150);b.panel([['Nitrogen in','150 psig']]);await b.wait(1200);await b.fly(o.near,900);o.s.flag('low',150);o.s.flag('high',150);b.tag(o.s.spot('low',150,1.75),'It has not moved',{top:true,dy:-36});b.panel([['Nitrogen in','150 psig'],['Later','150 psig','the repair holds, so charge it','good']])},
@@ -77,12 +83,20 @@ const PLAY={
   const {s}=o;await b.fly(o.wide,900);await o.gas(b,8,2600);b.panel([['Nitrogen in','8 psig','the needle hardly moved']]);await b.wait(1300);
   // The same 8 psig on a face made for it
   await b.fly(o.near,900);await b.cut(()=>s.near(true));s.band('low',10,15,'#ff9d8a');s.band('high',10,15,'#ff9d8a');s.flag('low',10,'#ff5b43');b.tag(s.spot('low',10,1.8),'About 10 psig at most<b>Trane says 8</b>',{top:true,dx:70,dy:-92});b.panel([['Low-pressure gauge','8 psig','now you can see it','good'],['Rupture disc','bursts at 15 psig','','bad']])},
+ async 'type3-44'(b,o){
+  const {s}=o,red='#ff5b43';await b.fly(o.near,800);s.band('low',10,15,'#ff9d8a');s.flag('low',15,red);b.tag(s.spot('low',15,1.75),'The disc bursts<b>15 psig</b>',{top:true,dx:46,dy:58});await b.wait(900);
+  await b.go(3200,t=>{const v=17*t-7;s.turn({low:v,high:Math.max(0,v)});b.panel([['In the shell',v<-.4?n0(-v)+' in. Hg vacuum':psig(Math.max(0,v))],['Recovery machine',t<1?'pushing vapor in':'stopped itself','',t<1?'':'good']])},'line');
+  s.flag('low',10);b.tag(s.spot('low',10,1.75),'The cut-out trips<b>10 psig</b>',{top:true,dx:18,dy:-104})},
+ async 'type3-43'(b,o){
+  const {s,probe}=o,r=X.r123;await b.fly(o.near,800);s.flag('low',-7,'#8fb9cc');b.tag(s.spot('low',-7,1.75),'At 70°F',{top:true,dx:34,dy:-34});await b.wait(600);
+  await b.go(4200,t=>{const f=mix(70,50,t),v=-r.inHg(r.psia(f));s.turn({low:v,high:0});probe.userData.set(String(n0(f)),'°F');b.panel([['The room and the chiller',deg(f)],['Gauge',n0(-v)+' in. Hg vacuum','',t<1?'':'good']])},'line');
+  s.flag('low',-15);b.tag(s.spot('low',-15,1.75),'At 50°F<b>15 in. Hg vacuum</b>',{top:true,dx:-58,dy:-30});b.panel([['The room and the chiller','50°F'],['Gauge','15 in. Hg vacuum','what the chart says','good'],['Lost','nothing','the vapor just got colder']])},
  async 'type3-27'(b,o){
   const {s,probe}=o,r=X.r123;await b.fly(o.near,800);await b.go(4200,t=>{const f=mix(70,82,t),p=r.psia(f),v=t<1?-Math.max(0,r.inHg(p)):0;s.turn({low:v,high:v});probe.userData.set(String(n0(f)),'°F');b.panel([['R-123 at',deg(f)],['Gauge',v<-.4?n0(-v)+' in. Hg vacuum':'0 psig','',t<1?'':'good']])},'line');for(const n of ['low','high'])s.flag(n,0);b.tag(s.spot('low',0,1.75),'0 psig: now you may open it',{top:true,dy:-34});b.panel([['Gauge','0 psig','','good'],['Then','cover the opening','and run the fans']])},
  async 'type3-34'(b,o){const {s}=o;await b.fly(o.near,800);s.flag('low',-7);b.tag(s.spot('low',-7,1.75),'The chart says<b>7 in. Hg vacuum</b>',{top:true,dx:-50,dy:-34});await b.wait(1200);s.band('low',-7,0,'#ff9d8a');b.tag(s.spot('low',0,1.75),'The gauge says<b>0 psig</b>',{top:true,dx:60,dy:-34});b.panel([['The gap','air','it leaked in','bad']])}};
 /** Where the set hangs for a question, whether it needs the low-pressure faces, and what is known before the answer. */
 const story=(see,q)=>{const t=q?.q||'',at=/chiller/i.test(t)?'chiller':/freezer|refrigerator/i.test(t)?'fridge':/\brack\b|crankcase|idle systems/i.test(t)?'room':'yard',R=[see.low,see.high].filter(v=>v!==undefined);
- return{at,ref:/crankcase|R-22\b/i.test(t)&&!/R-410A/.test(t)?'R-22':at==='fridge'?'R-134a':'R-410A',near:!!see.vacuum&&R.every(v=>v<=30)||at==='chiller'&&!/nitrogen|pressurize/i.test(t),gas:/nitrogen/i.test(t),far:/hose connect/i.test(t),from:{'core-19':60,'type2-34':REST.R22_75,'type2-39':REST.R22_75,'type3-10':-28,'type3-27':-7}[q?.id]}};
+ return{at,ref:/crankcase|R-22\b/i.test(t)&&!/R-410A/.test(t)?'R-22':at==='fridge'?'R-134a':'R-410A',near:!!see.vacuum&&R.every(v=>v<=30)||at==='chiller'&&!/nitrogen|pressurize/i.test(t),gas:/nitrogen/i.test(t),far:/hose connect/i.test(t),from:{'core-19':60,'type2-34':REST.R22_75,'type2-39':REST.R22_75,'type3-10':-28,'type3-27':-7,'type3-44':-7,'type3-43':-7}[q?.id],cold:{'type3-43':70}[q?.id]}};
 X.def('gauges',{title:'Gauge set',idle:'A gauge set, hooked up. The needles show what the question tells you.',
  order:(see,q)=>['yard','room','fridge','chiller'].indexOf(story(see,q).at)*3+(see.vacuum?2:see.high===undefined?0:1),
  build(c){
@@ -97,12 +111,12 @@ X.def('gauges',{title:'Gauge set',idle:'A gauge set, hooked up. The needles show
    chiller(){const f=G.lowChiller(),tee=Rig.gear(k=>{k.cyl('brass',.62,8,0,0,0,{axis:'x',bevel:.12});k.cyl('brass',.8,2.4,0,0,-1.2,{axis:'z',seg:6});for(const x of [-3,3])k.cyl('brass',.42,1.6,x,0,1,{axis:'z'})});f.position.set(-.6,0,-3.1);return{list:[f,stand,tee],run(){const v=c.rig.boxOf('chargeValve');tee.position.set((v.min.x+v.max.x)/2,5.4/12,v.max.z+.18);g.updateMatrixWorld(true);const e=x=>tee.position.clone().add(V3(x,0,.15));lo.reach(port('low'),e(-.25),{wb:[0,-.1,1]});hi.reach(port('high'),e(.25),{wb:[0,-.1,1]})},set:()=>X.shop(c.rig,{back:7.8,plant:true})}},
    room(){const p=Rig.gear((k,part)=>{const q=part('svcPipes'),B=['cloth',{color:'#22282c',rough:.85}];for(const x of [-34,46]){q.box(DARK,1.6,30,1.6,x,15,0,{r:.2});q.box(DARK,7,.6,7,x,.3,0,{r:.1});for(const y of [24,14])q.box('steel',2.4,.5,5.4,x,y-2.2,1.6,{r:.1})}q.cyl(B,2,150,6,24,2,{axis:'x',seg:36});q.cyl('copper',.7,150,6,13.4,2,{axis:'x',seg:28});
      for(const [x,y,r,cap] of [[-4,24,2,'#2467c9'],[17,13.4,.7,'#cf2f28']]){q.cyl('copper',r+.25,6,x,y,2,{axis:'x',seg:32});q.box('brass',2.6,2.2,2.2,x,y,2+r+.6,{r:.3});q.cyl('brass',.5,2.2,x,y,2+r+2.4,{axis:'z'});q.cyl('steel',.3,1.6,x,y+1.7,2+r+.6);q.cyl(['plastic',{color:cap}],1,.5,x,y+2.6,2+r+.6,{bevel:.12,seg:10})}});return{list:[p,stand],run(){lo.reach(port('low'),V3(-4/12,2,.55),{wb:[0,0,1]});hi.reach(port('high'),V3(17/12,13.4/12,.44),{wb:[0,0,1]})},set:()=>X.shop(c.rig,{back:3.6,plant:true})}}};
-  let where='',place=null,tank=null;const near=()=>({at:[.42,1.97,1.5],yaw:4,pitch:6,dist:1.95}),wide={at:[-.36,1.86,1.4],yaw:3,pitch:7,dist:3.1},far={fridge:{at:[1,1.75,.6],yaw:-10,pitch:8,dist:5},chiller:{at:[.55,2,.4],yaw:14,pitch:8,dist:5.4}},home={at:[.5,1.4,.6],yaw:16,pitch:12,dist:7.6};
+  let where='',place=null,tank=null,hiss=null;const near=()=>({at:[.42,1.97,1.5],yaw:4,pitch:6,dist:1.95}),wide={at:[-.36,1.86,1.4],yaw:3,pitch:7,dist:3.1},far={fridge:{at:[1,1.75,.6],yaw:-10,pitch:8,dist:5},chiller:{at:[.55,2,.4],yaw:14,pitch:8,dist:5.4}},home={at:[.5,1.4,.6],yaw:16,pitch:12,dist:7.6};
   const hang=w=>{if(w===where)return;place?.remove();place=null;if(where)c.rig.light?.('studio');where=w;for(const k in made)for(const o of made[k].list)o.visible=false;if(!w)return;const p=made[w]??=PLACES[w]();for(const o of p.list){o.visible=true;if(!o.parent)g.add(o)}g.updateMatrixWorld(true);p.run();place=p.set()};
   /** Nitrogen: the cylinder, its regulator and the yellow hose. Without it the yellow hose lies on the floor. */
-  const bottle=on=>{if(on&&!tank){tank=G.nitrogen();tank.position.set(-1.3,0,1.3);g.add(tank)}if(tank){tank.visible=on;tank.userData.set({valve:on?1:0,out:0,screw:0})}g.updateMatrixWorld(true);on?mid.reach(port('mid'),tank.localToWorld(tank.userData.ports.out.clone()),{wb:[1,-.1,0],sag:.3}):mid.reach(port('mid'),V3(.1,.03,2.5),{wb:[0,1,.6],sag:.22})};
+  const bottle=on=>{if(on&&!tank){tank=G.nitrogen({relief:true});tank.position.set(-1.3,0,1.3);hiss=Rig.puff({n:60,rise:.75,wide:.3,size:.075,color:'#f2fbff',alpha:.75,life:.6});hiss.position.copy(tank.userData.ports.relief);hiss.rotation.x=1.1;tank.add(hiss);g.add(tank)}if(tank){tank.visible=on;hiss.visible=false;tank.userData.set({valve:on?1:0,out:0,screw:0,relief:0})}g.updateMatrixWorld(true);on?mid.reach(port('mid'),tank.localToWorld(tank.userData.ports.out.clone()),{wb:[1,-.1,0],sag:.3}):mid.reach(port('mid'),V3(.1,.03,2.5),{wb:[0,1,.6],sag:.22})};
   const sign=(see,k)=>see[k]===undefined||see[k]===null?0:see.vacuum?-Math.abs(see[k]):see[k];
-  const o={s,probe,wide,get near(){return near()},dial:n=>({at:[at.x+FACE[n]/12,at.y+FY/12,1.52],yaw:2,pitch:5,dist:1.12}),
+  const o={s,probe,wide,get tank(){return tank},blow(on){hiss.visible=on;tank.userData.set({relief:on?1:0})},get near(){return near()},dial:n=>({at:[at.x+FACE[n]/12,at.y+FY/12,1.52],yaw:2,pitch:5,dist:1.12}),
    /** A real needle swings past, then settles. */
    to:(b,v,ms=1500)=>{const a={...s.cur};return b.go(ms,t=>{const k=1+Math.sin(t*PI*3)*.12*(1-t),w={};for(const n in v)w[n]=a[n]+(v[n]-a[n])*Math.min(1,t*1.6)*(t<1?k:1);s.turn(w)},'line')},
    /** Let nitrogen in, slowly, up to this many psig. */
@@ -115,7 +129,7 @@ X.def('gauges',{title:'Gauge set',idle:'A gauge set, hooked up. The needles show
     const y=story(see,q);if(y.at!==where)await b.cut(()=>{hang(y.at);ready(see,q)});else ready(see,q);
     // Once the question gives one reading, both may stand on the dials. Otherwise they wait where the job starts.
     const L=sign(see,'low'),H=sign(see,'high'),given=X.known(q,see.low)||X.known(q,see.high),to=y.from!==undefined?{low:y.from,high:y.from}:given?{low:L,high:H}:{low:0,high:0},a={...s.cur};b.go(700,t=>s.turn({low:mix(a.low,to.low,t),high:mix(a.high,to.high,t)}));
-    probe.userData.set(X.known(q,see.temp)?String(see.temp):'--','°F');return y.far?home:y.gas?wide:far[y.at]||near()},
+    probe.userData.set(y.cold?String(y.cold):X.known(q,see.temp)?String(see.temp):'--','°F');return y.far?home:y.gas?wide:far[y.at]||near()},
    async tell(see,q,b){
     const y=story(see,q);if(y.at!==where)await b.cut(()=>{hang(y.at);ready(see,q)});else ready(see,q);const play=PLAY[q?.id];if(see.temp!==undefined&&q?.id!=='type3-27')probe.userData.set(String(see.temp),'°F');
     if(play){if(y.from!==undefined)s.turn({low:y.from,high:y.from});else if(X.known(q,see.low)||X.known(q,see.high))s.turn({low:sign(see,'low'),high:sign(see,'high')});return play(b,o,see,q)}

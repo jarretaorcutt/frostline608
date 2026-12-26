@@ -20,13 +20,14 @@ Two plans are ready to print: [20 minutes on superheat](https://jarretaorcutt.gi
 | Hand out lessons, calls and tests with one link | [Class page](https://jarretaorcutt.github.io/frostline608/class.html) |
 | See who is done and what the class is weak on | [Class page](https://jarretaorcutt.github.io/frostline608/class.html). Students save a file and send it to you. Drop the files in. |
 | Give a test you can grade | [Print a test](https://jarretaorcutt.github.io/frostline608/paper.html), with an answer sheet and a key that gives the reasons |
-| Practice for the 608 test | [Practice exam](https://jarretaorcutt.github.io/frostline608/exam.html), 202 questions |
+| Take a lesson to the shop | [Lab sheets](https://jarretaorcutt.github.io/frostline608/lab-sheets.html), 30 of them. Each prints on one page, with a second page for you |
+| Practice for the 608 test | [Practice exam](https://jarretaorcutt.github.io/frostline608/exam.html), 210 questions |
 
 Scores on the site are practice. Nobody checked who sat at the computer, so do not use them alone for a grade. The files carry the name a student typed, so handle them like other student work. On a shared computer, have each student save their file and then start over in [My record](https://jarretaorcutt.github.io/frostline608/report.html).
 
 ## What it covers, and what it does not
 
-It covers refrigerant work, service and the science behind them, and nearly every topic on EPA's Section 608 list. It does not replace a full program. The [skills map](https://jarretaorcutt.github.io/frostline608/skills.html) names 132 skills, and says which 23 are not taught here yet. Ladders, roofs, attics, lifting and working alone are among them, so teach those in your shop before anyone goes on a job. Hand skills are shown on a screen. You sign off the real thing.
+It covers refrigerant work, service and the science behind them. Its practice exam asks every topic on EPA's Section 608 list. It does not replace a full program. The [skills map](https://jarretaorcutt.github.io/frostline608/skills.html) names 132 skills, and says which 23 are not taught here yet. Ladders, roofs, attics, lifting and working alone are among them, so teach those in your shop before anyone goes on a job. Hand skills are shown on a screen. You sign off the real thing.
 
 All explanations and questions are original. Books are cited by chapter and never copied. The practice exam follows EPA's published topics. It was not made from anybody's question bank. A mock exam draws 25 questions a section and asks for 70 percent, like the real test.
 

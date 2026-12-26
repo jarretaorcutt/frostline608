@@ -9,7 +9,8 @@
 .teachPart .citeAs{display:grid;gap:12px;max-width:72ch;margin:24px 0 22px}.citeAs dt{color:#9fb6c4;font-size:.92rem}.citeAs dd{margin:4px 0 0;padding:12px 16px;border:1px solid #234457;border-radius:10px;background:#0b1a26;color:#fff;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .teach .fine{margin-top:16px;color:var(--mist);font-size:.97rem}
 .teachPart .goTo{display:flex;flex-wrap:wrap;gap:12px 14px;margin:0 0 34px}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:52px;align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:52px;align-items:center}.split.back{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px}.split.back h2+p{margin-top:14px;color:#d5e4ed;font-size:1.1rem}.split.back .goTo{margin:28px 0 0}
+.sheetPic{margin:0;display:grid;place-items:center}.sheetPic a{display:block;width:min(430px,86%);transform:rotate(-2.2deg);border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 2px 0 #cfdbe1,0 40px 70px -26px #000,0 12px 26px -12px #000c;transition:transform .25s}.sheetPic a:is(:hover,:focus-visible){transform:rotate(-.6deg) scale(1.015)}.sheetPic a:focus-visible{outline:3px solid var(--amber);outline-offset:5px}.sheetPic img{display:block;width:100%;height:auto}@media (prefers-reduced-motion:reduce){.sheetPic a{transition:none}}
 .shot{border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:radial-gradient(90% 80% at 50% 38%,#21475c,#0c1d29 72%);box-shadow:0 34px 60px -34px #000,inset 0 0 0 1px #ffffff17}.shot img{display:block;width:100%;height:100%;object-fit:cover}
 .hub .how{counter-reset:n;margin-top:22px;display:grid;gap:18px}
 .how li{position:relative;padding-left:54px;min-height:40px;color:#c9dae5}.how b{color:#fff;display:block}
@@ -50,7 +51,7 @@
 @media (min-width:1100px){.sheet>.board{max-width:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 56px;margin-top:10px}.board>.steps{grid-column:1;grid-row:1/3}.board>.side{grid-column:2}.board .example{margin-top:28px}.board .example div{grid-template-columns:1fr 1fr;gap:18px 14px}.lab-side{margin-top:0}}
 /* who made it on the left, what they bring on the right */
 @media screen and (min-width:1100px){.author{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:0 64px;align-items:start}.author>*{grid-column:2}.author .hero{grid-column:1;grid-row:1/span 14}}
-@media (max-width:1000px){.split,.cols3{grid-template-columns:1fr;gap:28px}.week li{grid-template-columns:minmax(0,1fr) 5.6em 3em}.week li p{grid-column:1/-1;grid-row:2}}
+@media (max-width:1000px){.split,.split.back,.cols3{grid-template-columns:1fr;gap:28px}.week li{grid-template-columns:minmax(0,1fr) 5.6em 3em}.week li p{grid-column:1/-1;grid-row:2}}
 @media (max-width:760px){
 .teachTop,.teachPart,.sheets{padding-left:18px;padding-right:18px}.teachTop{padding-top:28px}.teachPart{padding-top:58px}
 .printOne{position:static;width:100%;margin-bottom:18px}.example div{grid-template-columns:1fr 1fr}.two,.training{grid-template-columns:1fr}
@@ -68,7 +69,7 @@
 @media print{
 .teach{font:10.6pt/1.4 'Segoe UI',system-ui,sans-serif;background:#fff}
 .teachTop,.teachPart,.sheets{padding:0;display:block}.teachPart{margin-top:18pt}
-.teachTop .tiles,.shot,.printOne,.launch{display:none!important}.split{display:block}
+.teachTop .tiles,.shot,.sheetPic,.printOne,.launch{display:none!important}.split{display:block}
 .teach :is(h1,h2,h3,h4,.name,.how b,.week a,.sheet th,.author .strap,.example b,.example b:last-child){color:#0a2233!important}
 .teach :is(p,li,td,dd,.say,.fine,.foot,.detail,.week p,.week .t,.example small,.example span,.by span){color:#24333d!important}
 .teach :is(.by,.eyeline,.timeline section>b,.training b){color:#00606f!important}

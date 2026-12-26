@@ -1083,8 +1083,7 @@ def walked(t):
     """A walk is remembered from the first move to another stop, also when no question was answered."""
     q = t.page()
     q.goto(BASE + 'system.html' + STILL + '#mine?inside=1')
-    q.wait_for_function('window.Inside?.inside', timeout=60000)
-    q.wait_for_timeout(1200)
+    q.wait_for_function('window.Inside?.now?.ready', timeout=60000)   # the cover has lifted. Before that nobody can press anything, and a move would be lost
     assert q.evaluate("localStorage.getItem('frostline-walk-1')") is None, 'coming in is not a move'
     to = q.evaluate("Inside.places('mine')[2][0]")
     q.evaluate('s=>Inside.go(s)', to)

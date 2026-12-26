@@ -131,7 +131,8 @@ function View3D(host,app){
  function reach(yaw,pitch,top=7){
   const {w,d}=L.room,[W,H]=box(),q=app.pad?app.pad():{l:0,r:0,t:0,b:0},tv=Math.tan(30*RAD/2),th=tv*W/H,fw=Math.max(.3,1-(q.l+q.r)/W),fh=Math.max(.3,1-(q.t+q.b)/H),a=yaw*RAD,b=pitch*RAD;let D=0;
   for(const x of [-w/2-.6,w/2+.6])for(const z of [-d/2-.6,d/2+.6])for(const y of [-.7,top]){const r=x*Math.cos(a)-z*Math.sin(a),o=x*Math.sin(a)+z*Math.cos(a),u=(y-1.5)*Math.cos(b)-o*Math.sin(b),f=o*Math.cos(b)+(y-1.5)*Math.sin(b);D=Math.max(D,Math.abs(r)/(th*fw)+f,Math.abs(u)/(tv*fh)+f)}return D*1.03}
- const angle=()=>{const [W,H]=box();return W<H?{yaw:-38,pitch:46}:{yaw:-30,pitch:36}};
+ /* In a low and wide space the room is seen flatter and more from its long side, and so it is larger. */
+ const angle=()=>{const [W,H]=box(),q=app.pad?app.pad():{l:0,r:0,t:0,b:0};return W<H?{yaw:-38,pitch:46}:(W-q.l-q.r)/Math.max(80,H-q.t-q.b)>2.6?{yaw:-21,pitch:29}:{yaw:-30,pitch:36}};
  function home(ms,o){const v={...angle(),...o};rig.limits.far=Math.max(160,reach(v.yaw,30)*1.6);return rig.fly({at:[0,1.5,0],...v,dist:reach(v.yaw,v.pitch)/aspectFix()},ms)}
  // The rig pulls back by itself for covered margins and tall screens. `reach` has already allowed for both, so take that out again.
  const aspectFix=()=>{const [W,H]=rig.size(),q=app.pad?app.pad():{l:0,r:0,t:0,b:0},fw=Math.max(80,W-q.l-q.r),fh=Math.max(80,H-q.t-q.b);return H/fh*Math.max(1,Math.min(2.2,1.5*fh/fw))};

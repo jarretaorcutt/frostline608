@@ -1,4 +1,14 @@
 {
+ "ufgs-013526": {
+  "title": "UFGS 01 35 26: Governmental Safety Requirements",
+  "short": "UFGS 01 35 26",
+  "by": "USACE, NAVFAC and AFCEC",
+  "year": 2024,
+  "kind": "government",
+  "url": "https://nibs-s3-wbdg3-production.s3.us-east-1.amazonaws.com/FFC/NAVFAC/NDBM/UFGS/01_35_26.pdf",
+  "opened": "2026-12-26",
+  "note": "What the military asks of a contractor who welds or brazes: a permit, two extinguishers, and a fire watch that stays at least an hour. Change 2, August 2026"
+ },
  "cfr29-1926-352": {
   "title": "29 CFR 1926.352: Fire prevention (construction)",
   "short": "29 CFR 1926.352",

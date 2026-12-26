@@ -1,0 +1,33 @@
+{
+"name": "Handle an A2L refrigerant cylinder",
+"goal": "Know a cylinder whose gas can burn, weigh what is in it, and stand it the right way.",
+"min": 45, "team": "In pairs", "power": "none",
+"skills": ["a2l-02", "a2l-01"],
+"need": ["A2L cylinder, R-410A cylinder", "Empty cylinder, left-hand thread", "A2L hose and R-410A hose, loose", "Vacuum pump, recovery machine", "Scale, strap, tape, leak detector", "Gloves, glasses, extinguisher"],
+"first": ["This gas can burn. No flames, no sparks, and keep the air moving.", "A cylinder with gas in it stays shut. No hose goes on it today.", "Gloves and safety glasses stay on. Liquid that leaks freezes skin.", "It hisses? Touch no switch. All out, and call from outside."],
+"pic": {"stop": "three-signs", "view": {"at": [-0.12, 3.55, 0], "yaw": 1, "pitch": 23, "dist": 3.55}, "hide": ["shopBench", "sparkBox", "igniter", "tubeRack", "bigGauge", "limitPost", "limitSheet"], "run": "let g1;rig.world.traverse(o=>{if(o.userData.part==='a1Cylinder')g1=o});while(g1.parent&&!g1.userData.set)g1=g1.parent;if(!g1.moved){g1.moved=1;g1.position.x-=.3;let g2;rig.world.traverse(o=>{if(o.userData.part==='a2lCylinder')g2=o});while(g2.parent&&!g2.userData.set)g2=g2.parent;g2.rotation.y+=.24;g1.rotation.y+=.06}rig.world.traverse(o=>{if(o.userData.part==='a2lBand')o.traverse(q=>{const m=q.material;if(m&&m.color&&!m.dim){m.dim=1;m.color.multiplyScalar(.8)}})});rig.shade()", "at": [[1, "a2lLabel", -20, 4], [2, "a2lBand", -20, 2, 0, 6], [3, "a2lRelief", -14, -7], [4, "a2lPort", 14, -9]], "alt": "Two gray refrigerant cylinders. R-454B has a red band and class A2L with a flame in a red diamond. Its relief valve and its port are numbered. R-410A has no red band and class A1", "w": 1200, "h": 800, "dots": [[1, 13.4, 71.2, 33.4, 67.2], [2, 11.7, 41.5, 31.7, 45.5], [3, 10.7, 24, 24.7, 31], [4, 46.5, 17.2, 32.5, 26.2]]},
+"do": [
+ ["Read the label (1) and find the red band (2).", [["gas", "Gas", ""], ["cls", "Class", ""], ["net", "Net weight", "lb"], ["bare", "Empty", "lb"]]],
+ ["Read the R-410A cylinder too.", [["cls1", "Class", ""], ["dia", "Its diamond says", ""]]],
+ ["On the EMPTY cylinder, turn each hose on at a port like (4), by hand only. Which one catches, and which way?", [["fits", "Catches", ""], ["way", "Tightens to the", ""]]],
+ ["Stand the A2L cylinder on the scale. One pound of its gas can make 54 cubic feet of air burn.", [["scale", "Scale", "lb"]]],
+ ["Strap it upright, so the relief device (3) sits in the gas, not in the liquid.", [["moves", "Moves when pushed", ""]]],
+ ["Measure the van or closet it will stand in, inside.", [["len", "Long", "ft"], ["wid", "Wide", "ft"], ["high", "High", "ft"]]],
+ ["Is each tool made for A2L gases? Read its label or manual.", [["pump", "Pump", ""], ["rec", "Recovery machine", ""], ["det", "Detector", ""]]]
+],
+"sum": [
+ ["left", "Refrigerant left", "scale-bare", "lb", [["<0", "That cannot be. Zero the scale and weigh it again."], ["<1", "That does not make it empty. Treat it as a full one."], [">net", "Over the net weight by a pound? Check the empty weight."]]],
+ ["burn", "Air it can make burn", "54*(scale-bare)", "cu ft", [["<0", "Zero the scale and weigh it again."], ["<54", "That does not make it empty. Treat it as full."], ["54..9000", "If all of it got out and mixed evenly."]]],
+ ["space", "Air in the van or closet", "len*wid*high", "cu ft", [["<20", "Very small. Did you measure in feet?"], [">2000", "Very big. Did you measure in feet?"]]]
+],
+"ask": [
+ ["Compare your last two numbers. Could this cylinder make all the air in there burn? Where does the gas lie first?", "If the first number is bigger, yes. Even if it is not, the gas is heavier than air and lies low. So the air near the floor can burn long before the rest."],
+ ["What do the 1 and the 2L on the two labels say about fire? So which tools on your list stay on the shelf for the A2L gas?", "A 1 carried no flame in the test. A 2L can burn, but slowly. So every tool stays on the shelf whose label or manual does not allow A2L. A switch or a motor in it can make a spark."]
+],
+"teacher": {
+ "set": ["Step 3: use a cylinder that never held refrigerant, such as a new recovery cylinder with left-hand threads. The A2L hose needs a left-hand nut or adapter at that end.", "No empty weight on the label? Weigh an empty one of the same kind. A common disposable cylinder is about 9 pounds.", "Air the room with a fan that stands in clean air. No flames or running motors near the cylinder, and a dry powder extinguisher for class B at hand.", "No van? Measure the closet or cage where your cylinders stand."],
+ "good": ["R-454B burns from 18.5 pounds in 1,000 cubic feet of air, so 1 pound is enough for 54 cubic feet. For R-32 it is 19.1 pounds and 52.", "20 pounds are enough for 1,080 cubic feet. A cargo space of 10 by 5 by 5 feet has 250.", "The A2L nut tightens to the left. The R-410A nut does not catch.", "In a van, one cylinder may weigh 220 pounds, and all such goods together 440. Closed tight, and nothing can shift."],
+ "watch": ["They turn the nut the usual way, feel it slip and reach for a wrench.", "They go by the color of the cylinder and not by its label.", "They write the scale reading down as the refrigerant that is left.", "They lay it down to read the label, or carry it by the valve."]
+},
+"src": [["ashrae34-2022-a", "Tables 4-1 and 4-2"], ["ashrae-journal-a2l-2021", "p. 30"], ["cfr49-173-301", "paragraph (f)(2)"], ["cfr49-173-6", "paragraphs (a)(2), (b)(1) and (d)"], ["mitsubishi-ocd940", "p. 6 and 10"], ["snapw", "further information"], ["ashrae-unep-classes", "Hazard Classification"], ["ashraesafe", "Introduction"], ["epa-hfc-ria-2022", "p. 92"], ["epa-snap25", "p. 78"]]
+}

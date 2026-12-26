@@ -298,7 +298,7 @@
     "combustible"
    ],
    "min_ft": 35,
-   "or": "flameproof covers or metal shields; fire watch for at least 30 min after",
+   "or": "flameproof covers or metal shields; fire watch for a full hour after",
    "why": "Sparks travel. Keep combustibles 35 ft from brazing or shield them, and post a fire watch.",
    "source": {
     "cite": "OSHA 29 CFR 1910.252(a)(2)(iii), (a)(2)(vii)",

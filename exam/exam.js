@@ -1,5 +1,5 @@
 /* Section 608 practice exam, the page: practice with the machine in front of you, a mock exam, and fixing what you missed.
-   Questions come from exam/bank.js, the machines from exam/scenes*.js. Progress stays in this browser. */
+   Questions come from exam/bank.js, one more for each of them from exam/more.js, the machines from exam/scenes*.js. Progress stays in this browser. */
 (function(){
 'use strict';
 /** The questions of a mock exam, for one section: one from every topic first, then the rest at random. Questions marked "job" are about a law the 608 test does not cover, so they stay in practice. tests/exam.js runs this in Node. */
@@ -10,10 +10,11 @@ const WARN='Practice here, not on a real machine. A real unit can shock, burn, p
 const B=window.ExamBank,X=window.ExamScenes,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const room=$('#main'),page=$('#page'),view=$('#view'),desk=$('.desk'),say=$('#say'),cap=$('.caption'),where=$('.where'),again=$('[data-look=again]'),dial=$('.dial');
 if(!B||!X||!page)return;
-const esc=X.esc,Q=new Map(B.questions.map(q=>[q.id,q])),SEC=new Map(B.sections.map(s=>[s.key,s])),PER=B.test.perSection||25,PASS=B.test.pass||18;
+const esc=X.esc,tidy=s=>esc(s).replace(/\bR-\d[\w()]*/g,'<span class="nb">$&</span>'),Q=new Map(B.questions.map(q=>[q.id,q])),SEC=new Map(B.sections.map(s=>[s.key,s])),PER=B.test.perSection||25,PASS=B.test.pass||18;
 const pictured=q=>!X.of(q).none,topicOf=q=>SEC.get(q.section).topics.find(t=>t.key===q.topic),idsOf=f=>B.questions.filter(f).map(q=>q.id),plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const topicName=(s,p)=>esc(p.title)+(B.questions.every(q=>q.job||q.section!==s.key||q.topic!==p.key)?' (not on the 608 test)':'');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const MORE=(document.currentScript?.src||'exam/exam.js').replace(/exam\.js/,'more.js');
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,flat=new URLSearchParams(location.search).has('flat');
 const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',CROSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
 
@@ -56,11 +57,11 @@ const back=(to='',word='All ways to practice')=>`<a class="back" href="#${to}"><
 function home(focus){
  run=null;sync();mode('start');const t=tally([...Q.keys()]),m=missed().length,going=D.run;
  put(`<h1 tabindex="-1">Section 608 practice exam</h1>
- <p class="lede">${B.questions.length} questions. Answer one, and the machine shows you why.</p>
+ <p class="lede">${B.questions.length} questions on <a href="skills.html">every topic EPA lists for the test</a>. Answer one, and the machine shows you why.</p>
  <p class="realWarn">${WARN} A 608 card lets you handle refrigerant. It does not train you to work around electricity or gas.</p>
  ${going?`<a class="way go" href="#exam"><b>Go on with your mock exam</b><span>${Object.keys(going.pick).length} of ${going.ids.length} answered</span></a>`:''}
  <div class="ways">
-  <a class="way" href="#practice"><b>Practice</b><span>See the picture and the reason right after each answer.</span></a>
+  <a class="way" href="#practice"><b>Practice</b><span>See the picture and the reason right after each answer. Then take one more on it, if you like.</span></a>
   <a class="way" href="#mock"><b>Mock exam</b><span>${PER} questions a section. No answers until the end.</span></a>
   <a class="way" href="#misses"><b>Fix my misses${m?` <em>${m}</em>`:''}</b><span>${m?'Get each one right twice and it leaves the list.':'What you get wrong waits here until you have it right twice.'}</span></a>
  </div>
@@ -98,9 +99,9 @@ function stops(ids){
  const by=new Map;for(const id of ids){const q=Q.get(id),k=X.of(q).name;if(!by.has(k))by.set(k,[]);by.get(k).push(id)}
  return[...by].map(([scene,list])=>{const f=X.book[scene].order;return{scene,list:f?list.map((id,i)=>[f(Q.get(id).see,Q.get(id)),i,id]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]):list}})}
 /** Answers come in a new order each time. Plain numbers stay in counting order, the way a test prints them. */
-function mix(q){const n=q.a.map(t=>parseFloat((/^[^\d]{0,2}(-?[\d,]+(\.\d+)?)/.exec(t)||[])[1]?.replace(/,/g,'')));const i=[0,1,2,3];return n.every(Number.isFinite)&&new Set(n).size===4?i.sort((a,b)=>n[a]-n[b]):shuffle(i)}
+function mix(q){const n=q.a.map(t=>parseFloat((/^[^\d]{0,2}(-?[\d,]+(\.\d+)?)/.exec(t)||[])[1]?.replace(/,/g,'')));const i=[...n.keys()];return n.every(Number.isFinite)&&new Set(n).size===n.length?i.sort((a,b)=>n[a]-n[b]):shuffle(i)}
 function start(ids,o){
- run={mode:'practice',s:0,i:0,done:{},order:{},...o,ids,stops:stops(ids)};
+ run={mode:'practice',s:0,i:0,done:{},order:{},dug:{},...o,ids,stops:stops(ids)};
  // A set they left halfway goes on where it stopped. The one that changes every time (misses) starts fresh.
  const only=o.ref==='only'?ids.join():'',old=/^(misses|one)$/.test(o.ref)?null:R?.open('exam',o.ref),was=!only||old?.data.place?.only===only?old:null,went=(was?.data.items||[]).filter(i=>i.pick!==undefined&&ids.includes(i.id.slice(5)));
  if(went.length&&went.length<ids.length){run.log=was;run.went=went.length;for(const i of went)run.done[i.id.slice(5)]={k:i.pick,ok:i.ok};run.s=run.stops.findIndex(s=>s.list.some(id=>!run.done[id]));run.i=run.stops[run.s].list.findIndex(id=>!run.done[id])}
@@ -111,46 +112,88 @@ const now=()=>run&&Q.get(run.stops[run.s]?.list[run.i]);
 function answers(q,done){
  const ord=run.order[q.id]||(run.order[q.id]=mix(q));
  return `<ol class="answers">${ord.map((k,i)=>{const c=!done?'':k===q.c?' right':k===done.k?' wrong':' other',tag=!done?'':k===q.c?'<span class="sr">Right answer: </span>':k===done.k?'<span class="sr">Your answer: </span>':'';
-  return `<li><button type="button" class="ans${c}" data-pick="${k}" ${done?'disabled':''}><kbd aria-hidden="true">${done&&k===q.c?TICK:done&&k===done.k?CROSS:i+1}</kbd><span>${tag}${esc(q.a[k])}</span></button></li>`}).join('')}</ol>`}
+  return `<li><button type="button" class="ans${c}" data-pick="${k}" ${done?'disabled':''}><kbd aria-hidden="true">${done&&k===q.c?TICK:done&&k===done.k?CROSS:i+1}</kbd><span>${tag}${tidy(q.a[k])}</span></button></li>`}).join('')}</ol>`}
 const cites=src=>Cite.known(src).map(([s])=>`<a class="out" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(Cite.short(s))}<span class="sr"> (opens in a new tab)</span></a>`).join('; ');
 /** Where the answer comes from, the skill it checks, and "Tell us". cite.js draws the same line under every question on the site. */
-const credit=q=>$('#reason .src').prepend(Cite.line({src:q.src,skill:q.skill,where:'Question '+q.id,at:'q='+q.id,says:`${q.q}\nRight answer: ${q.a[q.c]}\n${q.why}`}));
+const credit=(q,id=q.id,name='')=>$('#reason .src').prepend(Cite.line({src:q.src,skill:q.skill,where:'Question '+id+name,at:'q='+id,says:`${q.q}\nRight answer: ${q.a[q.c]}\n${q.why}`}));
 const lessonLink=q=>q.lesson?`<a class="lesson" href="course/${esc(q.lesson)}.html">Open the lesson</a>`:'';
 function reason(q,d){
  const others=q.a.map((a,k)=>[a,q.not[k],k]).filter(([,n,k])=>n&&k!==d.k);
  return `<div class="why"><h3 class="${d.ok?'good':'bad'}" tabindex="-1">${d.ok?TICK+'Right':d.k===undefined?'No answer':CROSS+'Not quite'}</h3>
- ${!d.ok&&d.k!==undefined&&q.not[d.k]?`<p class="yours"><b>${esc(q.a[d.k])}</b> ${esc(q.not[d.k])}</p>`:''}<p>${esc(q.why)}</p>
+ ${!d.ok&&d.k!==undefined&&q.not[d.k]?`<p class="yours"><b>${tidy(q.a[d.k])}</b> ${tidy(q.not[d.k])}</p>`:''}<p>${tidy(q.why)}</p>
  ${q.job?'<p>This one is about the AIM Act. It matters at work, but it is not on EPA’s list of 608 test topics.</p>':''}
- ${pictured(q)?`<p class="look-for"><b>In the picture</b> ${esc(q.see.say)}</p>`:''}
- ${q.remember?`<p class="keep"><b>Remember</b> ${esc(q.remember)}</p>`:''}
- ${others.length?`<details><summary>Why not the other${others.length>1?'s':''}</summary><ul>${others.map(([a,n])=>`<li><b>${esc(a)}</b> ${esc(n)}</li>`).join('')}</ul></details>`:''}
+ ${pictured(q)?`<p class="look-for"><b>In the picture</b> ${tidy(q.see.say)}</p>`:''}
+ ${q.remember?`<p class="keep"><b>Remember</b> ${tidy(q.remember)}</p>`:''}
+ ${others.length?`<details><summary>Why not the other${others.length>1?'s':''}</summary><ul>${others.map(([a,n])=>`<li><b>${tidy(a)}</b> ${tidy(n)}</li>`).join('')}</ul></details>`:''}
  <div class="src">${lessonLink(q)}</div></div>`}
 
-function ask(){
- const q=now();if(!q)return finish();const id=++token,st=run.stops[run.s],d=run.done[q.id],title=X.book[st.scene].title,s=SEC.get(q.section);
- mode('walk');where.hidden=false;$('b',where).textContent=title;$('span',where).textContent=`Question ${run.i+1} of ${st.list.length}`;pips();
- const left=run.stops.length-run.s-1;
- put(`<div class="head"><p><span class="sr">${esc(title)}, question ${run.i+1} of ${st.list.length}. </span>${esc(s.title)}: ${esc(topicOf(q).title)}</p><a class="end" href="#${run.back||''}">${run.mode==='review'?'Back to the result':'Stop'}</a></div>
+/** The question on the desk, and the reason under it once it has an answer. */
+const leave=()=>`<a class="end" href="#${run.back||''}">${run.mode==='review'?'Back to the result':'Stop'}</a>`;
+function card(q,d){
+ const st=run.stops[run.s],left=run.stops.length-run.s-1,s=SEC.get(q.section);
+ put(`<div class="head"><p><span class="sr">${esc(X.book[st.scene].title)}, question ${run.i+1} of ${st.list.length}. </span>${esc(s.title)}: ${esc(topicOf(q).title)}</p>${leave()}</div>
  ${run.went&&!d?`<p class="small went">Going on from last time: ${run.went} of ${run.ids.length} done. <button type="button" class="link" data-do="afresh">Start again</button></p>`:''}
- ${q.job?'<p class="job">On the job, not on the 608 test</p>':''}<h2 class="ask" tabindex="-1">${esc(q.q)}</h2>${answers(q,d)}<div id="reason">${d?reason(q,d):''}</div>
- <div class="foot">${d?nextButton():`<p class="hint">${left?plural(left,'more machine')+' after this one. ':''}Press 1 to 4 to answer.</p>`}</div>`);
- if(d)credit(q);again.hidden=!d||!pictured(q);cap.textContent=!pictured(q)?'':d?q.see.say:X.idle(q);room.classList.toggle('told',!!d);room.classList.toggle('none',!pictured(q));slider(q,!!d);
+ ${q.job?'<p class="job">On the job, not on the 608 test</p>':''}<h2 class="ask" tabindex="-1">${tidy(q.q)}</h2>${answers(q,d)}<div id="reason">${d?reason(q,d):''}</div>
+ <div class="foot">${d?onward(q):`<p class="hint">${left?plural(left,'more machine')+' after this one. ':''}Press 1 to 4 to answer.</p>`}</div>`);
+ if(d)credit(q)}
+function ask(){
+ const q=now();if(!q)return finish();const id=++token,st=run.stops[run.s],d=run.done[q.id];run.on=null;
+ mode('walk');where.hidden=false;$('b',where).textContent=X.book[st.scene].title;$('span',where).textContent=`Question ${run.i+1} of ${st.list.length}`;pips();
+ card(q,d);again.hidden=!d||!pictured(q);cap.textContent=!pictured(q)?'':d?q.see.say:X.idle(q);room.classList.toggle('told',!!d);room.classList.toggle('none',!pictured(q));slider(q,!!d);
  draw(q,!!d);if(!stage)return;
  stage.showChips(false);
  if(d&&run.mode==='review')stage.ask(q).then(()=>id===token&&stage.tell(q,d.ok));
  else if(d)stage.tell(q,d.ok);
- else stage.ask(q).then(()=>{if(id===token&&!run.done[q.id])chips()})}
+ else stage.ask(q).then(()=>{if(id===token&&run&&!run.done[q.id])chips()})}/* on the last question the test can be over before the camera is there */
 /** Numbers on the machine: this question, and the ones still to come. Press one to walk there. */
 function chips(){const st=run.stops[run.s];if(st.list.length<2)return stage.chips([]);stage.chips(st.list.map((id,i)=>({q:Q.get(id),n:i+1,on:i===run.i,label:i===run.i?'This question':'Go to question '+(i+1),act:i===run.i?null:()=>{run.i=i;ask()}})).filter((c,i)=>!run.done[st.list[i]]));stage.showChips(true)}
 function pips(){const st=run.stops[run.s];$('.pips').innerHTML=st.list.map((id,i)=>`<i class="${i===run.i?'on ':''}${run.done[id]?run.done[id].ok?'ok':'no':''}"></i>`).join('')}
 const lastOne=()=>{const st=run.stops[run.s];return run.mode==='review'?run.i>=st.list.length-1:st.list.every(id=>run.done[id])};
-function nextButton(){const end=lastOne(),nx=run.stops[run.s+1];return `<button type="button" class="button next" data-do="next">${!end?'Next question':nx?`Next: ${esc(X.book[nx.scene].title)}`:'Finish'} <kbd>Enter</kbd></button>`}
+/** `soft` while a follow-up is still open: the way on is there, but it does not call. */
+function nextButton(soft){const end=lastOne(),nx=run.stops[run.s+1];return `<button type="button" class="button next${soft?' quiet':''}" data-do="next"><span>${!end?'Next question':nx?`Next: ${esc(X.book[nx.scene].title)}`:'Finish'}</span>${soft?'':' <kbd>Enter</kbd>'}</button>`}
+/** What stands under an answered question: one more on the same thing, and the way on. */
+function onward(q){extras().catch(()=>{});const was=run.dug[q.id]?.done;return `<button type="button" class="button quiet more" data-do="dig"${was?' aria-label="One more on this, finished"':''}>${was?TICK:''}One more on this</button>${nextButton()}`}
 function answer(k){
  const q=now();if(!q||run.done[q.id])return;const ok=k===q.c,d=run.done[q.id]={k,ok};note(q.id,ok);run.log?.answer(logged(q.id,k));if(run.only)run.log?.place({only:run.only});if(run.ids.every(id=>run.done[id]))run.log?.end();run.went=0;window.FrostSound?.[ok?'good':'bad']?.();
- $('.answers',page).outerHTML=answers(q,d);$('#reason').innerHTML=reason(q,d);$('.foot',page).innerHTML=nextButton();cap.textContent=pictured(q)?q.see.say:'';again.hidden=!pictured(q);room.classList.add('told');pips();slider(q,true);
- credit(q);const h=$('#reason h3');h.focus({preventScroll:true});h.scrollIntoView({block:matchMedia('(max-width:899px)').matches?'start':'center',behavior:calm()?'auto':'smooth'});   // The verdict and the reason, clear of the button below.
+ $('.answers',page).outerHTML=answers(q,d);$('#reason').innerHTML=reason(q,d);$('.foot',page).innerHTML=onward(q);cap.textContent=pictured(q)?q.see.say:'';again.hidden=!pictured(q);room.classList.add('told');pips();slider(q,true);
+ credit(q);verdict();
  talk(`${ok?'Right.':'Not quite. The answer is '+q.a[q.c]+'.'} ${q.why}${pictured(q)?' In the picture: '+q.see.say:''}`);play(q,d)}
 const play=(q,d)=>{if(stage)stage.tell(q,d.ok);else draw(q,true)};
+/** How much of the window the buttons at the bottom cover, for exam.css: one row or two, at any text size. A link reached with the Tab key then stops above them, not behind them. */
+function foot(){const f=$('.foot',page);document.documentElement.style.setProperty('--foot',(f&&getComputedStyle(f).position==='sticky'?f.offsetHeight:0)+'px')}
+if(window.ResizeObserver)new ResizeObserver(foot).observe(page);
+/** Read on at the verdict: it and the reason stand clear of the buttons below. */
+function verdict(){foot();const h=$('#reason h3');h.focus({preventScroll:true});h.scrollIntoView({block:matchMedia('(max-width:899px)').matches?'start':'center',behavior:calm()?'auto':'smooth'})}
+
+/* ---------- one more on the same thing ---------- */
+/** exam/more.js has one for every question. It comes once there is an answer, so it is here when somebody asks for it. Nothing in it changes the score: record.js keeps an id that ends in /more-1 apart. */
+let coming=null;
+const extras=()=>coming??=window.ExamMore?Promise.resolve(window.ExamMore):new Promise((ok,no)=>{const s=document.createElement('script');s.src=MORE;s.onload=()=>window.ExamMore?ok(window.ExamMore):no();s.onerror=no;document.head.append(s)}).catch(e=>{coming=null;throw e});
+async function dig(){
+ const q=now(),at=token;if(!q||!run.done[q.id]||run.on)return;let all;
+ try{all=await extras()}catch{if(at!==token||!run)return;const say='That question did not load. Check your connection, then press it again.';if(!$('.foot .hint',page))$('.foot',page).insertAdjacentHTML('afterbegin',`<p class="hint">${say}</p>`);return talk(say)}
+ if(at!==token||!run||run.on)return;const m=all.list[all.of[q.id]];if(!m)return;
+ run.on=run.dug[q.id]||(run.dug[q.id]={m,order:mix(m),out:[],done:false});further(q,run.on)}
+/** It takes the place of the question on the desk. The machine stays as it is, with the answer to the first one played out. */
+function further(q,x){
+ put(`<div class="head"><p>One more on this. It does not change your score.</p>${leave()}</div>
+ <h2 class="ask" tabindex="-1">${tidy(x.m.q)}</h2>${choices(x)}<div id="reason">${x.done?because(q,x):''}</div><div class="foot${x.done?'':' open'}">${around(x)}</div>`);
+ if(x.done)credit(x.m,q.id,', one more on it')}
+const around=x=>`<button type="button" class="button quiet" data-do="less">Back<span class="sr"> to the reason</span></button>${nextButton(!x.done)}`;
+/** A wrong answer stays on the page, crossed out, and the others stay open. It is not disabled, or the keyboard would lose its place. */
+const choices=x=>`<ol class="answers">${x.order.map((k,i)=>{const r=x.done&&k===x.m.c,w=x.out.includes(k);
+ return `<li><button type="button" class="ans${r?' right':w?' wrong':x.done?' other':''}" data-dig="${k}"${x.done||w?' aria-disabled="true"':''}><kbd aria-hidden="true">${r?TICK:w?CROSS:i+1}</kbd><span>${r?'<span class="sr">Right answer: </span>':w?'<span class="sr">Not this one: </span>':''}${tidy(x.m.a[k])}</span></button></li>`}).join('')}</ol>`;
+const because=(q,x)=>`<div class="why"><h3 class="good" tabindex="-1">${TICK}${x.out.length?'That is it':'Right'}</h3><p>${tidy(x.m.why)}</p><div class="src">${x.m.go?`<a class="lesson" href="${esc(x.m.go)}">Go deeper in the lesson</a>`:lessonLink(q)}</div></div>`;
+function choose(k){
+ const q=now(),x=run?.on;if(!x||x.done||x.out.includes(k))return;const ok=k===x.m.c;
+ run.log?.answer({id:`exam/${q.id}/more-1`,skill:x.m.skill,ok:ok&&!x.out.length,tries:x.out.length+1,pick:k});window.FrostSound?.[ok?'good':'bad']?.();
+ if(!ok){
+  x.out.push(k);const b=$(`[data-dig="${k}"]`,page),hint=x.m.not[k]||'Look at the others again.';b.classList.add('wrong');b.setAttribute('aria-disabled','true');$('kbd',b).innerHTML=CROSS;$('span',b).insertAdjacentHTML('afterbegin','<span class="sr">Not this one: </span>');
+  $('#reason').innerHTML=`<p class="try"><b>Not quite.</b> ${tidy(hint)}</p>`;$('.try',page).scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});return talk('Not quite. '+hint)}
+ x.done=true;$('.answers',page).outerHTML=choices(x);$('#reason').innerHTML=because(q,x);const f=$('.foot',page);f.classList.remove('open');f.innerHTML=around(x);credit(x.m,q.id,', one more on it');verdict();
+ talk(`${x.out.length?'That is it.':'Right.'} ${x.m.why}`)}
+/** Back to the answered question, at its reason. */
+function less(){const q=now();if(!run?.on)return;run.on=null;card(q,run.done[q.id]);verdict()}
 function next(){
  if(!run)return;const st=run.stops[run.s];
  if(run.mode==='review'){if(run.i<st.list.length-1)run.i++;else{run.s++;run.i=0}return ask()}
@@ -208,8 +251,8 @@ function sit(id){
 function paper(focus=true){
  const r=D.run,id=r.ids[r.at],q=Q.get(id),s=SEC.get(q.section),mine=r.ids.filter(i=>Q.get(i).section===q.section),n=r.ids.length;
  put(`<div class="sheet"><div class="head"><p>${esc(s.title)}, question ${mine.indexOf(id)+1} of ${mine.length}</p><p class="clock">${D.clock?`<span class="sr">Time used</span><b>${hms(used())}</b>`:''}<button type="button" class="link" data-do="clock" aria-pressed="${!D.clock}">${D.clock?'Hide the clock':'Show the clock'}</button></p></div>
- <h2 class="ask" id="ask" tabindex="-1">${esc(q.q)}</h2>
- <div class="answers" role="radiogroup" aria-labelledby="ask">${r.order[id].map((k,i)=>`<label class="ans"><input type="radio" name="a" value="${k}" ${r.pick[id]===k?'checked':''}><kbd aria-hidden="true">${i+1}</kbd><span>${esc(q.a[k])}</span></label>`).join('')}</div>
+ <h2 class="ask" id="ask" tabindex="-1">${tidy(q.q)}</h2>
+ <div class="answers" role="radiogroup" aria-labelledby="ask">${r.order[id].map((k,i)=>`<label class="ans"><input type="radio" name="a" value="${k}" ${r.pick[id]===k?'checked':''}><kbd aria-hidden="true">${i+1}</kbd><span>${tidy(q.a[k])}</span></label>`).join('')}</div>
  <div class="foot"><button type="button" class="button quiet" data-do="prev" ${r.at?'':'disabled'}>Back</button><button type="button" class="flag" data-do="flag" aria-pressed="${!!r.flag[id]}">Come back to this</button><button type="button" class="button next" data-do="on">${r.at<n-1?'Next':'Finish'} <kbd>Enter</kbd></button></div></div>
  <nav class="map" aria-label="All questions"><p><b>${Object.keys(r.pick).length}</b> of ${n} answered</p>${r.secs.map(k=>`<h3>${esc(SEC.get(k).title)}</h3><ol>${r.ids.map((i,j)=>[i,j]).filter(([i])=>Q.get(i).section===k).map(([i,j],m)=>`<li><button type="button" data-at="${j}" class="${r.pick[i]!==undefined?'has ':''}${r.flag[i]?'flagged ':''}" ${j===r.at?'aria-current="true"':''} aria-label="Question ${m+1}${r.pick[i]!==undefined?', answered':''}${r.flag[i]?', come back':''}">${m+1}</button></li>`).join('')}</ol>`).join('')}<button type="button" class="link" data-do="finish">Finish the exam</button></nav>`,focus)}
 function to(i){const r=D.run;if(i>=r.ids.length)return done();r.at=Math.max(0,i);mockLog();paper()}
@@ -248,7 +291,7 @@ function result(){
  <div class="acts">${bad.length?'<button type="button" class="button" data-do="fix">Fix my misses</button>':''}${sheet(m.try)}<a class="button quiet" href="#mock">Take another</a><a class="button quiet" href="#">All ways to practice</a></div></div>`);if(m.try)R?.after?.($('.sheet',page),{kind:'mock',ids:[m.try]});
  talk(`${head}. ${gets} ${Object.entries(m.sec).map(([k,[r,n]])=>`${SEC.get(k).title}, ${r} of ${n}`).join('. ')}`)}
 /** It has an address of its own, so Back and "Back to the result" both leave it. */
-function review(at){const m=D.mocks.at(-1);if(!m?.ids){location.hash='mock';return}const ids=m.ids.filter(id=>Q.has(id)&&(show==='all'||m.pick[id]!==Q.get(id).c)),dn={};for(const id of ids){const k=m.pick[id];dn[id]={k,ok:k===Q.get(id).c}}run={mode:'review',name:'your mock exam',back:'result',ids,s:at,i:0,done:dn,order:{...m.order},stops:stops(ids)};if(!run.stops[at]){location.hash='result';return}open();ask()}
+function review(at){const m=D.mocks.at(-1);if(!m?.ids){location.hash='mock';return}const ids=m.ids.filter(id=>Q.has(id)&&(show==='all'||m.pick[id]!==Q.get(id).c)),dn={};for(const id of ids){const k=m.pick[id];dn[id]={k,ok:k===Q.get(id).c}}run={mode:'review',name:'your mock exam',back:'result',ids,s:at,i:0,done:dn,order:{...m.order},dug:{},log:R?.late(m.try),stops:stops(ids)};if(!run.stops[at]){location.hash='result';return}open();ask()}
 
 /* ---------- moving around the page ---------- */
 function route(first){
@@ -262,17 +305,18 @@ function route(first){
  else if(k==='misses')fix();else if(k==='mock')setup(v);else if(k==='exam')sit(v);else if(k==='result')result();else if(k==='review')review(+v||0);else home(!first)}
 addEventListener('hashchange',()=>route());
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-pick],[data-do],[data-at],[data-show],[data-review]');if(!t)return;const d=t.dataset;
- if(d.pick!==undefined&&run)return answer(+d.pick);if(d.at!==undefined)return to(+d.at);if(d.show){show=d.show;return result()}if(d.review!==undefined){location.hash='review='+d.review;return}
- ({next,fix:()=>location.hash==='#misses'?fix():location.hash='misses',begin:()=>begin(chosen()),all:()=>{$$('.secs input').forEach(i=>{i.checked=true});total();begin(chosen())},on:()=>to(D.run.at+1),prev:()=>to(D.run.at-1),finish:done,
+ const t=e.target.closest('[data-pick],[data-dig],[data-do],[data-at],[data-show],[data-review]');if(!t)return;const d=t.dataset;
+ if(d.pick!==undefined&&run)return answer(+d.pick);if(d.dig!==undefined)return choose(+d.dig);if(d.at!==undefined)return to(+d.at);if(d.show){show=d.show;return result()}if(d.review!==undefined){location.hash='review='+d.review;return}
+ ({next,dig,less,fix:()=>location.hash==='#misses'?fix():location.hash='misses',begin:()=>begin(chosen()),all:()=>{$$('.secs input').forEach(i=>{i.checked=true});total();begin(chosen())},on:()=>to(D.run.at+1),prev:()=>to(D.run.at-1),finish:done,
   flag(){const r=D.run,id=r.ids[r.at];r.flag[id]?delete r.flag[id]:r.flag[id]=1;mockLog();paper(false);$('[data-do=flag]').focus()},clock(){D.clock=!D.clock;save();paper(false);$('[data-do=clock]').focus()},
   afresh(){run.log?.end({left:true});route()},
   wipe}[d.do]||(()=>{}))()});
 document.addEventListener('change',e=>{if(e.target.closest('.secs'))total();else if(e.target.name==='a'&&D.run){const r=D.run;r.pick[r.ids[r.at]]=+e.target.value;mockLog();const b=$(`[data-at="${r.at}"]`);b?.classList.add('has');const c=$('.map b');if(c)c.textContent=Object.keys(r.pick).length}});
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||$('dialog[open]')||e.target===$('input',dial)&&e.key!=='Enter')return;const m=room.dataset.mode,on=e.target.closest?.('button,a,summary');
- if(/^[1-4]$/.test(e.key)){const b=$$(m==='mock'?'.answers input':'.answers [data-pick]:not([disabled])',page)[e.key-1];if(b){e.preventDefault();m==='mock'?(b.focus(),b.click()):b.click()}}
- else if(e.key==='Enter'&&!on){if(m==='mock'){e.preventDefault();to(D.run.at+1)}else if(m==='walk'&&run&&run.done[now()?.id]){e.preventDefault();next()}}});
+ if(/^[1-4]$/.test(e.key)){const b=$$(m==='mock'?'.answers input':run?.on?'.answers [data-dig]':'.answers [data-pick]:not([disabled])',page)[e.key-1];if(b){e.preventDefault();m==='mock'?(b.focus(),b.click()):b.click()}}
+ else if(e.key==='Escape'&&run?.on&&!e.defaultPrevented){e.preventDefault();less()}
+ else if(e.key==='Enter'&&!on&&!e.repeat){if(m==='mock'){e.preventDefault();to(D.run.at+1)}else if(m==='walk'&&run&&(run.on?run.on.done:run.done[now()?.id])){e.preventDefault();next()}}});
 route(true);
 window.Frost608={get stage(){return stage},get run(){return run},store:D};
 })();

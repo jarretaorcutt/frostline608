@@ -1438,7 +1438,7 @@
    ],
    "deep": {
     "title": "22 can be right, or far too high",
-    "say": "<p>A <b>fixed orifice</b> is a plain hole that feeds the coil. It cannot open or close, so the right superheat moves with the weather. A hot day raises head pressure. That pushes more liquid through the same hole, and superheat comes down. Damp air in the house boils the liquid off sooner, and superheat goes up.</p><p>Makers put that in a chart with two entries: the outdoor temperature, and the <b>wet bulb</b> of the air going into the coil, a temperature that goes up with heat and with damp. Slide the outdoor air. The helper’s 22 stays where it is, and the line that fits the house shows what it should be. At 67°F wet bulb, 22 is fine at 75°F outside. At 95 it is more than twice the target.</p>",
+    "say": "<p>A <b>fixed orifice</b> is a plain hole that feeds the coil. It cannot open or close, so the right superheat moves with the weather. A hot day raises head pressure. That pushes more liquid through the same hole, and superheat comes down. Damp air in the house boils the liquid off sooner, and superheat goes up.</p><p>Makers put that in a chart with two entries: the outdoor temperature, and the <b>wet bulb</b> of the air going into the coil, a temperature that goes up with heat and with damp. Slide the outdoor air. The helper’s 22 stays where it is, and the line that fits the house shows what it should be. At 68°F wet bulb, 22 is fine at 75°F outside. At 95 the target is 14, so 22 is 8 degrees too high.</p>",
     "view": {
      "at": [
       0.1,
@@ -1521,43 +1521,47 @@
        ]
       },
       {
-       "name": "67°F wet bulb",
+       "name": "68°F wet bulb",
        "pts": [
         [
          65,
-         27
+         30
         ],
         [
          70,
-         24
+         27
         ],
         [
          75,
-         21
+         24
         ],
         [
          80,
-         18
+         21
         ],
         [
          85,
-         15
+         19
         ],
         [
          90,
-         13
+         16
         ],
         [
          95,
-         10
+         14
         ],
         [
          100,
-         8
+         12
         ],
         [
          105,
-         5
+         9
+        ],
+        [
+         110,
+         6
         ]
        ]
       },

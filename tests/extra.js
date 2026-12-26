@@ -1,4 +1,4 @@
-/* What stands behind every question: a skill, sources, a deeper page and a follow-up (src/extra/*.json, src/skills.json, src/sources.json).
+/* What stands behind every question: a skill, sources, a deeper page and a follow-up (src/extra/*.json, src/exam/more.json, src/skills.json, src/sources.json).
    Run make_site.py first, then:  node tests/extra.js [--so-far] [slug ...]
 
    It fails when something is wrong: a title that is not a step of its lesson, a skill or a source that does not exist, a sum that does not work out, a wrong answer with no reason.
@@ -20,7 +20,7 @@ function copy(t,where,most){
  const open=[];for(const [,end,tag] of t.matchAll(/<(\/?)([a-z][a-z0-9]*)[^>]*>/g))if(tag==='br')continue;else if(!end)open.push(tag);else if(open.pop()!==tag){open.push(tag);break}ok(!open.length,where,`a tag is not closed: ${open.join(', ')}`);
  if(most)ok(words(t)<=most,where,`${words(t)} words. ${most} is the most that stays readable here`);
  const long=t.replace(/<\/?(p|li|ul|ol|br)\b[^>]*>/g,'. ').split(/[.?!:]\s+/).map(s=>words(s)).sort((a,b)=>b-a)[0];ok(long<=32,where,`one sentence has ${long} words. Make two of it`)}
-function cites(src,where,also={}){if(ok(Array.isArray(src)&&src.length,where,'it has no source'))for(const s of src){const [id,at='']=[].concat(s);ok(Sources[id]||also[id],where,`there is no source "${id}"`);ok(typeof at==='string',where,`the place in "${id}" has to be words, such as "p. 48"`)}}
+function cites(src,where,also={}){if(Array.isArray(src))ok(new Set(src.map(s=>[].concat(s).join())).size===src.length,where,'the same source twice');if(ok(Array.isArray(src)&&src.length,where,'it has no source'))for(const s of src){const [id,at='']=[].concat(s);ok(Sources[id]||also[id],where,`there is no source "${id}"`);ok(typeof at==='string',where,`the place in "${id}" has to be words, such as "p. 48"`)}}
 /** A page or a follow-up names a skill of its own only when it is another one than the step's. */
 const own=(o,where)=>{if('skill'in o)skill(o.skill,where)};
 function skill(id,where){ok(text(id)&&Skills[id],where,id?`there is no skill "${id}"`:'it has no skill')}
@@ -66,8 +66,16 @@ for(const slug of want){
   if(s.deep)deeper(s.deep,at+', deeper',reads);else missing.push(`${slug}: ${t}, no deeper page`);if(s.more?.length)s.more.forEach((m,i)=>follow(m,`${at}, follow-up ${i+1}`));else missing.push(`${slug}: ${t}, no follow-up`);if(s.src&&s.deep&&s.more?.length)full++}
  guess(titles.flatMap(t=>x.stops[t]?.more||[]).filter(m=>m.a?.[m.c]),file)}
 
-/* the practice exam: what is there has to be right */
-if(!only.length){let bare=0;for(const q of Bank.questions){const at=`src/exam/bank.json, ${q.id}`;skill(q.skill,at);cites(q.src,at);(q.more||[]).forEach((m,i)=>follow(m,`${at}, follow-up ${i+1}`));if(!q.more?.length)bare++}if(bare)missing.push(`exam: ${bare} of ${Bank.questions.length} questions have no follow-up`)}
+/* the practice exam: what is there has to be right, and every question has one more: a follow-up of a lesson, or one written for it in src/exam/more.json */
+if(!only.length){
+ const file='src/exam/more.json',More=json(file),told={},name=lesson(players[0]).Rig.slug,put=(id,where)=>{ok(Bank.questions.some(q=>q.id===id),where,`there is no exam question ${id}`);ok(!told[id],where,`${id} already has a follow-up`);told[id]=true},at={};
+ for(const f of files)for(const [t,s] of Object.entries(json(`src/extra/${f}.json`).stops))at[`${f}#${name(t)}`]=s;
+ for(const q of Bank.questions){const w=`src/exam/bank.json, ${q.id}`;skill(q.skill,w);cites(q.src,w)}
+ for(const [id,place] of Object.entries(More.use)){const [,step,n]=/^([\w-]+#[\w-]+)\/([1-9])$/.exec(place)||[],w=`${file}, ${id}`;put(id,w);const m=at[step]?.more?.[n-1];if(ok(m,w,`"${place}" is not a follow-up of a lesson`))ok(m.a.length<=4,w,'the exam page has keys for 4 answers')}
+ More.new.forEach((m,i)=>{const w=`${file}, new ${i+1} (${m.for})`;ok(m.for?.length,w,'it follows no question');for(const id of m.for||[])put(id,w);ok(text(m.skill),w,'it has no skill');follow(m,w);for(const k in m)ok(['for','skill','q','a','c','not','why','src'].includes(k),w,`nothing reads "${k}"`);
+  const own=Bank.questions.filter(q=>m.for.includes(q.id));ok(own.every(q=>q.q!==m.q),w,'it is the same question again')});
+ guess(More.new,file);for(const s of Bank.sections)guess(More.new.filter(m=>m.for[0].startsWith(s.key)),`${file}, ${s.key}`);
+ const bare=Bank.questions.filter(q=>!told[q.id]).map(q=>q.id);if(bare.length)missing.push(`exam: ${bare.length} of ${Bank.questions.length} questions have no follow-up, ${bare.slice(0,9)}`)}
 
 if(wrong.length){console.log(wrong.map(w=>'WRONG  '+w).join('\n'));console.log(`\n${wrong.length} wrong.`)}
 if(missing.length){const by={};for(const m of missing)(by[m.split(':')[0]]||(by[m.split(':')[0]]=[])).push(m.split(': ').slice(1).join(': '));for(const k in by)console.log(`${soFar?'to do':'MISSING'}  ${k}: ${by[k].length>4&&soFar?by[k].length+' things':by[k].join(' | ')}`)}

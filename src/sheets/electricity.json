@@ -1,0 +1,31 @@
+{
+"name": "Follow 24 volts with a meter",
+"goal": "From the transformer to the contactor and home again, one screw at a time.",
+"min": 45, "team": "In pairs", "power": "low",
+"skills": ["ele-02", "ele-03", "ele-04"],
+"need": ["A 24 volt practice board: transformer, thermostat, one more switch, contactor", "A clamp meter, and leads marked CAT III, 600 V or more", "The wiring diagram of the board"],
+"first": ["Your teacher shows you that nothing above 24 volts can be touched on this board.", "Look over the meter, the leads and the tips. Hand in anything cracked.", "Rings, watches and chains off."],
+"pic": {"stop": "where-does-it-stop", "run": "const b=c.sys;b.tagsOn(false);b.set({call:true,water:0,open:[]});b.home([7.4,15.6,2],-6,0);b.lead('black','C',0);b.lead('red','A1',0);await new Promise(r=>setTimeout(r,1200));rig.world.traverse(o=>{if(!o.isMesh||o.userData.keep)return;for(let q=o;q;q=q.parent)if(q===rig.part('meter')||q===rig.part('redProbe')||q===rig.part('blackProbe'))return;const x=new T.Box3().setFromObject(o),m=x.getCenter(new T.Vector3()).multiplyScalar(12),s=x.getSize(new T.Vector3()).multiplyScalar(12);if(s.length()<7&&(m.x>3.4||m.x<-8.6&&m.x>-18&&m.y>17))o.visible=false})", "view": {"at": [-0.72, 1.44, 0.12], "yaw": -8, "pitch": 6, "dist": 4.5}, "hide": ["cabinet", "disconnect", "pullout", "lockTag", "dampers", "capacitor", "compressor", "compMotor", "fan", "fanMotor", "fanInside", "dischargeLine", "suctionLine", "outlet", "ampClamp", "w1", "w2", "w3", "w4", "w16", "w17", "w18", "w19", "w20", "w21", "w22", "wall", "evaporator", "groundLug"], "wipe": [[91, 58, 8, 11], [79.8, 35.8, 1.4, 2.8, 0, -5], [80.25, 38.5, 0.95, 0.6, 0, -5], [80, 38.5, 0.25, 0.3, 0, -5]], "at": [[1, "transformer", -9, -6], [2, "floatSwitch", -10, 3], [3, "contactor", 9, -10]], "alt": "A board with a thermostat, a transformer, a float switch, two pressure switches and a contactor. The black probe sits on C, the red one at the coil. Three numbers: the transformer, the float switch and the contactor", "w": 1200, "h": 800, "dots": [[1, 46.8, 12.3, 55.8, 18.3], [2, 35.2, 87.5, 45.2, 84.5], [3, 78.2, 22.3, 69.2, 32.3]]},
+"do": [
+ ["Unplug the board. Take one wire off the coil (3). Dial on ohms: read the two tips together, then the coil.", [["tips", "Tips", "ohms"], ["coil", "Coil", "ohms"]], [["coil-tips", "<1", "That is hardly more than the tips alone. Is one wire really off, and is the meter on ohms?"]]],
+ ["Wire back on, dial on AC volts, board plugged in, nothing calling. Read the transformer (1), R to C.", [["rest", "At rest", "V"]], [["rest", "<20", "Too little, or the meter sees nothing. Check the plug and the dial, then ask your teacher."]]],
+ ["Call for cooling and wait for the click. Black stays on C. Walk red along the wire.", [["r", "R", "V"], ["y", "Y", "V"], ["s", "Past the switch (2)", "V"], ["c", "At the coil", "V"]], [["c", "<20", "One maker wants 20 to 30 volts at the coil. Go back toward R and find where the volts stop."]]],
+ ["Open the switch (2). Read with one probe on each side of it, then with one on each side of the coil.", [["sw", "Across the switch", "V"], ["co", "Across the coil", "V"]]],
+ ["Close the switch. Leads out of the meter, dial on AC amps. Wrap the wire from R ten times around one jaw.", [["ten", "Ten turns", "A"], ["va", "Transformer", "VA"]], [["ten", "<0.5", "Hardly anything. Is the coil pulled in, and does the wire go through the jaws ten times?"]]]
+],
+"sum": [
+ ["ohm", "Coil alone", "coil-tips", "ohms", [["<1", "Too low for a coil. Look for a second path, or a shorted coil."]], 1],
+ ["lost", "Lost on the way", "r-c", "V", [["<-1", "The coil can’t have more push than the transformer. Read both again."]], 1],
+ ["load", "The board takes", "r*ten/10", "VA", [["0..va", "No more than the transformer can give."], [">va", "More than the transformer can give. Take something off before you run it again."]], 1]
+],
+"ask": [
+ ["With the switch open, one reading was full and one was zero. Which was which, and why?", "Across the open switch you read the full push, because that is where the path stops. The coil gets none of it, so it reads zero."],
+ ["You read the full 24 volts across the coil, and it does not pull in. Where is the trouble, and what do you do first?", "In the contactor: an open coil or a stuck plunger. First unplug the board. On a real unit: power off, locked and proved dead. Then read the coil with one wire off."]
+],
+"teacher": {
+ "set": ["Use a board with the transformer’s house-voltage side boxed in. No open unit for this sheet.", "Leave the contactor’s line and load screws empty, so only its coil is ever alive.", "Make the wire from R long enough for ten loose turns around a jaw. Read every point yourself first and keep the numbers."],
+ "good": ["One maker’s 24 volt coil reads 11 ohms, takes 20 VA as it pulls in and 4.5 VA once closed. Ten turns then read about 1.9 amps.", "That coil needs at least 18 volts. Another maker wants 20 to 30 volts there. On a short board, all four readings to C are close to the same.", "A closed switch reads about zero across. An open one reads the full push."],
+ "watch": ["Ohms with the power on, or with both wires still on the coil. Then they measure the whole loop.", "They forget that ten turns read ten times too much, or put two wires in the jaws. Then the amps cancel.", "A zero they believe at once. Have them go back to R and C each time. Zero across a switch means closed only if both of its sides show full volts to C.", "Full volts from the coil to C and no pull-in: have them read across the coil. Zero there means the wire home to C is open."]
+},
+"src": [["cfr29-1910-333", "paragraphs (a)(1) and (c)(8)"], ["cfr29-1910-334", "paragraph (c)"], ["bluefin-cn2p2430", "p. 2"], ["carrier-service", "p. 12"], ["goodman-rs6200007", "p. 50 and 72"], ["resideo-at", "p. 1"], ["goodman-gms8", "p. 16: ten turns, divide by 10"], ["ideal-61-757", "p. 4"]]
+}

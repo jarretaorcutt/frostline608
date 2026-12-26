@@ -7,16 +7,19 @@ from urllib.parse import urlencode, urlsplit
 from pathlib import Path
 from difflib import get_close_matches
 import json
+import os
 import re
 import subprocess
 import sys
 
 import make_index
 import make_lists
+import make_sheets
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / 'src'
 BASE = 'https://jarretaorcutt.github.io/frostline608/'
+SCHOOL = os.environ.get('FROSTLINE_SCHOOL', '')   # the address of a server that signs students in from their school's own system. Empty: there is none, and no page says a word about it
 REPO = 'https://github.com/jarretaorcutt/frostline608'
 PERSON = BASE + 'instructor.html#jarret-orcutt'
 VERSION = '3.1'
@@ -201,8 +204,8 @@ def able(skill):
     return f'<p class="cite-skill">Skill: {escape(SKILLS[skill]["can"])}.</p>' if skill in SKILLS else ''
 
 
-def flat(slug):
-    """The deeper page of every step, folded, under the written lesson. It is there for a computer without 3D, for a printer, and for anyone who would rather read. rig/deep.js adds the live chart, slider and sum when one is opened."""
+def drawers(slug, tag=''):
+    """The deeper pages of one lesson or bench chapter, each folded in a drawer. tag: the chapter, because two chapters can have a step of the same name. rig/deep.js adds the live chart, slider and sum when one is opened."""
     out = []
     for title, stop in EXTRA.get(slug, {}).get('stops', {}).items():
         deep, more, skill, page = stop.get('deep'), stop.get('more', []), stop.get('skill'), ''
@@ -216,11 +219,23 @@ def flat(slug):
             page += f'<div class="flat-more"><h3>{"Another question" if j else "One more question"}</h3><p>{m["q"]}</p><ol>{choices}</ol><details><summary>Show the answer</summary><p><b>{m["a"][m["c"]].rstrip(".")}.</b> {m["why"]}</p><div class="cite">{cites(m.get("src", []), True)}{able(m.get("skill") or skill)}</div></details></div>'
         page += f'<div class="deep-src"><h3>Where this comes from</h3>{cites(deep.get("src", []))}<div class="cite">{able(deep.get("skill") or skill)}</div></div>'
         live = '<div class="flat-live"></div>' if deep.get('chart') or deep.get('sum') else ''
-        out.append(f'<details id="flat-{anchor(title)}"><summary><b>{deep["title"]}</b> <span>{title}</span></summary><div class="flat-page"><div class="say">{deep.get("say", "")}</div>{live}{page}</div></details>')
-    if not out:
+        out.append(f'<details id="flat-{tag}{anchor(title)}"><summary><b>{deep["title"]}</b> <span>{title}</span></summary><div class="flat-page"><div class="say">{deep.get("say", "")}</div>{live}{page}</div></details>')
+    return out
+
+
+def flat(slug):
+    """The deeper page of every step, under the written lesson. It is there for a computer without 3D, for a printer, and for anyone who would rather read."""
+    if not (out := drawers(slug)):
         return ''
     n = 'one step' if len(out) == 1 else f'{len(out)} steps'
     return f'<section class="flat" id="flat"><h2>Go deeper</h2><p>One more page on {n} of the 3D lesson. Open a drawer to read it.</p>{"".join(out)}</section>\n'
+
+
+def flat_bench():
+    """The same under the written job of the bench, chapter by chapter. bench/bench.js brings them to life."""
+    parts = [(s, d) for s in ('recover', 'repair', 'evacuate', 'find-leak', 'find-wet', 'find-oil') if (d := drawers('bench-' + s, s + '-'))]
+    return f'<section class="benchDeep" aria-labelledby="deeperTitle"><h2 id="deeperTitle">Go deeper</h2><p>One more page on {sum(len(d) for _, d in parts)} steps of the 3D bench. Open a drawer to read it.</p>' + ''.join(
+        f'<section class="flat" data-of="{s}"><h3>{EXTRA["bench-" + s]["title"]}</h3>{"".join(d)}</section>' for s, d in parts) + '</section>'
 
 
 def deeper_styles(*slugs):
@@ -284,6 +299,7 @@ def page(path, title, desc, css, body, kind='WebPage', extra=None, card='home', 
     t, d, a = escape(title), escape(desc), escape(alt)
     links = ''.join(f'<link rel="stylesheet" href="{up}{c}">\n' for c in ['menu.css'] + css)
     links += f'<script src="{up}record.js"></script>\n'   # what the student does is kept from the first press, so it comes before every other script
+    school = f'<meta name="school" content="{escape(SCHOOL)}">\n' if SCHOOL else ''   # before record.js, which looks for it
     ld = json.dumps(graph(kind, url, title, desc, BASE + image, extra or {}), ensure_ascii=False).replace('</', '<\\/')
     share = '' if not index else f'''<link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
@@ -320,7 +336,7 @@ def page(path, title, desc, css, body, kind='WebPage', extra=None, card='home', 
 <link rel="apple-touch-icon" href="{up}icons/apple-touch-icon.png">
 <link rel="manifest" href="{up}manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Frostline">
-{share}{head}{links}<script src="{up}words.js"></script>
+{share}{head}{school}{links}<script src="{up}words.js"></script>
 </head>
 {(body.rstrip()[:-7] + '<script src="{up}sound.js"></script>\n</body>' if body.rstrip().endswith('</body>') else body).replace('{up}', up).replace('{tell}', tell_us(title, url)).rstrip()}
 {tail.replace('{up}', up)}</html>
@@ -379,6 +395,8 @@ FACTS = {
     'simquestions': len(re.findall(r"^\s*\[[0-3],'", (ROOT / 'training.js').read_text(encoding='utf-8').split('const topics', 1)[1], re.M)),
     'labrules': sum(len(data(f'studio/data/{f}.json')['rules']) for f in ('access', 'safety-hvac')),
     'plans': read('instructor.html').count('class="sheet lesson"'),
+    'sheets': len(list((ROOT / 'src/sheets').glob('*.json'))),
+    'steps': sum(len(e['stops']) for e in EXTRA.values()),   # every step of every lesson and of the bench has its deeper page
 }
 
 
@@ -648,7 +666,7 @@ def foot():
     behind = {k: [(t[0], t[1]) for b in d['bays'] for t in door_tiles(b)] for k, d in DOORS.items()}
     build = [t for t in behind['build'] if t[0] in ('Data center', 'House', 'School')] + [('Industrial park', 'system.html#park'), ('Training labs', 'design.html')]
     columns = (column('Lessons', 'course.html', [(g[0], 'course.html#' + slugged(g[0])) for g in GROUPS] + [('My record', 'report.html')]) + column('Practice', 'practice.html', behind['practice'][:6]) + column('Build', 'build.html', build)
-               + column('Go inside', 'inside.html', behind['inside']) + column('Teachers', 'instructor.html', [('Class page', 'class.html'), ('Print a test', 'paper.html'), ('Skills map', 'skills.html'), ('Library', 'library.html'), ('All sources', 'sources.html'), ('About the author', 'instructor.html#about')]))
+               + column('Go inside', 'inside.html', behind['inside']) + column('Teachers', 'instructor.html', [('For schools', 'schools.html'), ('Class page', 'class.html'), ('Lab sheets', 'lab-sheets.html'), ('Print a test', 'paper.html'), ('Skills map', 'skills.html'), ('Library', 'library.html'), ('All sources', 'sources.html'), ('About the author', 'instructor.html#about')]))
     return f"""<footer class="siteFoot"><nav class="map" aria-label="Site map">{columns}</nav>
 <div class="fine"><p class="realWarn">{WARN}</p><p class="made">Created by <a href="{HOME}" rel="author me">Jarret Orcutt</a>, instructional designer. I turn complex concepts into usable tools. <a href="{LINKEDIN}" rel="me">LinkedIn</a></p>
 <p>Frostline is an independent teaching project by <a href="{{up}}instructor.html#about">Jarret A. Orcutt</a>, EPA Section 608 Universal certified technician. It was built with AI-assisted development.</p>
@@ -740,7 +758,7 @@ def course_pages():
 <p class="safe realWarn">{WARN}{own}</p>
 {m['body'].replace('<table>', '<div class="tbl" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>').replace('</table>', '</table></div>')}
 <div class="do">{labs}</div>
-{built(slug)}{flat(slug) if three else ''}<section class="quiz" id="check" data-quiz="{slug}"><h2>Check yourself</h2><noscript><p>The answer check needs JavaScript.</p></noscript>{checks}<p class="tally" aria-live="polite"></p>{nxt}</section>
+{built(slug)}{flat(slug) if three else ''}{make_sheets.shop(sys.modules[__name__], slug)}<section class="quiz" id="check" data-quiz="{slug}"><h2>Check yourself</h2><noscript><p>The answer check needs JavaScript.</p></noscript>{checks}<p class="tally" aria-live="polite"></p>{nxt}</section>
 <section class="more">{reading(m)}</section>
 <nav class="turns" aria-label="Lessons">{turns}</nav>
 </main>
@@ -963,7 +981,43 @@ def exam_bank():
     used = {k: {**cited(known('source', k, 'src/exam/bank.json')), **{f: CITED[k][f] for f in ['opened'] if CITED[k].get(f)}} for k, *_ in src}
     # What is on the page already wins, the same as in extra/X.js.
     write('exam/bank.js', '/* Made by make_site.py from src/exam/. Do not edit. */\n' + f'window.Sources={{...{small(used)},...window.Sources}};\nwindow.Skills={{...{small(skills)},...window.Skills}};\nwindow.ExamBank={small(bank)};\n'.replace('</', '<\\/'))
+    exam_more(bank)
     return bank
+
+
+def exam_more(bank):
+    """One more question for every question of the exam. `use` borrows a follow-up from a lesson, `new` holds the ones written for the exam. exam/exam.js fetches the file when somebody asks for the first one.
+    In a lesson the machine stands next to the question. `ask` says a borrowed one in words that need no picture."""
+    file, said, of, out, used, skills = 'src/exam/more.json', json.loads(read('exam/more.json')), {}, [], {}, {}
+    steps_of = {f'{slug}#{step_slug(title)}': stop for slug, x in EXTRA.items() for title, stop in x.get('stops', {}).items()}
+    asked = {}   # {place in a lesson: [the exam questions it follows]}
+    for id, place in said['use'].items():
+        asked.setdefault(place, []).append(id)
+    list_ = []
+    for place, ids in asked.items():
+        step, _, n = place.partition('/')
+        stop = steps_of.get(step) or sys.exit(f'{file}, {ids[0]}: there is no step "{step}" in src/extra/.')
+        if not 0 < int(n) <= len(stop.get('more', [])):
+            sys.exit(f'{file}, {ids[0]}: "{step}" has {len(stop.get("more", []))} follow-ups, not {n}.')
+        slug, _, at = step.partition('#')
+        go = (f'bench.html#{slug[6:]}/{at}' if slug.startswith('bench-') else f'course/{slug}.html#{at}') + '/deeper' if stop.get('deep') else ''
+        list_.append((ids, {'skill': stop.get('skill'), **stop['more'][int(n) - 1], **({'q': said['ask'].pop(place)} if place in said.get('ask', {}) else {}), **({'go': go} if go else {})}))
+    if said.get('ask'):
+        sys.exit(f'{file}: "ask" names {", ".join(said["ask"])}, which no question borrows.')
+    for ids, m in list_ + [(m['for'], {k: v for k, v in m.items() if k != 'for'}) for m in said['new']]:
+        for id in ids:
+            if id in of:
+                sys.exit(f'{file}: {id} has two follow-ups. One is enough.')
+            of[id] = len(out)
+        k = SKILLS[known('skill', m['skill'], f'{file}, {ids[0]}')]
+        skills[m['skill']] = {'strand': k['strand'], 'can': k['can']}
+        for c in m['src']:
+            used[known('source', c[0], f'{file}, {ids[0]}')] = cited(c[0])
+        out.append(m)
+    have, want = set(of), {q['id'] for q in bank['questions']}
+    if have != want:
+        sys.exit(f'{file}: ' + (f'no follow-up for {", ".join(sorted(want - have))}. ' if want - have else '') + (f'There is no question {", ".join(sorted(have - want))}.' if have - want else ''))
+    write('exam/more.js', '/* Made by make_site.py from src/exam/more.json and the lessons. Do not edit. */\n' + f'window.Sources={{...{small(used)},...window.Sources}};\nwindow.Skills={{...{small(skills)},...window.Skills}};\nwindow.ExamMore={small({"of": of, "list": out})};\n'.replace('</', '<\\/'))
 
 
 # ---------- the home page ----------
@@ -1025,7 +1079,7 @@ def teachers():
     words = ('No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten')
     asks = {len(m['quiz']) for m in MODULES}
     assert len(asks) == 1, 'The teacher page says how many questions each lesson ends with'
-    put = {'ASKS': words[asks.pop()].lower(), 'START': wall(start), 'SHOT': img(['assets/play/compressors-wide.webp', 'assets/garage.webp']), 'WEEK': week, 'TASKS': words[len(TASKS)] if len(TASKS) < len(words) else str(len(TASKS))}
+    put = {'ASKS': words[asks.pop()].lower(), 'START': wall(start), 'SHOT': img(['assets/play/compressors-wide.webp', 'assets/garage.webp']), 'SHEET': img(['assets/sheet-paper.webp']) or 'The lab sheets', 'WEEK': week, 'TASKS': words[len(TASKS)] if len(TASKS) < len(words) else str(len(TASKS))}
     body = fill(re.sub(r'<!--([A-Z]+)-->', lambda m: put[m[1]], read('instructor.html'))).rstrip()
     one = "<script>/* Print one plan by itself. */document.querySelectorAll('[data-print]').forEach(b=>{b.hidden=false;b.onclick=()=>{const s=b.closest('.sheet'),B=document.body.classList;s.classList.add('printing');B.add('one');addEventListener('afterprint',()=>{s.classList.remove('printing');B.remove('one')},{once:true});print()}})</script>"
     return page('instructor.html', 'For teachers: free HVAC/R lesson plans and 3D lessons | Frostline', f'{words[FACTS["plans"]]} ready HVAC/R lesson plans, {FACTS["three"]} lessons in 3D for the projector and a {FACTS["questions"]} question EPA 608 practice exam. Free, with no accounts. By Jarret A. Orcutt.',
@@ -1102,7 +1156,31 @@ def catalog():
     small = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     write('catalog.data.js', '/* Made by make_site.py: everything a record can be about. The words are in make_site.py, catalog(). Do not edit this one. */\n'
           + f'window.Catalog={small(things)};\nwindow.Topics={small(topics)};\nwindow.Asks={small(asks)};\nwindow.Teach={small(teach)};\n')
+    if (ROOT / 'lti').is_dir():
+        write('lti/catalog.json', small({k: v for k, v in things.items() if not v.get('r')}) + '\n')   # what a teacher can pick inside Canvas, Moodle and the others
     return things
+
+
+def schools():
+    """The page for a dean, an IT office or a funder: three ways to use it, what IT asks, what we tried and what we have not. Its button prints it on one sheet."""
+    said = {'COURSE': 'A course in Moodle, with its weeks down the left side. The lesson fills the page: an outdoor unit with glass covers, and the answer marked right.',
+            'LINK': 'The class page shows one link for the students, a button to copy it and a code to scan.',
+            'CLASS': 'The class page: 8 students, 4 of them finished the list, 78 percent right the first time, and 5 need help.',
+            'GRADES': 'A grade book in Moodle. Four made-up students, with their scores for two lessons and the class average.'}
+    put = {k: img([f'assets/school-{k.lower()}.webp'], k == 'COURSE').replace('alt=""', f'alt="{say}"') for k, say in said.items()} | {'BASE': BASE, 'LINKEDIN': LINKEDIN}
+    body = fill(re.sub(r'<!--([A-Z]+)-->', lambda m: put[m[1]], read('schools.html'))).rstrip()
+    code = "<script>/* The code to scan, and the button that prints. */document.querySelectorAll('[data-code]').forEach(b=>{b.innerHTML=QR.svg(b.dataset.code,'A code that opens the five-minute demo');b.parentNode.hidden=false});document.querySelectorAll('[data-paper]').forEach(b=>{b.hidden=false;b.onclick=()=>print()})</script>"
+    return page('schools.html', 'Frostline for schools: free HVAC/R practice for your program', f'{FACTS["lessons"]} HVAC/R lessons in 3D and EPA 608 practice, free for any school. How scores reach your grade book, what your IT office will ask, and what we have not tried yet.',
+                ['site.css', 'pages.css', 'schools.css'], f'<body class="hub teach sch">\n{bar("schools.html")}\n<main id="main">\n{body}\n</main>\n{FOOT}\n<script src="qr.js"></script>\n{code}\n</body>', 'WebPage',
+                {'about': {'@id': PERSON}, 'audience': {'@type': 'EducationalAudience', 'educationalRole': 'administrator'}})
+
+
+def tour():
+    """The five-minute tour (demo.js). Its nine stops stand on the page as a list with pictures, for anyone without JavaScript, on paper and for a search engine."""
+    body = fill(read('demo.html')).replace('{sources}', f'{make_lists.count(sys.modules[__name__]):,}').replace('<!--TOWN-->', img(['assets/city.webp'], True))
+    body = re.sub(r'(<li data-stop="[^"]+" data-place="[^"]+") data-pic="([^"]+)">', lambda m: f'{m[1]}><div class="pic">{img([f"assets/{m[2]}.webp"])}</div>', body)
+    return page('demo.html', 'See Frostline in five minutes | A tour of the free HVAC training site', 'Nine stops on the real site: a 3D lesson, the recovery bench, a service call, a gold mine, the EPA 608 practice exam and the teacher’s page. Free, no account.',
+                ['site.css', 'demo.css'], f'<body class="hub tourPg">\n{bar("demo.html")}\n{body.rstrip()}\n{FOOT}\n<script src="city.js"></script>\n<script src="demo.js"></script>\n</body>')
 
 
 def build():
@@ -1114,7 +1192,7 @@ def build():
                      ['lab.css', 'service.css', 'showcase.css', 'opening.css'], fill(read('simulator.html')).replace('<!--BAR-->', bar('simulator.html', '<button data-front="sound" class="homeSound soundBtn" aria-label="Toggle sound"><i data-icon="sound"></i></button>', None)), ['WebApplication', 'LearningResource'],
                      {**learn, 'teaches': ['Refrigeration cycle', 'Superheat and subcooling', 'HVAC control circuits', 'EPA Section 608 refrigerant recovery'], 'learningResourceType': 'Interactive simulation', 'browserRequirements': 'JavaScript. WebGL 2 optional for 3D.'}, 'sim'))
     urls.append(page('bench.html', 'Recovery and evacuation bench | Hook it up in 3D | Frostline', 'Recover the refrigerant, pull a vacuum and prove the system is tight, in 3D with your own hands. The gauges answer like real ones. Free, no account.',
-                     ['site.css', 'rig/rig.css', 'rig/play.css', 'bench/bench.css'] + deeper_styles(*[s for s in EXTRA if s.startswith('bench-')]), f'<body class="benchPage">\n{bar("bench.html")}\n{read("bench.html").rstrip()}\n{FOOT}\n' + ''.join(f'<script src="{s}"></script>\n' for s in BENCH_SCRIPTS) + '</body>', ['WebApplication', 'LearningResource'],
+                     ['site.css', 'rig/rig.css', 'rig/play.css', 'bench/bench.css'] + deeper_styles(*[s for s in EXTRA if s.startswith('bench-')]), f'<body class="benchPage">\n{bar("bench.html")}\n{read("bench.html").rstrip().replace("<!--DEEPER-->", flat_bench())}\n{FOOT}\n' + ''.join(f'<script src="{s}"></script>\n' for s in BENCH_SCRIPTS) + '</body>', ['WebApplication', 'LearningResource'],
                      {**learn, 'teaches': ['Refrigerant recovery', 'Evacuation', 'Standing vacuum test', 'Charging by weight']}, 'home'))
     urls.append(page('faults.html', 'Find the fault | Free HVAC troubleshooting practice in 3D | Frostline', 'One air conditioner, one hidden fault. Choose your checks, read the gauges, name the problem and pick the repair. Eight faults, each with its Section 608 rule. Free, no account.',
                      ['site.css', 'rig/rig.css', 'rig/play.css', 'faults/faults.css'], f'<body class="faultsPage">\n{bar("faults.html")}\n{read("faults.html").rstrip()}\n{FOOT}\n' + ''.join(f'<script src="{s}"></script>\n' for s in FAULT_SCRIPTS) + '</body>', ['WebApplication', 'LearningResource'], {'educationalLevel': 'Postsecondary', 'applicationCategory': 'EducationalApplication', 'learningResourceType': 'Interactive simulation'}))
@@ -1136,11 +1214,14 @@ def build():
     scripts = lambda *names: ''.join(f'<script src="{n}"></script>\n' for n in names)
     page('report.html', 'My record | Frostline', 'Every lesson, test and service call you did, with the date and the score. What to study next, a file to keep, and a score report to print. It stays in your browser.',
          ['site.css', 'report.css'], f'<body class="hub recPage">\n{bar("report.html")}\n{read("report.html").rstrip()}\n{FOOT}\n{scripts("catalog.data.js", "skills.data.js", "tally.js", "report.js")}</body>', index=False)
-    urls.append(page('class.html', 'Class page for HVAC teachers: assign work, read scores | Frostline', 'Pick lessons, bench jobs, service calls and tests, and send students one link. Drop in the files they save and see who is done and who needs help. Nothing leaves your computer.',
+    urls.append(page('class.html', 'Class page for HVAC teachers: assign work, read scores | Frostline', 'Pick lessons, bench jobs, service calls and tests. Send students one link, or put the work in Canvas or Moodle. See who is done and who needs help.',
          ['site.css', 'report.css', 'class.css'], f'<body class="hub clsPage">\n{bar("class.html")}\n{read("class.html").rstrip()}\n{FOOT}\n{scripts("catalog.data.js", "skills.data.js", "tally.js", "qr.js", "report.js", "class.js")}</body>', 'WebApplication', {'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Any', 'isAccessibleForFree': True}))
     urls.append(page('paper.html', 'Print an EPA 608 practice test with an answer key | Frostline', 'A free paper test for EPA Section 608. Pick Core, Type I, II or III and 10 or 25 questions a section. It prints with an answer sheet and a key with the reason and source for each answer.',
          ['site.css', 'report.css', 'paper.css'], f'<body class="hub papPage">\n{bar("paper.html")}\n{read("paper.html").rstrip()}\n{FOOT}\n{scripts("tally.js", "report.js", "exam/bank.js", "paper.js")}</body>', ['WebApplication', 'Quiz'],
          {'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Any', 'learningResourceType': 'Practice exam', 'isAccessibleForFree': True}))
+    urls.append(make_sheets.sheets_page(sys.modules[__name__]))
+    urls.append(schools())
+    urls.append(tour())
     urls.append(course_index())
     urls += course_pages()
     urls.append(library())

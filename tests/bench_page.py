@@ -1,7 +1,7 @@
 """Works the recovery bench the way a student would: the guided job, finding the problem, and the whole job alone.
 
 Serve the site folder, then run:  python tests/bench_page.py http://127.0.0.1:8111/ [part ...]
-Parts: recover repair evacuate find-leak find-wet find-oil job mistakes page fit clear back moving. With none named it runs them all.
+Parts: recover repair evacuate find-leak find-wet find-oil job mistakes page fit clear written back moving. With none named it runs them all.
 Add --read to print every reason the student is given, right and wrong. Add --all and the part back jumps from every step to every other.
 Add --shots:FOLDER to save a picture of every deeper page.
 Needs Playwright for Python and Chrome. Nothing else is drawn, so it is quick; look at pictures separately.
@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 GUIDED = ('recover', 'repair', 'evacuate', 'find-leak', 'find-wet', 'find-oil')
 SHOTS = next((a[8:] for a in sys.argv if a.startswith('--shots:')), '')   # a folder for one picture of every deeper page
-PARTS = [a for a in sys.argv[2:] if not a.startswith('--')] or [*GUIDED, 'job', 'mistakes', 'page', 'fit', 'clear', 'back', 'moving']
+PARTS = [a for a in sys.argv[2:] if not a.startswith('--')] or [*GUIDED, 'job', 'mistakes', 'page', 'fit', 'clear', 'written', 'back', 'moving']
 
 
 def visit(browser, part, **more):
@@ -666,10 +666,47 @@ def clear(browser, part='clear'):
     print(f"clear: {seen_all['n']} ways to connect the hoses, none runs through anything, {time.time() - began:.0f} s")
 
 
+def written(browser, part='written'):
+    """The deeper page of every step, written out under the job: under the 3D bench, in a browser with no 3D at all, and on paper."""
+    began, whole = time.time(), {}
+    flat_browser = browser.browser_type.launch(channel='chrome' if browser.version else None, args=['--disable-3d-apis'])
+    for flat in (False, True):
+        page = (flat_browser if flat else browser).new_context(viewport={'width': 1366, 'height': 768}, reduced_motion='reduce').new_page()
+        errors, step = [], 'blue-goes-on-the-low-side'
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(BASE + f'bench.html?rigq=-2#recover/{step}/deeper')
+        page.wait_for_function('document.querySelectorAll(".benchDeep .cite-tell").length>40', timeout=60_000)
+        assert page.evaluate('!Rig.current') == flat, ('3D', flat)
+        drawer = page.locator(f'#flat-recover-{step}')
+        assert drawer.evaluate('d=>d.open') == flat, 'without 3D the address opens the page under the job'
+        if flat:
+            assert 0 < drawer.bounding_box()['y'] < 120, drawer.bounding_box()
+            assert page.locator('.play-none').is_visible() and not page.locator('.benchTop nav').first.is_visible() and page.locator('.realWarn:visible').count() >= 1, 'the message, the warning, and no buttons that do nothing'
+        page.evaluate('document.querySelectorAll(".benchDeep .flat>details").forEach(d=>d.open=true)')
+        page.wait_for_function('[...document.querySelectorAll(".benchDeep .flat-live")].every(x=>x.children.length)', timeout=30_000)
+        whole[flat] = page.evaluate("""()=>{const of=[...document.querySelectorAll('.benchDeep .flat')].map(s=>[s.dataset.of,Object.values(Extra['bench-'+s.dataset.of].stops).filter(x=>x.deep).length,s.querySelectorAll(':scope>details').length]),all=document.querySelector('.benchDeep');
+          return{of,charts:all.querySelectorAll('.chart-plot').length,sums:all.querySelectorAll('.deep-sum').length,odd:/NaN|undefined|\\[object/.test(all.textContent),bare:[...all.querySelectorAll('.flat>details')].filter(d=>!d.querySelector('.cite-list a[href]')&&!d.querySelector('.cite-list li')).map(d=>d.id),wide:document.documentElement.scrollWidth-innerWidth}}""")
+        w = whole[flat]
+        assert len(w['of']) == 6 and all(a == b for _, a, b in w['of']) and not w['odd'] and not w['bare'] and w['wide'] <= 0 and not errors, (w, errors)
+        see = page.locator('.benchDeep .flat-see')
+        assert see.count() == (0 if flat else sum(b for _, _, b in w['of'])), 'a link to the machine, where there is one'
+        if not flat:
+            page.locator('.benchDeep .flat[data-of="find-wet"] .flat-see').first.click()
+            page.wait_for_selector('.play.deeper')
+            assert page.evaluate('Rig.current.L.slug') == 'bench-find-wet' and page.evaluate('document.querySelector("[data-bench]").getBoundingClientRect().top') < 200, 'the link opens the step on the machine'
+        page.emulate_media(media='print')
+        page.evaluate('document.querySelectorAll(".benchDeep .flat>details").forEach((d,i)=>d.open=i===3)')
+        assert page.locator('.benchDeep .flat>details:visible').count() == 1 and page.locator('.benchDeep .flat:visible').count() == 1, 'paper shows the page that is open, and only that one'
+        page.context.close()
+    flat_browser.close()
+    assert whole[True] == whole[False], 'the same pages with 3D and without'
+    print(f"written: {sum(b for _, _, b in whole[True]['of'])} deeper pages under the job, {whole[True]['charts']} charts and {whole[True]['sums']} sums, with 3D and without, {time.time() - began:.0f} s")
+
+
 if __name__ == '__main__':
     with sync_playwright() as p:
         browser = launch(p)
         for part in PARTS:
-            {'job': job, 'mistakes': mistakes, 'page': page_checks, 'fit': fit, 'clear': clear, 'back': back, 'moving': moving}.get(part, guided)(browser, part)
+            {'job': job, 'mistakes': mistakes, 'page': page_checks, 'fit': fit, 'clear': clear, 'written': written, 'back': back, 'moving': moving}.get(part, guided)(browser, part)
         browser.close()
     print('The bench works.')

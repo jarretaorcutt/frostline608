@@ -20,7 +20,7 @@ It is made for trade students, for teachers with a projector, and for anyone get
 | A student | [Lesson 1: heat, pressure and state](https://jarretaorcutt.github.io/frostline608/course/heat.html) |
 | Getting ready for the 608 test | [The practice exam](https://jarretaorcutt.github.io/frostline608/exam.html) |
 | A teacher | [For teachers](https://jarretaorcutt.github.io/frostline608/instructor.html), then [INSTRUCTOR.md](INSTRUCTOR.md) |
-| Deciding for a school or a program | [What it teaches, and what it does not](https://jarretaorcutt.github.io/frostline608/skills.html) |
+| Deciding for a school or a program | [Frostline for schools](https://jarretaorcutt.github.io/frostline608/schools.html), or the [five-minute demo](https://jarretaorcutt.github.io/frostline608/demo.html) |
 | A working tech who saw something wrong | [The mistake form](https://github.com/jarretaorcutt/frostline608/issues/new?template=mistake.yml) |
 
 ## What is in it
@@ -28,7 +28,7 @@ It is made for trade students, for teachers with a projector, and for anyone get
 | | |
 | --- | --- |
 | ![An air conditioner in a backyard with the wall of the house cut open](assets/play/cycle-wide.webp) | ![A recovery cylinder on a scale with its liquid level showing](assets/play/exam-core-wide.webp) |
-| **25 lessons in 3D**, 324 steps in all. Each one is a machine you work on. All of them go a page deeper at every step, with charts, sums and sources. | **202 exam questions**: 79 for Core, 34 for Type I, 48 for Type II and 41 for Type III. The machine shows why each answer is right. |
+| **25 lessons in 3D**, 324 steps in all. Each one is a machine you work on. All of them go a page deeper at every step, with charts, sums and sources. | **210 exam questions**: 82 for Core, 34 for Type I, 49 for Type II and 45 for Type III, with every topic on EPA's list. The machine shows why each answer is right, and each one has one more question behind it. |
 | ![A school opened up to show its ducts, pipes, chillers and cooling towers](assets/system-school.webp) | ![A training lab seen from above, with benches, hoods, an eyewash and exits](assets/home-class.webp) |
 | **8 buildings to design**, from a house to a gold mine. Pick the equipment, test it, and take 24 service calls. Three of them you can walk through. | **A lab design studio** that checks a shop floor plan against 31 rules from OSHA, the ADA and good lab practice. |
 
@@ -37,9 +37,10 @@ There is more:
 - **Recovery bench.** One whole job on a 3 ton unit: recover, repair, test with nitrogen, evacuate, weigh in the charge. Then three vacuum tests that failed, to find out why.
 - **Find the fault.** One air conditioner and 8 hidden faults. Choose your checks, read the gauges, name the problem.
 - **Simulator.** Recovery calls on a split system, a window unit and a chiller, a pressure and temperature bench, and 24 volt controls.
-- **Class tools.** Hand out work with one link, see who is stuck, print a paper test with a key. Student work stays on your computers.
+- **Class tools.** Hand out work with one link, see who is stuck, print a paper test with a key. Student work stays on your computers. Or save the work as files for Canvas, Moodle or another school system that takes SCORM 1.2, and the scores go into your grade book.
+- **30 lab sheets for the shop.** One page to print for a real machine. Students write down what they measure, the page checks their sums, and a teacher signs the skill. The teacher’s page has good numbers, the mistakes to watch for and the answers.
 - **132 skills.** The [skills map](https://jarretaorcutt.github.io/frostline608/skills.html) says where each one is taught and tested, and names the 23 we do not teach yet.
-- **432 sources right under a question, a step or a skill.** We have read 384 of them ourselves. The [list](https://jarretaorcutt.github.io/frostline608/sources.html) says what each one backs and which ones we have not read.
+- **436 sources right under a question, a step or a skill.** We have read 388 of them ourselves. The [list](https://jarretaorcutt.github.io/frostline608/sources.html) says what each one backs and which ones we have not read.
 
 ## What it is not
 
@@ -49,7 +50,7 @@ Frostline is practice. It does not certify anyone, and it does not replace super
 
 Download the project (the green **Code** button, then **Download ZIP**), unpack it and open `index.html` in a current browser. It works offline. There is no server, no database and no key. Links to outside sources need the internet.
 
-Progress is kept in the browser of the person who made it. Nothing is sent anywhere.
+Progress is kept in the browser of the person who made it. Nothing is sent anywhere, with one exception: when a teacher puts a lesson in a course, its score goes to that course.
 
 The pages are built already. If you change something in `src/`, build them again with Python 3.9 or newer. It needs no packages:
 
@@ -73,7 +74,7 @@ The quick ones need Node. The rest also need [Playwright for Python](https://pla
 | Path | What it holds |
 | --- | --- |
 | `src/` | The words: lessons, exam questions, skills, sources, the menu |
-| `make_site.py`, `make_lists.py`, `make_index.py` | Build the pages, the two long lists and the search |
+| `make_site.py`, `make_lists.py`, `make_sheets.py`, `make_index.py` | Build the pages, the two long lists, the lab sheets and the search |
 | `course/play/` | The 3D part of each lesson, one file for each |
 | `rig/` | The 3D stage, the lesson player and the machines (`rig/gear/`) |
 | `exam/`, `bench/`, `faults/` | The practice exam, the recovery bench, find the fault |

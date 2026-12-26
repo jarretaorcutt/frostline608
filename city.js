@@ -37,7 +37,7 @@ const PAGES={
 /* What people come to see keeps its name when there is not room for all of them. */
 const BEST={mine:50,data:45,hospital:42,trade:38,house:30,school:28,fault:24};
 /* The trade school holds most of the pages. Its card shows one door for each kind (o.doors), and these are the pages behind it. */
-const GROUPS=[['lessons',/^course\//],['exam',/^exam\.html/],['work',/^(simulator|bench)\.html/],['lab',/^design\.html/],['teach',/^(instructor|class|paper|demo)\.html/]];
+const GROUPS=[['lessons',/^course\//],['exam',/^exam\.html/],['work',/^(simulator|bench)\.html/],['lab',/^design\.html/],['teach',/^(instructor|schools|class|paper|demo)\.html/]];
 /* ---------- the places. Feet, x east, z south. at: where the line of a label ends. body: x0 x1 z0 z1 height, what a label must not hide. lot: what a tap hits. door: where the student stands. rank: who gives way when there is no room. ---------- */
 const PLACES=[
  {id:'trade',rank:9,at:[20,32,60],body:[-160,160,-165,120,30],lot:[-168,328,-180,207],door:[11,165]},{id:'mine',rank:9,at:[-236,436,-842],body:[-392,268,-834,-830,430],lot:[-392,268,-1130,-560],door:[215,-912]},{id:'hospital',rank:8,at:[-548,46,-360],body:[-668,-396,-430,-254,46],lot:[-980,-366,-480,-220],door:[-590,-200]},
@@ -249,7 +249,7 @@ function show(box,o={}){
    if(!ok){if(town===T1)quit('slow');return}if(gone||town!==T1)return;
    T1.path({now:now||'trade',next,done:PLACES.map(p=>p.id).filter(finished),door:id=>PLACES.find(p=>p.id===id)?.door,lot:id=>PLACES.find(p=>p.id===id)?.lot});T1.pause(!mine1.seen);if(st.open)fly();else T1.look(null,{small:small()},calm||st.none?0:1500,'glide');api.ms=Math.round(performance.now()-t0);api.town=T1;words();box.dispatchEvent(new CustomEvent('city:live',{bubbles:true}))}
   catch(e){api.error=e;if(gone)return;if(e?.why)quit(e.why);else{quit('none');told('');console.warn('The living town did not start, so the picture stays. '+(e?.message||e))}}}
- const api={open,back,why:null,get place(){return st.open},hold(on){mine1.held=on;gaze()},
+ const api={open,back,why:null,get place(){return st.open},/** Where a place stands in the box, from the left and from the top, 0 to 1. */ spot(id){const p=PLACES.find(p=>p.id===id),q=p&&point?.(...p.at);return q&&W0&&H0?[q.x/W0,q.y/H0]:null},hold(on){mine1.held=on;gaze()},
   stop(){if(gone)return;gone=true;if(front===mine1)front=null;left=st.open?{id:st.open,t:performance.now()}:null;ro.disconnect();io.disconnect();less.removeEventListener('change',still2);for(const t of ['pointerdown','keydown'])box.removeEventListener(t,touch,true);box.removeEventListener('keydown',keys);box.removeEventListener('pointerdown',press,true);box.removeEventListener('click',tap);box.removeEventListener('pointermove',move);if(town){const t=town;town=null;t.pause(true);t.leave();if(t.lost)t.dispose();else kept=t}for(const e of [lay,list,top,card,ask])e.remove();ours?.remove();box.classList.remove(...mine,'city-own','city-live','city-small','city-side','city-flat')}};
  api.ready=start();
  // The menu draws its view anew when a phone is turned. The card that was open a moment ago is open again.

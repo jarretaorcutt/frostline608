@@ -9,6 +9,7 @@
 .cite :is(a,button):focus-visible,.cite-list a:focus-visible{outline:3px solid #ffb648;outline-offset:2px;border-radius:3px}
 /* The small arrow says a link leaves the site. It has no words, so a screen reader skips it and hears "opens in a new tab" instead. */
 a.out:not(.button)::after{content:"\2197";content:"\2197"/"";display:inline-block;margin-left:.12em;font-size:.82em;line-height:1;opacity:.75;text-decoration:none}
+.cite-nb{white-space:nowrap}
 .cite .sr,.cite-list .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cite .cite-text{display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:8px 10px;border:1px solid #3a586a;border-radius:8px;background:#08131d;color:#dfeaf1;font:inherit}
 .cite-list{list-style:none;color:#a9c0cf;font-size:.9rem;line-height:1.45}

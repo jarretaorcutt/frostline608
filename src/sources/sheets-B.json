@@ -1,0 +1,12 @@
+{
+ "ior-leak-testing": {
+  "title": "Guide to good leak testing",
+  "short": "Real Zero leak testing guide",
+  "by": "Institute of Refrigeration and Carbon Trust",
+  "kind": "trade",
+  "url": "https://www.epa.gov/sites/default/files/documents/RealZeroGuidetoGoodLeakTesting.pdf",
+  "copy": "epa.gov files",
+  "opened": "2026-12-25",
+  "note": "Soap, electronic detectors and a reference leak: what each one is good for, and in which order"
+ }
+}

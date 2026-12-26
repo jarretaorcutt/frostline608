@@ -15,8 +15,8 @@
 (function(root){
 'use strict';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
-/* °F: psig for R-404A, from the reference equation of state */
-const CHART=[[-60,-3.4],[-50,.4],[-40,4.9],[-30,10.3],[-20,16.8],[-10,24.6],[0,33.7],[10,44.3],[20,56.6],[25,63.4],[30,70.7],[35,78.6],[40,86.9],[50,105.5]];
+/* °F: psig for R-404A, dew point, from the reference equation of state. A coil is read in the dew column. */
+const CHART=[[-60,-3.6],[-50,-.1],[-40,4.3],[-30,9.6],[-20,16],[-10,23.6],[0,32.6],[10,43.1],[20,55.3],[25,62.1],[30,69.3],[35,77.1],[40,85.4],[50,103.6]];
 const psat=t=>{t=clamp(t,-60,50);let i=1;while(i<CHART.length-1&&CHART[i][0]<t)i++;const [a,p]=CHART[i-1],[b,q]=CHART[i];return mix(p,q,(t-a)/(b-a))};
 /** How damp the box settles for a gap between box and coil. Good from about 7 to 22 degrees. */
 const humidity=gap=>clamp(90-2.85*(gap-8.3),35,95);

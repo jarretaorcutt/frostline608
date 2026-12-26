@@ -342,43 +342,43 @@
        "name": "R-404A",
        "pts": [
         [
-         0.4,
+         -0.1,
          -50
         ],
         [
-         4.9,
+         4.3,
          -40
         ],
         [
-         10.3,
+         9.6,
          -30
         ],
         [
-         16.8,
+         16,
          -20
         ],
         [
-         24.6,
+         23.6,
          -10
         ],
         [
-         33.7,
+         32.6,
          0
         ],
         [
-         44.3,
+         43.1,
          10
         ],
         [
-         56.6,
+         55.3,
          20
         ],
         [
-         70.7,
+         69.3,
          30
         ],
         [
-         86.9,
+         85.4,
          40
         ]
        ]
@@ -388,7 +388,7 @@
       "press",
       "coil"
      ],
-     "note": "This lesson’s machine uses the bubble column. At the same pressure, dew reads about 1 degree warmer."
+     "note": "This is the dew column, the one for a coil. At the same pressure, bubble reads about 1 degree colder."
     },
     "sum": {
      "title": "The gap in this box",
@@ -420,7 +420,7 @@
      ],
      [
       "coolprop",
-      "the curve on the chart, bubble point; dew is about 1°F warmer"
+      "the curve on the chart, dew point; bubble is about 1°F colder"
      ],
      [
       "cfr82-152",
@@ -1833,7 +1833,7 @@
    },
    "more": [
     {
-     "q": "On another job, a freezer is at 8°F and should be at 0. Suction reads 12 psig, where 25 is normal. Superheat at the coil is 2 degrees. What do you go and look for?",
+     "q": "On another job, a freezer is at 8°F and should be at 0. Suction reads 12 psig, where 24 is normal. Superheat at the coil is 2 degrees. What do you go and look for?",
      "a": [
       "A leak that let refrigerant out",
       "Something that keeps air off the coil",

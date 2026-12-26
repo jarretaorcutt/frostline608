@@ -55,10 +55,10 @@ Rig.lesson({
   why:'<p>With no vapor left to squeeze, every extra degree adds a lot of pressure. The 80 percent limit leaves room for a hot day. <b>Never fill past it.</b></p>'},
 
  {title:'A sealed refrigerator',say:'<p>Different job. Read the plate first. <b>If it says R-600a or R-290, stop, because that gas burns.</b> This one says neither. It holds <b>5.0 ounces</b>, and with a dead compressor you have to get at least <b>80 percent</b>.</p>',
-  scene:{read:['oz']},view:{at:F(-20,13,8),yaw:-10,pitch:11,dist:5.8},start:c=>job(c,{kind:'fridge',hose:'feed',run:1}),
+  scene:{read:['oz'],tags:{pierceValve:['Low side valve'],pierceHigh:['High side valve']}},view:{at:F(-44,15,9),yaw:-8,pitch:10,dist:4.7},start:c=>job(c,{kind:'fridge',hose:'feed',run:1}),
   slide:{ask:'Stop when you have recovered enough.',label:'Recovered',min:0,max:5,step:.1,from:0,best:4,unit:'oz',digits:1,on:(v,c)=>c.B.set({ounces:v}),goal:v=>v>=3.99||(v<2?'Not close yet. What is 80 percent of 5?':'Almost. 80 percent of 5 ounces is more than that.')},
   async play(c){const f=c.B.W.fridge.userData;c.B.set({ounces:4});c.tell('4.0 ounces. That meets the rule.');await c.wait(2000);await c.fly({at:F(-36,10,6),yaw:4,pitch:12,dist:2.8});f.set({mallet:true});c.tell('A few taps with a rubber mallet shake more out of the oil.');await to(c,3200,t=>({ounces:4+.4*t}));await c.wait(800);f.set({mallet:false});c.B.set({run:0});c.tell('If the compressor ran, the rule would be 90 percent: 4.5 ounces.');await c.wait(2400)},
-  why:'<p>A small appliance is sealed at the factory with 5 pounds or less. It has no service ports, so valves are clamped onto its tubes. If the compressor is dead, fit two: high side and low side. This is the low one. Recover <b>90 percent if the compressor runs, 80 if it does not</b>, or pull it to 4 inches of mercury vacuum.</p>'},
+  why:'<p>A small appliance is sealed at the factory with 5 pounds or less. It has no service ports, so valves are clamped onto its tubes. If the compressor is dead, fit two: one on the high side and one on the low side. Recover <b>90 percent if the compressor runs, 80 if it does not</b>, or pull it to 4 inches of mercury vacuum.</p>'},
 
  {title:'Prove the joints',say:'<p>The new compressor and drier are in. Dry nitrogen shows if the joints hold. The data plate gives the low side <b>250 psig</b>, so that is the ceiling. If the maker’s manual gives a lower number, stop there.</p>',
   scene:{read:['n2']},view:{at:F(40,21.5,-5),yaw:-14,pitch:8,dist:1.7},start:c=>job(c,{hose:'gas'}),

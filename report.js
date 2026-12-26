@@ -123,7 +123,7 @@ const txt=s=>esc(T(s)).replace(/\bR-(?=\d)/g,'R&#8209;');
 function sheetOf(t){
  const Q=new Map((window.ExamBank?.questions||[]).map(q=>['exam/'+q.id,q])),run=new Map,by=new Map,got=new Map(t.items.map(i=>[i.id,i])),picks=t.items.some(i=>i.pick!==undefined);let gone=0;
  for(const x of String(t.place?.run||'').split(',')){const m=/^([\w-]+):([0-3]{4}):[0-3]?!?$/.exec(x);if(m&&new Set(m[2]).size===4)run.set('exam/'+m[1],[...m[2]].map(Number))}
- for(const id of [...[...run.keys()].filter(k=>got.has(k)),...t.items.map(i=>i.id).filter(k=>!run.has(k))]){const q=Q.get(id),i=got.get(id);if(!q){gone++;continue}if(!by.has(q.section))by.set(q.section,[]);const l=by.get(q.section);l.push({q,no:l.length+1,ok:i.ok,k:i.pick,o:run.get(id)||[0,1,2,3]})}
+ for(const id of [...[...run.keys()].filter(k=>got.has(k)),...t.items.map(i=>i.id).filter(k=>!run.has(k)&&!/\/more-\d+$/.test(k))]){const q=Q.get(id),i=got.get(id);if(!q){gone++;continue}if(!by.has(q.section))by.set(q.section,[]);const l=by.get(q.section);l.push({q,no:l.length+1,ok:i.ok,k:i.pick,o:run.get(id)||[0,1,2,3]})}
  return{gone,picks,secs:window.ExamBank.sections.filter(s=>by.has(s.key)).map(s=>({s:s.key,name:Y.secName(s.key),list:by.get(s.key)}))}}
 const testName=t=>Y.full(t.kind+'/'+t.ref,Y.thing(t.kind,t.ref,t.title)),testDay=t=>{const d=Y.when(t);return d?long(d):T('Date unknown')};
 function result(t,sheet){
@@ -137,7 +137,7 @@ function questions(secs,only,{picks=true,onPaper=false,gone=0}={}){
 function took(t,{name='',class:room=''}={},only=false){
  const sheet=sheetOf(t),secs=result(t,sheet),title=testName(t);
  return`<article class="paper took" data-foot="${esc([name,title,T('Practice only')].filter(Boolean).join('. '))}"><header>${LOGO}<p class="kind">${t.kind==='mock'?T('Mock exam, with the answers'):T('Practice test, with the answers')}</p></header>
- <h1>${name?esc(name):`<small>${T('Name')}</small>${LINE}`}</h1><dl class="who">${cell(T('Class'),room?esc(room):LINE)}${cell(T('Test'),esc(title))}${cell(T('Taken'),esc(testDay(t)))}${span(t.used)?cell(T('Time'),span(t.used)):''}</dl>
+ <h1>${name?esc(name):`<small>${T('Name')}</small>${LINE}`}</h1><dl class="who">${cell(T('Class'),room?esc(room):LINE)}${cell(T('Test'),esc(title))}${cell(T('Taken'),esc(testDay(t)))}${span(t.used)?cell(T('Time'),span(t.used)):''}${t.extra?.done?cell(T('Going deeper'),T('{r} of {n}',{r:t.extra.right,n:t.extra.done})):''}</dl>
  <table class="res"><thead><tr><th scope="col">${T('Section')}</th><th scope="col">${T('Right')}</th><th scope="col">${T('Score')}</th>${t.kind==='mock'?`<th scope="col">${T('To pass')}</th><th scope="col">${T('Result')}</th>`:''}</tr></thead><tbody>${secs.map(s=>`<tr><th scope="row">${esc(s.name)}</th><td>${T('{r} of {n}',{r:s.right,n:s.n})}</td><td>${pc(Y.pct(s.right,s.n))}</td>${t.kind==='mock'?`<td>${s.p?s.p.need:''}</td><td>${s.p?mk(s.p.pass?'strong':'weak')+(s.p.pass?T('Pass'):T('Not a pass yet')):''}</td>`:''}</tr>`).join('')}</tbody></table>
  ${only?`<p class="s">${T('Only the questions that were missed.')}</p>`:''}${sheet.gone?`<p class="s">${plural(sheet.gone,'One question of this test is not on the site any more.','{n} questions of this test are not on the site any more.')}</p>`:''}
  <p class="s key">${mk('strong')}${T('Right')} ${mk('weak')}${T('Missed')}${sheet.picks?'':'. '+T('Which answers were picked was not kept for this test.')}</p>

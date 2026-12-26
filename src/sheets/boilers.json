@@ -1,0 +1,32 @@
+{
+"name": "Follow hot water around a loop",
+"goal": "Read a boiler loop cold and hot, find its flow, then change it and see what happens.",
+"min": 90, "team": "In groups of three", "power": "covers",
+"skills": ["hot-04"],
+"need": ["A hot water boiler that burns at one rate, with two branches and zone valves", "A pump with more than one speed, and its manual", "Six pipe clamp thermometers", "A watch, and a lock and a tag for each of you", "A working carbon monoxide alarm"],
+"first": ["The pipes burn. Clamp them cold, everybody’s lock and tag on. The clamps stay on until it is cool again.", "Open no valve, no vent, no drain.", "Gas smell, steam, an alarm, or a relief valve that blows: touch no switch, everybody goes out, call from outside."],
+"pic": {"stop": "water-carries-the-heat", "view": {"at": [0.2, 3.5, -0.5], "yaw": -8, "pitch": 7, "dist": 16.8}, "hide": ["boilerWall", "houseFrame", "roomWall", "roomWindow1", "roomWindow2", "outdoorSensor", "boilerGas", "boilerGasCock", "thermostat1", "thermostat2"], "at": [[1, "boilerGauge", -8, -11], [2, "supplyMain", 0, -16], [3, "returnPipe", 5, -12], [4, "circulator", 0, 16], [5, "zoneValve1", 9, 7]], "alt": "A boiler with its pipes, a pump and two baseboards. Five numbers show the gauge, the supply pipe, the return pipe, the pump and a zone valve", "w": 1200, "h": 800, "dots": [[1, 9.7, 43.6, 17.7, 54.6], [2, 32.4, 22.3, 32.4, 38.3], [3, 45.1, 74.9, 40.1, 86.9], [4, 42.1, 54.2, 42.1, 38.2], [5, 58.7, 54.2, 49.7, 47.2]]},
+"do": [
+ ["Boiler locked out and cool. Read the gauge (1), the relief valve’s tag and the plate. Gauge near 0? Stop, tell your teacher.", [["pc", "Pressure, cold", "psi"], ["rel", "Relief valve opens", "psi"], ["heat", "Heat output", "Btu/h"]], [["pc", "<3", "That is very little. Is there water in the loop, and does the gauge work? Ask your teacher."]]],
+ ["Clamp thermometers on supply (2), return (3) and both ends of each branch. All clear? Take off only your own lock.", []],
+ ["Your teacher turns up one thermostat. Watch the zone valve (5). When does the pump (4) start?", [["sec", "After", "s"]]],
+ ["Both thermostats call, burner on. Let the supply stop climbing. Gauge near the relief valve’s number? Tell your teacher.", [["sup", "Supply", "°F"], ["ret", "Return", "°F"], ["ph", "Pressure, hot", "psi"]], [["sup-ret", "<1", "Is the burner on? Which clamp is which?"], ["ph-pc", "<1", "Hot water needs more room, so the pressure climbs. Did the needle move at all? Tell your teacher."]]],
+ ["Read both branches.", [["a1", "Branch 1, in", "°F"], ["a2", "out", "°F"], ["b1", "Branch 2, in", "°F"], ["b2", "out", "°F"]], [["a1-a2", "<1", "Water has to leave branch 1 cooler than it came in. Check its clamps and its zone valve."], ["b1-b2", "<1", "Water has to leave branch 2 cooler than it came in. Check its clamps and its zone valve."]]],
+ ["With your teacher beside you, set the pump one speed lower. Touch only its switch. Wait again. Read with the burner on.", [["sup2", "New supply", "°F"], ["ret2", "New return", "°F"]], [["(sup2-ret2)-(sup-ret)", "<0", "With less flow the drop gets bigger. Wait a little longer, then read again."]]]
+],
+"sum": [
+ ["gpm", "Flow", "heat/(500*(sup-ret))", "gpm", [["<2", "That is hardly any water. Write the output in full, such as 60,000, and check which clamp is which."], [">40", "That is a lot for one small pump. Is the burner on, and do the clamps sit tight?"], ["2..40", "That many gallons go around every minute, as long as the burner stays on."]], 1],
+ ["gpm2", "Flow, slower pump", "heat/(500*(sup2-ret2))", "gpm", [["<1", "That is hardly any water. Write the output in full, such as 60,000, and check which clamp is which."], [">40", "That is a lot for one small pump. Is the burner on, and do the clamps sit tight?"], ["1..40", "Compare it with your first flow. It should be less."]], 1],
+ ["even", "Branch 1 against branch 2", "(a1-a2)/(b1-b2)", "times", [["<0.05", "Water has to leave a branch cooler than it came in. Check the clamps, and that both zone valves are open."], ["<0.8", "Branch 2 cools its water more. It gets less water, or its room takes more heat."], [">1.25", "Branch 1 cools its water more. It gets less water, or its room takes more heat."], ["0.8..1.25", "Both branches cool their water about the same."]], 1]
+],
+"ask": [
+ ["What did the slower pump do to the drop between supply and return? Which room do you check first, and why?", "The drop got bigger. Less water goes around, so each gallon gives off more heat. Check the last room on the branch that comes back coolest, because it gets the coolest water."],
+ ["How far did the pressure climb from cold to hot, and how much is left before the relief valve opens? What if it was close?", "Take the hot number from the valve’s number. Little left, and the gauge was right when cold? The expansion tank is too small, or it lost its air. Too high when cold already? Too much water got in. The relief valve is not the fault."]
+],
+"teacher": {
+ "set": ["Take the heat output from the plate or the manual, not the input. A boiler that turns its flame down shows its rate on its screen.", "Read in the pump’s manual if its speed may be changed while it runs. If not, shut it off first. A one-speed pump? Close a valve on the return a little yourself, and sign “With help”.", "The flow is right only while the burner stays on and the temperatures stand still. On a small loop the burner goes off and on, and then the flow comes out too high.", "Run the loop once yourself the day before, so it is cool for class. Test the alarm. Take the clamps off when it is cool again. If it overheats, close a gas valve away from it and leave the pump on."],
+ "good": ["In one maker’s manual, 12 psi is typical for a cold home loop. Its relief valves open at 30 or 50.", "Hot water heat runs at about 170 to 200°F.", "One maker’s zone valve needs about 15 seconds to open.", "60,000 Btu/h with a drop of 20 degrees is 6 gpm. With a drop of 10 it is 12. One cast iron boiler wants its water back at 130°F or more."],
+ "watch": ["They use the input from the plate, and the flow comes out too high.", "They read while the water is still warming up.", "They touch a pipe to see if it is hot.", "They blame a relief valve that drips when the loop is hot. Look at the expansion tank first."]
+},
+"src": [["sugarman-2007", "p. 23, 47, 64 and 65"], ["wm-cgi4", "p. 5, 13, 21, 33 and 47"], ["resideo-v8043", "p. 2, 5 and 6"], ["lochinvar-noble", "p. 3 and 77"], ["cfr29-1910-333", "(a)(1) and (b)(2)"]]
+}

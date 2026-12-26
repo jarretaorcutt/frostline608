@@ -627,11 +627,15 @@
       "The pump pushes on the water. What does the gauge say about the refrigerant side?",
       "The purge takes gas off the condenser. Does that close a hole in a tube down here?"
      ],
-     "why": "The refrigerant side is in a vacuum and the pumped water is above the pressure of the air. So water goes in, where it makes acid and rust. Shut the machine down and call a tech who knows chillers.",
+     "why": "The refrigerant side is in a vacuum and the pumped water is above the pressure of the air. So water goes in. With refrigerant and oil it can make acid, and steel rusts. Shut the machine down and call a tech who knows chillers.",
      "src": [
       [
        "afpam-32-7089",
        "p. 73"
+      ],
+      [
+       "rheem-rp14",
+       "p. 24: water with refrigerant and oil makes acid"
       ]
      ],
      "skill": "big-08"

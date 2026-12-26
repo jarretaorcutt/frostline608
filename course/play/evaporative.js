@@ -55,7 +55,7 @@ Rig.lesson({
   scene:{...gauged,air:true,read:['db','rh','out']},view:{at:[-4,4.2,0],yaw:-54,pitch:6,dist:11.5},start(c){tidy(c)},
   slide:{ask:'Raise the wet bulb until the cooler cannot get its air below 80°F.',label:'Outdoor wet bulb',min:68,max:82,step:1,from:68,best:76,unit:'°F',digits:0,key:'wb',goal:(v,n)=>n.out>=79.9||'The air is still below 80. Let the storm get closer.'},
   async play(c){await c.set({wb:76},500);c.tell('At a 76°F wet bulb: 105 − 0.80 × 29 = 82°F.');await c.wait(3800);await c.set({db:90,rh:75},1500);c.tell(`Now a sticky day on the Gulf Coast, 90°F. The cooler takes off ${n0(c.sys.now.drop)} degrees and adds more damp.`);await c.wait(4600)},
-  why:'<p>The customer says it quit working. <b>Nothing broke. The air outside changed.</b> These coolers belong in dry country. There they use about 70% less energy than a regular air conditioner. They cannot take moisture out of a house.</p>'},
+  why:'<p>The customer says it quit working. <b>Nothing broke. The air outside changed.</b> These coolers belong in dry country. With no compressor to run, they need much less electricity than a regular air conditioner. They cannot take moisture out of a house.</p>'},
 
  {title:'White crust',say:'<p>Only pure water evaporates. The minerals stay behind. This house has <b>hard water</b>, which carries a lot of minerals, and someone shut the small drain valve.</p>',
   scene:{...gone,air:true,read:['reach','out']},view:{at:[-3.8,4.1,.2],yaw:-40,pitch:8,dist:10.5},start(c){tidy(c,{bleed:false})},

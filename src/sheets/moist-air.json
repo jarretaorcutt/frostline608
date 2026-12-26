@@ -1,0 +1,32 @@
+{
+"name": "Find the dew point and test the drain",
+"goal": "See which pipe sweats here, and make sure the water gets out of the unit.",
+"min": 60, "team": "In pairs", "power": "covers",
+"skills": ["air-02", "air-03"],
+"need": ["An air handler with a drain trap", "A sling psychrometer, its chart and distilled water", "A pipe clamp thermometer and a tape measure", "A manometer with a static probe", "A jug of water, a bucket, a towel, tissue, goggles and gloves", "A lock and a tag for each of you"],
+"first": ["Swing the psychrometer well clear of people.", "Never pull old covering off a pipe. It can hold asbestos.", "Everybody’s own lock and tag go on the switch. Take off only your own, when all are clear.", "Goggles and gloves for the drain."],
+"pic": {"stop": "follow-the-drop", "view": {"at": [0.85, 2.66, 1.1], "yaw": -15, "pitch": 5, "dist": 5.0}, "run": "const t=rig.part('trap');t.children[0].material=Rig.skin('glass',{color:'#5f7f92',clear:.42,rough:.2});t.children[1].material=Rig.skin('glass',{color:'#1583dd',clear:.95,rough:.1});for(const n of ['drainEnd','fillCap'])rig.part(n).traverse(o=>{if(o.isMesh)o.material=Rig.skin('plastic',{color:'#aab6bd'})})", "at": [[1, [1.03, 3.2, 0.9], 9, -13], [2, [0.54, 3.08, 1.15], -13, -3], [3, [0.98, 2.92, 1.2], 13, 7], [4, "fillCap", -11, -13], [5, [1.18, 2.2, 1.2], 13, -3]], "alt": "A drain under a cooling coil with five numbers: the pull next to the pan, the drain of the pan, the outlet of the trap, the cap, and the end of the drain", "w": 1200, "h": 800, "dots": [[1, 61.9, 15.4, 52.9, 28.4], [2, 29.7, 30.1, 42.7, 33.1], [3, 66.8, 46.7, 53.8, 39.7], [4, 32.1, 11.2, 43.1, 24.2], [5, 71.4, 65.3, 58.4, 68.3]]},
+"do": [
+ ["Wet the sock. Swing it until the wet number stops falling.", [["db", "Dry bulb", "°F"], ["wb", "Wet bulb", "°F"]], [["db-wb", "<1", "The wet bulb should be lower, unless the air is almost full of water. Wet the sock and swing again."], ["db-wb", ">50", "That gap is too big. Read both thermometers again."]]],
+ ["Find that air on the chart. Go straight left to the top curve and read down.", [["rh", "Humidity", "%"], ["dew", "Dew point", "°F"]], [["dew-wb", ">0", "The dew point can’t be above the wet bulb. Start again, straight left."], ["dew", "<1", "The chart does not go that low. Start again and go straight left."], ["rh", ">100", "Air can’t be more than full. Read the humidity again."]]],
+ ["Guess first: will a cold pipe sweat here? Then clamp a thermometer on a bare spot and look.", [["guess", "Your guess", ""], ["pipe", "Cold pipe", "°F"], ["look", "Wet or dry", ""]], [["pipe", "<15", "At that temperature it would be white with ice. Read the thermometer again."]]],
+ ["With the fan on, read the pull next to the pan (1), at your teacher’s test hole. Hold a strip of tissue at the end (5).", [["pull", "Pull", "in. wc"], ["tis1", "The tissue", ""]], [["pull", "<0.01", "No pull? Check fan, tube, zero. Leave off the minus sign."], ["pull", ">40", "No fan here pulls that hard. Set the meter to in. wc."]]],
+ ["Lock out. Try the fan: it stays off. Measure from the pan’s drain (2) down to the trap’s outlet (3).", [["drop", "Drop", "inches"]], [["drop", "<0.1", "The outlet has to sit lower than the drain of the pan. Measure again."]]],
+ ["Take off the cap (4). Pour water in until it runs out at the end (5). Put the cap back on. Wipe up every spill.", []],
+ ["Locks off. Your teacher turns the fan on. Hold the tissue at the end (5) again.", [["tis2", "The tissue now", ""]]]
+],
+"sum": [
+ ["gap", "Pipe above the dew point", "pipe-dew", "°F", [["-2..2", "Too close to call. Trust your eyes: is the pipe wet?"], ["<-2", "Colder than the dew point, so a bare pipe should sweat. Does yours?"], ["2..200", "Warmer than the dew point, so it should stay dry. Does yours?"]]],
+ ["spare", "Drop to spare", "drop-pull", "inches", [["<0.1", "The fan pulls too hard for this trap. The pan can’t drain."], ["0.1..60", "The drop beats this pull. A loaded filter makes the fan pull harder, so more is better."]], 1]
+],
+"ask": [
+ ["Look at your dew point and your pipe. What could make a dry pipe sweat next week?", "More water in the air raises the dew point: a damp day, cooking, or a door left open. A colder pipe does it too. Once the pipe is below the dew point, it sweats."],
+ ["What did the tissue do before you poured, and what after? What was wrong?", "The trap was dry, so the fan pulled air in through the drain. Water then stays in the pan until it spills. From a waste pipe, sewer gas can come in too. A full trap stops the air. Does the tissue still move? Then the trap is too shallow for this pull."]
+],
+"teacher": {
+ "set": ["Use an air handler with the fan after the coil, so the fan pulls on the pan. A fan before the coil pushes on it instead.", "Make the test hole next to the pan with the power locked out, and look behind the metal first.", "Empty the trap before class. Then the tissue shows the difference.", "No cooling today? A metal can of ice water works as the cold pipe."],
+ "good": ["Air at 75°F and 50% humidity has a wet bulb near 62.5°F and a dew point near 55°F.", "At 50% humidity, metal has to be about 20°F colder than the air before it sweats. At 90%, about 3 degrees is enough.", "One maker wants the trap’s outlet at least 2 inches below the drain on the unit. The pipe after it falls at least 1/8 inch per foot. In any unit, the drop has to be bigger than the pull.", "With a good trap, the tissue hangs still."],
+ "watch": ["They use a dry sock or swing too slowly. One book asks for air faster than 900 feet a minute.", "They follow a slanted line on the chart instead of going straight left.", "They measure down to the bottom of the dip instead of the outlet.", "They leave the cap off. Then the fan pulls air in there, as if there were no trap. The tissue at the end hangs still and does not show it."]
+},
+"src": [["sugarman-2007", "p. 26, 27 and 34"], ["epa-moisture-2013", "p. 14 to 16, 61 and 101"], ["bosch-sv", "p. 8, figure 3"], ["ashrae62-2001-t", "section 5.11.3"], ["cfr29-1910-333", "paragraphs (a)(1) and (b)(2)"], ["cfr29-1910-1001", "paragraphs (b) and (j)(2)"]]
+}

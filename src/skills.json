@@ -327,7 +327,11 @@
    "trade": "Saturation and the pressure-temperature chart",
    "level": "first",
    "stored": 14,
-   "maps": {},
+   "maps": {
+    "epa608": [
+     "type3-cycle-2"
+    ]
+   },
    "part": {
     "epa608": [
      "type1-recover-1",
@@ -924,6 +928,7 @@
     "epa608": [
      "core-environment-1",
      "core-environment-2",
+     "core-environment-3",
      "core-environment-4",
      "core-environment-5",
      "core-environment-6",
@@ -934,9 +939,6 @@
     ]
    },
    "part": {
-    "epa608": [
-     "core-environment-3"
-    ],
     "epa609": [
      "82.40(a)(2)(ii)"
     ]
@@ -1158,12 +1160,8 @@
     "epa608": [
      "core-law-3",
      "core-law-5",
+     "core-law-6",
      "core-rules-7"
-    ]
-   },
-   "part": {
-    "epa608": [
-     "core-law-6"
     ]
    },
    "src": [
@@ -1419,6 +1417,7 @@
    "stored": 12,
    "maps": {
     "epa608": [
+     "type2-rates-3",
      "type2-rates-4",
      "type3-leaks-4",
      "type3-leaks-5"
@@ -1426,8 +1425,7 @@
    },
    "part": {
     "epa608": [
-     "type2-rates-2",
-     "type2-rates-3"
+     "type2-rates-2"
     ]
    },
    "src": [
@@ -1841,13 +1839,9 @@
    "maps": {
     "epa608": [
      "core-safety-5",
+     "core-safety-6",
      "type2-leaks-2",
      "type2-leaks-3"
-    ]
-   },
-   "part": {
-    "epa608": [
-     "core-safety-6"
     ]
    },
    "src": [
@@ -2147,8 +2141,16 @@
    "maps": {},
    "src": [
     [
+     "ashrae-journal-a2l-2021",
+     "p. 30, on left-hand threads"
+    ],
+    [
+     "ashrae-unep-classes",
+     "Hazard Classification"
+    ],
+    [
      "cfr49-173-301",
-     ""
+     "paragraph (f)(2)"
     ]
    ]
   },
@@ -3172,12 +3174,14 @@
      "type3-recover-2",
      "type3-recover-3",
      "type3-recover-4",
+     "type3-recover-5",
+     "type3-levels-1-1",
+     "type3-levels-1-4",
      "type3-levels-1-5"
     ]
    },
    "part": {
     "epa608": [
-     "type3-recover-5",
      "type3-levels-1-2",
      "type3-cycle-2"
     ]
@@ -3484,6 +3488,7 @@
      "refrigerants/look-inside-r-22"
     ],
     "core-environment-3": [
+     "exam/core-82",
      "refrigerants/count-the-green-ones"
     ],
     "core-environment-4": [
@@ -3527,7 +3532,8 @@
      "sim/q-2"
     ],
     "core-law-6": [
-     "exam/core-17"
+     "exam/core-17",
+     "exam/core-80"
     ],
     "core-law-7": [
      "exam/core-14",
@@ -3679,7 +3685,8 @@
      "bench-repair/pick-your-gas"
     ],
     "core-safety-6": [
-     "exam/core-65"
+     "exam/core-65",
+     "exam/core-81"
     ],
     "core-shipping-1": [
      "exam/core-69",
@@ -3766,7 +3773,8 @@
      "exam/type2-14"
     ],
     "type2-rates-3": [
-     "exam/type2-20"
+     "exam/type2-20",
+     "exam/type2-49"
     ],
     "type2-rates-4": [
      "exam/type2-21"
@@ -3873,7 +3881,8 @@
     "type3-rates-1": [
      "exam/type2-10",
      "exam/type2-12",
-     "refrigerants/check-2"
+     "refrigerants/check-2",
+     "exam/type3-40"
     ],
     "type3-rates-2": [
      "exam/type3-11",
@@ -3896,7 +3905,8 @@
      "chillers/before-you-open-it-up"
     ],
     "type3-recover-5": [
-     "exam/type3-18"
+     "exam/type3-18",
+     "exam/type3-44"
     ],
     "type3-charge-1": [
      "exam/type3-03",
@@ -3906,7 +3916,8 @@
      "exam/type3-20"
     ],
     "type3-levels-1-1": [
-     "exam/type3-31"
+     "exam/type3-31",
+     "exam/type3-45"
     ],
     "type3-levels-1-2": [
      "exam/type3-02",
@@ -3916,6 +3927,9 @@
     ],
     "type3-levels-1-3": [
      "exam/type3-31"
+    ],
+    "type3-levels-1-4": [
+     "exam/type3-42"
     ],
     "type3-levels-1-5": [
      "exam/type3-24",
@@ -3941,27 +3955,20 @@
      "exam/core-27",
      "exam/type3-26",
      "exam/type3-34",
-     "exam/type3-35"
+     "exam/type3-35",
+     "exam/type3-43"
     ],
     "type3-safety-1": [
      "exam/type2-47",
      "exam/type3-37",
-     "exam/type3-39"
+     "exam/type3-39",
+     "exam/type3-41"
     ],
     "type3-safety-2": [
      "exam/type3-38"
     ]
    },
-   "holes": {
-    "core-environment-3": "We ask which one harms ozone more. We do not ask which family R-12, R-22 and R-134a belong to.",
-    "core-law-6": "We ask how big the fine can get, and take “tens of thousands of dollars or more a day”. We do not ask for the figure.",
-    "core-safety-6": "We ask about the regulator. The relief valve is only in the explanation.",
-    "type2-rates-3": "We ask what the tech leaves with the owner. We do not ask how long the owner keeps the records.",
-    "type3-recover-5": "We ask what the cut-out protects. We do not ask at what pressure it works.",
-    "type3-levels-1-1": "We ask about a leaking chiller on its way to scrap. We do not ask about a tight one.",
-    "type3-levels-1-4": "Nothing here asks if a small charge changes how deep you go on a low-pressure chiller.",
-    "type3-cycle-2": "We ask what a wrong pressure means. We do not ask anyone to read the pressure of R-123 off a chart."
-   }
+   "holes": {}
   },
   "epa609": {
    "title": "Section 609 test subject material for motor vehicle air conditioning (40 CFR 82.40(a)(2))",

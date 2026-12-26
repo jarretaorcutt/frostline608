@@ -1,0 +1,31 @@
+{
+"name": "Shut it off and prove it dead",
+"goal": "Before anybody touches a wire: every feed locked, every wire read, the capacitor empty.",
+"min": 40, "team": "In pairs, with your teacher", "power": "off", "lesson": "electricity", "ahead": true,
+"skills": ["saf-01"],
+"need": ["A single-phase unit with a disconnect your lock fits", "For each feed: a group hasp, your own lock, a DO NOT TURN ON tag with your name", "For your teacher: lock, rated gloves, eye protection, CAT III 600 V meter, resistor"],
+"first": ["The cover stays on until your teacher opens it.", "Until your teacher has read zero everywhere, treat it all as live.", "Rings, watches and chains off."],
+"pic": {"stop": "zero-is-that-enough", "view": {"at": [-0.12, 1.36, 0.1], "yaw": 7, "pitch": 6, "dist": 6.1}, "hide": ["ampClamp", "outlet"], "at": [[1, "disconnect", -10, -9], [2, "contactor", -9, -14], [3, "capacitor", 10, -12]], "alt": "An outdoor unit with its electrical compartment open and three numbers: the disconnect with a lock and a tag, the contactor and the capacitor", "w": 1200, "h": 800, "dots": [[1, 17.3, 21.8, 27.3, 30.8], [2, 43.4, 20.4, 52.4, 34.4], [3, 70.5, 33.4, 60.5, 45.4]]},
+"do": [
+ ["Find everything that feeds this unit. The 24 volts may come from indoors.", [["f1", "Feed 1", ""], ["f2", "Feed 2", ""]]],
+ ["Thermostat off. Pull the disconnect (1). You, your partner and your teacher each lock and tag every feed.", []],
+ ["With your teacher: thermostat to cooling, wait 7 minutes. Nothing may start. Then turn it off again.", []],
+ ["Stand back. Your teacher opens the cover, tries the meter on something live, and reads the contactor (2).", [["k1", "Known live", "V"], ["ll", "L1 to L2", "V"], ["g1", "L1 to ground", "V"], ["g2", "L2 to ground", "V"]], [["k1", "<20", "The meter does not see the live thing. Get another meter. Until then no zero counts."], ["ll", ">1", "Something still feeds this unit. Hands off. Find the other feed, lock it, and test again."], ["g1", ">1", "Something still feeds this unit. Hands off. Find the other feed, lock it, and test again."], ["g2", ">1", "Something still feeds this unit. Hands off. Find the other feed, lock it, and test again."]]],
+ ["Your teacher reads T1, T2 and the thermostat wires, then tries the meter on the same live thing again.", [["t1", "T1 to ground", "V"], ["t2", "T2 to ground", "V"], ["rc", "R to C", "V"], ["k2", "Known live, again", "V"]], [["t1", ">1", "Something still feeds this unit. Hands off. Find the other feed, lock it, and test again."], ["t2", ">1", "Something still feeds this unit. Hands off. Find the other feed, lock it, and test again."], ["rc", ">1", "Something still feeds this unit. Hands off. Find the other feed, lock it, and test again."]]],
+ ["Your teacher reads the capacitor (3) on DC volts, drains both sides through the resistor, and reads again.", [["hb", "HERM, before", "V"], ["ha", "HERM, after", "V"], ["fb", "FAN, before", "V"], ["fa", "FAN, after", "V"]], [["ha", ">2", "Still charged. Hands off. Your teacher drains it again and looks at the resistor."], ["ha", "<-2", "Still charged. Hands off. Your teacher drains it again and looks at the resistor."], ["fa", ">2", "Still charged. Hands off. Your teacher drains it again and looks at the resistor."], ["fa", "<-2", "Still charged. Hands off. Your teacher drains it again and looks at the resistor."]]],
+ ["Cover on, everybody clear. Take off only your own lock and tag. Your teacher turns the power on.", []]
+],
+"sum": [
+ ["same", "The meter lost", "100*(k1-k2)/k1", "%", [["-5..5", "It read about the same before and after. Now the zeros count."], [">5", "The meter or the outlet changed on the way. The zeros prove nothing yet. Start over."], ["<-5", "The meter or the outlet changed on the way. The zeros prove nothing yet. Start over."]]]
+],
+"ask": [
+ ["The disconnect outside is locked. The contactor snaps in anyway. How can that be?", "Its coil runs on 24 volts, and here they come from a transformer indoors. Shut that feed off, lock it too, and test again."],
+ ["Why does the meter go back to something live at the end?", "A dead meter reads zero on everything. Only a meter that still reads the live thing afterward has proved the zeros."]
+],
+"teacher": {
+ "set": ["Every student brings a lock with one key, and you bring yours. They all go on one group hasp at each disconnect.", "You are the qualified person here. The try-out, the meter, the first look inside and the capacitor are yours. Use the resistor the unit’s manual names, with insulated clips.", "Show it once on a unit with a second feed, such as an outdoor unit whose 24 volts come from the air handler.", "Sign With help for this sheet. Alone waits until they have done the meter part themselves with you beside them."],
+ "good": ["Every reading at the contactor and on the thermostat wires is zero.", "The capacitor falls to about zero on DC volts, C to HERM and C to FAN. If it does not fall, the resistor is broken or not touching."],
+ "watch": ["The thermostat is not a disconnect. Neither is a door switch.", "A single-pole contactor leaves one leg live at the motor while the unit rests.", "The dial stands on AC when they look for the charge. What is left in a capacitor is DC.", "Some units and thermostats hold a start back for up to 7 minutes. A quiet unit proves nothing before that. A blank screen is fine."]
+},
+"src": [["cfr29-1910-333", "paragraphs (b)(2) and (c)(8)"], ["cfr29-1910-334", "paragraph (c)"], ["cfr29-1910-147", "paragraph (f)(3)"], ["carrier-service", "p. 12 and 13"], ["goodman-rs6200007", "p. 50"], ["bk-392", "p. 23"]]
+}

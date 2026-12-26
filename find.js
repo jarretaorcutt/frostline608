@@ -110,7 +110,7 @@ function find(text,{here='',only=null,most=60}){
   full.sort((a,b)=>b[0]-a[0]).slice(0,8).forEach(([,v])=>tries.push(Object.assign(t.map((x,k)=>[k===t.length-1?v:x]),{half:1})))}
  for(const list of tries)for(let a=0;a<list.length;a++)for(let b=a+1;b<=Math.min(list.length,a+6);b++){const w=list.slice(a,b).flat(),share=(b-a)/list.length;if(share<1&&b-a<2&&w[0].length<3||list.half&&b<list.length)continue;for(const i of L.M.get(mark(w))||[]){const o=S.get(i)||S.set(i,{s:0,m:b-a,n:0,b:0}).get(i);o.b=Math.max(o.b,(NAME[L.kind[i]]||20)*(list.half?.62:.94)*Math.pow(share,b-a>1?.75:1.5)+(/ !( pic:\d+)?$/.test(L.rows[i])?16*share:0))}}
  const need=t.length<3?t.length:Math.ceil(t.length*.6);let whole=false;for(const o of S.values())if(o.m>=need||o.b>20){whole=true;break}
- const out=[];for(const [i,o] of S){if(whole&&o.m<need&&o.b<20)continue;const k=L.kind[i];o.t=o.s*Math.pow(o.m/t.length,1.4)/Math.sqrt(t.length)*1.5+LIFT[k]+o.b;out.push([i,o])}
+ const out=[];for(const [i,o] of S){if(whole&&o.m<need&&o.b<20)continue;const k=L.kind[i];o.t=o.s*Math.pow(o.m/t.length,1.4)/Math.sqrt(t.length)*1.5+(k==='page'&&L.rows[i].includes('|lab-sheets.html#')?3:LIFT[k])+o.b;out.push([i,o])}
  out.sort((a,b)=>b[1].t-a[1].t);const total=out.length;
  const count={};for(const [i] of out)count[L.kind[i]]=(count[L.kind[i]]||0)+1;
  // The names are only compared for the best of them.

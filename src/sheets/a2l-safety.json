@@ -1,0 +1,34 @@
+{
+"name": "Make an A2L unit safe before any flame",
+"goal": "Clear the room, the power, the refrigerant and the air before anybody lights a torch.",
+"min": 90, "team": "In threes or fours", "power": "off",
+"skills": ["a2l-04"],
+"need": ["A2L split system, indoor unit", "Own locks, tags: do not turn on", "A2L detector and reference leak", "Recovery machine, A2L recovery cylinder, scale", "Nitrogen, regulator, relief valve, pump", "Fan, tape, extinguisher, goggles, gloves"],
+"first": ["This gas can burn. No flame on this sheet, not even at the end.", "Detector alarms, or it hisses? Touch no switch. Everybody goes out.", "Only a Section 608 Type II or Universal card holder moves a hose.", "Goggles and gloves stay on until the last hose is off."],
+"pic": {"stop": "push-out-what-is-left", "view": {"at": [1.75, 2.65, -1.95], "yaw": -38, "pitch": 15, "dist": 17.8}, "run": "c.data.P.wall.visible=false;rig.world.traverse(o=>{if(o.userData.part==='roomFloor')o.traverse(q=>{const m=q.material;if(m&&m.roughness!==undefined){m.roughness=1;m.metalness=0;m.envMapIntensity=.4;if(m.clearcoat)m.clearcoat=0;m.needsUpdate=true}})});rig.shade()", "at": [[1, "leakDetector", -3, 17], [2, "burner", 13, 15], [3, "a2lPlate", 16, -9], [4, "oldJoint", -13, -11], [5, [6.1, 0.15, 3.1], -12, -17]], "alt": "A utility room with its door open: a gas water heater, an indoor unit with a plate, a nitrogen cylinder, an extinguisher and a leak detector on the floor. A blue hose leads outdoors", "w": 1200, "h": 800, "dots": [[1, 39.9, 80.3, 42.9, 63.3], [2, 26.6, 82.7, 13.6, 67.7], [3, 64.2, 21, 48.2, 30], [4, 26.5, 32, 39.5, 43], [5, 84.8, 65.1, 96.8, 82.1]]},
+"do": [
+ ["Switch the detector (1) on outdoors, hold it to the reference leak, then low at the unit.", [["air0", "It says", ""]]],
+ ["Open the door and run a fan where the air is clean. Your teacher closes the gas to every flame nearby (2).", []],
+ ["Every disconnect off, indoors and outdoors. Everybody puts a lock and a tag on each. Your teacher proves it dead.", [["crew", "Working here", "people"], ["locks", "On each one", "locks"]], [["crew-locks", ">0", "Somebody has no lock on it yet. Nobody starts."]]],
+ ["Read total charge and minimum room area on the plate (3). Measure every room its air goes to. Too small? Stop.", [["charge", "Charge", "lb"], ["need", "Minimum area", "sq ft"], ["floor", "Floor measured", "sq ft"]]],
+ ["Needle off zero? Then the card holder recovers the charge into the A2L cylinder, to 0 psig. If it climbs, recover again.", [["before", "Scale before", "lb"], ["after", "After", "lb"], ["end", "Gauge", "psig"], ["later", "5 minutes later", "psig"]], [["after-before", "<0", "The scale went down? Read it again."], ["end", ">0", "Not at 0 yet. The machine keeps running."], ["later-end", ">1", "It climbs. More boils out of the oil. Recover again."]]],
+ ["Your teacher fills it with nitrogen, lets it out outdoors (5). Three times, vacuum in between.", [["fill", "Fill", "psig"]]],
+ ["Last fill streaming out: detector at the hose end (5), then low at the joint (4).", [["finds", "Finds gas at", ""]]],
+ ["Hoses off, caps on, cover on. Tag: refrigerant recovered, do not start. Everybody clear? Take off only your own lock.", []]
+],
+"sum": [
+ ["spare", "Room size", "floor/need", "times", [["<1", "Smaller than the plate allows. Stop, and ask your teacher."], [">20", "Very big. Did you measure in feet?"], ["1..20", "The door stays open and the fan on all the same."]], 1],
+ ["back", "Came back", "100*(after-before)/charge", "%", [["<0", "The scale went down? Read it again."], ["<90", "Some is missing. It leaked out before, or it is still in the unit, behind a shut valve."], ["90..110", "Close to the plate. What sits in the oil does not show here."], [">110", "More than the plate says. Was some added for long pipes? Look for a second label, and read the scale again."]]],
+ ["rest", "One fill leaves", "100*14.7/(fill+14.7)", "%", [[">60", "Hardly filled. Did the needle move at all?"], ["<10", "Is that still under the low side pressure on the plate?"]]]
+],
+"ask": [
+ ["Your gauge stood near 0 psig after the recovery. What was still in the pipes, and which step pushed it out?", "Vapor, at the pressure of the air around you, and what was still in the oil. Nitrogen and vacuum took it out, a part with every fill. So 0 psig is not empty."],
+ ["Where did the detector find gas at the end? What has to happen before anybody opens the line?", "If it found any: one more fill and vacuum, then test again. More can come out of the oil or a low spot. If it found none, it stays on, down low, and the door stays open. Your teacher says when."]
+],
+"teacher": {
+ "set": ["You or somebody with a Section 608 Type II or Universal card works the hoses and the recovery machine. You open the nitrogen. Hose end and pump outlet: outdoors, away from doors, windows and flames.", "Machine, pump, cylinder and detector are made for A2L, and a vacuum was pulled on the cylinder first. Fill it to 80 percent at most. Never oxygen or shop air in the pipes.", "They clear the room, lock out, measure and test the air. You recover and purge, so sign “With help”. Your lock stays on the empty unit. Later, relight the heater by its own label, in clear air.", "No A2L unit? Take an EMPTY trainer and a printed plate: 14 pounds, minimum room area 210 square feet. Leave step 5 out."],
+ "good": ["With ducts, a leak sensor and enough airflow, all rooms on the ducts count: 210 square feet for 14 pounds. If not, only the smallest room counts. One wall unit: about 19 square feet a pound.", "Everybody goes out at a quarter of the burning level. For R-454B that is 28,750 ppm.", "A home unit comes down to 0 psig. Wait a few minutes. If the gauge climbs, more is boiling out.", "Filled to 45 psig, one fill leaves 25 percent of what was in it, and three leave under 2. Stay under the low side pressure on the plate."],
+ "watch": ["They turn the thermostat off and call that power off. Only the locked disconnect counts.", "They switch the detector on beside the leak. Then it takes that air for clean.", "One lock hangs there for the whole group. Everybody needs their own.", "They trust the leak sensor in the unit. With the power locked out it cannot start the blower."]
+},
+"src": [["mitsubishi-mszgx", "p. EN-3, EN-11 and EN-13"], ["breeze33-r454b", "p. 4, 5, 10 and 11"], ["snapw", "further information"], ["ashrae34-2022-a", "Table 4-2"], ["cfr82-156", "paragraph (a)"], ["epatopics", "Core, Safety; Type 2"], ["cfr29-1910-333", "(b)(2)"]]
+}

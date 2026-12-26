@@ -280,7 +280,7 @@
    ],
    "deep": {
     "title": "When the target runs out",
-    "say": "<p>The sum on this step is a trade shortcut. Makers print a chart instead, and the chart wins. This one is for one maker's unit, with a <b>wet bulb</b> of 67°F. That is what a thermometer in a wet sock reads, and it follows the total heat in the air.</p><p>From 75 to 105°F outside, the shortcut runs 2 to 3 degrees above this chart. On a hotter day both shrink, because head pressure pushes more liquid through the hole. At 110°F the maker prints a dash: liquid could reach the compressor, so do not charge by superheat. The shortcut still gives a number there. Leave it alone and weigh the charge in.</p>",
+    "say": "<p>The sum on this step is a trade shortcut. Makers print a chart instead, and the chart wins. This one is for one maker's unit, with a <b>wet bulb</b> of 68°F. That is what a thermometer in a wet sock reads, and it follows the total heat in the air.</p><p>From 75 to 110°F outside, the shortcut stays within a degree of this chart. On a hotter day both shrink, because head pressure pushes more liquid through the hole. At 115°F the maker prints a dash: liquid could reach the compressor, so do not charge by superheat. The shortcut still gives a number there. Leave it alone and weigh the charge in.</p>",
     "view": {
      "at": [
       -4.55,
@@ -292,9 +292,12 @@
      "dist": 8.4
     },
     "tags": {},
+    "set": {
+     "wet": 68
+    },
     "chart": {
-     "title": "Target superheat, wet bulb 67°F",
-     "note": "The maker's chart has no number at 110°F and above.",
+     "title": "Target superheat, wet bulb 68°F",
+     "note": "The maker's chart has no number at 115°F.",
      "x": [
       "Outdoor air",
       "°F",
@@ -305,7 +308,7 @@
       "Target",
       "°F",
       0,
-      25
+      30
      ],
      "lines": [
       {
@@ -313,31 +316,35 @@
        "pts": [
         [
          75,
-         21
+         24
         ],
         [
          80,
-         18
+         21
         ],
         [
          85,
-         15
+         19
         ],
         [
          90,
-         13
+         16
         ],
         [
          95,
-         10
+         14
         ],
         [
          100,
-         8
+         12
         ],
         [
          105,
-         5
+         9
+        ],
+        [
+         110,
+         6
         ]
        ]
       },
@@ -346,11 +353,11 @@
        "pts": [
         [
          75,
-         23
+         24.5
         ],
         [
          115,
-         3
+         4.5
         ]
        ]
       }

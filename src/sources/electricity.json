@@ -120,5 +120,15 @@
   "url": "https://www.ecfr.gov/current/title-24/section-3280.811",
   "opened": "2026-12-24",
   "note": "How the electrical load of a manufactured home is added up"
+ },
+ "goodman-gms8": {
+  "title": "GMS8, GDS8 and GHS8 gas fired warm air furnace: installation and operating instructions (IO-242D)",
+  "short": "Goodman GMS8 furnace manual",
+  "by": "Goodman Manufacturing Company",
+  "year": 2006,
+  "kind": "maker",
+  "url": "https://s3.amazonaws.com/s3.supplyhouse.com/manuals/1249544712473/Goodman-GMS8-GDS8-GHS8-Furnace-Installation%20Instructions-Instructions.pdf",
+  "opened": "2026-12-26",
+  "note": "How to read a small current: ten turns around the clamp, then divide by 10"
  }
 }

@@ -5,13 +5,16 @@
    const a=Record.open('lesson','cycle');                      the one they left open, or null
    a.answer({id:'cycle/find-the-pump',skill:'cyc-02',ok:true,tries:1});      the first answer to a question is the one that counts. Later ones only raise `tries`
    a.place({step:4});   a.end();   a.end({score:87});   a.end({of:12}) when only the end tells how many there were;   a.end({left:true}) closes it unfinished
+   const a=Record.late(id);                                   a try that is over, for a follow-up answer that comes later. It keeps its score and its time
    Record.begin({...,part:true})                              practice on a few steps of something they already finished. It counts for skills, never as a try of the whole thing: it always has left:true and part:true, and no end event
    Record.tries({kind,ref})   Record.best(kind,ref)   Record.last()   Record.skills()   Record.who({name,class})
    Record.misses(kind,ref)                                    {all,left}: what the last finished try got wrong, and what of that is still not right
-   Record.save() gives the text of a file.  Record.read(text) looks inside one.  Record.load(text) adds one to this browser.  Record.blend([tries,tries]) puts several records of one person in order.
+   Record.save() gives the text of a file. Record.save([a try, ...]) is only those, and no name.  Record.read(text) looks inside one.  Record.load(text) adds one to this browser.  Record.blend([tries,tries]) puts several records of one person in order.
    Record.wipe({kind,ref}) or {ids:[...]}, or Record.wipe() for all.
    Record.after(box,{kind,ref})                               what stands under finished work: that it is kept, and the way back to a teacher's list. When it is not kept, a loud word and a button. after.js draws it
    Record.download() saves the file, and Record.file() is the name it gets.
+   Record.school                                              {pass,p,at,on,here} when a school's system opened this page, and school.js is on its way. Otherwise null. p: what the pass says
+                                                              on: the page its link led to. here: the page this is, before any script changes the address
    Record.on('answer'|'end'|'change',f)   Record.saving: 'yes', 'full' (new work is kept, but the oldest tries lost their details to make room) or 'no' (new work is NOT kept: say so, and offer the file)
 
    A try: {id,kind,ref,title,of,start,end,used,place,items:[{id,skill,ok,tries,pick}],n} and, when you ask for it, also {right,done,score,extra,open}. `used` is seconds with the page in front of them.
@@ -21,6 +24,12 @@
 (function(root){
 'use strict';
 const PRE='frostline-try-',META='frostline-record-1',DAY=864e5,doc=root.document;
+/** The five-minute tour (demo.js) shows the real pages in a frame of this name. What a visitor presses in there must not mix with the record this browser keeps, so each page in the tour gets a memory of its own, gone when the page closes. Only the choice of sound comes along. The bar with the menu goes too (menu.css), because the tour has one. */
+const toured=root.name==='frostline-demo'&&!!root.parent&&root.parent!==root;
+if(toured){
+ const m=new Map;try{const s=root.localStorage.getItem('frostline-sound');if(s)m.set('frostline-sound',s)}catch{}
+ try{Object.defineProperty(root,'localStorage',{configurable:true,value:{getItem:k=>m.get(String(k))??null,setItem(k,v){m.set(String(k),String(v))},removeItem(k){m.delete(String(k))},clear(){m.clear()},key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}catch{}
+ doc?.documentElement?.classList.add('toured')}
 let box=null;try{box=root.localStorage||null}catch{}
 const get=k=>{try{return box.getItem(k)}catch{return null}},put=(k,v)=>{try{box.setItem(k,v);return true}catch{return false}},drop=k=>{try{box.removeItem(k)}catch{}};
 const keys=()=>{const l=[];try{for(let i=0;i<box.length;i++)l.push(String(box.key(i)))}catch{}return l};
@@ -81,14 +90,26 @@ const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9).
 let hand=null;
 /** after.js has the words and the buttons for the end of a lesson, and for a browser that keeps nothing. It is fetched when it is needed. */
 const src=doc?.currentScript?.src;let aid=null,warned=false;
-const help=f=>{if(!src)return;aid??=new Promise((ok,no)=>{const s=doc.createElement('script');s.src=src.replace(/record\.js.*$/,'after.js');s.onload=()=>ok(root.After);s.onerror=no;doc.head.append(s)});aid.then(f).catch(()=>{})};
-function live(t,saved){
+const bring=file=>new Promise((ok,no)=>{const s=doc.createElement('script');s.src=src.replace(/record\.js.*$/,file);s.onload=ok;s.onerror=no;doc.head.append(s)});
+const help=f=>{if(!src)return;aid??=bring('after.js').then(()=>root.After);aid.then(f).catch(()=>{})};
+/** Opened from a school's own system: a pass stands after the # (school.js explains it). The pass goes out of the address before any other script reads it, and stays in this tab only. p: what the pass says. */
+const unpack=s=>{try{return obj(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))))}catch{return{}}};let had='';
+function school(){
+ if(!src||!root.location||toured)return null;const at=root.location,K='frostline-school',m=/^#school=([\w-]{20,})(?:~([^]*))?$/.exec(at.hash);let s=null;
+ try{s=parse(root.sessionStorage.getItem(K))}catch{}
+ if(m){s={pass:m[1],at:Date.now(),on:at.pathname+at.search+(m[2]?'#'+m[2]:'')};try{root.sessionStorage.setItem(K,JSON.stringify(s))}catch{}root.history.replaceState(null,'',s.on)}
+ if(!s?.pass)return null;s.p=unpack(s.pass);s.here=at.pathname+at.search+at.hash;if(m&&root.parent!==root)had=str(s.p.had,4000);bring('school.js').catch(()=>{});return s}
+/** What a school's system kept of this student's open try comes in as the newest one, ahead of what somebody else left open on this computer. Only inside a course: a link in a mail must not be able to write in anyone's record. */
+function take(text){
+ const f=look(text),t=f.ok&&f.tries.length===1&&f.tries[0];if(!t||t.end||t.part||!count(t).done&&!t.place)return;
+ for(const o of all())if(o.id!==t.id&&o.kind===t.kind&&o.ref===t.ref&&!o.end)shut(o);const m=join(t,T.get(t.id));m.n=++top;write(m)}
+function live(t,saved,late){
  let part=0;
  /** Look at what another tab wrote, change it, write it back, all in one go. Wiped in another tab: an answer starts a new try, and there is nothing to end. */
  const change=(f,more)=>{
   if(saved&&get(PRE+t.id)===null){const {kind,ref,title,of,part:p}=t;t=clean({kind,ref,title,of,part:p,id:uid(),start:Date.now()});saved=false;if(!more)return false}
   t=join(t,clean(parse(get(PRE+t.id))));if(!saved&&!t.part&&!T.has(t.id))for(const o of all())if(o.kind===t.kind&&o.ref===t.ref&&!o.end)shut(o);
-  part+=spent();t={...t,used:t.used+Math.floor(part),n:++top};part%=1;f();saved=write(t)!=='no';hand=me;if(!saved&&!warned){warned=true;help(A=>A.warn())}return true};
+  part+=late?0:spent();t={...t,used:t.used+Math.floor(part),n:++top};part%=1;f();saved=write(t)!=='no';hand=me;if(!saved&&!warned){warned=true;help(A=>A.warn())}return true};
  const me={get id(){return t.id},get data(){return view(T.get(t.id)||t)},
   answer(x){x=item(x);if(!x)return me;let first=true,all=false;change(()=>{first=!t.items.some(i=>i.id===x.id);t.items=first?[...t.items,x]:t.items.map(i=>i.id===x.id?{...i,tries:Math.max(i.tries,x.tries)}:i);if(t.part){t.end=Math.max(Date.now(),t.start+1);if(all=t.of>0&&count(t).done>=t.of){delete t.part;delete t.left}}},true);if(first)tell('answer',{...x},view(t));if(all)tell('end',view(t));tell('change');return me},   // practice that went through every question is a whole try after all
   /** Looking at the first step and leaving again leaves no trace. */
@@ -130,8 +151,8 @@ function blend(lists){
 const sum=s=>{let a=0x811c9dc5,b=0x9e3779b9;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,0x01000193);b=Math.imul(b^c,0x5bd1e995)^b>>>13}return[a,b].map(n=>(n>>>0).toString(16).padStart(8,'0')).join('')};
 const person=w=>{w=obj(w);return{name:str(w.name,60).trim(),class:str(w.class,60).trim()}},meta=()=>obj(parse(get(META)));let me2=null;   // me2: the name, for a browser that keeps nothing
 /** One line for each try, so a person who opens the file can see what it is. */
-function save(){
- const head=JSON.stringify({frostline:'record',about:'A study record from Frostline. Open it on the My record page, or give it to your teacher.',v:1,saved:Date.now(),who:api.who()}).slice(0,-1),l=all().map(t=>JSON.stringify(t));
+function save(list){
+ const head=JSON.stringify({frostline:'record',about:'A study record from Frostline. Open it on the My record page, or give it to your teacher.',v:1,saved:Date.now(),who:list?{}:api.who()}).slice(0,-1),l=(list?list.map(bare):all()).map(t=>JSON.stringify(t));
  return `${head},\n"tries":[\n${l.join(',\n')}\n],\n"sum":"${sum(`${head},"tries":[${l.join(',')}]}`)}"}\n`}
 function look(text){
  if(typeof text!=='string'||!text.trim())return{ok:false,why:'This file is empty.'};
@@ -156,10 +177,10 @@ function old(){
  for(const [k,w] of Object.entries(obj(o('frostline-studio-1').work)))if(w?.done)add('lab',k,{end:num(w.at,9e15)||1});
  for(const [k,n] of Object.entries(obj(o('frostline-faults-1').found)))if(n>0)add('fault',k,stars(n));
  put(META,JSON.stringify({...meta(),v:1,old:1}))}
-/** Starting over is the student's own choice, so then the older records of the same thing go too, or the pages would still say it is done. For everything: also the name and the answers typed in the lab tool, the calls marked solved, and a teacher's list. Drawings of a lab stay. */
+/** Starting over is the student's own choice, so then the older records of the same thing go too, or the pages would still say it is done. For everything: also the name and the answers typed in the lab tool and on the lab sheets, the calls marked solved, and a teacher's list. Drawings of a lab stay. */
 function forget(q,gone=[]){
  const cut=(k,f)=>{const d=parse(get(k));if(d&&typeof d==='object'){f(d);put(k,JSON.stringify(d))}},empty=(k,...but)=>cut(k,d=>{for(const x in d)if(!but.includes(x))delete d[x]}),lab=w=>{if(w&&typeof w==='object')for(const k of ['done','flags','analysis','process','log'])delete w[k]};
- if(!q){empty('frostline-play-1','auto','still');empty('frostline-course-1');empty('frostline-faults-1');cut('frostline-exam',d=>Object.assign(d,{q:{},mocks:[],run:null}));cut('frostline-studio-1',d=>{d.name='';for(const w of Object.values(obj(d.work)))lab(w)});cut('frostline-system-1',d=>{d.solved={}});for(const k of ['608-1','last-1','lists-1','deeper-1'])drop('frostline-'+k);return}
+ if(!q){empty('frostline-play-1','auto','still');empty('frostline-course-1');empty('frostline-faults-1');cut('frostline-exam',d=>Object.assign(d,{q:{},mocks:[],run:null}));cut('frostline-studio-1',d=>{d.name='';for(const w of Object.values(obj(d.work)))lab(w)});cut('frostline-system-1',d=>{d.solved={}});for(const k of ['608-1','last-1','lists-1','deeper-1','school-1','sheets-1'])drop('frostline-'+k);return}
  const k=q.ref,all=k===undefined;
  if(/lesson|bench/.test(q.kind))cut('frostline-play-1',d=>{if(!all)delete d[k]});if(/lesson|check/.test(q.kind))cut('frostline-course-1',d=>{if(!all)delete d[k]});
  if(q.kind==='exam')cut('frostline-exam',d=>{for(const i of gone.flatMap(t=>t.items))delete obj(d.q)[i.id.slice(5)]});
@@ -179,6 +200,7 @@ function share(list){
 
 const api={
  begin(o){hand?.pause();spent();return live(clean({...o,kind:kindOf(o?.kind)||'other',id:uid(),start:Date.now(),end:0,used:0,n:0,items:[],sum:null,score:null}),false)},
+ late(id){const t=T.get(id);return t?.end?live(t,true,true):null},
  open(kind,ref){const t=all().filter(t=>!t.end&&same(t,{kind,ref})).pop();return t?live(t,!!get(PRE+t.id)):null},
  tries:q=>all().filter(t=>same(t,q)).map(view),
  /** The highest score. A tie goes to the newer one, and an unfinished try only counts when there is nothing else. */
@@ -197,7 +219,7 @@ const api={
  /** The file, as a download. */
  download(){help(A=>A.save())},
  when};
-root.Record=api;scan();old();saving=!box||!put(META,JSON.stringify(meta()))?'no':gave?'full':'yes';
+root.Record=api;api.school=school();scan();old();if(had)take(had);saving=!box||!put(META,JSON.stringify(meta()))?'no':gave?'full':'yes';
 if(root.addEventListener){
  root.addEventListener('storage',e=>{if(e.key===null)scan();else if(e.key.startsWith(PRE)){const t=clean(parse(e.newValue)),h=t&&T.get(t.id);if(t)know(h?join(h,t):t);else if(!e.newValue)T.delete(e.key.slice(PRE.length))}else if(e.key!==META)return;tell('change')});
  for(const k of ['pointerdown','keydown','wheel','scroll'])root.addEventListener(k,()=>beat(),{passive:true,capture:true});

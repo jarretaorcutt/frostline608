@@ -54,8 +54,10 @@ function house(b){
   const drip=[[-.6,4.5,7.3],[-.6,.5,8.2],[-.6,.5,18.8],[-2.4,.3,19.6]];wt.pipe(drip,.1,C.chs,.5);
   const w1=[[11.4,5,-1.5],[11.4,9.7,-1.5],[1.4,9.7,.4],[1.4,5,5]],w2=[[1.4,9.7,5],[1.7,9.7,19],[1.7,2,19],[1.5,2,22.6]];
   ct.box(11.4,4.4,-1.6,.9,.7,.14,SIG());ct.pipe(w1,.06,C.sig,.5);ct.pipe(w2,.06,C.sig,.5);
-  const p1=[[-58,26,-34],[-40,20,2],[-28.5,6,6]],p2=[[-27.2,6,6],[-27.2,9.9,6],[-1.5,9.9,6.8],[-1.5,4,6.8]],p3=[[-27.2,9.9,6.8],[-27.2,9.9,18.8],[-3,2.6,18.9],[-1.6,1.6,23]];
-  pw.box(-27.2,3.4,6,.5,3.2,1.6,'#9aa9b2',.5);pw.box(-2.6,1.6,18.6,1,1.5,.4,'#9aa9b2',.4);pw.pipe(p1,.08,C.pow,8);pw.pipe(p2,.09,C.pow,.6);pw.pipe(p3,.09,C.pow,.6);
+  const p1=[[-30,23.2,31],[-29.7,18.8,24.7],[-29.3,15.3,18.5],[-29,13,12.2],[-28.7,11.8,6],[-28.7,6.4,6]],p2=[[-27.2,6,6],[-27.2,9.9,6],[-1.5,9.9,6.8],[-1.5,4,6.8]],p3=[[-27.2,9.9,6.8],[-27.2,9.9,18.8],[-3,2.6,18.9],[-1.6,1.6,23]];
+  // The wire from the street hangs on a pole with a transformer, and comes down the wall to the meter.
+  pw.cyl(-30,0,31,.42,24.6,'#8a6c50',.3,10);pw.box(-30,22.6,31,5,.4,.35,'#7a5f46');pw.cyl(-29.1,18.2,31,.62,2.2,'#a9bac3');pw.cyl(-28.7,6.2,6,.13,5.8,'#9aa9b2',.13,10);
+  pw.box(-27.2,3.4,6,.5,3.2,1.6,'#9aa9b2',.5);pw.box(-2.6,1.6,18.6,1,1.5,.4,'#9aa9b2',.4);pw.pipe(p1,.08,C.pow,2);pw.pipe(p2,.09,C.pow,.6);pw.pipe(p3,.09,C.pow,.6);
   if(fire)pw.pipe([[28.6,.6,14],[28.6,.6,18.8],[3.6,.6,18.8],[2.6,.6,8],[1,1.2,6.6]],.13,'#ff9d3c',.6);
   bake(v);if(o.fire>0)v.add(vapor('air',[[2.2,15.6,5.2,1.1,11,3.4,.9]],26));
 
@@ -65,7 +67,7 @@ function house(b){
   const rev=hp&&!cold,ok=()=>o.mode==='heat'&&!(o.main>0)?0:run()*6;
   b.flow('refrig',rev?[...s1].reverse():s1,{c:rev?C.gas:C.suck,n:13,pipe:.2,bend:.8,v:ok});b.flow('refrig',rev?s2:[...s2].reverse(),{c:C.liq,n:13,pipe:.11,bend:.7,v:ok});
   b.flow('controls',w1,{c:C.sig,n:3,pipe:.09,bend:.5,v:()=>10});b.flow('controls',w2,{c:C.sig,n:3,pipe:.09,bend:.5,v:()=>10});
-  b.flow('power',p1,{c:PALE,n:6,pipe:.12,bend:8,v:()=>16});b.flow('power',p2,{c:PALE,n:5,pipe:.11,bend:.6,v:()=>16});b.flow('power',p3,{c:PALE,n:7,pipe:.11,bend:.6,v:()=>run()*16});if(cold)b.flow('water',drip,{c:'#7cc4ff',n:8,pipe:.11,bend:.5,v:()=>run()*1.6});
+  b.flow('power',p1,{c:PALE,n:6,pipe:.12,bend:2,v:()=>16});b.flow('power',p2,{c:PALE,n:5,pipe:.11,bend:.6,v:()=>16});b.flow('power',p3,{c:PALE,n:7,pipe:.11,bend:.6,v:()=>run()*16});if(cold)b.flow('water',drip,{c:'#7cc4ff',n:8,pipe:.11,bend:.5,v:()=>run()*1.6});
   // What the outdoor unit does to the air around it: hot in summer, colder than outside in winter.
   if(cold||rev)b.flow('air',[[0,3.4,23.6],[0,10.5,23.6]],{c:cold?HEATED:'#8fd8ff',n:16,size:.34,spread:[.9,.2,.9],v:()=>ok()*1.5});
   // Heat arrows, sized by their share of the load.

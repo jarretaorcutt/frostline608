@@ -1031,7 +1031,8 @@
     "view": {
      "part": [
       "frCompressor",
-      "pierceValve"
+      "pierceValve",
+      "pierceHigh"
      ],
      "yaw": -6,
      "pitch": 12,
@@ -1039,10 +1040,12 @@
     },
     "mark": [
      "frCompressor",
-     "pierceValve"
+     "pierceValve",
+     "pierceHigh"
     ],
     "tags": {
-     "pierceValve": "Clamp-on valve",
+     "pierceValve": "Low side valve",
+     "pierceHigh": "High side valve",
      "frCompressor": "Dead, with oil inside"
     },
     "sum": {

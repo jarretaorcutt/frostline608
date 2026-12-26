@@ -242,23 +242,23 @@ const deep=function(P){
   pad(){return!page?null:wide()?{left:page.w+36}:{under:innerHeight-page.el.offsetHeight}}}};
 /* ---------- the same pages, to read under the written lesson ---------- */
 /** make_site.py writes them there, folded, so nobody needs 3D for them, or even a script. Opening one brings its chart, its slider and its sum to life.
-    R: L the lesson, h, num, reading, sys(title) the machine without a picture, standing as it does at that step, on true when the lesson itself runs in 3D above. */
+    R: L the lesson, h, num, reading, sys(title) the machine without a picture, standing as it does at that step, on true when the lesson itself runs in 3D above, home the box they stand in. */
 deep.read=R=>{
- const {L,h}=R,x=root.Extra?.[L.slug]?.stops||{},at=Object.fromEntries(Object.keys(x).map(t=>['flat-'+Rig.slug(t),t])),C=root.Cite,home=document.getElementById('flat');if(!home)return;
+ const {L,h}=R,x=root.Extra?.[L.slug]?.stops||{},home=R.home||document.getElementById('flat'),tag='flat-'+(home?.dataset.of?home.dataset.of+'-':''),at=Object.fromEntries(Object.keys(x).map(t=>[tag+Rig.slug(t),t])),C=root.Cite,pre=L.at?L.at+'/':'';if(!home)return;
  const put=(e,q,html)=>{const n=e?.querySelector(q);if(n)n.innerHTML=html},swap=(e,q,now)=>{const n=e?.querySelector(q);if(n&&now)n.replaceWith(now)},count=home.querySelectorAll(':scope>details').length;
  put(home,'h2',T('Go deeper'));put(home,'h2+p',T(count>1?`One more page on ${count} steps of the 3D lesson. Open a drawer to read it.`:'One more page on one step of the 3D lesson. Open a drawer to read it.'));
- for(const d of document.querySelectorAll('#flat>details')){const title=at[d.id],p=x[title]?.deep,box=d.querySelector('.flat-live');if(!p)continue;
+ for(const d of home.querySelectorAll(':scope>details')){const title=at[d.id],p=x[title]?.deep,box=d.querySelector('.flat-live');if(!p)continue;
   const wake=()=>{if(!d.open||!box||box.dataset.on)return;box.dataset.on=1;const S=()=>R.sys();R.sys(title);if(p.set)S()?.set(p.set,0);
    const m=moving({h,num:R.num,S,reading:R.reading,ms:0,high:250}).side(p),said=h('p','play-live');if(!m.el.children.length)return box.remove();said.setAttribute('role','status');box.append(m.el,said);m.ch?.draw();S()?.on?.('change',n=>{m.update(n);if(m.hand&&document.activeElement!==m.hand.input)m.hand.set(S().state[m.q.key])});   // one machine for all of them, so they always agree
    let t=0;m.hand?.on(()=>{clearTimeout(t);t=setTimeout(()=>said.textContent=m.said(),700)})};
   d.addEventListener('toggle',wake);wake();
   put(d,'summary b',T(p.title));put(d,'summary span',T(title));put(d,'.say',T(p.say||''));for(const [k,name] of [['job','On the job'],['rule','The rule']]){put(d,`.deep-note.${k} h3`,T(name));put(d,`.deep-note.${k} p`,T(p[k]||''))}
   // Under the page and under each answer: the sources, the skill, and who to tell when something is wrong.
-  const i=L.stops.findIndex(s=>s.title===title),where=`Step ${i+1}: ${title}, `,here=d.id.slice(5),step=x[title];put(d,'.deep-src h3',T('Where this comes from'));
+  const i=L.stops.findIndex(s=>s.title===title),where=`Step ${i+1}: ${title}, `,here=pre+d.id.slice(tag.length),step=x[title];put(d,'.deep-src h3',T('Where this comes from'));
   if(C){swap(d,'.deep-src .cite-list',C.list(p.src));swap(d,'.deep-src .cite',C.line({skill:p.skill||step.skill,where:where+p.title,at:here+'/deeper',says:()=>words(p)}))}
   [...d.querySelectorAll('.flat-more')].forEach((e,n)=>{const m=step.more[n];put(e,'h3',T(n?'Another question':'One more question'));put(e,'h3+p',T(m.q));e.querySelectorAll('ol>li').forEach((li,k)=>li.innerHTML=T(m.a[k]));put(e,'summary',T('Show the answer'));put(e,'summary+p',`<b>${T(m.a[m.c]).replace(/\.$/,'')}.</b> ${T(m.why||'')}`);
    if(C)swap(e,'.cite',C.line({src:m.src,skill:m.skill||step.skill,where:where+(n?'another question':'one more question'),at:here+'/more-'+(n+1),says:()=>asked(m.q,m.a,m.c)+`<p>Why: ${T(m.why||'')}</p>`}))});
-  if(R.on){const a=h('a','flat-see',T('See it on the machine'));a.href='#'+d.id.slice(5)+'/deeper';d.querySelector('.flat-page').prepend(a)}}};
+  if(R.on){const a=h('a','flat-see',T('See it on the machine'));a.href='#'+here+'/deeper';d.querySelector('.flat-page').prepend(a)}}};
 deep.sum=sum;Rig.deep=deep;
 if(typeof module!=='undefined'&&module.exports)module.exports={sum};
 })(typeof window!=='undefined'?window:globalThis);

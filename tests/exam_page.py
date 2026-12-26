@@ -1,6 +1,6 @@
-"""Uses the Section 608 practice exam the way a student would. Run: python tests/exam_page.py [http://127.0.0.1:8111/] [practice|mock|small|3d ...] [loop gauges ...]
+"""Uses the Section 608 practice exam the way a student would. Run: python tests/exam_page.py [http://127.0.0.1:8111/] [practice|more|mock|small|3d ...] [loop gauges ...]
 Needs Playwright for Python and Chrome, with the site served at that address.
-The first three use the drawn pictures, so they are quick. 3d answers one question on each of the 16 machines, or only on the ones you name. The default does all four.
+All but the last use the drawn pictures, so they are quick. 3d answers one question on each of the 16 machines, or only on the ones you name. The default does them all.
 """
 import json
 import re
@@ -9,7 +9,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8111/'
-PARTS = [a for a in sys.argv[2:] if a in ('practice', 'mock', 'small', '3d')] or ['practice', 'mock', 'small', '3d']
+ALL = ['practice', 'more', 'mock', 'small', '3d']
+PARTS = [a for a in sys.argv[2:] if a in ALL] or ALL
 MACHINES = [a for a in sys.argv[2:] if a not in PARTS]
 ROOT = Path(__file__).resolve().parents[1]
 BANK = json.loads((ROOT / 'src' / 'exam' / 'bank.json').read_text(encoding='utf-8'))
@@ -18,6 +19,7 @@ bad = []
 
 
 def watch(page):
+    page.set_default_timeout(15000)
     page.on('pageerror', lambda e: bad.append(str(e)))
     page.on('console', lambda m: bad.append(m.text) if m.type == 'error' else None)
     return page
@@ -122,6 +124,145 @@ def practice(b):
     check(g.inner_text('.dial output') == '66°F' and '201 psig' not in g.inner_html('#view'), 'the pressure follows the temperature you slide')
 
 
+def answer(g):
+    """Answer the question on the page and come to the one more that stands behind it. Gives the question and the follow-up."""
+    key, q = key_for(g)
+    g.keyboard.press(key)
+    g.click('[data-do=dig]')
+    g.wait_for_selector('[data-dig]')
+    return q, g.evaluate('Frost608.run.on.m')
+
+
+def digs(g):
+    """The number keys of the follow-up on the page: the right one, and the wrong ones."""
+    order, c = g.evaluate('[Frost608.run.on.order,Frost608.run.on.m.c]')
+    return str(order.index(c) + 1), [str(i + 1) for i, k in enumerate(order) if k != c]
+
+
+def kept(g, id, kind='exam'):
+    return g.evaluate("([k,i])=>{const t=Record.tries({kind:k}).at(-1);return{...t,more:t.items.find(x=>x.id===`exam/${i}/more-1`)}}", [kind, id])
+
+
+def more(b):
+    print('One more on the same thing')
+    c = b.new_context(viewport={'width': 1280, 'height': 800})
+    g = watch(c.new_page())
+    go(g, '#topic=core.ozone')
+    check(not g.locator('[data-do=dig]').count(), 'it comes after the answer, not before')
+    first, m = answer(g)
+    check(g.evaluate("document.activeElement.matches('h2.ask')") and g.inner_text('h2.ask') == m['q'] and g.locator('[data-dig]').count() == len(m['a']) == 3, 'it takes the place of the question, and the reader is moved to it')
+    check('does not change your score' in g.inner_text('.head') and first['see']['say'] in g.inner_text('.caption'), 'it says that it does not count, and the picture stays as it was')
+    right, (wrong, other) = digs(g)
+    g.keyboard.press('Enter')
+    g.keyboard.press(wrong)
+    k = int(g.get_attribute('.ans.wrong', 'data-dig'))
+    check(m['not'][k] in g.inner_text('.try') and g.locator('[data-dig]:not([aria-disabled])').count() == 2, 'Enter does not skip it. A wrong answer gets its own hint, and the others stay open')
+    check(m['why'] not in g.inner_text('#page') and m['a'][m['c']] not in g.inner_text('.try'), 'and the hint does not give the answer away')
+    g.keyboard.press(wrong)
+    g.evaluate("document.querySelector('.ans.wrong').click()")
+    check(kept(g, first['id'])['more'] == {'id': f"exam/{first['id']}/more-1", 'skill': m['skill'], 'ok': False, 'tries': 1, 'pick': k}, 'the same wrong answer again does not count twice')
+    g.keyboard.press(right)
+    g.wait_for_selector('#reason h3.good')
+    text = g.inner_text('#reason')
+    check('That is it' in text and m['why'] in text and re.search('Sources?:', text) and g.locator('#reason .src a.out').count() and 'Skill' in text and 'Something wrong?' in text, 'the right one brings the reason, a source you can open, the skill, and a way to report a mistake')
+    check(g.evaluate('document.activeElement.closest("#reason")!==null'), 'and moves the reader to it')
+    g.wait_for_function('document.querySelector("#say").textContent.startsWith("That is it.")')
+    t = kept(g, first['id'])
+    check((t['right'], t['done'], t['extra'], t['more']['ok'], t['more']['tries']) == (1, 1, {'right': 0, 'done': 1}, False, 2), 'My record keeps it for the skill, apart from the score')
+    href = g.get_attribute('#reason .cite-tell a', 'href')
+    check('one+more+on+it' in href and first['id'] in href, 'a report says which question it is')
+    g.keyboard.press('Escape')
+    check(g.inner_text('h2.ask') == first['q'] and first['why'] in g.inner_text('#reason') and g.evaluate('document.activeElement.closest("#reason")!==null'), 'Escape goes back to the reason')
+    check('finished' in g.get_attribute('[data-do=dig]', 'aria-label') and g.locator('[data-do=dig] svg').count() == 1, 'the button says that it is done')
+    g.click('[data-do=dig]')
+    check(m['why'] in g.inner_text('#reason') and g.locator('.ans.wrong').count() == 1, 'and opens it again the way it was left')
+    g.keyboard.press('Enter')
+    g.wait_for_selector('.answers [data-pick]:not([disabled])')
+    check(g.inner_text('h2.ask') != first['q'] and not g.evaluate('!!Frost608.run.on'), 'then Enter goes on to the next question')
+    q, m = answer(g)
+    g.keyboard.press(digs(g)[0])
+    g.wait_for_selector('#reason h3.good')
+    t = kept(g, q['id'])
+    check('Right' in g.inner_text('#reason h3') and t['more']['ok'] and t['more']['tries'] == 1 and t['extra'] == {'right': 1, 'done': 2}, 'right the first time counts as right')
+    g.click('[data-do=less]')
+    g.locator('[data-do=dig]').focus()
+    g.evaluate("""()=>{const e=r=>document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true,repeat:r}));Frost608.run.dug={};document.activeElement.click();return new Promise(ok=>setTimeout(()=>{for(let i=0;i<5;i++)e(true);ok()},120))}""")
+    check(g.evaluate('!!Frost608.run.on'), 'a key held down does not run past it')
+
+    print('From the lessons')
+    data = (ROOT / 'exam' / 'more.js').read_text(encoding='utf-8')
+    all_ = json.loads(re.search(r'window\.ExamMore=(.*);\n$', data)[1].replace('<\\/', '</'))
+    check(sorted(all_['of']) == sorted(q['id'] for q in BANK['questions']), f"every one of the {len(BANK['questions'])} questions has one, {len(all_['list'])} different ones")
+    seen = {}
+    for id, n in all_['of'].items():
+        go_ = all_['list'][n].get('go', '')
+        seen.setdefault('bench' if go_.startswith('bench') else 'lesson' if go_ else 'own', id)
+    for kind in ('lesson', 'bench'):
+        id = seen[kind]
+        go(g, '#q=' + id, '?flat=1')
+        q, m = answer(g)
+        g.keyboard.press(digs(g)[0])
+        a = g.locator('#reason .src a.lesson')
+        check(a.inner_text() == 'Go deeper in the lesson' and a.get_attribute('href') == m['go'], f"{id}: a way into the {kind}, {m['go']}")
+        fresh = b.new_context(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
+        p = watch(fresh.new_page())
+        path, _, at = m['go'].partition('#')
+        p.goto(BASE + path + '?rush&rigq=-1#' + at)
+        p.wait_for_selector('.deep.open', timeout=45000)
+        check(p.locator('.deep.open h2, .deep.open h3').count() >= 1, 'which opens for somebody who was never there')
+        fresh.close()
+
+    print('When the file does not come')
+    c = b.new_context(viewport={'width': 1280, 'height': 800})
+    g = c.new_page()
+    g.on('pageerror', lambda e: bad.append(str(e)))
+    c.route('**/exam/more.js', lambda r: r.abort())
+    go(g, '#topic=core.ozone')
+    g.keyboard.press(key_for(g)[0])
+    g.click('[data-do=dig]')
+    g.wait_for_selector('.foot .hint')
+    check('did not load' in g.inner_text('.foot .hint') and g.locator('#reason h3.good').count() == 1, 'it says so, and the reason stays')
+    c.unroute('**/exam/more.js')
+    g.click('[data-do=dig]')
+    g.wait_for_selector('[data-dig]')
+    check(True, 'and the next press gets it')
+
+    print('On paper')
+    g.keyboard.press(digs(g)[0])
+    g.wait_for_selector('#reason h3.good')
+    g.click('[data-do=next]')
+    while not g.locator('#page a[href^="report.html#test="]').count():
+        g.keyboard.press(key_for(g)[0])
+        g.wait_for_selector('#reason h3.good')
+        g.click('[data-do=next]')
+    n = len([q for q in BANK['questions'] if (q['section'], q['topic']) == ('core', 'ozone')])
+    g.goto(BASE + g.get_attribute('#page a[href^="report.html#test="]', 'href'))
+    g.wait_for_selector('.tk li .q')
+    check(g.locator('.tk > ol > li').count() == n and 'not on the site any more' not in g.inner_text('main'), f'the test in My record has its {n} questions, and none of them is called gone')
+    out = g.evaluate("Report.took(Record.tries({kind:'exam'}).at(-1))")
+    check('Going deeper' in out and '1 of 1' in out and 'not on the site any more' not in out, 'the printed one says how the follow-ups went')
+
+    print('On a small phone')
+    c = b.new_context(viewport={'width': 320, 'height': 568}, is_mobile=True, has_touch=True, reduced_motion='reduce')
+    g = watch(c.new_page())
+    for id in ('type3-32', 'core-17', 'type2-52' if 'type2-52' in all_['of'] else 'type2-37'):
+        go(g, '#q=' + id)
+        key, q = key_for(g)
+        g.click(f"[data-pick='{q['c']}']")
+        g.click('[data-do=dig]')
+        g.wait_for_selector('[data-dig]')
+        box = g.locator('.foot').bounding_box()
+        last = g.locator('[data-dig]').last.bounding_box()
+        check(sideways(g) <= 0 and box['y'] >= last['y'] + last['height'], f'{id}: nothing sticks out, and nothing lies over the answers')
+        tight = g.evaluate("[...document.querySelectorAll('[data-dig],.foot .button')].filter(e=>e.getBoundingClientRect().height<44||e.scrollWidth>e.clientWidth+1).length")
+        check(not tight, 'every button is big enough for a finger, and its words fit')
+        g.click(f"[data-dig='{g.evaluate('Frost608.run.on.m.c')}']")
+        g.wait_for_selector('#reason h3.good')
+        top = g.locator('#reason h3').bounding_box()['y']
+        view = g.locator('.stage').bounding_box()
+        check(view['y'] + view['height'] <= top < 568 - 120, 'the reason stands right under the picture')
+
+
 def mock(b):
     print('A whole mock exam, by keyboard')
     g = watch(b.new_context(viewport={'width': 1280, 'height': 800}).new_page())
@@ -176,6 +317,17 @@ def mock(b):
     g.locator('.machines button').first.click()
     g.wait_for_selector('#reason h3')
     check(g.locator('.ans.right').count() == 1 and g.locator('.ans.wrong').count() == 1 and g.inner_text('.caption'), 'each shows your answer, the right one and the picture')
+    was = g.evaluate("Record.tries({kind:'mock'})[0]")
+    q = Q[g.inner_text('h2.ask').strip()]
+    g.click('[data-do=dig]')
+    g.wait_for_selector('[data-dig]')
+    check('Back to the result' in g.inner_text('.head') and not g.locator('#page [data-pick]').count(), 'one more on the same thing is there in the review too')
+    g.wait_for_timeout(1200)
+    g.keyboard.press(digs(g)[0])
+    g.wait_for_selector('#reason h3.good')
+    t = kept(g, q['id'], 'mock')
+    check(t['more']['ok'] and t['extra'] == {'right': 1, 'done': 1} and [t[k] for k in ('right', 'done', 'score', 'used', 'end', 'open')] == [was[k] for k in ('right', 'done', 'score', 'used', 'end', 'open')], 'it counts for the skill. The score and the time of the mock exam stay as they were')
+    g.click('[data-do=less]')
     seen = 0
     while g.locator('#reason').count():
         seen += 1
@@ -245,7 +397,7 @@ def solid(b):
 with sync_playwright() as p:
     b = launch(p)
     for part in PARTS:
-        {'practice': practice, 'mock': mock, 'small': small, '3d': solid}[part](b)
+        {'practice': practice, 'more': more, 'mock': mock, 'small': small, '3d': solid}[part](b)
     b.close()
 assert not bad, bad
 print('Practice exam passed.')

@@ -1,0 +1,33 @@
+{
+"name": "Find the leak and prove it",
+"goal": "The detector gets you close. A second try and soap prove the place.",
+"min": 60, "team": "In pairs", "power": "off", "lesson": "charging",
+"skills": ["vac-02", "vac-03"],
+"need": ["A locked out split system or trainer, with a leak hidden on it", "An electronic detector, its manual and a reference leak", "A test piece with numbered joints, nitrogen, regulator, relief valve", "Soap solution, a brush, a mirror and a flashlight", "Goggles and gloves"],
+"first": ["Each of you adds a lock of your own and a tag: do not turn on.", "Open no valve and no cap. The detector works from outside.", "Your teacher fills and empties the test piece. Tighten nothing on it.", "Never use a flame. A hiss or a dizzy head: go out and tell your teacher."],
+"pic": {"stop": "where-did-it-go", "run": "const f=rig.frame;rig.frame=(q,s)=>f(0,s);const g=rig.part('gun');g.visible=true;const V=(a,b,d)=>new T.Vector3(a,b,d),y=V(-.8,.34,-.5).normalize(),m=V(.33,.24,.91),z=m.clone().addScaledVector(y,-m.dot(y)).normalize(),x=V(0,0,0).crossVectors(y,z);g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));g.position.copy(V(-3.08,.45,.86)).sub(V(.183,.855,.0875).applyQuaternion(g.quaternion));c.data.k.set({oil:1,foam:0},0);await new Promise(r=>setTimeout(r,900))", "view": {"at": [-2.78, 0.56, 0.9], "yaw": 20, "pitch": 12, "dist": 3.9}, "at": [[1, "suctionValve", -14, -8], [2, [-3.17, 0.48, 0.86], -15, 9], [3, [-3.02, 0.44, 0.9], 16, 9]], "alt": "The valves and pipes of an outdoor unit with an electronic leak detector held under a joint, and three numbers: the valve caps, an oil spot and the tip of the detector", "w": 1200, "h": 800, "dots": [[1, 23.7, 25, 37.7, 33], [2, 24.4, 61.1, 39.4, 52.1], [3, 59.1, 64, 43.1, 55]]},
+"do": [
+ ["Which refrigerant is in the unit? Look it up in the detector’s manual. Not listed? Take another detector.", [["ref", "Unit holds", ""], ["det", "Detector finds", ""]]],
+ ["Start the detector in clean air. Hold it to the reference leak 3 times. A miss? Take another.", [["hits", "It sounds", "times"]], [["hits", "<3", "It has to find it every time. Change its filter, or take another detector."], ["hits", ">3", "At most 3."]]],
+ ["Eyes first. Check every joint and valve cap (1) for oil. A dark, wet spot (2) is a hint, not proof.", [["oil", "Oil at", "places"]]],
+ ["Sweep slowly along all the pipes. Hold the tip (3) under each joint, because the gas sinks.", [["beeps", "It sounds at", "places"]], [["beeps", "<1", "There is one to find. Try the reference leak again, then sweep once more, slower."]]],
+ ["At each of these places, go back to clean air and try again. Do that three times.", [["sure", "Every time at", "places"]], [["sure", "<1", "No place held up. Sweep again, slower."]]],
+ ["Now the test piece, goggles on. Is its nitrogen cylinder shut? Read the gauge: at 0 nothing can bubble. Soap every joint.", [["p1", "Nitrogen", "psig"]], [["p1", "<1", "At 0 nothing can bubble. Is a valve shut?"]]],
+ ["Watch each joint for a few minutes. After 15 minutes, read the gauge again.", [["p2", "Nitrogen now", "psig"], ["bub", "Bubbles grow at joint", ""]]],
+ ["Wipe off all the soap. Hang a tag at every leak you have proved. Take off only your own lock.", []]
+],
+"sum": [
+ ["open", "Not proved yet", "beeps-sure", "places", [["<0", "You can’t prove more places than you heard."], [">0", "Something else may have set it off there. Try again, then use soap."]], 0],
+ ["lost", "Nitrogen lost", "p1-p2", "psi", [["<0", "It can’t gain by itself. Did a hand or the sun warm it?"], ["<1", "No loss you can read yet. A small leak needs more time, so trust the bubbles."], [">0", "It dropped. Bubbles show where. No bubbles, and only a few psi? Then it may have cooled."]], 0]
+],
+"ask": [
+ ["Look at what your detector finds and at what is in the test piece. Would it have found that leak?", "No. It smells refrigerant, and there is only nitrogen in the test piece. That is why you used soap and the gauge there."],
+ ["Compare the places where it sounded with those that held up. What can set it off where nothing leaks?", "Refrigerant that hangs in the air. It drifts over from the real leak or from work nearby. That is why you go back to clean air and try again before you call a place a leak."]
+],
+"teacher": {
+ "set": ["You need two reference leaks: one for their check, and one hidden on the unit, low and behind an edge. That is the leak they have to find. An empty trainer will do.", "Build the test piece from scrap, with numbered joints and one that is not quite tight. 150 psig is usually enough for soap, if every part can take it.", "Nitrogen alone goes into the test piece. Do not add refrigerant to wake up the detector.", "Before the locks come off: covers on, tools away, everybody clear. Yours comes off last."],
+ "good": ["One kind of reference leak gives off about 5 g a year. A detector that misses it needs service.", "EPA’s guide for supermarkets asks for a detector that finds half an ounce a year, checked at least once a year.", "A small leak can take several minutes to make its first bubble. R-410A vapor is about 2.5 times as heavy as air."],
+ "watch": ["They switch the detector on right beside the leak. It has to start in clean air.", "They move too fast, or only along the top of the pipe.", "They touch oil or soap with the tip.", "They stop at the first leak, or leave the soap on. Some mixes eat into the metal."]
+},
+"src": [["ior-leak-testing", "p. 3 to 5"], ["greenchill-leaks-2011", "p. 15, 16"], ["carrier-service", "p. 33"], ["epatopics", "Core and Type 2"], ["whirlpool-w11105483", "p. 1-4, 1-5"], ["mitsubishi-mszgx", "p. EN-11"], ["ashrae15-2019-e", "9.13.3.1"], ["cfr29-1910-333", "(b)(2)"], ["coolprop", "80°F"]]
+}

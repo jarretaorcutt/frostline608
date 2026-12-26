@@ -1,0 +1,32 @@
+{
+"name": "Test a motor and its capacitor",
+"goal": "Both on the bench, both dead. The meter says which one is worn out.",
+"min": 40, "team": "In pairs", "power": "none",
+"skills": ["ele-07"],
+"need": ["A one-speed fan motor with three leads, off the unit, its wires apart", "Its capacitor, drained by your teacher", "A meter that reads microfarads and low ohms", "Eye protection"],
+"first": ["Nothing on this bench is plugged in.", "Your teacher drains the capacitor through a resistor and shows you zero on DC volts. Nobody touches it before that.", "A capacitor with a domed top or a leak goes back to your teacher."],
+"pic": {"stop": "name-the-leads", "run": "c.sys.set({pose:'plate',power:false,cap:false,loose:true,uF:5},0);c.sys.home(null);c.sys.lead('red',null,0);c.sys.lead('black',null,0);await new Promise(r=>setTimeout(r,900))", "view": {"at": [-0.44, 2.84, 0.3], "yaw": -8, "pitch": 15, "dist": 3.0}, "hide": ["ecmShell", "ecmStator", "phases", "magnets", "module", "dcCaps", "switches", "brain", "powerPlug", "controlPlug", "moduleLid", "scope", "powerBlock", "screwdriver", "bleeder", "testFan"], "at": [[1, "runCap", 8, -10], [2, [-1.2, 2.93, 0.1], -3, -13], [3, "testStrip", 6, 11]], "alt": "A fan motor on a bench with its three leads on a strip, a run capacitor beside it, and three numbers: the capacitor, the shaft and the leads", "w": 1200, "h": 800, "dots": [[1, 89.3, 45.9, 81.3, 55.9], [2, 15.7, 29.8, 18.7, 42.8], [3, 63.6, 85.5, 57.6, 74.5]]},
+"do": [
+ ["Read the motor’s plate.", [["rpm", "Speed", "rpm"], ["mfd", "Capacitor", "µF"], ["vac", "Capacitor, at least", "V"]]],
+ ["Read the capacitor’s label (1). On a dual one, use the FAN side.", [["label", "Label", "µF"], ["tol", "Give or take, number only", "%"], ["cv", "Made for", "V"]], [["label-mfd", ">0", "This is not the size the motor asks for. Tell your teacher."], ["mfd-label", ">0", "This is not the size the motor asks for. Tell your teacher."], ["vac-cv", ">0", "Its volts are lower than the motor asks for. Same or higher is right."]]],
+ ["Meter on microfarads. Read the capacitor, from C to FAN on a dual one.", [["uf", "Measured", "µF"]]],
+ ["Turn the shaft (2) slowly by hand. Rock it from side to side.", [["feel", "It feels", ""]]],
+ ["Meter on ohms, red back in its ohms jack. Read the tips together, then each pair of leads (3). Subtract the tips.", [["tips", "Tips", "ohms"], ["big", "Biggest", "ohms"], ["mid", "Middle", "ohms"], ["low", "Smallest", "ohms"]]],
+ ["Write the colors of the biggest pair and of the smallest. OL between two leads means an open winding.", [["pb", "Biggest pair", ""], ["ps", "Smallest pair", ""]]],
+ ["Read from every lead but the green one to bare metal on the shell. OL means no path, and that is good here.", [["shell", "Lowest", "ohms"]], [["shell", ">-1", "That is a path to the shell. Millions of ohms can be fine, a low number is not. Show your teacher."]]]
+],
+"sum": [
+ ["off", "Off the label by", "100*(uf-label)/label", "%", [["-tol..tol", "Inside what its label allows."], ["-10..-tol", "Below its label. One maker’s manual still accepts 10 percent. Go by the unit’s manual."], ["<-10", "Worn out. Change it: the same microfarads, the same volts or more."], [">tol", "More than its label allows. Read it again, off its wires."]], 1],
+ ["left", "Left over", "100*(big-mid-low)/big", "%", [["-5..5", "They fit together: the two smaller ones make the biggest."], [">5", "They do not fit. Wires apart, tips held tight, and read again."], ["<-5", "They do not fit. Wires apart, tips held tight, and read again."]], 1]
+],
+"ask": [
+ ["Which lead is common, which is run and which is start? How do you know?", "The biggest reading is from run to start, so the lead left out is common. From common, the smaller reading is run and the other one is start."],
+ ["The fan hums and will not start, but this capacitor is good. What do you check next?", "The shaft and the windings. Something may hold the shaft, or a winding or one of its wires is open. All of that is done with the power locked out."]
+],
+"teacher": {
+ "set": ["A loose motor and a loose capacitor are enough. Nobody needs a unit for this sheet.", "Drain every capacitor yourself, through the resistor a manual names, and show zero on DC volts.", "Mix in a weak capacitor and a motor with an open winding. Mark them underneath."],
+ "good": ["The label says how far a new capacitor may be off. One maker’s manual replaces it once it is more than 10 percent off.", "On a dry fan motor there is no path from any lead to the shell. The green lead is the exception: it belongs to the shell.", "A good shaft turns freely and does not knock.", "With one winding open, two of the three pairs read OL. Then there is nothing to add up, and the motor is done."],
+ "watch": ["The dial stands on AC volts when they look for a charge. What is left is DC.", "On a dual one they read from HERM to FAN and get less than either side.", "They forget to subtract the tips. On a winding of a few ohms that is a big mistake."]
+},
+"src": [["cfr29-1910-333", "paragraph (b)(2)(ii)(C)"], ["carrier-service", "p. 12, 13, 24 and 25"], ["mars-capacitor-basics", "p. 4 to 10"], ["bk-392", "p. 19 and 23"], ["century-2800", "p. 1"]]
+}

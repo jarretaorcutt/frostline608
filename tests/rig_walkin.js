@@ -7,7 +7,7 @@ near(W.size(120000,16),7500,.01,'cooler: 120,000 a day in 16 hours');near(W.size
 // A clean coil at design runs ten degrees below the box.
 const f=W.make({set:0,frost:0}),c=W.make({set:36,frost:0});near(f.now().coil,-10,.3,'freezer coil');near(c.now().coil,26,.3,'cooler coil');near(f.now().moved,8000,120,'freezer moves its size');near(c.now().moved,7500,120,'cooler moves its size');
 ok(c.cooler&&c.now().needs==='off-cycle','a 36 °F box can melt its own frost');ok(!f.cooler&&f.now().needs==='heat','a 0 °F box cannot');ok(W.make({set:35}).cooler&&!W.make({set:34}).cooler,'the line is 35 °F');
-near(W.psat(-10),24.6,.05,'R-404A at -10');near(W.psat(0),33.7,.05,'R-404A at 0');for(let t=-59;t<50;t++)ok(W.psat(t)>W.psat(t-1),'pressure climbs with temperature');
+near(W.psat(-10),23.6,.05,'R-404A at -10');near(W.psat(0),32.6,.05,'R-404A at 0');for(let t=-59;t<50;t++)ok(W.psat(t)>W.psat(t-1),'pressure climbs with temperature');
 // A smaller gap keeps the box damp.
 ok(W.humidity(8)>85&&W.humidity(11)>79&&W.humidity(11)<86&&W.humidity(14)>65&&W.humidity(14)<80&&W.humidity(20)>50&&W.humidity(20)<65,'humidity follows the gap');
 // An ordinary day in the freezer: it stays cold, defrosts four times, and ends every one on temperature.

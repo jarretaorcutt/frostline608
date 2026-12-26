@@ -1,0 +1,34 @@
+{
+"name": "Judge an evaporative cooler",
+"goal": "Start it in the right order, then find out how much of the possible cooling the pad gives.",
+"min": 75, "team": "In pairs", "power": "covers",
+"skills": ["big-03"],
+"need": ["An evaporative cooler with a bleed tube, on the ground", "Two thermometers, a clean sock and distilled water", "A measuring cup, a watch and a strip of tissue", "Goggles and gloves", "Your own lock, and a tag that says do not turn on"],
+"first": ["The panel stays on while it runs. A belt and a wheel turn behind it.", "Before it comes off: your own lock and tag on, proved dead.", "Take off only your own lock, with the panel on and all clear.", "Keep the spray off your face, and off the cord and plug."],
+"pic": {"stop": "start-it-up-right", "view": {"at": [-3.0, 3.95, 0.1], "yaw": -31, "pitch": 9, "dist": 11.4}, "hide": ["evWall", "evRoof", "evFloor", "evBack", "evRight", "evWindow", "evSash", "evCurtain", "coolerGrille", "coolerSwitch", "evGauge", "evChair", "evLamp", "evYard", "yardPlant", "coolerPanel", "waterSupply"], "at": [[1, "coolerPad", -22, 0], [2, "waterHeader", -22, 0], [3, "coolerPump", -31, 9], [4, "coolerFloat", 21, 6], [5, "bleedValve", 34, -2]], "alt": "An evaporative cooler with its panel off. Five numbers show the pad, the header that wets it, the pump, the float valve and the bleed valve", "w": 1200, "h": 800, "dots": [[1, 25, 52.5, 47, 52.5], [2, 23.3, 18.6, 45.3, 18.6], [3, 25, 89.8, 56, 80.8], [4, 89.3, 79, 68.3, 73], [5, 87.2, 60, 53.2, 62]]},
+"do": [
+ ["Read the plate. In the shade, read the air on its way into the pad (1). Fan the wet sock until its number stops falling.", [["cfm", "Airflow", "cfm"], ["db", "Air in", "°F"], ["wb", "Wet bulb", "°F"]], [["db-wb", "<10", "Small gap: damp air, or a dry sock? Read again."]]],
+ ["Open a window. Water on, then the pump. When the whole pad is wet, turn on the fan.", [["soak", "Wet after", "minutes"]]],
+ ["Wait until the air at the grille stops getting cooler. Read it there. Is any stripe of the pad still dry?", [["out", "Air out", "°F"]]],
+ ["Hold the tissue at the open window. Shut the window most of the way. What changes?", [["w1", "Seen", ""]]],
+ ["Hold the cup under the end of the bleed tube for one minute.", [["oz", "In one minute", "fl oz"]]],
+ ["Stop the pump first. Let the fan dry the pad, then stop the fan. Lock out, try the switch. Your teacher proves it dead.", []],
+ ["Take off the panel. Look for crust or pale stripes on the pad, plugged holes in the header (2) and dirt at the pump (3).", [["p1", "Pad", ""], ["p2", "Header", ""], ["p3", "Pump", ""]]],
+ ["Lift the float (4), turn the bleed valve (5), and set it back. Do both move freely?", [["f1", "Seen", ""]]]
+],
+"sum": [
+ ["eff", "Effectiveness", "(db-out)/(db-wb)*100", "%", [["<0", "Air from a wet pad can’t be warmer than the air going in. Is the pad wet? Or are two readings swapped?"], ["<80", "One federal spec asks for 80% or more. Look for a dry stripe, crust, or hot air that slips past the pad."], [">100", "One wet pad can’t beat the wet bulb. Was the sock half dry? Wet it, fan it and read again."], ["80..100", "One federal spec asks for 80% or more."]]],
+ ["vap", "Vapor", "1.08*cfm*(db-out)/8760", "gal/h", [["<0.1", "Hardly any water left the pad. Check both air readings and the plate."], [">60", "That is a lot of water. Is the number from the plate in cubic feet a minute?"], ["0.1..60", "This water goes into the air. The minerals in it stay in the pan."]], 1],
+ ["bleed", "Bleed", "oz*60/128", "gal/h", [["<0.1", "Nothing drains, so the minerals pile up. Is the valve shut, or the tube plugged?"], [">60", "Is that really one minute? Measure it again."], ["0.1..60", "This water leaves on purpose and takes minerals with it."]], 1]
+],
+"ask": [
+ ["A customer says the air is not cold enough. Which of your numbers tells you if it is the pad or the weather?", "The effectiveness. At 80% or more the pad does its part, and a small gap between dry bulb and wet bulb means damp air. Far below that, look at the pad, the header and the pump."],
+ ["Add vapor and bleed, then divide by the bleed. What does that number mean, and what would you change for hard water?", "It says how many times stronger the water in the pan is than the tap water. One federal spec wants 3 to 10 times. Hard water needs the low end, so open the bleed valve further. With no bleed at all, scale grows."]
+],
+"teacher": {
+ "set": ["Use a cooler on the ground, never one on a roof. Empty, clean and refill the pan before class, and empty it after. People catch Legionnaires’ disease from drops of bad water.", "Pick a dry day. If the gap between dry and wet bulb is 10 degrees, one degree wrong changes the answer by about 10%.", "The switch needs a place for the pump alone. If the plate shows no airflow, look in the manual. You prove it dead, and you say when the power comes back."],
+ "good": ["One federal spec asks for 80% or more, tested with air at about 95°F and a gap of about 25 degrees.", "A book example: 104°F going in, a wet bulb of 75 and a pad at 85%. The air comes out at 79.5°F.", "The spec wants these coolers where the wet bulb stays below 70°F. It advises against them where it is usually above 72.", "The tissue blows outward. With the window nearly shut, less air gets out and the room warms up. The 1.08 in the sum is for air near sea level. At 4,500 feet it is about 0.92."],
+ "watch": ["The sock is dirty, half dry or in still air. The wet bulb reads too warm, and the pad looks better than it is.", "They start the fan on a dry pad, or they stop the pump and the fan together.", "They read the grille before the whole pad is wet."]
+},
+"src": [["ufgs-237600", "p. 3, 4, 12, 16 and 20"], ["kirkpatrick-2017", "p. 45 to 47"], ["sugarman-2007", "p. 21, 22, 26 and 32"], ["coolprop", "water at 75°F"], ["ufm-3-230-13", "p. 112 and 128"], ["cfr29-1910-212", "(a)(1)"], ["cfr29-1910-333", "(b)(2)"]]
+}
