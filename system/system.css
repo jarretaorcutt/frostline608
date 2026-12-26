@@ -171,6 +171,10 @@ input[type=range]{accent-color:var(--cyan);height:24px;margin:0}
 @media (max-width:73.75em){.app{grid-template-columns:minmax(0,1fr) 350px}.sys h1{width:100%}.layers{top:132px}.look{z-index:5;top:16px;bottom:auto}}
 @media (min-width:56.25em) and (max-width:73.75em){.sites+.sites span{display:none}.sites+.sites button{padding:6px 9px}.sites+.sites b{font-size:.9rem}}   /* the park row drops its second line so all six fit */
 @media (min-width:56.25em) and (max-width:68.75em){.stage:has(.sites+.sites) .layers{top:196px}}
+@media (min-width:73.8125em) and (max-width:81.25em){.app .stage .caption{width:min(440px,calc(100% - 408px))}}   /* the view buttons sit a row higher here (inside.css) */
+@media (min-width:56.25em) and (max-height:760px){.app .stage .caption{left:186px;width:min(520px,calc(100% - 512px))}}
+@media (min-width:73.8125em) and (max-width:81.25em) and (max-height:760px){.app .stage .caption{width:calc(100% - 574px)}}
+@media (min-width:56.25em) and (max-width:73.75em) and (max-height:760px){.app .stage .caption{width:calc(100% - 370px)}}   /* a low window: the caption stands beside the layer list, not on it */
 @media (max-width:56.1875em){
  .sys{display:block;height:auto;overflow:visible}
  .app{display:block;position:relative}

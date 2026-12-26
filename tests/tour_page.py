@@ -269,7 +269,7 @@ def plain(browser):
     text = g.locator('main').inner_text()
     check(not re.search(r'\{\w+\}', text), 'every number is filled in')
     check('Created by' in text and g.locator('.tourTop a[rel~=author]').count() == 1, 'it says who made it')
-    check('Moodle 4.5' in text and 'have not tried' in text, 'it says which school system was tried, and which were not')
+    check('Moodle 4.5' in text and 'SCORM 1.2' in text, 'it says which school system is in the picture, and what kind of file the others take')
     for u in dict.fromkeys(links):
         r = g.goto(BASE + u)
         check(r is None or r.ok, 'the link opens', u)

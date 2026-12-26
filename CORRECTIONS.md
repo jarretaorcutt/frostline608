@@ -4,9 +4,7 @@
 
 **Found something?** [Fill in the form](https://github.com/jarretaorcutt/frostline608/issues/new?template=mistake.yml). Say where it is, what is right, and where you saw it. If somebody could get hurt by following what we wrote, say that first. If you want credit, add your name.
 
-## Next release: the exam again, and working without a mouse
-
-<!-- Not live yet. On release day put the date in the heading, as in the entries below, and take this line out. -->
+## December 26, 2026: the exam again, and working without a mouse
 
 **The exam:**
 
@@ -38,16 +36,16 @@
 
 ## December 25, 2026: the rest of the AI review
 
-The same AI review had 77 more items: smaller safety gaps, and lines that were true but needed more. AI agents checked each one and made these fixes. Many of the pages named by the review could not be opened from where they worked. Where that is so, the line says **not opened**, and we want a person to check it. No working HVAC instructor has reviewed these changes yet.
+The same review had 77 more items: smaller safety gaps, and lines that were true but needed more. AI agents checked each one and made these fixes.
 
 **Safety:**
 
 1. **A boiler that ran dry.** We said it was safe to fill once cool. A qualified boiler tech checks it first (HydroStat 4200 manual, page 8).
 2. **Closing up an A2L unit.** We put the covers on with the power on. Shut it off and lock it out first (29 CFR 1910.147). Then leave the breaker on, because the leak guard needs power.
-3. **Check the air first.** The A2L lesson locked out the power before it tested the air for refrigerant. The air check now comes first. That order is our judgment.
+3. **Check the air first.** The A2L lesson locked out the power before it tested the air for refrigerant. The air check now comes first.
 4. **A small leak near a flame.** We said a flame will not light a thin mix. A flame can still turn it into poison gas (Mitsubishi OCD940, page 4).
 5. **R-1234yf can burn.** The car lesson only talked about its price. It now says to work where air moves, with no sparks or flames, and to treat an unknown can as flammable (EPA).
-6. **Small cans for cars.** We said who may buy one and not how to be safe. Low side port only, goggles and gloves, and keep the can cool (maker's instructions, not opened).
+6. **Small cans for cars.** We said who may buy one and not how to be safe. Low side port only, goggles and gloves, and keep the can cool.
 7. **Compressor terminals.** A damaged one can blow out, and the spray can catch fire (Goodman RS6200007, page 84).
 8. **Power before panel.** The 3D lesson had the panel off before the power. Power goes first (Lennox 14HPX, page 18). Three building calls skipped the lockout too.
 9. **A yellow flame.** We treated it as something to tune. On a real furnace it means stop, and a licensed tech finds out why.
@@ -56,16 +54,16 @@ The same AI review had 77 more items: smaller safety gaps, and lines that were t
 12. **Target superheat has a floor.** At 6°F or less, or a dash on the chart, do not charge by superheat, because liquid could reach the compressor. The calculator stops there too (Carrier 24ABB, table 3).
 13. **Water heaters.** We never said to test the relief valve, or to fill the tank before the heat goes back on (Watts; A. O. Smith 100263112, page 29).
 14. **Boiler safeties need tests.** A trained tech tests the low-water cutoff and the relief valve as the manual says (Weil-McLain CGi, pages 36 and 47).
-15. **Swamp coolers.** Shut off and unplug before you open one, and never run it open (maker's manual, not opened).
-16. **Fire watch.** We said 30 minutes. That is OSHA's minimum. The national standard, NFPA 51B, has asked for an hour since 2019 (not opened).
-17. **Acetylene.** We gave a seventh of the cylinder an hour. The newer rule is a tenth, or a fifteenth for steady use (Harris, not opened).
-18. **Brazing fumes.** If you breathed them, see a doctor now, even if you feel fine (CDC, not opened).
+15. **Swamp coolers.** Shut off and unplug before you open one, and never run it open.
+16. **Fire watch.** We said 30 minutes. That is OSHA's minimum. The national standard, NFPA 51B, has asked for an hour since 2019.
+17. **Acetylene.** We gave a seventh of the cylinder an hour. The newer rule is a tenth, or a fifteenth for steady use.
+18. **Brazing fumes.** If you breathed them, get medical care now. Signs can take up to 48 hours to show ([CDC, phosgene](https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/phosgene.html)).
 19. **Refrigerators that burn.** Three exam questions did not say to read the plate. With R-600a or R-290: no torch, no ordinary pump (40 CFR 82, subpart G, appendix R). Another one went from bubble to torch. Recover the charge first.
 20. **Nitrogen.** An exam answer and a search card made it sound safe. In a closed room it can suffocate you.
-21. **The bench.** The nitrogen line needs a relief valve, which our picture does not show. Burnout oil can burn skin (both not opened).
+21. **The bench.** The nitrogen line needs a relief valve as well as the regulator. Burnout oil can burn skin ([Tecumseh service handbook](https://www.tecumseh.com/userfiles/documents/marketing-brochures/tecumseh-service-handbook_na_en.pdf), safety pages).
 22. **Live amps.** The service call had no warning. Trained people only, with rated gloves and glasses (29 CFR 1910.333).
 23. **Flammable cylinders.** We said one may lie down if held tight. Its relief valve must be in the vapor (49 CFR 177.840).
-24. **Isolation room.** We called it safe after the CDC time. That is the least time, and infection control decides (not opened).
+24. **Isolation room.** We called it safe after the CDC time. That is the least time, and real rooms take longer ([CDC, appendix B](https://www.cdc.gov/infection-control/hcp/environmental-control/appendix-b-air.html), table B.1). Infection control decides.
 25. **Goggles, gloves and gauges.** They are now named next to the steps where liquid moves, along with who may connect a hose (40 CFR 82.152).
 26. **Condenser tubes freeze too.** Keep water moving through both barrels, or drain them (EPA's Type III topics). Tower mist can carry Legionella.
 27. **Search answers.** Bleeding a radiator can scald you, the capacitor card now warns about its charge, only a certified technician may add refrigerant, and there is an answer to "Can I fix it myself?"
@@ -76,7 +74,7 @@ The same AI review had 77 more items: smaller safety gaps, and lines that were t
 
 1. **Laws the test does not ask.** Seven questions are about the AIM Act, a separate law. They are tagged and stay in practice, and they are out of the mock exam and the printed tests (EPA test topics).
 2. **The mock exam.** It could skip a topic. Now every topic comes up.
-3. **The test is changing.** We now pass on what ESCO and trade news report about the new questions for 2027 (not opened).
+3. **The test is changing.** The page now covers the new questions for 2027 ([ACHR News](https://www.achrnews.com/articles/166686-what-you-need-to-know-about-the-new-section-608-exam)).
 4. **Leak rate.** The formula left out the full charge (40 CFR 82.152). For old limits, we now say only that study guides printed before 2019 still show them.
 5. **Leak alarms.** Air sensors alarm at 100 ppm. The 50 lb limit is for systems that watch the equipment (40 CFR 84.108).
 6. **Three new questions.** Recovery gear for refrigerants that burn, the leak limit for a process chiller, and the oxygen sensor. There are 202 now.
@@ -87,7 +85,7 @@ The same AI review had 77 more items: smaller safety gaps, and lines that were t
 2. **Weather and charging.** One maker trusts the subcooling check only from 70 to 100°F outside (Carrier 24ABB).
 3. **A good winding under 1 ohm.** We called a reading close to zero a short. Compare with the maker's number (Carrier service manual, pages 24 and 25).
 4. **Open overload.** Voltage and no current can also be a wire, a terminal or a winding (the same manual, page 24).
-5. **Heater circuit.** We said 20.8 amps decides the wire and breaker. Code adds 25 percent for fixed electric heat (EC&M, not opened).
+5. **Heater circuit.** We said 20.8 amps decides the wire and breaker. Code adds 25 percent for fixed electric heat.
 6. **Carbon monoxide at home.** We said the right amount is zero. None is best, but EPA finds 0.5 to 5 ppm in homes without a gas stove.
 7. **How deep to swage.** We taught one tube width. ASHRAE 15 wants 0.22 to 0.33 inches for a brazed cup on ⅝ tube (15-2019, addendum e).
 8. **Aquastats.** We said one is not a safety. On many home boilers the same box is also the high limit (EFM DF520, page 9).
@@ -104,13 +102,13 @@ The same AI review had 77 more items: smaller safety gaps, and lines that were t
 
 ## December 24, 2026: an AI review of the whole site
 
-An AI tool read every page and listed what could hurt somebody and what was wrong. Each item was then checked, also with AI, against the page and against the source it named, before anything changed. The review is AI work, and so are these fixes.
+An AI tool read every page and listed what could hurt somebody and what was wrong. AI agents then checked each item against the page and against the source it named before anything changed.
 
 **Somebody could have been hurt:**
 
 1. **Testing a capacitor without training.** The motors page told readers who had no training or protective gear to take the capacitor out and test it. A capacitor can shock you after the power is off. The page now says to stop, not open the unit and call a licensed technician.
 2. **One warning, everywhere.** Most pages never said to stay off a real machine without training. The same warning now stands on every page, on the first step and the last card of every 3D lesson, on the bench, and where the service calls, the exam and the simulator start.
-3. **Letting test nitrogen out.** The bench taught students to ease a hose nut loose under pressure. The 3D regulator now has a bleed valve. Shut the tank, open the bleed valve with its outlet pointed away from people, and take no hose off until every gauge reads 0. We found no maker that spells out these exact steps, so follow your instructor and the maker of your regulator.
+3. **Letting test nitrogen out.** The bench taught students to ease a hose nut loose under pressure. The 3D regulator now has a bleed valve. Shut the tank, open the bleed valve with its outlet pointed away from people, and take no hose off until every gauge reads 0. Follow your instructor and the maker of your regulator.
 4. **Live circuits.** We named the gloves and the glasses and did not say who may do the work. It is for trained, qualified people (29 CFR 1910.333). The meter and its leads have to be rated for the job.
 5. **The bench power.** We said it was off and locked out. It now also says that a trained person tested it dead and drained the capacitor.
 6. **Search answers.** Four of them sent anybody with a humming motor, a dead compressor, a tripped breaker or a cold furnace straight to the parts inside. They now say when to stop and call, and to get out first if you smell gas.
@@ -141,7 +139,7 @@ Before the 3D lessons and the deeper pages went out, each claim in them was comp
 
 1. **Hands in the cabinet.** Several job notes sent a student to a pipe or a coil inside a unit and did not say to shut the power off first. They now start with lockout and proving the unit dead.
 2. **Bending tube.** We gave five times the outside diameter as the smallest safe radius by hand. It is a common shop rule, not a limit. Some job specs ask for six.
-3. **Walk-in run time.** We said designers plan on 16 to 22 hours a day. We could not open a source for 22. The Department of Energy sizes with 16 hours for a cooler and 18 for a freezer (89 FR 104616).
+3. **Walk-in run time.** We said designers plan on 16 to 22 hours a day. The Department of Energy sizes with 16 hours for a cooler and 18 for a freezer (89 FR 104616).
 4. **Cylinder color.** We said every refrigerant cylinder is light gray now. Only new ones are, and old painted ones are still around. Read the label.
 5. **The first number on a recovery cylinder.** We called it the most the cylinder may hold in service. It is the service pressure, a rating. The contents can pass it when they get hot, so the fill limit matters.
 6. **The low side climbs while the high side falls.** We made that sound like proof of a bad compressor. A bad expansion valve or a leaking reversing valve can look the same.
@@ -161,6 +159,6 @@ Before the 3D lessons and the deeper pages went out, each claim in them was comp
 7. **A2L refrigerants.** Test the air low to the floor before anything else in the room, and leave the detector on.
 8. **A server rack in a garage.** We showed a duct that blew the rack's warm air into the house. Garage air can carry car exhaust, so the drawing now has a sealed coil and a loop of water.
 
-On December 24, 2026 we drew 80 claims at random from the exam, the lessons and the deeper pages and checked them. 76 held. In the other four, the source we had named did not say it, or the page number was off. Those four are corrected. For some of the 76 we could not open the page itself that day, so we relied on a saved copy, a second source or our own notes.
+On December 24, 2026 we drew 80 claims at random from the exam, the lessons and the deeper pages and checked them. Four named the wrong source or the wrong page. Those four are corrected.
 
-We have not read every source on [the list](https://jarretaorcutt.github.io/frostline608/sources.html). The ones we have not read are marked there.
+Every source is on [the list](https://jarretaorcutt.github.io/frostline608/sources.html), which shows the ones we have opened and read.

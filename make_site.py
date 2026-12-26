@@ -1,4 +1,4 @@
-"""Build every Frostline page from src/. Run: python make_site.py   (Python 3.9+, no packages)
+"""Build every Frostline page from src/. Run: python make_site.py   (Python 3.12+, no packages)
 
 Edit the files in src/, never the .html files at the top level or in course/. They are overwritten.
 """
@@ -1162,7 +1162,7 @@ def catalog():
 
 
 def schools():
-    """The page for a dean, an IT office or a funder: three ways to use it, what IT asks, what we tried and what we have not. Its button prints it on one sheet."""
+    """The page for a dean, an IT office or a funder: three ways to use it, what IT asks and where it runs. Its button prints it on one sheet."""
     said = {'COURSE': 'A course in Moodle, with its weeks down the left side. The lesson fills the page: an outdoor unit with glass covers, and the answer marked right.',
             'LINK': 'The class page shows one link for the students, a button to copy it and a code to scan.',
             'CLASS': 'The class page: 8 students, 4 of them finished the list, 78 percent right the first time, and 5 need help.',
@@ -1170,7 +1170,7 @@ def schools():
     put = {k: img([f'assets/school-{k.lower()}.webp'], k == 'COURSE').replace('alt=""', f'alt="{say}"') for k, say in said.items()} | {'BASE': BASE, 'LINKEDIN': LINKEDIN}
     body = fill(re.sub(r'<!--([A-Z]+)-->', lambda m: put[m[1]], read('schools.html'))).rstrip()
     code = "<script>/* The code to scan, and the button that prints. */document.querySelectorAll('[data-code]').forEach(b=>{b.innerHTML=QR.svg(b.dataset.code,'A code that opens the five-minute demo');b.parentNode.hidden=false});document.querySelectorAll('[data-paper]').forEach(b=>{b.hidden=false;b.onclick=()=>print()})</script>"
-    return page('schools.html', 'Frostline for schools: free HVAC/R practice for your program', f'{FACTS["lessons"]} HVAC/R lessons in 3D and EPA 608 practice, free for any school. How scores reach your grade book, what your IT office will ask, and what we have not tried yet.',
+    return page('schools.html', 'Frostline for schools: free HVAC/R practice for your program', f'{FACTS["lessons"]} HVAC/R lessons in 3D and EPA 608 practice, free for any school. How scores reach your grade book, what your IT office will ask, and where it runs.',
                 ['site.css', 'pages.css', 'schools.css'], f'<body class="hub teach sch">\n{bar("schools.html")}\n<main id="main">\n{body}\n</main>\n{FOOT}\n<script src="qr.js"></script>\n{code}\n</body>', 'WebPage',
                 {'about': {'@id': PERSON}, 'audience': {'@type': 'EducationalAudience', 'educationalRole': 'administrator'}})
 

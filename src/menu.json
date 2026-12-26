@@ -74,7 +74,7 @@
 {"h": "instructor.html#superheat-lesson", "t": "A 20 minute plan: superheat", "shelf": "teach", "pic": "play/superheat", "say": "What does 52°F tell you? With an exit ticket."},
 {"h": "instructor.html#lab-lesson", "t": "A 50 minute plan: lab design", "shelf": "teach", "pic": "home-lab", "say": "Who can’t use this lab? With a rubric."},
 {"h": "demo.html", "t": "Five-minute demo", "shelf": "teach", "pic": "play/home", "say": "Five minutes, one tap at a time."},
-{"h": "schools.html", "t": "For schools and funders", "shelf": "teach", "pic": "lab-hero", "say": "What it costs, what your IT office will ask, and what we have not tried yet."},
+{"h": "schools.html", "t": "For schools and funders", "shelf": "teach", "pic": "lab-hero", "say": "What it costs, what your IT office will ask, and where it runs."},
 {"h": "skills.html", "t": "Skills map", "shelf": "teach", "pic": "play/tubing", "say": "What the site teaches, where, and what it does not teach yet."}
 ]
 }

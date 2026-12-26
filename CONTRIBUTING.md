@@ -58,7 +58,7 @@ python make_site.py
 python -m http.server 8111 --bind 127.0.0.1
 ```
 
-and open `http://127.0.0.1:8111/`. Python 3.9 or newer is enough. If an id is misspelled, the build stops and tells you which one.
+and open `http://127.0.0.1:8111/`. Python 3.12 or newer is enough. If an id is misspelled, the build stops and tells you which one.
 
 | To change | Edit |
 | --- | --- |

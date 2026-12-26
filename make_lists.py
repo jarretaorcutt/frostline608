@@ -296,7 +296,7 @@ def skills_page(M, things):
 <main id="main">
 <section class="lsTop"><div>
 <h1>What you learn to do</h1>
-<p class="say">{count['all']} skills in {len(rows)} groups: what a technician should be able to do, where you learn it here, and what is not here yet.</p>
+<p class="say">{count['all']} skills in {len(rows)} groups: what a technician should be able to do, and where you learn it here.</p>
 </div>
 <aside class="lsTell"><h2>How much is here</h2><ul class="lsSum"><li><b>{count['taught']}</b> taught step by step</li><li><b>{count['practice']}</b> practiced or tested, with no step of their own yet</li><li><b>{count['gap']}</b> not taught here yet</li></ul></aside>
 </section>

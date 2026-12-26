@@ -140,6 +140,17 @@ def wide(p, b, part):
         assert clear, f'something covers a button at {w}'
     check(True, 'no button is covered from 900 to 1600 px')
 
+    # In a low window the caption stands beside the list of layers, not on it.
+    for w, tall in [(1536, 650), (1366, 640), (1181, 700), (1000, 640), (1181, 900), (1300, 700)]:
+        h.set_viewport_size({'width': w, 'height': tall})
+        for place in ['house', 'school', 'data', 'kitchen', 'hospital', 'cold', 'shop', 'mine']:
+            h.evaluate("p=>document.querySelector(`[data-go=${p}]`).click()", place)
+            h.wait_for_timeout(120)
+            over = h.evaluate('''()=>{const c=document.querySelector('.stage .caption');if(getComputedStyle(c).visibility==='hidden')return[];const a=c.getBoundingClientRect();return[...document.querySelectorAll('.layers button,.sites button,.step button,.weather,.look')].filter(b=>b.getClientRects().length).filter(b=>{const r=b.getBoundingClientRect();return r.left<a.right-1&&r.right>a.left+1&&r.top<a.bottom-1&&r.bottom>a.top+1}).map(b=>b.className||b.textContent)}''')
+            assert not over, f'the caption of {place} covers {over} at {w}x{tall}'
+    h.set_viewport_size({'width': 1280, 'height': 720})
+    check(True, 'the caption covers no button in a low window')
+
     ready(h, '#house')
     h.wait_for_timeout(3500)
     clock = 'SystemKit.U.time.value'
