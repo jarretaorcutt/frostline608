@@ -24,7 +24,9 @@ SEEN = '''()=>{const e=document.activeElement;if(!e||e===document.body||e.tabInd
  if(r.width<2||r.height<2)return name+': nothing to see';
  const x=Math.min(Math.max((r.left+r.right)/2,r.left+1),r.right-1),y=(Math.max(r.top,0)+Math.min(r.bottom,h))/2;
  if(x<0||x>w||r.bottom<2||r.top>h-2)return name+': outside the window '+[r.left,r.top,r.right,r.bottom].map(Math.round);
- const lies=document.elementFromPoint(x,y);if(lies&&!e.contains(lies)&&!lies.contains(e)&&!(e.type==='range'&&lies.closest('label')===e.closest('label')))return name+': under '+lies.tagName.toLowerCase()+'.'+(lies.className.baseVal??lies.className);
+ /* A link in running text can take two lines. The middle of the box around both can lie on the words next to it, so each line is looked at by itself. */
+ const lines=[...e.getClientRects()].filter(q=>q.width>2&&q.height>2&&q.top>=0&&q.bottom<=h);if(lines.length>1){const over=lines.map(q=>document.elementFromPoint((q.left+q.right)/2,(q.top+q.bottom)/2)).find(m=>m&&!e.contains(m));if(over)return name+': a line of it is under '+over.tagName.toLowerCase()+'.'+(over.className.baseVal??over.className)}
+ const lies=lines.length>1?null:document.elementFromPoint(x,y);if(lies&&!e.contains(lies)&&!lies.contains(e)&&!(e.type==='range'&&lies.closest('label')===e.closest('label')))return name+': under '+lies.tagName.toLowerCase()+'.'+(lies.className.baseVal??lies.className);
  const ring=q=>{const s=getComputedStyle(q);return s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>0||s.boxShadow!=='none'&&/rgb/.test(s.boxShadow)};
  let q=e,n=0;while(q&&n++<4){if(ring(q))return'';q=q.parentElement}return name+': no ring'}'''
 

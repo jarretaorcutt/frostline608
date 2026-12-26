@@ -16,6 +16,13 @@ TOUCH = ('tablet', 'phone', 'small', 'tiny', 'side', 'low side')
 wrong, browser, now = [], None, ''
 
 
+def launch(kind, args):
+    try:
+        return kind.launch(channel='chrome', args=args)
+    except Exception:
+        return kind.launch(args=args)
+
+
 def check(ok, what, got=''):
     if not ok:
         wrong.append(f'{now}: {what}' + (f' ({str(got)[:300]})' if got != '' else ''))
@@ -451,7 +458,7 @@ def flat():
     """No 3D on this computer: the same pages stand folded under the written lesson, with a chart, a slider and a sum that work."""
     global browser
     keep = browser
-    browser = keep.browser_type.launch(args=['--disable-gpu', '--disable-software-rasterizer', '--disable-3d-apis'])
+    browser = launch(keep.browser_type, ['--disable-gpu', '--disable-software-rasterizer', '--disable-3d-apis'])
     for size in ('desk', 'phone', 'tiny'):
         p = fresh(size)
         p.goto(URL + '#the-big-drop/deeper')
@@ -743,7 +750,7 @@ PARTS = {f.__name__: f for f in (phone, waits, links, second, score, back, turn,
 
 if __name__ == '__main__':
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(args=GL)
+        browser = launch(pw.chromium, GL)
         for now in sys.argv[2:] or PARTS:
             before = len(wrong)
             name, _, slugs = now.partition(':')

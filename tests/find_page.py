@@ -42,7 +42,11 @@ def opened(p, text=''):
 FIRST = "()=>{const a=document.querySelector('.fdBox [role=option][aria-selected=true]');return a?a.querySelector('.fdT>b').textContent:''}"
 
 with sync_playwright() as pw:
-    b = pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    gl = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+    try:
+        b = pw.chromium.launch(channel='chrome', args=gl)
+    except Exception:
+        b = pw.chromium.launch(args=gl)
 
     # ---------- keys and focus ----------
     p = start(b)

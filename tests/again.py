@@ -47,7 +47,11 @@ def look(page, slug):
 
 if __name__ == '__main__':
     with sync_playwright() as p:
-        b = p.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+        gl = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+        try:
+            b = p.chromium.launch(channel='chrome', args=gl)
+        except Exception:
+            b = p.chromium.launch(args=gl)
         out = 0
         for slug in sys.argv[2:]:
             page, errors = b.new_page(viewport={'width': 1280, 'height': 800}), []
