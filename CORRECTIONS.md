@@ -33,6 +33,8 @@
 7. **Evaporative coolers.** We took out “about 70% less energy”. We had not read a source for that number.
 8. **Superheat and charging, “go deeper”.** We had copied the 67°F column of one maker’s table. Its numbers don’t fit between the columns beside it. Both pages use the 68°F column now, and the shortcut stays within a degree of it.
 9. **The relief pipe.** Our water heater in 3D drained this pipe into the pan. One maker forbids that: it needs a drain of its own (A. O. Smith gas heater guide, page 19). It ends over the floor drain now.
+10. **A yellow flame.** The furnace lesson told you to stop only after you had done the task. The warning comes first now.
+11. **The fire watch.** The lab planner asked for 30 minutes, OSHA’s legal minimum. It asks for a full hour now, like the brazing lesson and like the national hot work standard, NFPA 51B, since 2019. The military’s own building spec asks for the hour too (UFGS 01 35 26, page 27).
 
 ## December 25, 2026: the rest of the AI review
 

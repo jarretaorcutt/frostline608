@@ -23,7 +23,7 @@ for(const s of every){
  if(only.length&&!only.includes(s.slug))continue;const at=s.slug;
  for(const k of Object.keys(s))ok(k==='slug'||KEYS.includes(k),at,`nothing reads "${k}"`);
  ok(lessons.includes(s.lesson||s.slug),at,'there is no lesson '+(s.lesson||s.slug));ok(page.includes(`<article class="lab" id="${s.slug}"`),at,'it is not on lab-sheets.html. Run make_site.py');
- copy(s.name,at+', name',44);copy(s.goal,at+', goal',90);copy(s.team,at+', team',34);ok(!/[.]$/.test(s.name+s.team),at,'the name and the team have no period');ok(s.min%5===0&&s.min>=15&&s.min<=90,at,'minutes in steps of 5, from 15 to 90');ok(POWER.includes(s.power),at,'power is one of '+POWER);
+ copy(s.name,at+', name',44);copy(s.goal,at+', goal',90);copy(s.team,at+', team',34);ok(!/[.]$/.test(s.name+s.team),at,'the name and the team have no period');ok(s.min%5===0&&s.min>=15&&s.min<=120,at,'minutes in steps of 5, from 15 to 120');ok(POWER.includes(s.power),at,'power is one of '+POWER);
  ok(s.skills.length>=1&&s.skills.length<=4,at,'1 to 4 skills');for(const k of s.skills)ok(Skills.has(k),at,'there is no skill '+k);ok(new Set(s.skills).size===s.skills.length,at,'a skill twice');
  ok(s.need.length>=2&&s.need.length<=6,at,'you need: 2 to 6 things');s.need.forEach(t=>{copy(t,at+', you need',84);ok(!/\.$/.test(t),at,'a thing has no period: '+t)});
  ok(s.first.length>=2&&s.first.length<=4,at,'before you start: 2 to 4 lines');s.first.forEach(t=>copy(t,at+', before you start',118));

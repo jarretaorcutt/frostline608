@@ -20,7 +20,7 @@ function copy(t,where,most){
  const open=[];for(const [,end,tag] of t.matchAll(/<(\/?)([a-z][a-z0-9]*)[^>]*>/g))if(tag==='br')continue;else if(!end)open.push(tag);else if(open.pop()!==tag){open.push(tag);break}ok(!open.length,where,`a tag is not closed: ${open.join(', ')}`);
  if(most)ok(words(t)<=most,where,`${words(t)} words. ${most} is the most that stays readable here`);
  const long=t.replace(/<\/?(p|li|ul|ol|br)\b[^>]*>/g,'. ').split(/[.?!:]\s+/).map(s=>words(s)).sort((a,b)=>b-a)[0];ok(long<=32,where,`one sentence has ${long} words. Make two of it`)}
-function cites(src,where,also={}){if(ok(Array.isArray(src)&&src.length,where,'it has no source'))for(const s of src){const [id,at='']=[].concat(s);ok(Sources[id]||also[id],where,`there is no source "${id}"`);ok(typeof at==='string',where,`the place in "${id}" has to be words, such as "p. 48"`)}}
+function cites(src,where,also={}){if(Array.isArray(src))ok(new Set(src.map(s=>[].concat(s).join())).size===src.length,where,'the same source twice');if(ok(Array.isArray(src)&&src.length,where,'it has no source'))for(const s of src){const [id,at='']=[].concat(s);ok(Sources[id]||also[id],where,`there is no source "${id}"`);ok(typeof at==='string',where,`the place in "${id}" has to be words, such as "p. 48"`)}}
 /** A page or a follow-up names a skill of its own only when it is another one than the step's. */
 const own=(o,where)=>{if('skill'in o)skill(o.skill,where)};
 function skill(id,where){ok(text(id)&&Skills[id],where,id?`there is no skill "${id}"`:'it has no skill')}

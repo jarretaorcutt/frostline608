@@ -289,7 +289,7 @@ const CHECK={
   const a=x.all(...r.a_tags),b=x.all(...r.b_tags);if(!a.length)return skip('No brazing bench in the room.');if(!b.length)return good('Nothing combustible is stored in the room.');
   const who=new Set,marks=[];
   for(const i of a){if(has(i,'shielded'))continue;for(const j of b){const d=gap(rect(i),rect(j));if(d<r.min_ft-EPS){who.add(i);who.add(j);marks.push({k:'path',pts:[[i.x,i.y],[j.x,j.y]],bad:true,label:ft(d)})}}}
-  return who.size?bad(`${x.n([...who])} are closer than ${r.min_ft} ft. Move the combustibles or add a flameproof shield.`,[...who],marks):good(`Combustibles are ${r.min_ft} ft away or the bench is shielded. Keep a fire watch for at least 30 minutes after brazing. Go longer if the shop, the permit or the fire code says so.`)
+  return who.size?bad(`${x.n([...who])} are closer than ${r.min_ft} ft. Move the combustibles or add a flameproof shield.`,[...who],marks):good(`Combustibles are ${r.min_ft} ft away or the bench is shielded. Keep a fire watch for a full hour after brazing, as the national hot work standard asks. The legal minimum is 30 minutes. Go longer if the shop, the permit or the fire code says so.`)
  },
  'brazing-ventilation'(x,r){
   const b=x.all(...r.count_tags);if(!b.length)return skip('No brazing bench in the room.');

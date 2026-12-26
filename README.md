@@ -40,7 +40,7 @@ There is more:
 - **Class tools.** Hand out work with one link, see who is stuck, print a paper test with a key. Student work stays on your computers. Or save the work as files for Canvas, Moodle or another school system that takes SCORM 1.2, and the scores go into your grade book.
 - **30 lab sheets for the shop.** One page to print for a real machine. Students write down what they measure, the page checks their sums, and a teacher signs the skill. The teacher’s page has good numbers, the mistakes to watch for and the answers.
 - **132 skills.** The [skills map](https://jarretaorcutt.github.io/frostline608/skills.html) says where each one is taught and tested, and names the 23 we do not teach yet.
-- **435 sources right under a question, a step or a skill.** We have read 387 of them ourselves. The [list](https://jarretaorcutt.github.io/frostline608/sources.html) says what each one backs and which ones we have not read.
+- **436 sources right under a question, a step or a skill.** We have read 388 of them ourselves. The [list](https://jarretaorcutt.github.io/frostline608/sources.html) says what each one backs and which ones we have not read.
 
 ## What it is not
 
