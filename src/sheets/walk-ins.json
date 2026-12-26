@@ -1,0 +1,34 @@
+{
+"name": "Follow a defrost from start to end",
+"goal": "The clock starts it. The thermostat on the coil should end it. See if yours does.",
+"min": 75, "team": "In pairs", "power": "covers",
+"skills": ["crf-02"],
+"need": ["A walk-in freezer with electric heaters in the coil", "A thermometer for the box, a flashlight and a watch", "The maker’s trouble table", "A warm coat and dry gloves"],
+"first": ["Tell somebody before you go in, and carry a phone. One of you stays at the door.", "Dizzy or short of breath? Get out. Somebody down? Stay out, call 911.", "Fans start by themselves: hands off. Covers stay on. Never open the clock (4). It has line voltage inside."],
+"pic": {"stop": "run-a-defrost-yourself", "run": "const f=rig.frame;rig.frame=(q,s)=>f(0,s);rig.show(['defrostClock'],true);c.sys.door(1,0);await new Promise(r=>setTimeout(r,1500));rig.world.updateMatrixWorld(true);rig.world.traverse(o=>{if(!o.isMesh||!o.material||o.material.type!=='ShaderMaterial')return;const b=new T.Box3().setFromObject(o);if(b.max.z>4)o.visible=false});rig.part('clockDial').visible=false", "view": {"at": [-1.35, 3.35, 0], "yaw": 24, "pitch": 9, "dist": 27.6}, "at": [[1, "coldCoil", 4, -10], [2, "drainTrap", 7, 6], [3, "doorRelease", 6, 0], [4, "defrostClock", 7, 2]], "alt": "A walk-in freezer with its door open and the walls drawn like glass, its condensing unit beside it, and four numbers: the coil, the drain trap, the release inside the door and the defrost clock", "w": 1200, "h": 800, "dots": [[1, 60.5, 17, 56.5, 27], [2, 71, 77.6, 64, 71.6], [3, 10.9, 49.2, 4.9, 49.2], [4, 75.5, 39.4, 68.5, 37.4]]},
+"do": [
+ ["Door open: try the release inside (3). If it sticks, nobody goes in until it is fixed. Ask: dry ice or a leak keeps you out, too.", []],
+ ["Read the air. Shine a light into the coil (1), hands out.", [["box", "Box", "°F"], ["was", "You see", ""]], [["box", ">32", "Too warm for a freezer. Is it a cooler?"]]],
+ ["All out, door shut. Stand back. Your teacher locks out, opens the clock (4), reads it to you and turns it to a defrost.", [["n", "Defrosts", "a day"], ["safe", "Longest time", "min"]], [["n", "<1", "None? Ask how this coil gets rid of its frost."], ["safe", "<5", "That short? Ask again."], ["safe", ">60", "That long? Ask again."]]],
+ ["Your teacher shuts it, turns the power on and says when the heat ends. Start your watch at power on. Watch the drain (2).", [["water", "First water", "min"], ["off", "Heat ends", "min"]], [["water", "<1", "No water? A little frost can leave as steam. Was there a lot? Then ask if the drain is blocked."], ["off", "<1", "No heat at all? Ask your teacher."], ["off", "<water", "The heat ended before the first water. Read both again. If they are right, ask what holds the water back."]]],
+ ["Keep counting. Listen at the door: when does each start again?", [["comp", "Compressor", "min"], ["fan", "Fans", "min"]], [["comp", "<off", "At first it only empties the coil and stops. Write down when it comes back after the heat ends."]]],
+ ["Look between the fins again, low and in the middle, hands out. Then read the box until it falls.", [["left", "Ice left", ""], ["hi", "Warmest", "°F"]], [["hi", ">32", "Too warm for frozen food. Is any in there?"]]],
+ ["Look for frost on the ceiling, the fan guards and around the door. Find your signs in the trouble table.", [["sign", "You see", ""], ["why", "It points to", ""]]],
+ ["Count heads, then shut the door. Tell whoever owns the food that it is cooling again.", []]
+],
+"sum": [
+ ["spare", "Time to spare", "safe-off", "min", [["<-3", "Much longer than the clock allows? Read both again."], ["<3", "Hardly any to spare. The clock may have ended it, not the thermostat. Was the coil clear?"]]],
+ ["wait", "Fans waited", "fan-comp", "min", [["<0", "The fans ran first. What should have held them back?"], ["<1", "No wait at all. Is the fan delay working?"], [">30", "A long wait. Is the coil getting cold?"]]],
+ ["up", "Box warmed by", "hi-box", "°F", [["<0", "The warmest number can’t be the lower one."]]]
+],
+"ask": [
+ ["What ended the heat, the thermostat on the coil or the clock? Which of your notes show it, and was the coil clear?", "Time to spare: the thermostat ended it, as it should. Ice left all the same? A heater may be dead, or the thermostat stops too soon. No time to spare: the clock ended it. With ice left, too little time or heat. With a bare coil, look at the thermostat."],
+ ["Which came back first, the compressor or the fans? What would go wrong the other way around?", "The compressor. It chills the coil, so the last drops freeze on it. Fans that start too early blow warm, wet air into the box. It ends up as ice on the ceiling and the fan guards."]
+],
+"teacher": {
+ "set": ["Food in the box? Ask its owner first. A kitchen program may lend you a freezer. A cooler that defrosts with air does not fit: it has no heat to time, and its fans never stop.", "Never open the clock live. Lock out, prove it dead, read it out, turn the dial to the next pin, shut it, power on. You hear a click when the heat ends, and the compressor soon follows.", "One defrost for everybody: right after it there is no frost for a second. Then lock out again and set the dial back to the right time. This is with help. Alone takes a controller with buttons outside.", "Sign only if they also find out why one failed. No food in the box? Set the longest time too short while it is locked out. Ice is left, and they say why. Then set it back and clear all the ice."],
+ "good": ["One maker calls two defrosts a day normal for a storage freezer, and three or four where the door is busy.", "That maker sets the longest time to 25 to 35 minutes with electric heat. The thermostat should end the heat a few minutes sooner.", "One coil thermostat is marked 55 and 35. It ends the heat at 55°F and lets the fans go at 35°F, once the coil is cold again.", "After a good defrost the coil is bare. That maker wants all of the ice gone before the unit goes back to work."],
+ "watch": ["They stop counting when the heat ends. The fans are still to come.", "They call thin, even frost before the defrost a fault. That is normal. Ice in one corner is not.", "They want to chip the ice off. Nobody does. It melts, with the power locked out."]
+},
+"src": [["htpg-systems", "p. 22, 27"], ["htpg-alltemp", "p. 2, 3, 7"], ["cfr29-1910-36", "(d)(1)"], ["cfr29-1910-1000", "Table Z-1"], ["ashraesafe", "Introduction"], ["cfr29-1910-333", "(a)(1), (b)(2)"]]
+}

@@ -1,0 +1,33 @@
+{
+"name": "Work out the heat that gets into a room",
+"goal": "Measure one room, add up its heat on a hot day, and see which part is the biggest.",
+"min": 60, "team": "In pairs", "power": "none",
+"skills": ["des-01", "des-02", "heat-02"],
+"need": ["A room with an outside wall and a window", "A tape measure, a calculator and a compass", "A strip of tissue", "The wall’s R-value and the window’s label or data", "The summer design temperature of your town"],
+"first": ["Both feet on the floor. No chairs, no tables, no ladder.", "Open nothing and drill nothing. Old plaster and insulation may hold asbestos."],
+"pic": {"stop": "where-does-it-come-in", "view": {"at": [-1.0, 2.95, 0], "yaw": -46, "pitch": 15, "dist": 7.5}, "hide": ["worktable", "weatherPanel"], "at": [[1, [-2.62, 2.85, -0.5], -14, 24], [2, [-2.62, 3.03, 0.15], -9, 30], [3, [-2.0, 2.95, 0.7], -2, 25], [4, [-1.4, 2.75, 0.55], 12, 24], [5, "sill", 12, 14]], "alt": "A cut-open model house in the sun. Five numbers show an outside wall, a window in it, the people at the table, a lamp and a gap at the floor", "w": 1200, "h": 800, "dots": [[1, 8.9, 83.2, 22.9, 59.2], [2, 21, 88.1, 30, 58.1], [3, 44.3, 84.9, 46.3, 59.9], [4, 64.1, 84.6, 52.1, 60.6], [5, 80.6, 73, 68.6, 59]]},
+"do": [
+ ["Pick an outside wall (1) with a window (2). Measure its length and height.", [["len", "Length", "ft"], ["hi", "Height", "ft"]]],
+ ["Measure every window in it, frame and all. Width times height, then add them up.", [["glass", "All glass", "sq ft"]]],
+ ["Look up wall and window.", [["rv", "Wall", "R-value"], ["u", "Window", "U-factor"], ["g", "Solar gain", "share"]]],
+ ["Take the summer design temperature and subtract 75°F, the plan for indoors.", [["dt", "Difference", "°F"]]],
+ ["Which way does the glass face? The strongest sun: west or east 250, south 150, north 55.", [["sun", "Sun", "Btu/sq ft"]]],
+ ["Count a full class (3). Add up the watts of the lamps (4) and computers.", [["ppl", "Class", "people"], ["w", "Watts", "W"]]],
+ ["Hold the tissue at the window, door and floor (5). Where does it blow in, or out?", [["leak", "Moves at", ""]]]
+],
+"sum": [
+ ["wall", "Wall heat", "(len*hi-glass)*dt/rv", "Btu/h", [["<1", "More glass than wall? Check the sizes. Is your design temperature 75°F or less? Then no heat comes in through the wall."], [">20000", "That is a lot for one wall. Did a U-factor slip in where the R-value goes?"], ["1..20000", "This much comes through the wall itself in that hour."]]],
+ ["win", "Glass heat", "glass*(u*dt+g*sun)", "Btu/h", [["<1", "Something is missing. Check the glass and the sun."], [">60000", "Too much for windows. Solar gain is a share, such as 0.65, not 65."], ["1..60000", "The first part is warm air at the glass. The second part is the sun."]]],
+ ["in", "People and lamps", "ppl*450+w*3.41", "Btu/h", [["<1", "Nobody there and everything off? Count for a full class."], [">100000", "Is that the whole building? Check the watts."], ["1..100000", "This heat starts inside the room."]]]
+],
+"ask": [
+ ["Add the three parts and divide by 12,000. How many tons is that, and which part is the biggest?", "A ton is 12,000 Btu an hour. In a full classroom the people or the sun are often the biggest part, and the wall is the smallest. So more insulation in this wall would change little."],
+ ["Where did the tissue move? What does that air bring in that is not in your sum?", "Where it blows in, outdoor air brings heat, and water that the cooling has to take out again. Where it is pulled out, cool air is lost, and outdoor air comes in somewhere else. So the real load is higher than your sum."]
+],
+"teacher": {
+ "set": ["Pick a room with glass in an outside wall, west if you can. Have ready: wall and window numbers, the watts of the lamps, and the design temperature, which the outdoors passes 1% of the year.", "No plans? Take the house in the lesson: a wall of R-11, a U-factor of 0.50 and a solar gain of 0.65.", "This is a rough sum for the worst hour. It leaves out the ceiling, the floor, the leaks, damp air, shade, and the sun on the wall itself. Never pick a unit with it.", "The sun numbers in step 5 are our own sums, not a table: the strongest hour of a clear July day at 40 degrees north. Southwest or northwest: about 200. Near 30 degrees north, south glass: about 100."],
+ "good": ["A ton is 12,000 Btu an hour. A seated person gives off about 450, half of it as moisture. So 25 people make almost a ton. The 370 in the lesson is for somebody who sits still.", "A watt makes 3.41 Btu an hour. Ten computers at 100 watts make about 3,400.", "The house in the lesson has 904 square feet of R-11 wall. With 20 degrees of difference, about 1,640 Btu an hour come through.", "One federal rule for larger factory-built homes sets a U-factor of 0.32 and a solar gain of 0.33 at most in the warmest zone. In 2026 it had no start date yet."],
+ "watch": ["They measure the glass without the frame. The label counts the whole window.", "They mix up R-value and U-factor. One is 1 divided by the other.", "They forget to take the glass away from the wall.", "They look for solar gain on the label. It stands there as SHGC, or solar heat gain coefficient."]
+},
+"src": [["sugarman-2007", "p. 13, 17 and 19 to 22"], ["acca-jsd", "p. 5"], ["acca-manual-zr", "p. 268"], ["energyplus-climate", "ASHRAE clear sky model"], ["cfr10-460", "460.1 and 460.102, table 2"], ["cfr29-1910-1001", "(b)"]]
+}

@@ -114,13 +114,19 @@ X.def('level',{front:true,place:['shop',{back:4.6}],title:'How deep to recover',
 /** Carbon dioxide does not come in a thin throwaway can. It comes in a tall steel cylinder built for its high pressure. */
 const co2=()=>Rig.gear(k=>{const s=['paint',{color:'#8d9499',rough:.4,metal:.2,coat:[.3,.3]}],H=16.4;k.lathe(s,[[0,H],[1,H-.05,.1],[1.5,H-.8,.3],[2.9,H-2.5,.9],[3.05,H-3.6,.3],[3.05,.5,.3],[2.7,0,.2],[0,0]],0,0,0,{seg:56});k.cyl('brass',.75,1.5,0,H+.6,0,{bevel:.1});k.cyl('brass',.42,1.7,1.1,H+.75,0,{axis:'x'});k.cyl(['plastic',{color:'#1d2226'}],.95,.55,0,H+1.7,0,{bevel:.12,seg:12});
  const f=Rig.print(900,720,(g,w,h)=>{g.fillStyle='#f6f5ef';g.fillRect(0,0,w,h);g.fillStyle='#3c4a52';g.fillRect(0,0,w,104);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font='700 50px Inter,Arial,sans-serif';g.fillText('HIGH PRESSURE',w/2,54);g.fillStyle='#12181c';g.font='800 128px Inter,Arial,sans-serif';g.fillText('Carbon',w/2,270);g.fillText('dioxide',w/2,410);g.font='800 110px Inter,Arial,sans-serif';g.fillText('CO₂',w/2,600);g.textAlign='left';g.textBaseline='alphabetic'},{roughness:.55}),lw=5/3.07;k.add(new T.CylinderGeometry(3.075,3.075,4,40,1,true,-lw/2,lw),f,0,7.6,0).castShadow=false});
+/** Models of single molecules, with the colors and letters of the refrigerants lesson. The bonds keep their real proportions. The balls are smaller than life, so the sticks show.
+    Each list starts at a carbon atom: what sits on its four bonds, or on three of them where a second carbon takes the fourth. */
+const ATOM={C:[.6,0,'#2b3136','#fff'],H:[.42,1.09,'#f4f6f6','#3a444b'],F:[.56,1.35,'#cdea77','#2d4312'],Cl:[.84,1.76,'#1d9c48','#fff']},
+ MADE={'R-12':['CFC','Cl Cl F F'],'R-22':['HCFC','Cl H F F'],'R-134a':['HFC','F F F','F H H']},FOUR=[[-.816,.577,0],[.816,.577,0],[0,-.577,.816],[0,-.577,-.816]],
+ atoms=name=>{const [,...on]=MADE[name],two=on.length>1,out=[];on.forEach((list,i)=>{const s=i?1:-1,x=two?s*.765:0;out.push(['C',x,0,0,x,0,0]);list.split(' ').forEach((e,j)=>{const a=(j*120+(i?180:0))*PI/180,d=two?[s*.333,.943*Math.cos(a),.943*Math.sin(a)]:FOUR[j],L=ATOM[e][1];out.push([e,x+d[0]*L,d[1]*L,d[2]*L,x,0,0])})});return out},
+ greens=name=>atoms(name).filter(a=>a[0]==='Cl').length;
 const BURNS=/^R-(32|454|452B|455|1234|290|600|717|152)/;
-X.def('bars',{front:true,place:['shop',{back:4.6}],title:'Refrigerants side by side',idle:'Refrigerants in a row. A column rises behind each one after you answer.',order:see=>see.metric==='gwp'?1:0,
+X.def('bars',{front:true,place:['shop',{back:4.6}],title:'Refrigerants side by side',idle:'Refrigerants in a row. A column rises behind each one after you answer.',before:q=>q.see.metric==='atoms'?'Refrigerants in a row. A model of what each one is made of comes up after you answer.':'',order:see=>['odp','atoms','gwp'].indexOf(see.metric),
  build(c){
   // The cylinders stand on the floor. The columns rise from a counter behind them, higher than their tops, so not even a sliver hides.
   const g=new T.Group(),TALL=3.2,DECK=1.95,box=new T.BoxGeometry(1.2,1,.72).translate(0,.5,0),flat=c=>new T.MeshBasicMaterial({color:c}),put=slot(g,see=>{
    const items=see.items||[],n=items.length,gap=2.05,wide=n*gap,m=new T.Group(),key=see.metric||'odp',max=Math.max(...items.map(i=>i[key]||0),1e-6);
-   m.add(Rig.gear(k=>{k.box(DARK,wide*12+5,DECK*12,13,0,DECK*6,-9,{r:.4});k.box('chrome',wide*12+5.2,.5,.5,0,DECK*12-.25,-2.5,{r:.1});k.box(['powder',{color:'#0f171c'}],wide*12+5,(TALL+.75)*12,1,0,(DECK+(TALL+.75)/2)*12,-15.6,{r:.3});for(const f of [.25,.5,.75,1])k.box(['powder',{color:'#486573'}],wide*12-3,.22,.2,0,(DECK+TALL*f)*12,-15);
+   m.add(Rig.gear(k=>{k.box(DARK,wide*12+5,DECK*12,13,0,DECK*6,-9,{r:.4});k.box('chrome',wide*12+5.2,.5,.5,0,DECK*12-.25,-2.5,{r:.1});k.box(['powder',{color:'#0f171c'}],wide*12+5,(TALL+.75)*12,1,0,(DECK+(TALL+.75)/2)*12,-15.6,{r:.3});for(const f of key==='atoms'?[]:[.25,.5,.75,1])k.box(['powder',{color:'#486573'}],wide*12-3,.22,.2,0,(DECK+TALL*f)*12,-15);
     items.forEach((it,i)=>k.print(face(560,132,(q,w,h)=>{q.fillStyle='#17242c';q.fillRect(0,0,w,h);words(q,it.name,8,0,w-16,h,104,{align:'center',weight:800,color:'#eef7fb'})},.6),gap*12-1.2,5.4,(i-(n-1)/2)*gap*12,(DECK*12)-3.3,-2.46))}));
    const cols=items.map((it,i)=>{
     const x=(i-(n-1)/2)*gap,j=/carbon dioxide|CO₂|CO2/i.test(it.name)?co2():G.jug({name:it.name,flammable:BURNS.test(it.name)});j.position.set(x,.13,.62);m.add(j);
@@ -130,21 +136,39 @@ X.def('bars',{front:true,place:['shop',{back:4.6}],title:'Refrigerants side by s
     const over=new T.Mesh(box,new T.MeshStandardMaterial({color:'#ff6a4d',roughness:.3,emissive:'#8a2412',emissiveIntensity:.7}));over.position.set(x,DECK,-.72);over.scale.set(1.012,1,1.02);over.visible=false;m.add(over);
     return{x,bar,over,lamp,mat,h:TALL*(it[key]||0)/max,v:it[key]||0}});
    const line=new T.Mesh(new T.BoxGeometry(1,.045,.05),flat('#ffd9cf'));line.visible=false;m.add(line);
-   return{group:m,cols,max,key,wide,line,all:frame([0,(DECK+TALL)/2+.18,.1],wide+.5,DECK+TALL+.75,-9,6),
+   // The models stand on the counter and turn slowly. Chlorine has a light of its own.
+   const S=4,skin={};let model=[];if(key==='atoms'){for(const e in ATOM)skin[e]=face(512,256,(q,w,h)=>{const [,,c,ink]=ATOM[e];q.fillStyle=c;q.fillRect(0,0,w,h);q.fillStyle=ink;q.textAlign='center';q.textBaseline='middle';font(q,e.length>1?74:82,900);for(const u of [.25,.583,.917])q.fillText(e,u*w,h/2+3)},.12,{roughness:.26});
+    skin['?']=face(512,256,(q,w,h)=>{q.fillStyle='#31566a';q.fillRect(0,0,w,h);q.fillStyle='#a9c9d8';q.textAlign='center';q.textBaseline='middle';font(q,120,900);for(const u of [.25,.583,.917])q.fillText('?',u*w,h/2+6)},.12,{roughness:.4});
+    model=items.map((it,i)=>{const o=Rig.gear(k=>{k.cyl('steel',.32,17,0,-8.5,0,{seg:20});k.cyl(DARK,3.4,.9,0,-17,0,{bevel:.2,seg:44});const s=k.at(0,1.6,0),t=k.at(0,0,0);s.ball(skin['?'],3.6,0,0,0,{seg:36});s.group.userData.keep=t.group.userData.keep=true;for(const [e,x,y,z,a,b,d] of atoms(it.name)){t.ball(skin[e],ATOM[e][0]*S,x*S,y*S,z*S,{seg:32});if(e!=='C')t.tube(['plastic',{color:'#9aa4aa',rough:.35}],[[a*S,b*S,d*S],[x*S,y*S,z*S]],.13*S,{seg:16})}if(MADE[it.name].length>2)t.tube(['plastic',{color:'#9aa4aa',rough:.35}],[[-.765*S,0,0],[.765*S,0,0]],.13*S,{seg:16});return{turn:t.group,shut:s.group}});o.position.set(cols[i].x,DECK+17.4/12,-.3);m.add(o);return o})}
+   return{group:m,cols,max,key,wide,line,model,
+    /** One after the other the closed ball goes away and the model opens up. */
+    grow(t){model.forEach((o,i)=>{const f=ease(clamp(t*1.6-i*.3)),{turn,shut}=o.userData.refs;turn.visible=f>.01;turn.scale.setScalar(Math.max(.01,f));shut.visible=f<.99;shut.scale.setScalar(Math.max(.01,1-f))})},
+    near:frame([0,3.05,0],wide+.4,3.5,-8,5),
+    /** Chlorine lights up and the rest steps back. */
+    green(t){for(const e in skin)if(e!=='?'){skin[e].emissiveIntensity=e==='Cl'?.12+.75*t:.12*(1-t);skin[e].color.setScalar(e==='Cl'?1:1-.5*t)}},
+    all:frame([0,(DECK+TALL)/2+.18,.1],wide+.5,DECK+TALL+.75,-9,6),
     rise(t){cols.forEach((k,i)=>{const f=ease(clamp(t*1.4-i*.4/n));k.bar.visible=t>0&&k.h>.006;k.bar.scale.y=Math.max(.001,k.h*f);k.now=f})},
     light(i){cols.forEach((k,j)=>{k.mat.color.set(j===i?'#ffb52e':'#4fb0d8');k.mat.emissive.set(j===i?'#a86400':'#1c6c92');k.lamp.visible=j===i;k.over.visible=false});if(i<0)line.visible=false},
     limit(v,t){const y=DECK+TALL*v/max;line.visible=t>0;line.scale.x=Math.max(.01,(wide+.2)*ease(t));line.position.set(-(wide+.2)*(1-ease(t))/2,y,-.32);for(const k of cols){k.over.visible=k.v>v&&t>=1;k.over.position.y=y;k.over.scale.y=Math.max(.001,DECK+k.h-y+.004)}return y}}});
+  let now=null,spin=.5;c.rig.tick(dt=>{if(!c.rig.calm)spin+=dt*.45;for(const o of now?.model||[])o.userData.refs.turn.rotation.y=Math.sin(spin)*.6});
   return{group:g,home:{at:[0,2.3,.2],yaw:-20,pitch:9,dist:12},spot:()=>[0,1.5,.8],
-   ask(see,q,b){const p=put(see);p.rise(0);p.light(-1);return p.all},
+   ask(see,q,b){const p=now=put(see);p.rise(0);p.grow(0);p.green(0);p.light(-1);return p.all},
    async tell(see,q,b){
-    const p=put(see),lim=see.limit??(+(/under ([\d,]+)/.exec(q.a?.[q.c]||'')||[])[1]?.replace(',','')||0),warm=p.key==='gwp',word=v=>warm?num(Math.round(v)):String(+v.toFixed(v>.1?2:3)),lb=+(/\bloses ([\d.]+) lb\b/.exec(q?.q||'')||[])[1],hit=p.cols[see.pick];p.rise(0);p.light(-1);await b.fly(p.all,700);
+    if(see.metric==='atoms'){
+     const p=now=put(see),n=see.items.map(i=>greens(i.name)),small=b.rig.size()[0]<560;p.rise(0);p.grow(0);p.green(0);p.light(-1);await b.fly(p.all,500);b.fly(p.near,1700);await b.go(2100,t=>p.grow(t),'line');await b.wait(400);
+     b.panel([['Green balls','chlorine','the atom that harms ozone']]);await b.go(900,t=>p.green(ease(t)));
+     p.cols.forEach((k,i)=>b.tag([k.x,DECK+2.15,-.3],small?`<b>${MADE[see.items[i].name][0]}</b>`:`${n[i]||'no'} chlorine<b>${MADE[see.items[i].name][0]}</b>`,{cls:small?'':'big',top:true,dy:-8}));return}
+    const p=now=put(see),lim=see.limit??(+(/under ([\d,]+)/.exec(q.a?.[q.c]||'')||[])[1]?.replace(',','')||0),warm=p.key==='gwp',word=v=>warm?num(Math.round(v)):String(+v.toFixed(v>.1?2:3)),lb=+(/\bloses ([\d.]+) lb\b/.exec(q?.q||'')||[])[1],hit=p.cols[see.pick];p.rise(0);p.light(-1);await b.fly(p.all,700);
     // The numbers climb with their columns.
     const tags=p.cols.map(k=>b.tag(()=>new T.Vector3(k.x,DECK+Math.max(k.h*(k.now||0),.01),-.36),word(0),{cls:'big',top:true,dy:-9}));
     b.panel([warm?['Warming, pound for pound','CO₂ is 1']:['Ozone damage','R-12 is 1']]);
     await b.go(2000,t=>{p.rise(t);p.cols.forEach((k,i)=>tags[i].set(word(k.v*k.now)))},'line');p.rise(1);p.cols.forEach((k,i)=>tags[i].set(word(k.v)));p.light(see.pick??-1);if(hit)tags[see.pick].el.classList.add('lit');
     if(lim&&lim<p.max){await b.wait(500);let y=0;await b.go(800,t=>{y=p.limit(lim,t)});b.tag([p.wide/2-.1,y,-.3],`Limit<b>${num(lim)}</b>`,{top:true,dy:-26})}
     if(lb&&hit)b.panel([['Each pound warms like',num(hit.v)+' lb of CO₂'],[lb+' lb lost',num(lb*hit.v)+' lb of CO₂','','bad']])}}},
- still(see,told){const I=see.items||[],k=see.metric||'odp',m=Math.max(...I.map(i=>i[k]||0),1e-6),w=520/Math.max(1,I.length);return `<g font-family="Segoe UI,system-ui,sans-serif" text-anchor="middle" fill="#edf6fb">${I.map((it,i)=>{const x=60+w*(i+.5),h=told?230*(it[k]||0)/m:0;return `<rect x="${x-34}" y="${320-h}" width="68" height="${h}" rx="5" fill="${told&&i===see.pick?'#f5b53a':'#4f9fc0'}"/>${told?`<text x="${x}" y="${308-h}" font-size="22" font-weight="800">${num(it[k]||0)}</text>`:''}<text x="${x}" y="352" font-size="19" font-weight="700">${X.esc(it.name)}</text>`}).join('')}<path d="M50 320H590" stroke="#7c98a6" stroke-width="3"/></g>`}});
+ still(see,told){
+  if(see.metric==='atoms'){const I=see.items||[],w=560/Math.max(1,I.length),S=Math.min(30,w*.16),dot=([e,x,y,z],a,b)=>{const [r,,c,ink]=ATOM[e],X0=a+(x+z*.35)*S,Y=b-(y-z*.28)*S;return `<circle cx="${X0}" cy="${Y}" r="${r*S}" fill="${c}" stroke="#0b161d" stroke-width="1.5"/><text x="${X0}" y="${Y+S*.2}" font-size="${S*.56}" font-weight="800" fill="${ink}">${e}</text>`};
+   return `<g font-family="Segoe UI,system-ui,sans-serif" text-anchor="middle" fill="#edf6fb">${I.map((it,i)=>{const x=40+w*(i+.5),A=atoms(it.name).sort((p,q)=>p[3]-q[3]),n=greens(it.name);return `${told?A.map(p=>dot(p,x,170)).join('')+`<text x="${x}" y="266" font-size="17">${n||'no'} chlorine</text><text x="${x}" y="298" font-size="28" font-weight="800" fill="#ffc759">${MADE[it.name][0]}</text>`:`<text x="${x}" y="190" font-size="54" font-weight="800" fill="#7c98a6">?</text>`}<text x="${x}" y="352" font-size="22" font-weight="700">${X.esc(it.name)}</text>`}).join('')}<path d="M50 320H590" stroke="#7c98a6" stroke-width="3"/></g>`}
+  const I=see.items||[],k=see.metric||'odp',m=Math.max(...I.map(i=>i[k]||0),1e-6),w=520/Math.max(1,I.length);return `<g font-family="Segoe UI,system-ui,sans-serif" text-anchor="middle" fill="#edf6fb">${I.map((it,i)=>{const x=60+w*(i+.5),h=told?230*(it[k]||0)/m:0;return `<rect x="${x-34}" y="${320-h}" width="68" height="${h}" rx="5" fill="${told&&i===see.pick?'#f5b53a':'#4f9fc0'}"/>${told?`<text x="${x}" y="${308-h}" font-size="22" font-weight="800">${num(it[k]||0)}</text>`:''}<text x="${x}" y="352" font-size="19" font-weight="700">${X.esc(it.name)}</text>`}).join('')}<path d="M50 320H590" stroke="#7c98a6" stroke-width="3"/></g>`}});
 
 /* ---------- timeline: dates on a rail ---------- */
 X.def('timeline',{front:true,place:['shop',{back:5.2}],title:'The dates',idle:'Dates along a rail, oldest on the left. The signs turn over after you answer.',
@@ -180,6 +204,6 @@ X.def('timeline',{front:true,place:['shop',{back:5.2}],title:'The dates',idle:'D
     // How long from one date to the next. Shares have their own tubes to look at.
     // On a phone the buttons stand below the right half, so those counts go above the rail.
     if(!p.steps)for(let i=1,last=-99;i<p.n;i++){const d=p.yr[i]-p.yr[i-1],m=(p.xs[i]+p.xs[i-1])/2,low=!small||m<-.7&&m-last>1.9;if(low)last=m;b.tag([m,.56,.12],d===1?'1 year':d+' years',{top:true,dy:low?38:-8})}
-    const [px]=p.at(pick);b.fly({...p.all,at:[px*(small?.03:.06),small?3.2:3,0],yaw:-5,dist:p.all.dist*.97},1100);await b.go(1000,t=>p.pick(pick,ease(t)))}}},
+    const [px]=p.at(pick);b.fly({...p.all,at:[px*.03,small?3.2:3,0],yaw:-5,dist:p.all.dist*(small?.97:1.03)},1100);await b.go(1000,t=>p.pick(pick,ease(t)))}}},
  still(see,told){const M=see.marks||[],n=Math.max(1,M.length),w=560/n;return `<g font-family="Segoe UI,system-ui,sans-serif" text-anchor="middle" fill="#edf6fb"><path d="M40 200H600" stroke="#7c98a6" stroke-width="5"/>${M.map((m,i)=>{const x=40+w*(i+.5),lit=told&&i===(see.pick||0);return `<circle cx="${x}" cy="200" r="12" fill="${lit?'#ffc759':'#4f9fc0'}"/>${told?`<text x="${x}" y="170" font-size="27" font-weight="800" fill="${lit?'#ffc759':'#edf6fb'}">${m.year}</text><foreignObject x="${x-w/2+4}" y="224" width="${w-8}" height="110"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 16px/1.25 system-ui;color:#edf6fb;text-align:center">${X.esc(m.text)}</div></foreignObject>`:`<text x="${x}" y="170" font-size="27" font-weight="800" fill="#7c98a6">?</text>`}`}).join('')}</g>`}});
 })();

@@ -61,10 +61,11 @@ TASKS, asked = json.loads(re.search(r'SystemLessons=(\{.*\});', (root / 'system/
 # Every local link lands on a real file, and every fragment on a real id or a known room. The menu's own list is held to the same rule.
 ROOMS = {'house', 'school', 'data', 'all', 'park', 'kitchen', 'hospital', 'cold', 'shop', 'mine'}
 SECTIONS = json.loads((root / 'src/exam/bank.json').read_text('utf8'))['sections']
-EXAM = {'exam', 'mock', 'misses', 'walk', 'practice'} | {'section=' + s['key'] for s in SECTIONS} | {f'topic={s["key"]}.{t["key"]}' for s in SECTIONS for t in s['topics']}
+EXAM = {'exam', 'mock', 'misses', 'walk', 'practice'} | {'q=' + q['id'] for q in json.loads((root / 'src/exam/bank.json').read_text('utf8'))['questions']} | {'section=' + s['key'] for s in SECTIONS} | {f'topic={s["key"]}.{t["key"]}' for s in SECTIONS for t in s['topics']}
 def dash(title):
     return re.sub(r'[^a-z0-9]+', '-', re.sub(r"<[^>]+>|['’]", '', title.lower()).replace('&amp;', 'and')).strip('-')
 BENCH = {f'{f.stem[6:]}/{dash(t)}' for f in (root / 'src/extra').glob('bench-*.json') for t in json.loads(f.read_text('utf8'))['stops']}
+DEEP = {f'course/{f.stem}.html': {f'{dash(t)}/deeper' for t in json.loads(f.read_text('utf8'))['stops']} for f in (root / 'src/extra').glob('*.json') if not f.stem.startswith('bench-')}
 text = (root / 'menu.data.js').read_text('utf8')
 listing = json.JSONDecoder().raw_decode(text[text.index('{'):])[0]
 offered = [*listing['pages'], *(p[k] for p in listing['pages'].values() for k in 'pw' if p.get(k))]
@@ -83,7 +84,7 @@ for name, refs in [(n, d.links + [d.meta.get('og:image') or '', d.meta.get('twit
         assert path.is_file(), (name, ref)
         if loc.fragment:
             target = path.relative_to(root).as_posix()
-            known = {'simulator.html': SIM, 'design.html': STUDIO | {'plan'} | docs['design.html'].ids, 'system.html': ROOMS | docs['system.html'].ids, 'exam.html': EXAM | docs['exam.html'].ids, 'bench.html': BENCH | {b.split('/')[0] for b in BENCH} | {'job'} | docs['bench.html'].ids}.get(target) or docs[target].ids | STEPS.get(target, set())
+            known = {'simulator.html': SIM, 'design.html': STUDIO | {'plan', 'quick'} | docs['design.html'].ids, 'system.html': ROOMS | docs['system.html'].ids, 'exam.html': EXAM | docs['exam.html'].ids, 'class.html': {'sample'} | docs['class.html'].ids, 'bench.html': BENCH | {b.split('/')[0] for b in BENCH} | {'job'} | docs['bench.html'].ids}.get(target) or docs[target].ids | STEPS.get(target, set()) | DEEP.get(target, set())
             fragment, _, query = loc.fragment.partition('?')
             if query and not query.startswith('lesson='):  # A design link: settings for one building.
                 assert target == 'system.html' and all('=' in p for p in query.split('&')), (name, ref)
@@ -138,11 +139,12 @@ page_of = lambda f: (root / f).read_text('utf8')
 named, read = re.search(r'<p class="say">(\d+) sources stand right under a question, a step or a skill\. We have read (\d+) of them', page_of('sources.html')).groups()
 per = [sum(q['section'] == k for q in bank) for k in ('core', 'type1', 'type2', 'type3')]
 deep = sum(any(t.get('deep') for t in load(f'src/extra/{k.split("/")[1]}.json')['stops'].values()) for k in lessons)
+sheets = len(list((root / 'src/sheets').glob('*.json')))
 gaps, calls = sum(bool(k.get('gap')) for k in skills), [k for k in catalog if k.startswith('fault/system-')]
 says = {
-    'README.md': [f'**{len(lessons)} lessons in 3D**, {sum(map(len, STEPS.values()))} steps in all', f'{"All" if deep == len(lessons) else deep} of them go a page deeper', f'**{len(bank)} exam questions**: {per[0]} for Core, {per[1]} for Type I, {per[2]} for Type II and {per[3]} for Type III',
-                  f'**{len({k.split("-")[1] for k in calls})} buildings to design**', f'take {len(calls)} service calls', f'**{len(skills)} skills.**', f'names the {gaps} we do not teach yet', f'**{named} sources right under a question, a step or a skill.** We have read {read} of them'],
-    'INSTRUCTOR.md': [f'There are {len(lessons)}, about', f'{len(bank)} questions', f'names {len(skills)} skills', f'which {gaps} are not taught here yet', f'of the {len(lessons)} lessons end with a task'],
+    'README.md': [f'**{len(lessons)} lessons in 3D**, {sum(map(len, STEPS.values()))} steps in all', f'{"All" if deep == len(lessons) else deep} of them go a page deeper', f'**{len(bank)} exam questions**: {per[0]} for Core, {per[1]} for Type I, {per[2]} for Type II and {per[3]} for Type III, with every topic on EPA\'s list. The machine shows why each answer is right, and each one has one more question behind it.',
+                  f'**{len({k.split("-")[1] for k in calls})} buildings to design**', f'take {len(calls)} service calls', f'**{sheets} lab sheets for the shop.**', f'**{len(skills)} skills.**', f'names the {gaps} we do not teach yet', f'**{named} sources right under a question, a step or a skill.** We have read {read} of them'],
+    'INSTRUCTOR.md': [f'There are {len(lessons)}, about', f'{len(bank)} questions', f'lab-sheets.html), {sheets} of them.', f'names {len(skills)} skills', f'which {gaps} are not taught here yet', f'of the {len(lessons)} lessons end with a task'],
 }
 for name, lines in says.items():
     for line in lines:

@@ -3,7 +3,7 @@
 "ways": [
 {"id": "learn", "name": "Learn the trade", "short": "Learn", "h": "course.html", "files": {"course.html": "All {lessons} lessons", "practice.html": "Practice", "bench.html": "Recovery bench", "faults.html": "Find the fault", "simulator.html": "The simulator"}, "icon": "book", "pic": "play/compressors", "say": "{lessons} lessons. Each one is a machine you open and work on."},
 {"id": "pass", "name": "Pass the 608", "short": "608", "h": "exam.html", "files": {"exam.html": "Practice exam"}, "icon": "gauge", "pic": "play/exam", "say": "{questions} practice questions. Miss one and the machine shows you why."},
-{"id": "teach", "name": "Run a class", "short": "Class", "h": "instructor.html", "files": {"instructor.html": "For teachers", "class.html": "Class page", "paper.html": "Print a test"}, "icon": "board", "pic": "lab-hero", "say": "Put a machine on the projector, hand out work, see who is stuck."},
+{"id": "teach", "name": "Run a class", "short": "Class", "h": "instructor.html", "files": {"instructor.html": "For teachers", "schools.html": "For schools", "class.html": "Class page", "lab-sheets.html": "Lab sheets", "paper.html": "Print a test"}, "icon": "board", "pic": "lab-hero", "say": "Put a machine on the projector, hand out work, see who is stuck."},
 {"id": "build", "name": "See how buildings work", "short": "Buildings", "h": "build.html", "files": {"build.html": "Build", "inside.html": "Go inside", "system.html": "Design the System", "design.html": "Lab Design Studio", "data-center.html": "Data centers"}, "icon": "tower", "pic": "system-school", "say": "Eight to design and three to walk through."}
 ],
 "apart": {"index.html": "", "map.html": "The whole site", "library.html": "The library", "sources.html": "All sources", "skills.html": "Skills map", "report.html": "My record", "demo.html": "Five-minute demo", "lessons.html": "", "404.html": ""},
@@ -30,7 +30,7 @@
 {"id": "lab", "h": "design.html", "name": "Training labs to design", "say": "Set out a real shop and check it against the rules."},
 {"id": "look", "h": "library.html", "name": "Look it up", "say": "Where the facts come from, and which sources we have read."},
 {"id": "teach", "h": "instructor.html", "name": "For teachers", "say": "Plans, class lists and paper tests."},
-{"id": "yours", "h": "report.html", "name": "Yours", "say": "Kept in this browser only."}
+{"id": "yours", "h": "report.html", "name": "Yours", "say": "Kept in this browser."}
 ],
 "pages": [
 {"h": "bench.html", "shelf": "work", "on": ["learn/Refrigerant work"], "rec": "bench/", "pic": "play/bench", "say": "Hook up the hoses, recover the charge and pull a real vacuum."},
@@ -69,11 +69,12 @@
 {"h": "instructor.html#projector", "t": "Show it on the projector", "shelf": "teach", "on": ["teach"], "pic": "play/cycle", "say": "Full screen, one machine, and the whole room votes on the answer."},
 {"h": "class.html", "t": "Give out work", "shelf": "teach", "on": ["teach"], "pic": "play/charging", "say": "Pick lessons, jobs and tests. Your students get one link."},
 {"h": "class.html#take-t", "t": "See who is stuck", "shelf": "teach", "on": ["teach"], "pic": "home-class", "say": "Drop in the files they saved. See who needs you first."},
+{"h": "lab-sheets.html", "t": "Lab sheets", "shelf": "teach", "on": ["teach"], "pic": "manifold", "say": "Measure it in the shop, check the sums, get it signed."},
 {"h": "paper.html", "t": "Print a test", "shelf": "teach", "on": ["teach"], "pic": "paper", "say": "On paper, with an answer sheet and a key that gives the reasons."},
 {"h": "instructor.html#superheat-lesson", "t": "A 20 minute plan: superheat", "shelf": "teach", "pic": "play/superheat", "say": "What does 52°F tell you? With an exit ticket."},
 {"h": "instructor.html#lab-lesson", "t": "A 50 minute plan: lab design", "shelf": "teach", "pic": "home-lab", "say": "Who can’t use this lab? With a rubric."},
 {"h": "demo.html", "t": "Five-minute demo", "shelf": "teach", "pic": "play/home", "say": "Five minutes, one tap at a time."},
-{"h": "instructor.html#funders-t", "t": "For programs and funders", "shelf": "teach", "pic": "lab-hero", "say": "What it covers, what it costs and who made it."},
+{"h": "schools.html", "t": "For schools and funders", "shelf": "teach", "pic": "lab-hero", "say": "What it costs, what your IT office will ask, and what we have not tried yet."},
 {"h": "skills.html", "t": "Skills map", "shelf": "teach", "pic": "play/tubing", "say": "What the site teaches, where, and what it does not teach yet."}
 ]
 }

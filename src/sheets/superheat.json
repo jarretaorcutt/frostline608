@@ -1,0 +1,32 @@
+{
+"name": "Find superheat and subcooling",
+"goal": "Two pressures, two pipes and one chart show what the refrigerant is doing.",
+"min": 45, "team": "In pairs", "power": "covers",
+"skills": ["cyc-11", "cyc-05", "cyc-07"],
+"need": ["A split system or trainer, cooling, 55°F or more outside, ports outside the cabinet", "Gauges or probes made for its refrigerant, and the chart or app for it", "Two pipe clamp thermometers, and one for the air", "Goggles and gloves"],
+"first": ["Whoever connects has a Section 608 Type II or Universal card. The others read and write.", "Goggles and gloves on until the last hose is off. Leaking liquid can freeze your skin.", "Keep hands, hoses and sleeves out of the fan."],
+"pic": {"stop": "past-condensing", "view": {"at": [-3.35, 1.5, 0.6], "yaw": 27, "pitch": 12, "dist": 7.1}, "hide": ["wall"], "at": [[1, [-3.03, 0.667, 0.625], 13, -13], [2, [-2.3, 0.475, 0.85], 6, 7], [3, "suctionValve", 7, -17], [4, "liquidValve", -9, 12]], "alt": "An outdoor unit with a gauge set on it and four numbers: the big pipe, the small pipe, the blue port and the red port", "w": 1200, "h": 800, "dots": [[1, 67.7, 61, 54.7, 74], [2, 71.3, 91.7, 65.3, 84.7], [3, 57, 51.5, 50, 68.5], [4, 39.3, 87.9, 48.3, 75.9]]},
+"do": [
+ ["Read the data plate. The covers stay on.", [["ref", "Refrigerant", ""], ["plate", "Subcooling it asks for", "°F"]]],
+ ["Rub both pipes clean. Clamp both thermometers on the same bare spot of one pipe. They should agree.", [["a", "Clamp A", "°F"], ["b", "Clamp B", "°F"]], [["a-b", ">2", "They are more than 2 degrees apart. Clean the pipe, seat both clamps again, or swap one out."], ["b-a", ">2", "They are more than 2 degrees apart. Clean the pipe, seat both clamps again, or swap one out."]]],
+ ["Now one clamp on the bare big pipe (1) and one on the small pipe (2), close to the unit. Wrap them.", []],
+ ["See that both gauges rest on zero. Then blue goes on the big pipe’s port (3) and red on the small one’s (4).", []],
+ ["Let the unit run 15 minutes. Then read the blue side. The chart turns psig into the temperature it boils at.", [["low", "Blue gauge", "psig"], ["boil", "Boils at", "°F"], ["big", "Big pipe", "°F"], ["out", "Outdoor air", "°F"]]],
+ ["Read the red side.", [["high", "Red gauge", "psig"], ["cond", "Condenses at", "°F"], ["small", "Small pipe", "°F"]]]
+],
+"sum": [
+ ["sh", "Superheat", "big-boil", "°F", [["<0", "Vapor can’t be colder than the liquid it boils from. Check the clamp, the needle’s zero and the scale."], ["<2", "Hardly any superheat. Liquid may be on its way to the compressor. Tell your teacher."], [">20", "High. With a valve, your teacher reads it again at the indoor coil. With an orifice, use the maker’s chart."]]],
+ ["sc", "Subcooling", "cond-small", "°F", [["<0", "That can’t be right. Check the clamp, the needle’s zero and the scale."]]],
+ ["off", "Off the plate, valve only", "cond-small-plate", "°F", [["-3..3", "Within 3 degrees of the plate. One maker allows that much."], [">3", "More than the plate asks for. Before you blame the charge, look for a plugged drier. Cold weather does it too."], ["<-3", "Less than the plate asks for. Before you blame the charge, check the filter, the coil and the airflow."]]]
+],
+"ask": [
+ ["Which of the two numbers do you use to check the charge on this unit? Why that one?", "With an expansion valve, subcooling against the plate: the valve holds superheat steady, so superheat hides a low charge. With a fixed orifice, superheat against the maker’s chart, because the right number moves with the weather and the indoor air."],
+ ["The big pipe’s clamp sits in the sun, not wrapped. Which way is superheat wrong, and what could somebody do then?", "It reads too high. The coil looks short of refrigerant, and somebody adds too much."]
+],
+"teacher": {
+ "set": ["Pick a unit that runs well. Take its numbers yourself first, and keep them to compare.", "You connect and disconnect the hoses, and the caps go back on snug. A student without a card shows the hookup on an empty trainer, and you sign it there.", "Tell them if the unit has an expansion valve or a fixed orifice. No subcooling on the plate? One maker prints its chart inside the access panel. Look it up before the lab, so the panel stays on.", "Under 55°F outside, one maker does not judge a charge. Use such a day for the hookup and the readings."],
+ "good": ["With an expansion valve, subcooling lands close to the plate. One maker allows 3 degrees either way.", "Superheat outside: with a valve, one maker calls 2 to 20 degrees likely fine. An orifice goes by the maker’s chart. A long pipe adds more: 17 degrees over 75 feet in one example."],
+ "watch": ["They subtract the wrong way around.", "They read the scale of another refrigerant.", "On a blend that glides, such as R-407C, superheat counts from the dew point and subcooling from the bubble point."]
+},
+"src": [["epacert", ""], ["cfr82-161", "paragraph (a)"], ["epatopics", "Core, Safety"], ["rheem-ra15", "p. 28 to 30 and 50"], ["carrier-24abb", "p. 4 and 5"], ["carrier-service", "p. 37 to 39"], ["esco-quick-guide-2019", "p. 27"], ["kirkpatrick-2017", "p. 33"]]
+}

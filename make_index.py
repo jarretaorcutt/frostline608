@@ -12,6 +12,8 @@ import json
 import re
 import unicodedata
 
+import make_sheets
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -450,6 +452,8 @@ def by_hand(M, hand, add):
     for f in sorted(ROOT.glob('*.html')):
         if f.name not in told and f.name not in ('404.html', 'lessons.html'):
             print(f'src/slang.json: the page {f.name} has no entry under "pages", so nobody will find it by its own name')
+    for s in make_sheets.sheets(M):
+        add('page', f'lab-sheets.html#{s["slug"]}', s['name'], s['goal'], f'lab-sheets.html#{s["slug"]}', 'Lab sheet for the shop')
     t = script('rig/cycle.js')
     for id, f in value(t, after(t, 'FAULTS', '='))[0].items():
         h = hand['faults'].get(id, {})

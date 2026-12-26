@@ -1,0 +1,39 @@
+/* Frostline for schools: a page for a dean, an IT office or a funder. It uses the teacher page's parts (pages.css). On paper it is one sheet. */
+.sch .schGo{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:26px}
+.schTop .split{grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr)}
+.schTop figcaption{margin-top:12px;color:var(--mist);font-size:.95rem}
+.sch .schCounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 34px;margin:26px 0 24px}
+.schCounts li{padding-top:14px;border-top:1px solid #274457;color:#c9dae5;line-height:1.45}.schCounts b{display:block;font:800 2.7rem/1.1 var(--head);letter-spacing:-.03em;color:#fff}
+.schWays{gap:30px}.schWays>div{display:flex;flex-direction:column}.schWays .shot{aspect-ratio:5/3;margin-bottom:18px;border-radius:14px}
+.schWays .go{margin-top:auto;padding-top:8px}.schWays .go a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.schHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 30px}.schHead [hidden]{display:none}
+.sch .schAsk{margin-top:22px;border-top:1px solid #1b3646}
+.schAsk>div{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:4px 40px;padding:18px 0;border-bottom:1px solid #1b3646}
+.schAsk dt{font:700 1.14rem/1.35 var(--head);color:#fff}.schAsk dd{max-width:70ch;color:#cddde7}.schAsk dd b{color:#fff}
+.schTried{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:24px}
+.schTried>div{padding:24px 28px 26px;border-radius:16px;background:linear-gradient(#11293a,#0b1a26);box-shadow:inset 0 0 0 1px #ffffff14}
+.schTried h3{font-size:1.3rem;font-weight:760}.schTried ul{display:grid;gap:12px;margin-top:14px}.schTried li{position:relative;padding-left:36px;color:#c9dae5}.schTried li b{color:#fff}
+.schTried li::before{content:"";position:absolute;left:2px;top:.36em;width:16px;height:8px;border:solid var(--good);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.schTried .not li::before{top:.3em;width:15px;height:15px;border:2.5px solid var(--amber);border-radius:50%;transform:none}
+.schTried .not p{margin-top:18px;color:#c9dae5}
+.schEnd{display:flex;gap:34px 70px;align-items:center;justify-content:space-between}.schEnd p{max-width:62ch;margin-top:14px;color:#cddde7}.schEnd .schGo{margin-top:26px}
+.schCode{flex:none;width:210px;text-align:center;font-size:.95rem;line-height:1.4;color:var(--mist)}.schCode[hidden]{display:none}.schCode svg{display:block;width:100%;height:auto;border-radius:12px}.schCode figcaption{margin-top:12px}
+@media (max-width:1000px){.schTop .split,.schTried{grid-template-columns:minmax(0,1fr)}.sch .schCounts{grid-template-columns:repeat(2,minmax(0,1fr))}.schWays .shot{max-width:560px}}
+@media (max-width:760px){.schAsk>div{grid-template-columns:minmax(0,1fr)}.schEnd{flex-direction:column;align-items:flex-start}.schTried>div{padding:20px 20px 22px}.schCounts b{font-size:2.2rem}.schGo .button{flex:1 1 auto}}
+/* A phone cannot point at itself. */
+@media screen and (max-width:760px){.schCode{display:none}}
+@media print{
+@page{size:letter;margin:.42in .55in .4in}
+.schGo,.schHead button,.schWays .go,.schTop figcaption,.schTried .not p{display:none!important}
+.teach.sch{font-size:8.5pt;line-height:1.28}.sch main{position:relative;padding:0}.sch .teachPart{margin-top:7pt;padding:0}.sch .teachTop{padding:0 112pt 0 0;min-height:70pt}.sch .teachTop .say{margin:4pt 0 0;font-size:10.6pt;line-height:1.35;max-width:none}
+.sch .teachPart>p,.sch .schAsk dd,.sch .schEnd p{max-width:none;margin-top:2pt}
+.hub.sch h1{font-size:23pt}.sch .teachPart h2{font-size:12.4pt}
+.sch .schCounts{grid-template-columns:repeat(4,1fr);margin:3.5pt 0 3pt;gap:12pt}.schCounts li{padding-top:2pt;border-color:#9ab;line-height:1.25}.schCounts b{font-size:14pt;color:#0a2233}
+.schWays{display:grid!important;grid-template-columns:repeat(3,1fr);gap:14pt;margin-top:2.5pt}.schWays h3{font-size:9.8pt}.schWays p{margin-top:0}
+.sch .schAsk{margin-top:2.5pt;border-color:#9ab}.schAsk>div{grid-template-columns:14.6em 1fr;gap:0 10pt;padding:2.3pt 0;border-color:#c5d0d8;break-inside:avoid}.schAsk dt{font-size:8.9pt;line-height:1.3;color:#0a2233}.schAsk :is(dd,dd b){color:#24333d}.sch .schAsk dd{margin:0}
+.schTried{grid-template-columns:1fr 1fr;gap:18pt;margin-top:2.5pt}.schTried>div{padding:0;background:none;box-shadow:none;break-inside:avoid}.schTried h3{font-size:9.8pt}.schTried ul{gap:.8pt;margin-top:1pt}.schTried li{padding-left:14pt}.schTried li b{color:#0a2233}
+.schTried li::before{left:1pt;top:2.4pt;width:6.6pt;height:3.2pt;border-color:#0a2233;border-width:0 0 1.4pt 1.4pt}.schTried .not li::before{top:2.4pt;width:5.6pt;height:5.6pt;border:1.2pt solid #0a2233}
+.sch .schEnd{display:block}.schCode{position:absolute;top:0;right:0;width:100pt;font-size:7.6pt;line-height:1.22;color:#24333d}.schCode figcaption{margin-top:2pt}.schCode svg{border-radius:0;width:64pt;margin:-5pt auto 0}
+.schEnd p{display:inline}.schEnd a[href*=linkedin]::after{content:", linkedin.com/in/jarret-orcutt"}
+.sch .siteFoot{margin:6pt 0 0;padding:4pt 0 0}.sch .siteFoot .fine{margin:0;padding:0;border:0}.sch .siteFoot .fine p{margin:0}
+}

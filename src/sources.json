@@ -1287,6 +1287,36 @@
   "opened": "2026-12-23",
   "note": "Skin and eyes, crops, sea life and outdoor plastics"
  },
+ "epa-ground-ozone": {
+  "title": "Ground-level ozone basics",
+  "short": "EPA: ground-level ozone",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/ground-level-ozone-pollution/ground-level-ozone-basics",
+  "opened": "2026-12-24",
+  "note": "Good ozone high up, and bad ozone down low, which is the main part of smog"
+ },
+ "epa-kigali": {
+  "title": "Recent international developments under the Montreal Protocol",
+  "short": "EPA: the Kigali Amendment",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/ozone-layer-protection/recent-international-developments-under-montreal-protocol",
+  "opened": "2026-12-24",
+  "note": "197 countries agreed in 2016 to phase HFCs down"
+ },
+ "epa-hcfc22-faq": {
+  "title": "Homeowners and consumers: frequently asked questions",
+  "short": "EPA: questions about R-22",
+  "by": "U.S. EPA",
+  "year": 2026,
+  "kind": "government",
+  "url": "https://www.epa.gov/ods-phaseout/homeowners-and-consumers-frequently-asked-questions",
+  "opened": "2026-12-24",
+  "note": "No drop-in replacement for R-22, and what a change of refrigerant takes"
+ },
  "epamvac": {
   "title": "Refrigerants in cars and what they do",
   "short": "EPA: refrigerants in cars",

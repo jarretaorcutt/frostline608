@@ -1,0 +1,32 @@
+{
+"name": "Cut, bend and flare a line, then test it",
+"goal": "Make a flare joint that fits the table, then prove with nitrogen that it holds.",
+"min": 90, "team": "In pairs", "power": "none",
+"skills": ["shp-01", "shp-02", "vac-01"],
+"need": ["Soft copper tube, nuts and a plug", "Cutter, reamer, bender, flaring tool", "Caliper, torque and backup wrench", "Flare and torque table", "Nitrogen, regulator, relief valve, test gauge", "Leak liquid, thermometer, glasses"],
+"first": ["Glasses on until the gas is out. Fresh copper cuts, so look, don’t feel.", "Only nitrogen goes in, through a regulator. Your teacher opens it.", "Never oxygen or shop air. Stand beside the line, not at its end.", "Never turn a nut under pressure. Let the nitrogen out first."],
+"pic": {"stop": "from-coil-to-joint", "view": {"at": [-0.68, 3.02, 0.62], "yaw": -8, "pitch": 36, "dist": 3.45}, "run": "rig.world.traverse(o=>{if(['bender','benderPost','benderLever','leverTube','swagePunch','hammer','coil','tubeStand','flareRack','flareCrack','flareGood','flareLean','vise','flareBar'].includes(o.userData.part))o.visible=false;const m=o.material;if(m&&m.metalness>.5&&m.color&&m.color.r>m.color.b*1.5&&!m.dim){m.dim=1;m.color.multiplyScalar(.75)}})", "at": [[1, "cutter", 2, -14], [2, "reamer", 3, 13], [3, "flareNut", 9, 5], [4, "yoke", 11, -4], [5, "torqueWrench", -9, -12]], "alt": "Tools for a flare joint on a dark mat: tube cutter, reamer, brass flare nut, flaring tool, torque wrench with a backup wrench, and a caliper", "w": 1200, "h": 800, "dots": [[1, 15.1, 53.4, 13.1, 67.4], [2, 31.2, 75.9, 28.2, 62.9], [3, 50.3, 71.6, 41.3, 66.6], [4, 66.1, 45.9, 55.1, 49.9], [5, 36.4, 35.5, 45.4, 47.5]]},
+"do": [
+ ["Measure across the tube with the caliper. Cut it square (1), point it down and ream it (2).", [["od", "Across", "in."]]],
+ ["Bend it once in the bender. A kink or a flat spot? Start with a new piece.", [["bend", "The bend is", ""]]],
+ ["Nut on first (3). Then flare the end (4), and measure across the flare.", [["least", "Table from", "in."], ["most", "to", "in."], ["flare", "Yours", "in."]], [["flare-least", "<0", "Too narrow. Cut it off, clamp it higher."], ["flare-most", ">0", "Too wide. Cut it off, clamp it lower."]]],
+ ["Turn the nut 3 or 4 turns by hand. Hold the fitting, and pull the wrench (5) to the table’s torque.", [["torque", "Torque", "ft-lb"]]],
+ ["Write which gas may go in, and the limit. Your teacher lets it in slowly, then shuts the cylinder. Watch the gauge rise.", [["gas", "Gas and limit", ""], ["pa", "Gauge 1", "psig"], ["ta", "Air 1", "°F"]], [["pa", "<20", "Valve shut, or gauge dead?"]]],
+ ["Brush leak liquid on both sides of each nut, and look for slow bubbles.", [["bub", "Bubbles", ""]]],
+ ["Wait 15 minutes. Read and do the sums. Then your teacher lets it out.", [["pb", "Gauge 2", "psig"], ["tb", "Air 2", "°F"]], [["(ta-tb)*(ta-tb)", ">900", "More than 30 degrees between them? Read the air again."]]]
+],
+"sum": [
+ ["should", "Should say now", "(pa+14.7)*(tb+460)/(ta+460)-14.7", "psig", [["<20", "Hardly any pressure. Was the gauge dead?"], ["20..2000", "With no leak, gauge 2 should show this."]]],
+ ["lost", "Lost", "(pa+14.7)*(tb+460)/(ta+460)-14.7-pb", "psi", [["<-3", "It went up. Is the cylinder shut? Or did the sun or a hand warm the line?"], ["-3..3", "No drop a gauge can show. It counts only if the gauge rose and the cylinder was shut."], [">3", "Gas got out. Find the spot with leak liquid. Then let the pressure off and make that joint again."]]]
+],
+"ask": [
+ ["A line had 250 psig at 80°F last evening. This morning it says 245 at 70°F. Does it leak, and how do you know?", "No. The nitrogen got 10 degrees colder, and that alone takes off about 5 psi. Nothing got out."],
+ ["One nut shows bubbles. What do you do first, and what do you do with that joint?", "Let the nitrogen out first. Then check the torque. If it still leaks, cut the flare off and make a new one."]
+],
+"teacher": {
+ "set": ["This line has no unit, so you pick the test pressure. Stay under the lowest limit of tube, fittings and gauge. A relief valve goes after the regulator.", "Go up in steps. One maker stops at 73 psig for 5 minutes, then at 218 for 5 minutes more.", "Each line gets a flare on both ends: one for the gauge fitting, one for the plug. Give them a maker’s flare and torque table.", "Nitrogen only. Oxygen can start a fire or an explosion, and shop air holds oxygen. You open the cylinder and shut it before they wait, or new gas hides a leak. Sign that skill “With help”."],
+ "good": ["⅜ inch tube: a flare about 0.51 inch wide by two makers, and about 25 to 30 ft-lb. One maker wants no oil on the threads.", "⅝ inch tube: a flare about 0.77 inch wide by the same two, and 50 to 60 ft-lb by a third.", "Smallest bend by one maker: 0.94 inch radius on ⅜ inch tube, 2.25 inches on ⅝ inch.", "On a real job one maker holds the test pressure for 24 hours."],
+ "watch": ["They flare the end and then see the nut still on the bench.", "They ream until the edge is thin as a knife. That rim splits in the flaring tool.", "They hold only the nut. With no backup wrench the fitting turns and the tube twists.", "They call every drop a leak. The temperature comes first."]
+},
+"src": [["mitsubishi-ocd940", "p. 9 and 25"], ["lg-best-practices", "p. 4, 9 and 10"], ["samsung-r32-wall", "p. 12 and 13"], ["mitsubishi-mszgx", "p. EN-9 and EN-10"], ["ashrae15-2019-e", "9.11.3 and 9.13"], ["lennox-14hpx", "p. 11"], ["sugarman-2007", "p. 15 and 24"], ["epatopics", "Core, Safety"]]
+}

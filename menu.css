@@ -9,6 +9,8 @@
  --mn-tube:linear-gradient(#5d3521,#c07a4e 22%,#ffd9b8 36%,#d98f5f 50%,#8a4e30 74%,#3a2015)}
 @media (max-width:47.5em){:root{--bar:clamp(54px,3.375rem,84px);--side:14px}}
 html{scroll-padding-top:var(--bar)}
+/* A page inside the five-minute tour (demo.js): the tour has a bar of its own. */
+:root.toured{--bar:0px}:root.toured :is(.mn,.mnDock){display:none}
 
 .mn{position:sticky;top:0;z-index:30;box-sizing:border-box;display:flex;align-items:center;gap:0 6px;height:var(--bar);width:100%;min-width:0;margin:0;padding:0 var(--side) 5px;border:0;box-shadow:none;background:linear-gradient(#0a1722,#08131d);color:var(--mn-ink);font:600 .97rem/1.15 var(--head);text-align:left;flex-wrap:nowrap;justify-content:flex-start;transition:transform .22s ease-out}
 .mn *{box-sizing:border-box}

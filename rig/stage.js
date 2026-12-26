@@ -274,8 +274,9 @@ Rig.open=function(host,o={}){
    if((i++-turnTag)%Math.max(8,n)===0&&!t.top){ray.set(cam.position,P.clone().sub(cam.position).normalize());ray.far=d-.06;const h=ray.intersectObject(world,true).find(q=>q.object.layers.isEnabled(0)&&!q.object.userData.shell&&shownUp(q.object)&&nameOf(q.object)!==t.own);t.el.classList.toggle('behind',!!h)}
    P.project(cam);const x=(P.x+1)/2*W,y=(1-P.y)/2*H,on=P.z<1&&x>pads._l-6&&x<W-pads._r*.3+4&&y>0&&y<H-pads._b+4;t.el.style.visibility=on?'':'hidden';if(on)seenNow.push([t,x,y])}
   // Lay them out from the bottom up. One that would cover another moves above it, on a longer stem.
-  seenNow.sort((p,q)=>!!q[0].side-!!p[0].side||q[2]-p[2]);const put=[],rings=seenNow.filter(q=>q[0].bare);let still=true;
-  for(const [t,x,y] of seenNow){if(t.bare){t.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;continue}if(!t.w){t.w=t.el.lastChild.offsetWidth+10;t.h=t.el.lastChild.offsetHeight+5}
+  seenNow.sort((p,q)=>!!q[0].side-!!p[0].side||q[2]-p[2]);const put=[],rings=seenNow.filter(q=>q[0].bare);let still=true,z=seenNow.length;
+  for(const [t,x,y] of seenNow){const on=t.top||t.bare?99:z--;if(t.z!==on)t.el.style.zIndex=t.z=on;   // the stem of a higher one passes behind the words of a lower one
+   if(t.bare){t.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;continue}if(!t.w){t.w=t.el.lastChild.offsetWidth+10;t.h=t.el.lastChild.offsetHeight+5}
    const half=t.w/2,place=t.side?sideOf(t,x,y,half-5,rings):null;if(place){const [by,low]=place;put.push({x:by,half,b:y+low+t.h/2,h:t.h});t.up=low+t.h/2-2;t.at=t.at===undefined||calm.matches?by-x:t.at+(by-x-t.at)*.3;if(Math.abs(by-x-t.at)>.6)still=false;t.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;t.el.style.setProperty('--dx',t.at.toFixed(1)+'px');t.el.style.setProperty('--dy',t.up.toFixed(1)+'px');continue}
    let dy=t.dy;if(t.clear||t.side){const f=extent(t,x,y);if(f[2]+f[3]<260&&f[0]+f[1]<440)dy=-clamp(f[2]+11,34,150)}
    const cx=clamp(x+t.dx,pads._l+half+4,Math.max(pads._l+half+4,W-half-4));let b=Math.max(y+dy,pads.roof+t.h+4);if(!t.top&&b>y-5&&b-t.h<y+5)b=y+14+t.h;/* no room above, so it goes below its point */for(let k=0,hit=true;hit&&k<9;k++){hit=false;for(const q of put)if(Math.abs(cx-q.x)<half+q.half&&b>q.b-q.h&&b-t.h<q.b){b=q.b-q.h-1;hit=true}}put.push({x:cx,half,b,h:t.h});

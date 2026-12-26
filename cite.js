@@ -46,16 +46,18 @@ function wrong(o={}){
  p.append(a,' ',b,said);return p}
 
 const able=id=>{const can=window.Skills?.[id]?.can;return can?el('p','cite-skill',T('Skill')+': '+T(can)+'.'):null};
+/** The name of a refrigerant stays on one line. */
+const whole=t=>String(t).split(/(\bR-\d\w*)/).map((x,i)=>i%2?el('span','cite-nb',x):x);
 function line({src,skill,where,at,says}={}){
  const box=el('div','cite'),list=known(src),can=able(skill);
- if(list.length){const p=el('p','cite-src',(list.length>1?T('Sources'):T('Source'))+': ');list.forEach(([s,at],i)=>{if(i)p.append('; ');const n=short(s);p.append(s.url?out(s.url,n):el('cite','',n));if(at)p.append(', '+T(at))});p.append('.');box.append(p)}
+ if(list.length){const p=el('p','cite-src',(list.length>1?T('Sources'):T('Source'))+': ');list.forEach(([s,at],i)=>{if(i)p.append('; ');const n=short(s);p.append(s.url?out(s.url,n):el('cite','',n));if(at)p.append(...whole(', '+T(at)))});p.append('.');box.append(p)}
  if(can)box.append(can);
  box.append(wrong(()=>({where,at,says:typeof says==='function'?says():says})));return box}
 
 function list(src){
  const ul=el('ul','cite-list');
  for(const [s,at] of known(src)){const li=el('li',s.kind||''),by=[s.by,s.edition,!String(s.edition||'').includes(s.year)&&s.year,!s.url&&s.isbn&&'ISBN '+s.isbn].filter(Boolean).join(', '),kind=s.label?s.label[0].toUpperCase()+s.label.slice(1):KIND[s.kind];
-  li.append(s.url?out(s.url,s.title):el('cite','',s.title));if(at)li.append(', '+T(at));li.append('. ');if(by)li.append(el('span','by',by+'. '));if(kind)li.append(el('span','kind',T(kind)));ul.append(li)}
+  li.append(s.url?out(s.url,s.title):el('cite','',s.title));if(at)li.append(...whole(', '+T(at)));li.append('. ');if(by)li.append(el('span','by',by+'. '));if(kind)li.append(el('span','kind',T(kind)));ul.append(li)}
  return ul.children.length?ul:null}
 
 window.Cite={line,list,able,tell,note,wrong,known,short,KIND};

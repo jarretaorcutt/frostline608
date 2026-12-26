@@ -7,6 +7,8 @@ from collections import Counter
 from html import escape
 import re
 
+import make_sheets
+
 # kind in src/sources.json: the name of the drawer and one line on what is in it
 KINDS = [
     ('law', 'The law', 'Federal, state and town rules, and the notices that changed them.'),
@@ -96,7 +98,7 @@ def behind(M, home):
             for key in cites_in(x):
                 named.add(key)
                 put(key, 'Recovery bench', 'bench.html')
-    for q in M.data('src/exam/bank.json')['questions']:
+    for q in M.data('src/exam/bank.json')['questions'] + M.data('src/exam/more.json')['new']:
         for c in q.get('src', []):
             key = c if isinstance(c, str) else c[0]
             named.add(key)
@@ -131,6 +133,11 @@ def source_row(M, key, s, spots):
     links = f'<p class="lsAt">Behind: {links}</p>' if pages else ''
     read = f'Read {day(s["opened"])}' if s.get('opened') else '<em>Not read by us yet</em>'
     return f'<li id="{key}" data-k="{"read" if s.get("opened") else "not"}">{title}{note}<p class="by">{by}. {read}.</p>{links}</li>'
+
+
+def count(M):
+    """How many sources stand right under a question, a step or a skill: the number the sources page begins with."""
+    return len(behind(M, all_sources(M)[1])[1])
 
 
 def sources_page(M):
@@ -235,7 +242,10 @@ def by_skill(M):
 def skills_page(M, things):
     book, ask = M.given('skills.json', {'say': {}, 'strands': [], 'skills': []}), asked(M, things)
     say, epa = book['say'], book['standards']['epa608']
-    rows, count, topics = {}, Counter(), set()
+    rows, count, topics, shop = {}, Counter(), set(), {}
+    for s in make_sheets.sheets(M):
+        for key in s['skills']:
+            shop.setdefault(key, []).append(s)
     stops = {f'lesson/{m["slug"]}': {M.step_slug(t) for t in M.step_titles(m['slug'])} for m in M.MODULES} | {f'bench/{slug}': {M.step_id(t) for t in x['stops']} for slug, x in M.EXTRA.items() if slug.startswith('bench-')}
     link = lambda name, href: f'<a href="{escape(href)}">{escape(name)}</a>'
     for key, k in M.SKILLS.items():
@@ -255,6 +265,8 @@ def skills_page(M, things):
             lines.append('<p><b>Taught in</b> ' + ', '.join(link(('Recovery bench: ' if at.startswith('bench/') else '') + things[at]['t'], things[at]['h'] + (('/' if '#' in things[at]['h'] else '#') + step if step else '')) + (f' ({many(n, "step")})' if n else '') for at, step, n in taught) + '</p>')
         if ask.get(key):
             lines.append('<p><b>Practice and test</b> ' + ', '.join(link(*a) for a in ask[key]) + '</p>')
+        if key in shop:
+            lines.append('<p><b>In the shop</b> ' + ', '.join(link('Lab sheet: ' + s['name'], 'lab-sheets.html#' + s['slug']) for s in shop[key]) + '</p>')
         if k.get('exam'):
             lines.append(f'<p class="lsGap">{escape(say["exam"])}</p>')
         whole, part = k['maps'].get('epa608', []), (k.get('part') or {}).get('epa608', [])
@@ -276,6 +288,8 @@ def skills_page(M, things):
             count['taught' if taught else 'practice'] += 1
         rows.setdefault(k['strand'], []).append(
             f'<li id="{key}" data-k="{" ".join(kinds)}"><div><h3>{escape(k["can"])}</h3><p class="by">{escape(k.get("trade", ""))}</p>' + (f'<p class="lsTags">{"".join(f"<span>{escape(t)}</span>" for t in tags)}</p>' if tags else '') + f'</div><div>{"".join(lines)}</div></li>')
+    # A new list from EPA can open a hole again. Until somebody writes the question, the page says so.
+    asks = f'Our practice exam asks every one of EPA’s {len(epa["items"])} topics. Where it says “in part”, another skill has the rest.' if len(topics) == len(epa['items']) and not epa['holes'] else f'Our questions ask {len(topics)} of EPA’s {len(epa["items"])} topics, some of them only in part.'
     drawers = ''.join(drawer('group-' + s, name, '', rows[s]) for s, name in M.STRANDS.items() if s in rows)
     body = f"""<body class="hub lists skillList">
 {M.bar('skills.html')}
@@ -289,8 +303,8 @@ def skills_page(M, things):
 <section class="lsHow" aria-labelledby="how"><h2 id="how">How to read this list</h2>
 <ul>
 <li>{escape(say['scope'])}</li>
-<li><b>Hands-on</b> marks {count['hands']} skills you have to do with your hands. Here you see them on a screen. Your instructor signs off the real thing.</li>
-<li>{count['epa']} skills belong to the <a href="{escape(epa['url'])}">EPA Section 608 test topics</a>. Our questions ask {len(topics)} of EPA’s {len(epa['items'])} topics, some of them only in part. The wording of the topics is EPA’s. {escape(say['checked'])}</li>
+<li><b>Hands-on</b> marks {count['hands']} skills you have to do with your hands. Here you see them on a screen. Your teacher signs off the real thing, on a <a href="lab-sheets.html">lab sheet</a>.</li>
+<li>{count['epa']} skills belong to the <a href="{escape(epa['url'])}">EPA Section 608 test topics</a>. {asks} The wording of the topics is EPA’s. {escape(say['checked'])}</li>
 <li data-you hidden>The marks show where you stand, from <a href="report.html">your record</a> in this browser. Nobody else sees them.</li>
 </ul></section>
 <section class="lsList" aria-labelledby="list"><h2 class="sr" id="list">All skills</h2>

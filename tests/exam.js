@@ -2,8 +2,8 @@
    Add --pairs to list the ten most similar pairs of questions. */
 const assert=require('assert'),fs=require('fs'),path=require('path'),root=path.join(__dirname,'..'),file=path.join(root,'src/exam/bank.json');
 const text=fs.readFileSync(file,'utf8'),bank=JSON.parse(text),{test,sections,questions}=bank,json=f=>JSON.parse(fs.readFileSync(path.join(root,'src',f),'utf8'));
-// Sources the shared list does not have yet wait in a list of the exam's own. Where both have one, the shared list wins, the same as in make_site.py.
-const own=json('sources/exam.json'),shared=json('sources.json'),sources={...own};for(const k in shared)sources[k]={...own[k],...shared[k]};
+// Sources the shared list does not have yet wait in the lists of the lessons and of the exam. Where two have one, the shared list wins, the same as in make_site.py.
+const own=json('sources/exam.json'),shared=json('sources.json'),drawers=fs.readdirSync(path.join(root,'src/sources')).filter(f=>f.endsWith('.json')).map(f=>json('sources/'+f)),sources=Object.assign({},...drawers,own);for(const k in shared)sources[k]={...own[k],...shared[k]};
 const skills=Object.fromEntries(json('skills.json').skills.map(k=>[k.id,k])),assign=json('assign.json');
 const say=x=>typeof x==='string'&&x.trim()===x&&x.length>0,num=x=>typeof x==='number'&&isFinite(x),count=(list,f)=>list.reduce((m,x)=>(m[f(x)]=(m[f(x)]||0)+1,m),{});
 
@@ -28,7 +28,7 @@ const SCENES={
  vacuum:{microns:range(10,760000),trend:one('pulling','holds','leak','moisture')},
  level:{need:range(0,29.9),have:range(0,29.9),rows:lists(r=>r.length===3&&r.every(say)),pick:num},
  leak:{kind:one('comfort','commercial','process'),charge:range(1,1e5),lost:range(0,1e5),days:range(1,366)},
- bars:{items:lists(i=>say(i.name)&&num(i.odp)&&num(i.gwp)),metric:one('odp','gwp'),pick:num},
+ bars:{items:lists(i=>say(i.name)&&num(i.odp)&&num(i.gwp)),metric:one('odp','gwp','atoms'),pick:num},
  sky:{show:one('uv','chlorine','layer')},
  matter:{state:one('saturated','superheated','subcooled','mixed'),temp:range(-60,250)},
  hazard:{kind:one('oxygen','burst','frostbite','suffocate','phosgene','power','heat','flame')},
@@ -65,6 +65,25 @@ for(const q of questions){const at=q.id;
  if(scene==='gauges'&&set.vacuum)assert(set.low<=29.9&&set.high<=29.9,at+': a vacuum is 0 to 29.9 inches of mercury');
 }
 
+// Every topic on EPA's list has a question here, and src/skills.json says which ones they are. The pages say so too.
+const epa=json('skills.json').standards.epa608;for(const t in epa.items)assert((epa.asks[t]||[]).some(a=>a.startsWith('exam/')&&ids.has(a.slice(5))),'no question here on the EPA topic '+t);
+for(const [t,list] of Object.entries(epa.asks)){assert(epa.items[t],'EPA has no topic '+t);for(const a of list)assert(!a.startsWith('exam/')||ids.has(a.slice(5)),`${t}: there is no question ${a}`)}
+assert.deepStrictEqual(epa.holes,{},'the pages say that every topic is asked');
+
+// One more on each question. tests/extra.js looks at how they are built. The ones written for the exam stand on the same ground as the bank.
+const moreText=fs.readFileSync(path.join(root,'src/exam/more.json'),'utf8'),more=JSON.parse(moreText),every=Object.assign({},...drawers,shared);
+assert.deepStrictEqual([...Object.keys(more.use),...more.new.flatMap(m=>m.for)].sort(),[...ids].sort(),'src/exam/more.json: every question has one more, and only one');
+// The first question is gone from the desk when the follow-up comes, so each one has to stand on its own.
+for(const [at,q] of [...Object.entries(more.ask),...more.new.map(m=>['one more on '+m.for.join(' and '),m.q])])assert(!/^(That|This|Those|These|Same|The same|Another|Now|Next|Say|Here|There|At the|On the next|On another|The next)\b/.test(q)&&!/(?<!about )\b(the|that) same\b/i.test(q),at+' leans on the question before it: '+q);
+for(const [at,q] of Object.entries(more.ask)){assert(Object.values(more.use).includes(at),'nobody borrows '+at);assert(say(q)&&q.length<260&&/[?.]$/.test(q),at+': '+q)}
+for(const m of more.new){const at='one more on '+m.for.join(' and ');
+ assert(m.src.length&&m.src.length<=4&&m.src.every(([k])=>every[k]),at+': source');assert(m.src.some(([k])=>!/trade|school/.test(every[k].kind)),at+': it needs a source that is not a trade group or a school');
+ for(const [k,place=''] of m.src){const s=every[k];assert(s.opened&&s.opened<=bank.asof,`${at}: open ${k} and date it`);if(/ecfr\.gov/.test(s.url))assert(/\([a-z]\)|“|[Tt]able|app|\d\.\d/.test(s.short+s.title+place),`${at}: ${k} has to name the paragraph, the defined word, the table or the appendix`)}
+ assert(!/\b(all|none|both) of the above\b/i.test(m.a.join(' ')),at+': of the above')}
+// Yes, no, no: the answer that stands alone is right about one time in three, so it tells nothing.
+{const verdict=a=>(/^(yes|no)\b/i.exec(a)||[''])[0].toLowerCase(),yn=more.new.filter(m=>m.a.every(verdict)),alone=yn.filter(m=>m.a.filter(a=>verdict(a)===verdict(m.a[m.c])).length===1);assert(yn.length<9||alone.length/yn.length<.6,`the answer that stands alone is right in ${alone.length} of ${yn.length} yes and no questions`);
+ for(const [w,name] of [[1,'longest'],[-1,'shortest']]){const n=more.new.filter(q=>q.a.every((x,i)=>i===q.c||w*(q.a[q.c].length-x.length)>0)).length;assert(n/more.new.length<.45,`one more: the right answer is the ${name} in ${n} of ${more.new.length}`)}}
+
 // Enough of everything, and no giveaway in the letters or the lengths.
 const per=count(questions,q=>q.section),byTopic=count(questions,q=>q.topic),scenes=count(questions,q=>q.see.scene);
 for(const s of sections){assert(per[s.key]>=30,`${s.key} has ${per[s.key]} questions`);const n=count(questions.filter(q=>q.section===s.key),q=>q.c);for(const i of [0,1,2,3])assert(n[i]/per[s.key]>.19&&n[i]/per[s.key]<.31,`${s.key}: letter ${'ABCD'[i]} is right ${n[i]} times`)}
@@ -83,8 +102,8 @@ for(const s of sections){const list=questions.filter(q=>q.section===s.key),may=l
  assert.strictEqual(came.size,may.length,s.key+': every question can come up')}
 
 // Wording and privacy.
-for(const [name,t] of [['the bank',text],['the exam’s sources',JSON.stringify(own).replace(/https:[^"]+/g,'')]]){assert(!/[\u2013\u2014]|--/.test(t),'no em or en dashes in '+name);assert(!/[a-z]'[a-z]/.test(t),'use a curly apostrophe in '+name)}
-for(const [name,bad] of Object.entries({email:/[\w.+-]+@[\w-]+\.\w+/,phone:/\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b/,'local path':/\/(home|tmp|root|Users)\/|scratchpad|localhost/i,'note to self':/\b(TODO|FIXME|WIP|TBD|lorem)\b|claude|\bagent\b/i})){const m=(text+JSON.stringify(own)).replace(/https:[^"]+/g,'').match(bad);assert(!m,name+' in the bank: '+m)}
+for(const [name,t] of [['the bank',text],['one more',moreText],['the exam’s sources',JSON.stringify(own).replace(/https:[^"]+/g,'')]]){assert(!/[\u2013\u2014]|--/.test(t),'no em or en dashes in '+name);assert(!/[a-z]'[a-z]/.test(t),'use a curly apostrophe in '+name)}
+for(const [name,bad] of Object.entries({email:/[\w.+-]+@[\w-]+\.\w+/,phone:/\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b/,'local path':/\/(home|tmp|root|Users)\/|scratchpad|localhost/i,'note to self':/\b(TODO|FIXME|WIP|TBD|lorem)\b|claude|\bagent\b/i})){const m=(text+moreText+JSON.stringify(own)).replace(/https:[^"]+/g,'').match(bad);assert(!m,name+' in the bank: '+m)}
 
 // Two questions that ask the same thing. Compares the words that matter in the question and its right answer.
 const dull=new Set('a an the of to in on at is are was it its you your do does did what which how why when where who that this and or for from with by be has have can may must not no yes if as so out up down first after before about there than then into one'.split(' '));
@@ -92,4 +111,4 @@ const words=q=>new Set((q.q+' '+q.a[q.c]).toLowerCase().replace(/[^a-z0-9-]+/g,'
 for(let i=0;i<bag.length;i++)for(let j=i+1;j<bag.length;j++){let both=0;for(const w of bag[i])if(bag[j].has(w))both++;pairs.push([both/(bag[i].size+bag[j].size-both),questions[i].id,questions[j].id])}
 pairs.sort((a,b)=>b[0]-a[0]);if(process.argv.includes('--pairs'))for(const p of pairs.slice(0,10))console.log(p[0].toFixed(2),p[1],p[2]);
 assert(pairs[0][0]<.5,`${pairs[0][1]} and ${pairs[0][2]} look like the same question`);
-console.log(`Exam bank passed. ${questions.length} questions: ${sections.map(s=>s.key+' '+per[s.key]).join(', ')}. ${Object.keys(topics).length} topics, ${Object.keys(SCENES).length} scenes, ${cited.size} sources, ${new Set(questions.map(q=>q.skill)).size} skills.`);
+console.log(`Exam bank passed. ${questions.length} questions: ${sections.map(s=>s.key+' '+per[s.key]).join(', ')}. ${more.new.length} new ones to go on with, ${Object.keys(more.use).length} from the lessons. ${Object.keys(topics).length} topics, ${Object.keys(SCENES).length} scenes, ${cited.size} sources, ${new Set(questions.map(q=>q.skill)).size} skills.`);

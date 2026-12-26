@@ -49,7 +49,7 @@ Rig.lesson({
   scene:{set:{...HOT,hour:8},read:['west']},view:{at:at(-12,41,0),yaw:-36,pitch:12,dist:8.8},start:()=>kit(['sun'],[],{trail:true}),
   slide:{ask:'Find the time when the sun hits the west windows hardest.',label:'Time of day',min:6,max:20,step:.5,from:8,show:clock,key:'hour',best:16,goal:v=>v>=15.5&&v<=16.5||(v<12?'The sun is on the other side of the house. Keep going.':v<15.5?'Better. It gets stronger yet.':'The sun is getting low and weak. Go back a little.')},
   async play(c){live(c,'sun','low sun, straight in');await c.wait(3600)},
-  why:'<p>West windows get their strongest sun around 4 p.m., on the hottest part of the day. At noon the July sun is so high that the south windows get much less. Turn the same house around and the load changes.</p>'},
+  why:'<p>West windows get their strongest sun around 4 p.m. by the sun, about 5 on a summer clock. That is the hottest part of the day. At noon the July sun is so high that the south windows get much less. Turn the same house around and the load changes.</p>'},
 
  {title:'Read the label',say:'<p>These windows are all the same size. <b>U-factor</b> tells how fast heat goes through the glass. <b>Solar gain</b> is the share of the sun’s heat that gets in.</p>',
   scene:{set:HOT,read:[]},view:{at:at(29,36.6,6),yaw:-6,pitch:6,dist:3.5},start:()=>kit(null,['panes']),
@@ -61,7 +61,7 @@ Rig.lesson({
   scene:{set:HOT,read:['air','leaks']},view:{at:at(-4,37,6),yaw:-5,pitch:14,dist:6.2},start:c=>{kit(['leaks'],[],{wind:true});const f=c.data.foam;f.visible=true;f.position.set(16/12,33.7/12,17/12);f.rotation.x=.95},
   place:{ask:'Bring the foam to the gap that should be sealed.',tool:c=>c.data.foam,spots:()=>({sill:at(-11,31.8,10.6),roofVent:at(-5,44,2.8)}),names:{sill:'The gap under the wall',roofVent:'The vent on the roof'},want:'sill',hints:{roofVent:'Never seal a roof vent. It lets heat and damp air out of the attic.'},grip:'Foam',turn:(k,tool)=>{tool.rotation.x=k?0:.95}},
   async play(c){const f=c.data.foam,x=f.position.x;await c.go(2200,t=>{S.seal(t);f.position.x=x+t*15.2/12});f.visible=false;await c.set({gaps:75},1500);live(c,'leaks',`leaks cut to <b>${btu(c.now().paths.leaks)}</b>`);await c.wait(3000)},
-  why:'<p>That cut the leaks in half, from 122 to 61 <b>cfm</b>. If the house burns gas or oil, have the vents tested after you seal it, and put in a carbon monoxide alarm. Leak heat is <b>1.08 × cfm × temperature difference</b>. Taking the water out of that damp air is extra work for the coil, about as much again.</p>'},
+  why:'<p>That cut the leaks in half, from 122 to 61 <b>cfm</b>. If the house burns gas or oil, have the vents tested after you seal it, and put in a carbon monoxide alarm. A quiet alarm does not prove the air is safe. Leak heat is <b>1.08 × cfm × temperature difference</b> near sea level. Taking the water out of that damp air is extra work for the coil, about as much again.</p>'},
 
  {title:'A windy night',say:'<p>January, 20°F, and the gap is open again. On this calm night the leaks cost about 8,100 Btu per hour.</p>',
   scene:{set:{...COLD,wind:0},read:['leaks','walls']},view:{at:at(-6,39,2),yaw:-14,pitch:12,dist:8.2},start:()=>{kit(['leaks','walls'],[],{wind:true,board:true})},
@@ -79,7 +79,7 @@ Rig.lesson({
   scene:{set:HOT,read:['load','size']},view:{at:at(28,36,3),yaw:-10,pitch:11,dist:5.4},start:()=>kit(null,['stack','units']),
   pick:{ask:'Tap the unit that fits.',want:'unit2',hint:'It should be a little bigger than the load.',hints:{unit15:'18,000 is less than the load. The house would warm up on the hottest days.',unit4:'That is more than twice the load. The next step shows what goes wrong.'},list:['unit15','unit2','unit4']},
   async play(c){S.props('units','dial');c.tell('On the hottest afternoon it runs most of the hour. That is what you want.');await c.fly({at:at(32,38,2),yaw:-10,pitch:11,dist:5.4},1300);await c.wait(4600)},
-  why:'<p>Two tons is 24,000 Btu per hour, about 12% over the load. A common limit is 15% over. The tons on the label are only a name, so check the maker’s table at your outdoor temperature.</p>'},
+  why:'<p>Two tons is 24,000 Btu per hour, about 12% over the load. For a unit with one speed, the usual limit is 15 to 20% over. The tons on the label are only a name, so check the maker’s table at your outdoor temperature.</p>'},
 
  {title:'Twice the size',say:'<p>Somebody put in the 4 ton unit to be safe. On the dial, blue means it is running. It runs for 9 minutes, then sits for 11.</p>',
   scene:{set:{...HOT,unit:4},read:[]},view:{at:at(33,38,2),yaw:-14,pitch:10,dist:5.3},start:()=>kit(null,['big','dial']),

@@ -1,0 +1,33 @@
+{
+"name": "Read a car’s A/C before you touch it",
+"goal": "Read the label and the ports, then find out if any liquid is left in it.",
+"min": 45, "team": "In pairs", "power": "none",
+"skills": ["vac-08", "heat-03"],
+"need": ["A car or trainer, engine cold", "Pressure chart for its refrigerant", "Air and pipe thermometer", "Hose set that fits the ports", "Gloves, safety glasses, flashlight"],
+"first": ["Engine off, key with your teacher. No hybrid or electric car.", "R-1234yf can burn. No sparks or flames, and keep the air moving.", "Only somebody certified under Section 609 puts a hose on a car.", "Gloves and glasses stay on until the last hose is off."],
+"pic": {"stop": "one-truck-two-cold-systems", "view": {"at": [5.15, 3.35, 0.35], "yaw": 57, "pitch": 36, "dist": 9.2}, "run": "c.B.set({hood:1,caps:true});rig.world.traverse(o=>{if(o.userData.part==='acLabel')o.traverse(q=>{const m=q.material;if(m&&m.color&&!m.dim){m.dim=1;m.color.multiplyScalar(.8)}})});rig.shade()", "at": [[1, "acLabel", -0.5, -1.5, -12.5, 9.5], [2, "lowPort", -9, -9], [3, "highPort", -13, 3], [4, "compressor", -16, 14]], "alt": "A truck with its hood up, seen from the front. The air conditioning label sits above the radiator. A blue cap marks the low port and a red cap the high port", "w": 1200, "h": 800, "dots": [[1, 64, 55.8, 52, 66.8], [2, 13.1, 20, 22.1, 29], [3, 15.2, 59.5, 28.2, 56.5], [4, 31, 74.6, 47, 60.6]]},
+"do": [
+ ["Read the A/C label under the hood (1). Only grams on it? Divide by 454. Only kilograms? Times 2.2.", [["gas", "Refrigerant", ""], ["lbs", "Charge", "lb"], ["oil", "Oil", ""]]],
+ ["Find the low port (2) and the high port (3), and leave their caps on. Which line is each on? Which is bigger?", [["lowat", "Low port on", ""], ["highat", "High port on", ""], ["bigger", "Bigger", ""]]],
+ ["Look for oily dirt at the front of the compressor (4) and at every joint.", [["oily", "Oily at", ""]]],
+ ["Read the air by the engine. Then clamp the thermometer on a bare metal line.", [["air", "Air", "°F"], ["line", "Line", "°F"]], [["(air-line)*(air-line)", ">9", "Not the same yet. Give the car more time."]]],
+ ["Look that temperature up in the chart for the refrigerant on the label.", [["chart", "Chart says", "psig"]], [["chart", "<10", "Is that the right row?"]]],
+ ["Somebody certified puts the hoses on and opens them. Watch both needles leave zero.", [["low", "Low side", "psig"], ["high", "High side", "psig"]], [["low", "<5", "Did the needle move? The hose may be shut, or the gauge is dead."], ["(high-low)*(high-low)", ">25", "They should match with the engine off. Look at the hoses."]]],
+ ["The same person shuts the hoses and takes them off. Caps back on both ports.", []]
+],
+"sum": [
+ ["oz", "Charge in ounces", "lbs*16", "oz", [["<14", "Little for a car. Is the label in kilograms? Times 2.2 makes pounds."], [">160", "Did you write grams? Divide them by 454 first."]]],
+ ["off", "2 ounces too few makes", "200/(lbs*16)", "%", [["<1", "Did you write grams? Divide them by 454 first."], [">50", "Very little for a car. Read the label again."]]],
+ ["over", "Above the chart", "low-chart", "psi", [["<-5", "Low. If the needle left zero, it may hold no liquid."], ["-5..5", "Close. Some liquid is in it. No gauge says how much."], [">5", "High. Air or another refrigerant? Identify it first."]]]
+],
+"ask": [
+ ["Both gauges sit right on the chart pressure. Why? Is the system full? How do you find out how much is in it?", "Some liquid is left, and its temperature sets the pressure. That does not show how much. Recover it all, weigh it and compare it with the label."],
+ ["The label says R-1234yf. The only machine in the shop is for R-134a, and somebody has an adapter. What do you do?", "Leave the car alone. Every car refrigerant has its own fittings, so they never get mixed, and an adapter may not change that. Get a machine made for R-1234yf."]
+],
+"teacher": {
+ "set": ["Take a car with a belt on its compressor, not a hybrid or an electric car. It stands in the shop overnight with the engine off.", "Somebody certified under Section 609 works the hoses, each with a shutoff near the car. A Section 608 card does not count for cars.", "They read, find and judge, and you connect. So sign the first line “With help”.", "No such car? Tape made-up readings beside the ports: 71 and 71 psig at 70°F for one pair, 40 and 40 for the next."],
+ "good": ["At 70°F: R-134a 71 psig, R-1234yf 74. At 80°F: 87 and 89.", "One manual allows up to 76 psig for R-134a at 70°F. Over that, think of air or another refrigerant.", "1.75 pounds is 28 ounces, so 2 ounces too few is 7 percent. A federal standard wants shop machines within half an ounce.", "R-1234yf ports are 17 mm across on the high side and 14 mm on the low side."],
+ "watch": ["They read 1.75 pounds as 1 pound 75. It is 1 pound 12 ounces.", "They see the chart pressure and call the system full.", "They read while the engine is still warm. Then air, metal and gauge do not belong together.", "They reach for an adapter when a hose does not fit. That is not allowed."]
+},
+"src": [["esco-609-2016", "p. 6 to 10"], ["epa-mvac-fittings", "Unique Fittings"], ["epa-mvac-brochure", "Make Safety a Priority"], ["cfr82-34", "paragraph (a)"], ["epa-mvac-recharge", "Topping off Versus Evacuation and Recharge"], ["cfr82-b-appc", "7.5, 8.3.1.2, 9.1 and 10.1"], ["epa-ldv-tar-2010", "appendix D, p. D-5"], ["coolprop", "R-134a and R-1234yf"]]
+}

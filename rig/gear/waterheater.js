@@ -45,7 +45,7 @@ function wedge(jk,fo,tk,from,arc,paint,trim,lining){
 G.gasHeater=(o={})=>Rig.gear((k,part)=>{
  const refs={},paint=['paint',{color:o.color||'#d5d8d4'}],trim=['paint',{color:'#4a545b',rough:.5}],lining=['gloss',{color:'#33648f',rough:.3}],black=['plastic',{color:'#22272b'}];
  // Drain pan, with its own drain
- const pan=part('heaterPan');pan.lathe('aluminum',[[0,.55],[12.5,.55,.35],[12.72,2.95,.05],[13.05,3.05,.08],[13.1,2.8],[12.92,2.7],[12.8,.4,.3],[0,.4]],0,0,0,{seg:72});W.pipe(pan,['plastic',{color:'#eef0ee'}],[[0,1.5,-12.4],[0,1.5,-14.4],[0,.35,-14.4]],.55,{bend:.6});pan.group.userData.eye=[9,2.6,9];
+ const pan=part('heaterPan');pan.lathe('aluminum',[[0,.55],[12.5,.55,.35],[12.72,2.95,.05],[13.05,3.05,.08],[13.1,2.8],[12.92,2.7],[12.8,.4,.3],[0,.4]],0,0,0,{seg:72});W.pipe(pan,['plastic',{color:'#eef0ee'}],[[-10.79,1.5,-6.11],[-12.6,1.5,-7.15],[-12.6,.35,-7.15]],.55,{bend:.6});pan.group.userData.eye=[9,2.6,9];
  for(let i=0;i<3;i++){const [x,,z]=at(i*120*D+20*D,7.6,0);k.cyl('steel',.7,.6,x,.85,z)}
 
  // Jacket, foam, tank. A third of it is a piece of its own that lifts away.
@@ -87,11 +87,11 @@ G.gasHeater=(o={})=>Rig.gear((k,part)=>{
  // Draft hood on four legs. Room air can slip in under it.
  const dh=part('draftHood');dh.lathe('galv',[[FL+.02,61.6],[FL+.02,60.95,.25],[3.45,59.95,.3],[3.45,59.5]],0,0,0,{seg:48});dh.lathe(['galv',{color:'#8f989e'}],[[3.38,59.5],[3.38,59.9,.3],[FL-.06,60.95,.25],[FL-.06,61.6]],0,0,0,{seg:48});for(let i=0;i<4;i++){const a=(i*90+45)*D;dh.box('galv',.55,1.45,.07,...at(a,3.42,59.05),{rot:[0,a,0],r:.02,s:1});dh.box('galv',.55,.07,.7,...at(a,3.7,58.22),{rot:[0,a,0],r:.02,s:1});const [x,,z]=at(a,3.85,0);dh.add(form.screw(.14),'steel',x,58.26,z)}dh.group.userData.eye=[1.6,59.6,3];
 
- // Temperature and pressure relief valve, with its pipe down to the pan
+ // Temperature and pressure relief valve. Its pipe goes past the pan and ends over the floor drain: a heater maker forbids draining it into the pan.
  const rv=part('relief',...at(AR,R,52.25),[0,AR,0]);rv.cyl('brass',.53,1.9,0,0,.1,{axis:'z',seg:20});rv.cyl('brass',.8,.55,0,0,.85,{axis:'z',seg:8,bevel:.06});rv.lathe('brass',[[0,2.5],[.55,2.45,.12],[.62,1.7,.05],[.86,1.55,.08],[.92,-.8,.2],[.72,-1.1,.05],[.72,-1.75,.05],[.55,-1.75]],0,0,1.75,{seg:30});rv.cyl('brass',.86,.5,0,-1.45,1.75,{seg:8,bevel:.05});rv.cyl('copper',.2,5.6,0,0,-3.6,{axis:'z',seg:14,bevel:.1});
  const lv=rv.part('reliefLever',0,2.5,1.75);lv.box('steel',.62,.09,2.1,0,.28,.7,{r:.03});lv.box('steel',.62,.5,.09,0,.06,-.3,{r:.03});lv.cyl('steel',.1,.8,0,.1,-.05,{axis:'x',seg:10});const tg=rv.at(.95,-.6,2.1,[0,.5,.12]);tg.wire('steel',[[-.3,.75,0],[-.05,.55,.05],[.1,.38,.02]],.03);tg.print(P.trpTag(),1.25,.92,.1,-.1,.02);tg.box('aluminum',1.25,.92,.03,.1,-.1,-.01,{r:.01,s:1});rv.group.userData.eye=[0,.4,2.4];
- const rp=part('reliefPipe',...at(AR,R+1.75,0));rp.cyl('brass',.6,.8,0,50.35,0,{seg:20,bevel:.05});rp.sleeve('copper',.4375,45.2,.06,0,27.8,0,{seg:22});rp.group.userData.eye=[0,14,0];refs.reliefEnd=at(AR,R+1.75,5.2);
- const cp=part('cap',...at(AR,R+1.75,4.95));cp.lathe(['plastic',{color:'#d8261c'}],[[0,1],[.62,1,.06],[.82,.35,.12],[.82,-.8,.16],[0,-.8]],0,0,0,{seg:28});cp.ring(['plastic',{color:'#b01c14'}],.82,.05,0,.1,0,{thin:6});cp.group.visible=false;
+ const [rx,,rz]=at(AR,R+1.75,0),ex=-14.8,ez=-5.3,rp=part('reliefPipe',rx,0,rz);rp.cyl('brass',.6,.8,0,50.35,0,{seg:20,bevel:.05});rp.sleeve('copper',.4375,38,.06,0,31.4,0,{seg:22});W.pipe(rp,'copper',[[0,12.6,0],[0,10.3,0],[ex-rx,9.7,ez-rz],[ex-rx,6.4,ez-rz]],.4375,{seg:20});rp.sleeve('copper',.4375,1.4,.06,ex-rx,5.9,ez-rz,{seg:22});rp.group.userData.eye=[0,14,0];refs.reliefEnd=[ex,5.2,ez];
+ const cp=part('cap',ex,4.95,ez);cp.lathe(['plastic',{color:'#d8261c'}],[[0,1],[.62,1,.06],[.82,.35,.12],[.82,-.8,.16],[0,-.8]],0,0,0,{seg:28});cp.ring(['plastic',{color:'#b01c14'}],.82,.05,0,.1,0,{thin:6});cp.group.visible=false;
  W.pad(cp,3,3.4,3);
  // Drain valve near the bottom, where the sediment is
  const dv=part('drainValve',...at(AD,R,14.6),[0,AD,0]);dv.cyl('brass',.53,1.6,0,0,.5,{axis:'z',seg:20});dv.cyl('brass',.75,.42,0,0,.35,{axis:'z',seg:6,bevel:.05});dv.lathe('brass',[[0,.9],[.62,.86,.15],[.72,-.7,.2],[0,-.75]],0,0,1.6,{seg:24});dv.tube('brass',[[0,0,1.6],[0,-.25,2.5],[0,-1.5,3.1]],.5,{bend:.7});dv.helix('brass',.55,.09,5,.045,0,-1.32,3.02,{rot:[-.45,0,0]});const hn=dv.part('drainHandle',0,1.35,1.6);hn.cyl('brass',.16,.9,0,-.25,0,{seg:12});hn.lathe(['plastic',{color:'#c8322b'}],[[0,.22],[.7,.2,.08],[.82,0,.06],[.7,-.16,.08],[0,-.18]],0,.1,0,{seg:10,steps:2});W.pad(dv,3.4,4.2,4.4,0,.2,1.9);dv.group.userData.eye=[0,.2,2];refs.drainEnd=[Math.sin(AD)*(R+3.1),13,Math.cos(AD)*(R+3.1)];

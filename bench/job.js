@@ -56,6 +56,7 @@ const WHY={
  suck:['It pulled in outside air','The system was in a vacuum when you opened it, so it drew in air and the water that air carries. Bring it up to 0 psig with dry nitrogen first.'],
  oxygen:['Stop. That is oxygen','Oxygen under pressure can make compressor oil explode. Use dry nitrogen with a regulator. Never oxygen and never shop air.'],
  slam:['Full pressure hit the regulator','Its screw was turned in when you opened the tank. Back the screw out until it feels loose, then open the tank valve slowly.'],
+ pop:['The relief valve opened','You went past 250 psig, the design pressure on the data plate. The relief valve let gas out before the indoor coil could burst. It is the backup for a regulator that fails, so never count on it. You turned the regulator back to 250.'],
  burst:['Past the data plate','The plate gives the low side a design pressure of 250 psig. Go past it and you can burst the indoor coil. You turned the regulator back to 250.'],
  trapped:['Those hoses were full of liquid',x=>`${x} of R-410A was still in the gauge set and hoses. Some sprayed out, and it is so cold it freezes skin. Liquid shut in a hose is dangerous too. It swells as it warms and can burst the hose. Next time recover it first.`],
  pullBack:['That takes the new charge back out','The valve on the core tool was open, so the machine was pulling on the system. You shut the machine off and closed the tool. Only the hoses need to be emptied.'],
@@ -185,7 +186,7 @@ function job(o={}){
    if(!S.mac.cleared)return not('There is still refrigerant inside the machine. Purge it into the cylinder first, so it gets weighed too.');S.rec.recovered=S.cyl.lb-(S.rec.from??S.cyl.lb);S.rec.level=psi(P());S.did.weigh=true},
   gas(k){if(k==='oxygen')return no('oxygen');S.n2.gas=k},
   n2valve(v){if(v>OPEN&&S.n2.loose)return not('The bleed valve under the regulator is open. Shut it first.');if(v>OPEN&&!(S.n2.valve>OPEN)&&S.n2.screw>OPEN)tell('slam');S.n2.valve=v},
-  screw(v){S.n2.screw=v;if(v*400>TEST.at+5){S.n2.screw=TEST.at/400;tell('burst','',gasOn()?'bad':'stop')}},
+  screw(v){S.n2.screw=v;if(v*400>TEST.at+5){S.n2.screw=TEST.at/400;tell(S.n2.valve>OPEN?'pop':'burst','',gasOn()?'bad':'stop')}},
   open(){
    if(!S.wear.glasses||!S.wear.gloves)return no('bare');if(S.drier!=='old')return;S.mac.on=false;
    if(G()>2.5){if(S.sys.lb>.15)forfeit(S.sys.lb),tell('early',spill(Math.max(0,S.sys.lb-.09)));else tell('n2out',psi(P()))}else if(deep()){tell('suck');S.sys.free+=1.5}else if(S.mac.ran&&!S.did.waited&&S.sys.lb>.1)tell('tooSoon',spill(S.sys.lb));

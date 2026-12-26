@@ -14,8 +14,14 @@ for(let seed=0;seed<300;seed++)for(const s of P.make({secs:SECS,per:25,seed}).se
 ok(used.size===B.questions.filter(q=>!q.job).length,'every question can come up, but none about the AIM Act');const all=counts.reduce((a,b)=>a+b);for(const c of counts)ok(c/all>.22&&c/all<.28,'answers are spread over A, B, C and D: '+counts);
 /* Two deals are different tests. */
 const a=P.make({secs:['core'],per:25,seed:1}),b=P.make({secs:['core'],per:25,seed:2}),same=a.secs[0].list.filter(q=>b.secs[0].list.some(x=>x.id===q.id)).length;ok(same<16,same+' of 25 the same');
-/* A number from before December 25, 2026 still opens the test it was printed with, AIM Act questions and all. */
-for(const secs of [['core'],['type3'],SECS])for(const per of [10,25,0])for(const seed of [2,417]){const t=P.make({secs,per,seed,old:true}),r=P.read(t.code);if(P.make({secs,per,seed}).code===t.code)continue;eq(r,{secs,per,seed,old:true,fits:true},t.code);eq(P.make(r),t);const ids=t.secs.flatMap(s=>s.list.map(q=>q.id));ok(!ids.some(id=>['core-79','type3-40','type3-41'].includes(id)),'nothing newer than the paper');if(!per&&secs.includes('core'))ok(ids.includes('core-30'),'the old questions are still in it')}
+/* A number from an earlier day still opens the test it was printed with. One step back there were eight questions less, and before December 25, 2026, two steps back, there were AIM Act questions too. */
+const NEW=[['core-80','core-81','core-82','type2-49','type3-42','type3-43','type3-44','type3-45'],['core-79','type3-40','type3-41']];
+for(const old of [1,2])for(const secs of [['core'],['type3'],SECS])for(const per of [10,25,0])for(const seed of [2,417]){
+ const t=P.make({secs,per,seed,old}),r=P.read(t.code);if([0,1,2].slice(0,old).some(k=>P.make({secs,per,seed,old:k}).code===t.code))continue;
+ eq(r,{secs,per,seed,old,fits:true},t.code);eq(P.make(r),t);const ids=t.secs.flatMap(s=>s.list.map(q=>q.id));ok(!NEW.slice(0,old).flat().some(id=>ids.includes(id)),'nothing newer than the paper');
+ if(old===1)ok(!ids.includes('core-30')&&(per||!secs.includes('type3')||ids.includes('type3-40')),'no AIM Act question, and the ones of that day');else if(!per&&secs.includes('core'))ok(ids.includes('core-30'),'the old questions are still in it')
+ for(const s of t.secs)for(const q of s.list)if(q.id==='type3-27')ok(/small repair that is not a major one/.test(q.q),'in the words of that day');else if(q.id==='type2-17')ok(q.q.includes(old===2?'100 lb':'80 lb'),'and with its numbers')}
+for(const id of NEW.flat())ok(B.questions.some(q=>q.id===id),'there is a question '+id);
 /* What a person types. */
 const code=P.make({secs:['core','type2'],per:25,seed:4817}).code;ok(/^E25-4817-[0-9A-F]{2}$/.test(code),code);
 eq(P.read(code.toLowerCase().replace(/-/g,' ')).fits,true);eq(P.read(code.slice(0,-3)).fits,true,'without the check digits');for(const bad of ['','hello','P25-4817','E30-4817','E25-481','E25-4817-3FF',null,undefined,'<b>'])eq(P.read(bad),null,String(bad));

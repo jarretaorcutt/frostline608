@@ -54,7 +54,7 @@ function drawList(){
  drawOut();marks()}
 function drawOut(){
  if(!plan.list.length){part('out').innerHTML='';return}const u=link(),q=code();
- part('out').innerHTML=`<label class="lk">${T('Link for your students')}<input readonly data-in="link" value="${esc(u)}"></label><div class="outs"><div><p class="acts"><button type="button" class="button" data-do="copy">${T('Copy the link')}</button><button type="button" class="button quiet" data-do="handout">${T('Print a handout')}</button></p><p class="acts"><a href="${esc(u)}" target="_blank" rel="noopener">${T('See what a student sees')}</a><button type="button" class="link" data-do="clear">${T('Clear the list')}</button></p></div>${q?`<button type="button" class="code" data-do="big">${q}<span>${T('Show it big')}</span></button>`:`<p class="fine">${T('This list is too long for a code. Use the link.')}</p>`}</div>`}
+ part('out').innerHTML=`<label class="lk">${T('Link for your students')}<input readonly data-in="link" value="${esc(u)}"></label><div class="outs"><div><p class="acts"><button type="button" class="button" data-do="copy">${T('Copy the link')}</button><button type="button" class="button quiet" data-do="handout">${T('Print a handout')}</button></p><p class="acts"><a href="${esc(u)}" target="_blank" rel="noopener">${T('See what a student sees')}</a><button type="button" class="link" data-do="clear">${T('Clear the list')}</button></p></div>${q?`<button type="button" class="code" data-do="big">${q}<span>${T('Show it big')}</span></button>`:`<p class="fine">${T('This list is too long for a code. Use the link.')}</p>`}</div><p class="toSchool"><button type="button" class="button quiet" data-do="course">${T('Put it in Canvas, Moodle, Blackboard or Brightspace')}</button></p>`}
 function put(k,on){plan.list=on?[...plan.list.filter(x=>x!==k),k]:plan.list.filter(x=>x!==k);if(on){const at=Object.keys(C);plan.list.sort((a,b)=>at.indexOf(a)-at.indexOf(b))}keep()}
 
 /* ---------- reading files ---------- */
@@ -183,7 +183,9 @@ function home(){if(deep){deep=false;history.back()}else{tidyUrl();route()}}
 function route(){
  const was=who,p=files.length&&asked()?person(asked()):null;who=p?p.no:null;if(!p){deep=false;tidyUrl()}if(who===was)return;drawClass();
  const h=who!==null?$('.one h2'):$(`.clsT [data-who="${was}"]`)||$('.clsBar h3');h?.focus({preventScroll:true});(who===null?h:part('class'))?.scrollIntoView({block:who===null?'center':'start'})}
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>shown()||route());
+/** A link straight to the made-up class (the five-minute tour and the page for schools use it). */
+function shown(){if(location.hash!=='#sample')return false;history.replaceState(null,'',location.pathname+location.search);if(!files.length)DO.sample();return true}
 
 /* ---------- out again: a spreadsheet and paper ---------- */
 const sheetName=x=>`frostline-${P.slug(M.class||'class')}-${x?x+'-':''}${P.today()}.csv`,iso=ms=>{if(!ms)return'';const d=new Date(ms);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
@@ -227,6 +229,14 @@ const title=x=>['Frostline',x[1]||M.class,x[0]].filter(Boolean).join(' '),focus=
 const handed=()=>{if(plan.next){delete plan.next;keep();$('.card h3').textContent=T('Your list')}};
 /** The score report of one student, with the list this class was given on top. */
 const scores=p=>P.paper(p.tries,{...p,work:{due:M.due,items:p.st}});
+const bring=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=f;s.onload=ok;s.onerror=()=>{s.remove();no(new Error(f))};document.head.append(s)});
+/** How a teacher puts one of our files (pack.js) into a course. The words of the buttons are the ones each system uses. */
+const SCHOOLS=()=>[
+ ['Canvas',[T('Press SCORM in the menu of your course. If it is not there, ask your school to turn it on.'),T('Upload the file and import it as a graded assignment. That choice cannot be changed later.'),T('Put the new assignment in a module, so that your students find it.')]],
+ ['Moodle',[T('Turn on edit mode. Press “Add an activity or resource” and pick “SCORM package”.'),T('Give it a name, and put the file under “Package file”.'),T('Under “Appearance”, press “Show more”. Set “Disable preview mode” to “Yes”, because a preview sends no score. Set “Display content structure in player” to “Disabled”, and the lesson gets the whole width.'),T('Under “Attempts management”, set “Force new attempt” to “When previous attempt completed, passed or failed”. Then a second try counts too. Moodle takes the highest one, unless you change “Attempts grading”.')]],
+ ['Blackboard',[T('On the content page of your course, add a SCORM package and choose the file.'),T('Turn on grading while you add it. The points cannot be changed later.'),T('If you allow several attempts, Blackboard counts the last one.')]],
+ ['Brightspace',[T('In Content, press “Upload / Create” and pick “New SCORM/xAPI Object”.'),T('Choose the file. When it asks about a grade item, say yes.')]],
+ [T('Another system'),[T('Every system that takes a SCORM 1.2 package can use the file.')]]];
 /** Printing starts only when the teacher knows how much paper it takes. */
 async function paper(what,html,t){const a=await P.ask({title:what,html:`<p>${T('This takes {x}.',{x:sheets(html,T('one or two pages for each student'))})}</p>`,yes:T('Print')});if(a.v==='yes')P.print(html,t)}
 /** One test of one student, on paper. */
@@ -238,13 +248,22 @@ const DO={
  files:()=>pick.click(),
  async paste(){const a=await P.ask({title:T('Paste a record'),html:`<p>${T('For a student who pressed “Copy it as text”. Paste all of it.')}</p><textarea name="text" rows="7" aria-label="${T('The record as text')}"></textarea>`,yes:T('Read it')});if(a.v==='yes'&&a.data.text.trim())add([{file:T('Pasted text'),...R.read(a.data.text)}])},
  async sample(){
-  if(!window.Sample)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='sample.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+  if(!window.Sample)await bring('sample.js');
   if(!plan.list.length){const d=new Date(Date.now()+3*864e5);plan={list:window.Sample.list.filter(k=>C[k]),due:iso(d.getTime()),class:'HVAC 101'};M=plan;drawCard();drawList()}
   add(window.Sample.files().map(f=>({file:f.name,...R.read(f.text)})),true);say(T('These eight students are made up. Take the files off this page before you read real ones.'))},
  async copy(b){const t=link();handed();try{await navigator.clipboard.writeText(t)}catch{const i=$('[data-in=link]');i.select();document.execCommand?.('copy')}b.textContent=T('Copied');setTimeout(()=>{if(b.isConnected)b.textContent=T('Copy the link')},2000)},
  clear(){const old=aside();if(!files.length)M=plan;else if(M===old)plan.next=true;keep();drawCard();drawList();drawClass();focus('[data-do=again]','[data-in=find]');say(T('The list is clear.'),'did')},
  again(){const l=given.shift();if(!l)return;const on=M===plan;plan=l;if(on||!files.length)M=plan;keep();drawCard();drawList();drawClass();focus('.card h3');say(T('It is back.'),'did')},
  big:()=>P.ask({title:plan.class||T('Your list'),html:`<div class="big">${code()}</div><p>${T('Scan it with the device you will do the work on. No camera? Go to {site}, press Find, and type a name from the list.',{site:`<b>${esc(site())}</b>`})}</p>`,no:T('Close')}),
+ /** The same work as files that a school's own system takes in. */
+ async course(){
+  const n=plan.list.length,many=n>1,a=await P.ask({title:T('Put the work in your course'),yes:many?T('Save the {n} files',{n}):T('Save the file'),html:`<p>${T('Students open the work inside your course, and the score goes into your grade book.')} ${many?T('You get a zip with {n} files in it. Open that zip, then upload the files one at a time.',{n}):T('You get one small file to upload.')}</p>
+   <fieldset class="ways two"><legend>${T('Which score counts')}</legend>${[['best',T('The best')],['last',T('The newest')]].map(([v,t],i)=>`<label><input type="radio" name="count" value="${v}"${i?'':' checked'}><span><b>${t}</b></span></label>`).join('')}</fieldset>
+   <div class="schools"><p class="q">${T('How to upload it')}</p>${SCHOOLS().map(([t,l])=>`<details name="school"><summary>${esc(t)}</summary><ol>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`).join('')}</div>
+   <p class="fine">${T('We tried this in Moodle 4.5. The others take the same kind of file, SCORM 1.2, but we have not tried it there yet. Open the work once as a test student before you give it to a class, and {tell} if something is wrong.',{tell:`<a href="${esc(document.querySelector('a[href*="issues/new"]')?.href||'https://github.com/jarretaorcutt/frostline608/issues')}" target="_blank" rel="noopener">${T('tell us')}</a>`})}</p>
+   <p class="fine">${T('The lesson itself opens from {site}, so your school’s network has to allow that address. Nothing about your students is sent to us.',{site:`<b>${esc(site())}</b>`})}</p>`});
+  if(a.v!=='yes')return;
+  try{if(!window.Package)await bring('pack.js');const f=window.Package.save(plan.list,{names:Object.fromEntries(plan.list.map(k=>[k,name(k)])),best:a.data.count!=='last'});say(T('Saved: {f}',{f}),'did')}catch{say(T('The files could not be made. Reload the page to try again.'),'did')}},
  handout:()=>{handed();P.print(handout(),title([T('work list'),plan.class]))},
  async csv(){
   const a=await P.ask({title:T('Save a spreadsheet'),html:`<fieldset class="ways"><legend class="sr">${T('What is in it')}</legend>${[['student',T('One row for each student'),T('Every score on your list, the mock exam and the time. For a grade book.')],['skill',T('One row for each skill'),T('How many students are strong in it, and how many need work. For planning, and for a program review.')],['try',T('One row for each try'),T('Everything they did, with dates.')]].map(([v,t,s],i)=>`<label><input type="radio" name="rows" value="${v}"${i?'':' checked'}><span><b>${t}</b>${s}</span></label>`).join('')}</fieldset><p class="fine">${T('It opens in Excel, Google Sheets and Numbers. The first and the last one hold student names, so keep them where your school keeps grades.')}</p>`,yes:T('Save it')});
@@ -276,5 +295,5 @@ addEventListener('drop',async e=>{const l=[...e.dataTransfer?.items||[]].map(i=>
 addEventListener('beforeprint',()=>{if(document.body.classList.contains('printing'))return;const p=who!==null&&person(who);if(p)P.sheetIn(scores(p),title([p.name]));else if(files.some(f=>f.ok))P.sheetIn(summary(),title([T('class page')]));else if(plan.list.length)P.sheetIn(handout(),title([T('work list'),plan.class]))});
 /* The files live only on this page, so leaving asks first. A made-up class can go. */
 addEventListener('beforeunload',e=>{if(files.some(f=>f.ok&&!f.made))e.preventDefault()});
-drawPick();drawCard();drawList();drawClass();route();
+drawPick();drawCard();drawList();drawClass();shown()||route();
 })();

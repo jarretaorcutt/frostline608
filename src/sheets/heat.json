@@ -1,0 +1,32 @@
+{
+"name": "Weigh the heat in melting ice",
+"goal": "Melt weighed ice in weighed warm water. How near to 144 Btu a pound do you get?",
+"min": 45, "team": "In pairs", "power": "none",
+"skills": ["heat-01", "heat-02"],
+"need": ["Two foam cups that hold a quart, drawn clear here", "A scale with a zero button, set to hundredths of a pound", "Two digital thermometers", "Dripping ice, a towel and a spoon", "Hot tap water"],
+"first": ["Tap water only, 120°F at most. Hotter water burns skin fast.", "Wipe up spilled water and ice at once, so nobody slips.", "Keep the water away from cords and outlets."],
+"pic": {"stop": "where-did-it-go", "view": {"at": [-0.1, 0.4, 0], "yaw": -9, "pitch": 19, "dist": 3.15}, "run": "const keep=new Set(['glass','ice','water']),only=v=>v.group.traverse(o=>{if(!o.isMesh&&!o.isPoints&&!o.isLine&&!o.isLight)return;let p=o,ok=false;while(p&&p!==v.group){if(keep.has(p.userData.part))ok=true;p=p.parent}if(!ok)o.visible=false}),A=c.sys,B=Rig.Gear.vessel(),sc=Rig.Gear.scale();rig.add(B.group);B.attach(rig);rig.add(sc);sc.userData.set({lb:1});sc.traverse(o=>{const m=o.material;if(m&&m.color&&m.color.r>.6&&m.color.b<.1&&!m.map){m.color.multiplyScalar(.7);m.clearcoat=0;m.roughness=.75}});A.group.position.set(-.98,-8.1/12,.12);B.group.position.set(-.06,-5.8/12,0);const set=h=>({heat:h,flame:0,vent:1,vacuum:0,frozen:0,fluid:'water'});await A.set(set(112),0);await B.set(set(233),0);only(A);only(B);for(const v of [A,B])v.group.traverse(o=>{if(o.userData.part==='glass'){o.scale.y=.6;o.position.y+=8.2*.4;o.children[1].visible=false}});const pr=(x,y,z,rz,t)=>{const p=Rig.Gear.probe();p.userData.set(t,'°F');p.position.set(x/12,y/12,z/12);p.rotation.z=rz;rig.add(p)};pr(-13,5.7,1.6,.2,'32');pr(-10.5,5.7,1.6,-.2,'32');pr(.3,8,.2,-.2,'105')", "at": [[1, [-1.0, 0.1, 0.45], 0, 7], [2, [-0.38, 0.13, 0.5], 0, 11], [3, [-0.2, 0.55, 0.2], -10, -8]], "alt": "Two clear cups. Two thermometers stand in ice water in the first and read 32. The second stands on a scale with one pound of warm water in it.", "w": 1200, "h": 800, "dots": [[1, 12.6, 92.3, 12.6, 85.3], [2, 41.1, 92.6, 41.1, 81.6], [3, 37.1, 37, 47.1, 45]]},
+"do": [
+ ["Fill the first cup with ice and water, and stir. Both thermometers (1) should read 32, give or take 2.", [["a", "Thermometer A", "°F"], ["b", "Thermometer B", "°F"]], [["(a-32)*(a-32)", ">4", "A is more than 2 degrees off 32. Stir longer, set it right or take another one."], ["(b-32)*(b-32)", ">4", "B is more than 2 degrees off 32. Stir longer, set it right or take another one."]]],
+ ["Zero the scale (2) with the second cup on it (3). Pour in about 1 pound of hot water.", [["water", "Water", "lb"]]],
+ ["Press zero again. Stir, and read the warm water right before the ice goes in.", [["warm", "Start", "°F"]], [["warm", ">120", "Hot enough to burn skin. Let it cool first."], ["warm", "<80", "Too cool to melt the ice. Take hotter water."]]],
+ ["Dry some dripping ice with the towel. Drop about ¼ pound in at once and read the scale.", [["ice", "Ice", "lb"]]],
+ ["Stir slowly until the last ice is gone. Read the water at once.", [["end", "End", "°F"]], [["end", "<35", "Is there still ice in it? Keep stirring. If it stays, start again with less ice."]]],
+ ["Go back to the first cup. Some of its ice has melted too. Stir and read it again.", [["again", "First cup now", "°F"]]]
+],
+"sum": [
+ ["gave", "The water gave off", "water*(warm-end)", "Btu", [["<1", "Ice has to cool the water. Check the weight and both temperatures."], [">90", "A lot for one cup. Check the weight and both temperatures."]], 1],
+ ["used", "Warming the melted ice took", "ice*(end-32)", "Btu", [["<0.1", "Check the ice. Water can’t end below 32."]], 1],
+ ["melt", "One pound of ice took", "(water*(warm-end)-ice*(end-32))/ice", "Btu", [["<0", "Below zero? Ice takes heat in. Check the readings."], ["130..158", "Within 10 percent of 144. The cup kept its heat."], ["<130", "Low. Was the ice wet? The water on it had melted before you weighed it."], [">158", "High. The ice was colder than 32, or the cup lost heat to the room."]]]
+],
+"ask": [
+ ["Ice melted in the first cup too, and it still reads 32°F. Where did that heat come from, and where did it go?", "It came from the warmer room. All of it went into melting, so the water can’t get warmer until the last ice is gone."],
+ ["One ton of cooling is 12,000 Btu an hour. By your number, how many pounds of ice have to melt every hour to do that?", "Divide 12,000 by your Btu a pound. With 144 it is about 83 pounds. In 24 hours that makes 2,000 pounds, one ton of ice. That is where the name comes from."]
+],
+"teacher": {
+ "set": ["Set the ice out early, so it drips by the time they need it. Ice right from the freezer is colder than 32.", "Check the tap first. Water at 120°F takes more than 5 minutes to scald, at 140°F less than 5 seconds."],
+ "good": ["1 Btu warms one pound of water by 1°F. Melting one pound of ice takes 144 Btu.", "1 pound of water at 105°F ends near 62°F after ¼ pound of ice, wiped dry.", "Ice takes about half a Btu a degree. Right from a 0°F freezer the answer comes out about 16 Btu higher.", "In 24 hours a ton of cooling melts 2,000 pounds of ice."],
+ "watch": ["Wet ice. The water on it has melted already, so the answer comes out low.", "They read the water before the last ice is gone.", "They forget the second zero. Then the ice seems to weigh more than the water.", "A spoon or thermometer goes into the cup, or out of it, between zero and the reading."]
+},
+"src": [["sugarman-2007", "p. 13, 17, 18, 20, 51 and 52"], ["kirkpatrick-2017", "p. 30"], ["fieldpiece-sc260", "p. 16"], ["bw-238-51012", "p. 12"]]
+}

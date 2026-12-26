@@ -1,0 +1,32 @@
+{
+"name": "Read a cylinder before you open it",
+"goal": "Find out what is in a cylinder, how much is left, and if air got in.",
+"min": 45, "team": "In pairs", "power": "none",
+"skills": ["ref-06", "job-05"],
+"need": ["A refrigerant cylinder, partly used", "A recovery cylinder, partly full", "Scale and probe thermometer", "Pressure chart for the refrigerant", "Gauge, for whoever has the card", "Gloves and safety glasses"],
+"first": ["Gloves and glasses stay on until the gauge is off and the cap is on.", "The liquid can freeze skin and eyes. Keep the room aired.", "Only somebody with a Type II or Universal card opens a valve.", "Heavy rust, a dent or no label? Leave it and tell your teacher."],
+"pic": {"stop": "something-is-wrong-on-this-deck", "view": {"at": [2.4, 0.93, 1.3], "yaw": -12, "pitch": 10, "dist": 5}, "run": "const B=c.B,U=B.refs;B.set({at:'floor',temp:70,full:.5,gauge:true});const g=U.tip.parent;g.children.forEach(o=>{o.visible=o.isLight||o===U.tip||o===U.rec});const s=Rig.Gear.scale();s.position.set(1.62,0,1.3);g.add(s);s.userData.set({lb:22.4,unit:'lb'});U.tip.position.set(1.62,.95,1.3);U.gauge.visible=true;U.rec.position.set(3.05,0,1.3);g.traverse(o=>{const m=o.material;if(m&&m.color&&m.color.r>.6&&m.color.b<.1&&!m.map&&!m.dim){m.dim=1;m.color.multiplyScalar(.7);m.clearcoat=0;m.roughness=.75}});rig.shade()", "at": [[1, "c410Label", -14, 4], [2, "scaleRemote", 2, 15], [3, "recCollar", 15, 2, 2, 8], [4, "cylGauge", 11, -2]], "alt": "A light gray cylinder of R-410A with a gauge on it stands on a scale. Beside it stands a recovery cylinder, gray with a yellow top and a stamped collar", "w": 1200, "h": 800, "dots": [[1, 17.1, 60.6, 31.1, 56.6], [2, 54.8, 93.1, 52.8, 78.1], [3, 80.4, 37.1, 67.4, 43.1], [4, 43.4, 16.8, 32.4, 18.8]]},
+"do": [
+ ["Read the printed label (1), not the paint. No safety class on it? Ask.", [["gas", "Refrigerant", ""], ["cls", "Safety class", ""], ["net", "Net weight", "lb"]]],
+ ["Weigh it (2) with nothing touching it. Find the empty weight on it, or ask.", [["now", "Weighs", "lb"], ["tare", "Empty", "lb"]], [["now-tare", "<0", "Lighter than empty? Look for the right empty weight."], ["tare", "<1", "A cylinder weighs something too. Look for its empty weight."]]],
+ ["Read the recovery cylinder’s collar (3). Over 5 years since its test, to the month? Then nobody fills it.", [["wc", "WC", "lb"], ["tw", "TW", "lb"], ["test", "Test year", "year"], ["today", "This year", "year"]]],
+ ["Your teacher picks one that stood here all night. Put the probe low, at the liquid. Two chart columns? Take liquid.", [["temp", "Metal", "°F"], ["chart", "Chart says", "psig"]], [["chart", "<10", "Is that the row for this temperature?"]]],
+ ["Whoever has the card puts the gauge on (4) and opens the valve. Watch the needle leave zero.", [["gauge", "Gauge", "psig"]]],
+ ["Valve shut, gauge off, cap on. Tag it with refrigerant, pounds and date. Carry it upright and strap it.", []]
+],
+"sum": [
+ ["left", "Refrigerant left", "now-tare", "lb", [["<0", "Less than nothing? Check the empty weight."], ["<0.5", "Next to nothing. Did you write the same weight twice?"], [">now", "The empty weight can’t be below zero."], ["now..now", "That still counts the cylinder. Find its empty weight."], [">net", "Over the net weight by a pound? Check the empty weight."]], 1],
+ ["age", "Years since its test", "today-test", "years", [["<0", "A test after today? Read the stamp again."], ["<1", "Tested this year? Read the stamp once more."], [">5", "Past five years. Nobody fills it before a new test."], [">4", "Is the test month past too? Then nobody fills it."], ["1..4", "Within five years. Look for rust and dents too."]]],
+ ["over", "Above the chart", "gauge-chart", "psi", [["<-5", "Too low. Needle still at zero? Then the valve is shut or the gauge dead. Else the metal is colder, or no liquid is left."], ["-5..5", "Close to the chart. It counts only if the needle left zero."], [">5", "Too high. Check probe and chart column. Still high? Air or another refrigerant may be in it. Nobody charges it into a unit."]]]
+],
+"ask": [
+ ["Would a full cylinder and one that is nearly empty show the same pressure here? What on this sheet tells you how much is left?", "Yes. As long as some liquid is in it, the temperature sets the pressure. Only the scale tells you how much is left."],
+ ["A recovery cylinder of R-410A stood at 80°F all night. The chart says 235 psig, the gauge says 290. What do you do with it?", "Treat it as mixed with air or another refrigerant. Do not charge it into a unit. Mark it and send it to a reclaimer."]
+],
+"teacher": {
+ "set": ["Let both cylinders stand in the room since the day before, out of the sun. One manual asks for 12 hours at 65°F or more.", "You, or somebody with a Section 608 Type II or Universal card, work the valve and the gauge, on the vapor side. A registered apprentice may, if you have that card and watch the whole time.", "No cylinder with air in it? Give them a made-up reading 20 psi above the chart.", "For “Alone” they label, carry and strap a cylinder and judge a reading. Nobody ships one here."],
+ "good": ["R-410A: 201 psig at 70°F and 217 at 75°F. Clean R-134a: 71 psig at 70°F. A table for cars allows up to 76.", "The usual 30 pound disposable weighs about 9 pounds when it is empty.", "Recovery cylinder: a new test every 5 years. Its mark reads month, the tester’s number in a square, year. Longer times in the rule are only for clean gas."],
+ "watch": ["They go by the paint. Only the printed name counts.", "They read the air and not the metal. A cylinder fresh from a van is hotter or colder than the room.", "They take WC for pounds of refrigerant. It is pounds of water.", "They want to refill a disposable cylinder. It may never be filled again."]
+},
+"src": [["ashraesafe", "Introduction"], ["epatopics", "Core, Safety; Type 1, Recovery Techniques"], ["esco-609-2016", "p. 5, 6 and 10"], ["lennox-14hpx", "p. 27, table 3"], ["coolprop", "R-134a at 70°F"], ["epa-hfc-ria-2022", "p. 92"], ["dot209", "DOT 4BA and 4BW; paragraph (e)"], ["dot213", "the mark"], ["cfr49-180-205", "paragraph (c)"], ["cfr82-161", "paragraph (a)"]]
+}

@@ -149,7 +149,7 @@ const first=StudioStart({data:{quick:D.starts.quick,lab:D.layouts.hero},tile,lay
  open(){open('quick',false)},make:([t,x,y,r,o])=>E.settle({id:'p'+next++,t,x,y,r,o:{...o},lock:false},S.room),
  put(msg,ids){sel=null;commit(msg);if(view&&mode==='3d')view.lean(ids)},
  score:()=>R&&!stale?{open:R.counts.fail+R.counts.warn+R.counts.note}:null,ready(){setMode('3d');fitPads();if(view)view.home(0)},
- glow(){if(view)view.glow()},
+ /* The panel is small now, so the room may have the space. */glow(){fitPads();if(view)view.glow()},
  finish(then){fitPads();setTab('brief');bar();if(view&&mode==='3d')view.home();if(then==='walk')eyes('stand');if(then==='class')watch.start('class')}});
 /** Walk in. In an inspection the thing to do at a piece is to flag it. Everywhere else it is to read about it. */
 const seeking=()=>!!C.find&&!R&&!teach,walkin=has3d?StudioWalkIn({layout:()=>S,item,names,esc,view:()=>view,leave:()=>eyes('orbit'),
@@ -347,6 +347,8 @@ function startSetup(){
 function keepSetup(){const {base,...c}=C;store.custom[C.id]={...c,base:{room:S.room,items:pack(S.items)}};C.base=store.custom[C.id].base;save()}
 
 // ---------- chooser ----------
+/** Build one in a minute. It has a saved lab of its own, and asks before it clears one. */
+function quick(){const w=store.work.quick;$('#choose').close();if(w&&w.items.length>D.starts.quick.base.length&&!confirm('Start a new one? This clears the lab you built last time.')){open('quick');return}first.go()}
 function chooser(first){
  const list=[...D.challenges.map(c=>c.id),...(store.work.quick&&store.work.quick.items.length>D.starts.quick.base.length?['quick']:[]),...Object.keys(store.custom)].map(id=>challenge(id)).filter(Boolean),st=c=>{const w=store.work[c.id];return!w||!(w.log||[]).length?'':w.done?'Every rule passes':`${w.log.length} ${w.log.length===1?'check':'checks'} so far`};
  $('#cards').innerHTML=list.map(c=>{const w=store.work[c.id],L=w?{room:cleanRoom(w.room),items:cleanItems(w.items,cleanRoom(w.room))}:{room:c.base.room,items:cleanItems(c.base.items,c.base.room)},s=st(c);
@@ -400,7 +402,7 @@ const act={
  hunt:startHunt,apply:applyFix,showme(){const r=R&&R.results.find(r=>r.id===openId);if(r&&view)view.visit(r.items,r.marks)},
  choose:()=>chooser(),
  tour(){$('#choose').close();open('tour');setMode('3d');if(view)eyes('stand')},
- quick(){const w=store.work.quick;$('#choose').close();if(w&&w.items.length>D.starts.quick.base.length&&!confirm('Start a new one? This clears the lab you built last time.')){open('quick');return}first.go()}
+ quick:()=>quick()
 };
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-do]');const menu=$('.menuList');if(!e.target.closest('.menu')||(b&&b.closest('.menuList')))closeMenu();
@@ -444,7 +446,9 @@ addEventListener('beforeprint',()=>{if(!$('#report').innerHTML)report()});addEve
 function route(){
  const h=location.hash.slice(1);
  if(h.startsWith('c=')){try{if(openWork(JSON.parse(un64(h.slice(2))))){history.replaceState(null,'',location.pathname+location.search);return true}}catch(e){}toast('That link is incomplete. Ask for it again.');return false}
- if(D.challenges.some(c=>c.id===h)){open(h);return true}return false
+ if(D.challenges.some(c=>c.id===h)){open(h);return true}
+ // A link straight to the six presses (the five-minute tour uses it).
+ if(h==='quick'){history.replaceState(null,'',location.pathname+location.search);quick();return true}return false
 }
 addEventListener('hashchange',route);
 $('#choose').addEventListener('close',()=>{store.seen=1;save()});

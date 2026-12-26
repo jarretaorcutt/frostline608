@@ -1,0 +1,33 @@
+{
+"name": "Walk the loop with a thermometer",
+"goal": "No gauges. Air and pipe temperatures show where the heat goes.",
+"min": 45, "team": "In pairs", "power": "covers",
+"skills": ["cyc-06", "cyc-01", "cyc-03"],
+"need": ["A split system with ducts, cooling, all covers on", "An air thermometer", "A pipe clamp thermometer", "A strip of pipe insulation to wrap the clamp"],
+"first": ["All covers stay on. This sheet needs no gauges and no screwdriver.", "Keep hands, hair and thermometers out of the outdoor fan. Read above its grille, never through it.", "Read a pipe with the clamp before you touch it. It may be hot."],
+"pic": {"stop": "a-machine-that-moves-heat", "view": {"at": [-1.0, 2.35, 0], "yaw": -16, "pitch": 11, "dist": 14.9}, "at": [[1, "returnBox", 9, 6], [2, "supplyDuct", -14, -1], [3, [-5.3, 2.0, 1.5], -8, -16], [4, [-3.0, 0.72, 0.78], 6, -13], [5, [-2.35, 0.46, 0.85], 5, 11]], "alt": "A split system with its covers on: the outdoor unit, the house wall, a thick and a thin pipe through it, and the indoor unit with its two ducts. Five numbers mark where to read.", "w": 1200, "h": 800, "dots": [[1, 87.9, 75.7, 78.9, 69.7], [2, 66.5, 13.4, 80.5, 14.4], [3, 5.1, 47.7, 13.1, 63.7], [4, 40.9, 63.6, 34.9, 76.6], [5, 45.7, 90.6, 40.7, 79.6]]},
+"do": [
+ ["Set the thermostat to cooling, well below the room’s temperature. Let the unit run 15 minutes.", []],
+ ["Hold both thermometers in the same air. They should agree.", [["a", "Air thermometer", "°F"], ["b", "Pipe clamp", "°F"]], [["(a-b)*(a-b)", ">4", "They are more than 2 degrees apart. Give them time, or take another one."]]],
+ ["Read the air at the return (1) grille and the closest supply (2) register.", [["back", "Return", "°F"], ["out", "Supply", "°F"]]],
+ ["Outside, read the air going into the side (3) and out on top.", [["oin", "Air in", "°F"], ["oout", "Air out", "°F"]]],
+ ["Clamp the bare big pipe (4), then the small one (5). Wrap the clamp.", [["big", "Big pipe", "°F"], ["small", "Small pipe", "°F"]], [["big-small", ">0", "The big pipe should be the colder one. Is the unit cooling?"]]],
+ ["Write what flows in each: vapor or liquid.", [["inbig", "Big pipe", ""], ["insmall", "Small pipe", ""]]],
+ ["Start at the compressor and follow the refrigerant. Write the next three parts it goes through.", [["p2", "Second", ""], ["p3", "Third", ""], ["p4", "Fourth", ""]]]
+],
+"sum": [
+ ["cool", "House air cooled by", "back-out", "°F", [["<0", "Warmer? It is heating, or two readings are swapped."], ["10..24", "One maker’s table for homes runs from 10 to 24."], ["<10", "Low. Too much air over the coil, or it cools badly."], [">24", "High. Too little air, or very dry air. See the filter."]]],
+ ["warm", "Outdoor air warmed by", "oout-oin", "°F", [["<0", "Cooler? It is heating, or two readings are swapped."], ["<1", "No warmer? Is it running? Read the air on top."], [">18", "Above one textbook’s 18. Is the coil dirty or covered?"]]],
+ ["gap", "Small pipe above outdoor air", "small-oin", "°F", [["<1", "It should be warmer. Check clamp and air."], [">50", "Far too warm. Read both again."], [">18", "Above 18. Is the hot coil dirty or covered?"]]]
+],
+"ask": [
+ ["Where did the heat from the rooms go? Which of your numbers shows it?", "Outside. The air leaves the outdoor unit warmer than it went in. It carries the heat of the rooms and the work of the compressor."],
+ ["Look at your last sum. What do the small pipe and the pressure in it do when it gets 20 degrees hotter outside?", "Both go up. The refrigerant has to stay warmer than the outdoor air to give its heat away, and a hotter coil means a higher pressure."]
+],
+"teacher": {
+ "set": ["Pick a unit that cools well. Take its numbers yourself first, and keep them to compare.", "Cool only in mild or warm weather. One maker checks in cooling from 60°F outside. Below that, use a trainer indoors.", "A heat pump has to be in cooling. In heating the two coils trade jobs."],
+ "good": ["House air: in one maker’s table, air at 76°F leaves the coil 13 to 22 degrees cooler. The damper it is, the smaller the drop.", "Outdoor air: one textbook plans for a rise of 18 degrees or less.", "Small pipe: warmer than the outdoor air. The same book plans to condense about 18 degrees above it.", "The order is compressor, outdoor coil, metering device, indoor coil. Vapor in the big pipe, liquid in the small one."],
+ "watch": ["They read before the unit has run 15 minutes.", "The clamp sits on insulation or paint, or nobody wrapped it.", "They read a register far from the unit. The ducts have changed the air by then.", "They stand in the air from the fan while they read the air going in."]
+},
+"src": [["kirkpatrick-2017", "p. 27 to 31, 40, 67 and 68"], ["carrier-service", "p. 25"], ["lennox-14hpx", "p. 26 and 27"], ["carrier-24abb", "p. 4"]]
+}

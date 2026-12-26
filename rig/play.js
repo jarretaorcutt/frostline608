@@ -77,13 +77,14 @@ function bare(L){
  Rig.place=()=>nil;try{L.build(new Proxy(own,{get:(o,k)=>k in o?o[k]:nil}))}catch(e){console.warn(e)}finally{Rig.place=yard}
  return own.sys?.now&&own.sys.set?own:null}
 /** Bring the pages under the written lesson to life, with or without 3D above them. */
-function under(L,on){
- if(!Rig.deep?.read||!document.getElementById('flat'))return;let c;const own=()=>c===undefined?c=bare(L):c;
- Rig.deep.read({L,h,num,on,sys:title=>{const o=own(),i=L.stops.findIndex(s=>s.title===title);if(o&&title!==undefined)o.sys.set(stands(L,i).set,0);return o?.sys},reading:(k,n)=>{const o=own();return o&&reader(o,L)(k,n)}})}
+function under(L,on,home){
+ if(!Rig.deep?.read||!(home||document.getElementById('flat')))return;let c;const own=()=>c===undefined?c=bare(L):c;
+ Rig.deep.read({L,h,num,on,home,sys:title=>{const o=own(),i=L.stops.findIndex(s=>s.title===title);if(o&&title!==undefined)o.sys.set(stands(L,i).set,0);return o?.sys},reading:(k,n)=>{const o=own();return o&&reader(o,L)(k,n)}})}
 Rig.bare=bare;
 
 /** Without 3D the same deeper pages stand folded up under the written lesson (make_site.py puts them there). Open the one an address asks for. */
 const flat=hash=>{const m=/^#([a-z0-9-]+)/.exec(hash||''),d=m&&document.getElementById('flat-'+m[1]);if(!d)return;for(let e=d;e;e=e.parentElement)if(e.localName==='details')e.open=true;d.scrollIntoView({block:'start'});d.querySelector('summary')?.focus({preventScroll:true})};
+Rig.under=under;Rig.unfold=flat;   // for the bench, which has six lessons on one page
 let knobs=0;   // each slider needs an id of its own, for its label
 
 function open(host,L,first){
@@ -166,7 +167,7 @@ function open(host,L,first){
   if(!v)return;const S=c.sys;Object.assign(state,{...v,set:{...state.set,...v.set},tags:{...state.tags,...v.tags}});
   if(S){if(v.set)S.set(v.set,ms??900);if(v.open!==undefined&&v.open!==S.opened)S.open(v.open,ms??700);if(v.xray!==undefined&&v.xray!==S.xrayed)S.xray(v.xray,ms??700);if(v.air!==undefined){S.breeze(v.air);S.airy=v.air}if('only'in v)S.only(v.only)}
   if(v.apart!==undefined)rig.apart(v.apart,ms??900);if(v.hide)rig.show(v.hide,false);if(v.show)rig.show(v.show,true);if(v.read!==undefined)readouts(v.read);if('mark'in v)rig.mark('want',v.mark||[]);
-  if(v.tags)for(const k in v.tags){tags[k]?.remove();delete tags[k];if(v.tags[k])tags[k]=rig.tag(k,v.tags[k],{clear:true})}paintTools()}
+  if(v.tags)for(const k in v.tags){tags[k]?.remove();delete tags[k];const w=v.tags[k];/* [words] stands beside its part, plain words above it */if(w)tags[k]=Array.isArray(w)?rig.tag(k,w[0],{side:true}):rig.tag(k,w,{clear:true})}paintTools()}
  /** Everything the stops up to this one add up to. */
  const sum=i=>stands(L,i);
  let shown=[];function readouts(keys){shown=list(keys);reads.hidden=!shown.length;reads.dataset.n=shown.length;reads.textContent='';for(const k of shown){const r=L.reads?.[k]||READ[k];if(!r)continue;const d=h('div');d.dataset.k=k;d.append(h('dt','',T(r[0])),h('dd','','<b></b> <small></small>'));reads.append(d)}fill();if(!drawing&&!seat())layout(true)}
@@ -403,7 +404,7 @@ function open(host,L,first){
    body.innerHTML=(all?`<p class="tallyPlay">${T('<b>{n} of {of}</b> missed steps fixed',{n:all-rest.length,of:all})}</p>`:'')+(Number.isFinite(best)?`<p class="say">${T('Practice does not change your lesson score. It is still {n}%. For a new score, go through the whole lesson again.',{n:best})}</p>`:'');
    if(rest.length)body.append(h('p','play-do',T('Still to fix')));visit(rest)}
   else{topic('Lesson finished',L.done||'You ran the whole thing.');body.innerHTML=(result?`<p class="tallyPlay">${T(`<b>${result.first} of ${result.of}</b> on the first try`)}</p>`:'')+text(L.end,c)+`<p class="realWarn">${T(WARN)}</p>`;const miss=score.map((v,i)=>v===false?i:-1).filter(i=>i>=0);if(miss.length)body.append(h('p','play-do',T('Worth another look')));visit(miss)}
-  body.append(...list(deep?.pages()),h('p','say',T('Now it is yours. Turn it, zoom in, and tap any part to see what it is.')));Rec?.after?.(body,{kind,ref:L.slug});foot.append(btn('back words',T('Start over'),restart));const nx=document.querySelector('.turns a:last-child');if(nx&&/\.html$/.test(nx.getAttribute('href'))&&L.next!==false){const a=h('a','onward',T('Next lesson'));a.href=nx.getAttribute('href');foot.append(a)}
+  body.append(...list(deep?.pages()),h('p','say',T('Now it is yours. Turn it, zoom in, and tap any part to see what it is.')));const go2=[...document.querySelectorAll('.shop a')].map(x=>{const a=h('a','',x.textContent);a.href=x.href;return a});if(go2.length){const p=h('p','say',T('Now do it on a real one, with your teacher. Lab sheet:')+' ');go2.forEach((a,i)=>p.append(i?', ':'',a));body.append(p)}Rec?.after?.(body,{kind,ref:L.slug});foot.append(btn('back words',T('Start over'),restart));const nx=document.querySelector('.turns a:last-child');if(nx&&/\.html$/.test(nx.getAttribute('href'))&&L.next!==false){const a=h('a','onward',T('Next lesson'));a.href=nx.getAttribute('href');foot.append(a)}
   paintBar();titleEl.focus({preventScroll:true});body.scrollTop=0;fit();seeCard();rig.fly(view(L.view)||{part:rig.world,yaw:-20,pitch:14})}
 
  /** What the second page and the follow-up questions work with (rig/deep.js). */

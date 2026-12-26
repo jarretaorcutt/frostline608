@@ -261,8 +261,7 @@ with sync_playwright() as p:
     room.locator('.pin span').first.click()
     room.locator('[data-do=hunt]').click()
     room.locator('[data-do=apply]').click(timeout=60000)
-    room.wait_for_timeout(500)
-    assert room.evaluate('studio.state.R.counts.fail+studio.state.R.counts.warn+studio.state.R.counts.note') < 5
+    room.wait_for_function('studio.state.R&&studio.state.R.counts.fail+studio.state.R.counts.warn+studio.state.R.counts.note<5')   # the check runs again, which takes a moment on a busy computer
     shot(room, '8_fixed')
 
     # Walk the inspection at eye level: the tour, the list of things here, and a flag. Escape goes back overhead.

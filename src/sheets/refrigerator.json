@@ -1,0 +1,33 @@
+{
+"name": "Empty a sealed refrigerator",
+"goal": "No ports, a few ounces, and maybe a dead compressor. You get the charge out anyway.",
+"min": 60, "team": "In pairs, with a card holder", "power": "off", "lesson": "recovery",
+"skills": ["rec-10", "rec-11"],
+"need": ["A refrigerator with R-134a or R-12", "A recovery machine and gauges with short hoses", "A recovery cylinder for its refrigerant, in date, far from full", "Two clamp-on valves and a rubber mallet", "A scale that shows ounces", "Goggles and gloves"],
+"first": ["Unplug it. The plug stays beside you, so nobody else can plug it in.", "Only a Type I or Universal card holder touches valves and hoses.", "Goggles and gloves on until both valves are off.", "Stop if the plate says R-600a or R-290. That gas burns."],
+"pic": {"stop": "a-sealed-refrigerator", "run": "const f=rig.frame;rig.frame=(q,s)=>f(0,s);c.B.set({run:0});await new Promise(r=>setTimeout(r,1200))", "view": {"at": [-3.6, 1.27, 0.6], "yaw": -42, "pitch": 10, "dist": 5.5}, "hide": ["kitchen", "recShell"], "at": [[1, "pierceValve", 13, 5], [2, "pierceHigh", 14, -7], [3, [-3.5, 0.62, -0.1], -5, -15]], "alt": "The back of a refrigerator, cut open, with a gauge set and three numbers: the clamp-on valve on the low side, the one on the high side, and the compressor", "w": 1200, "h": 800, "dots": [[1, 69.5, 73.4, 56.5, 68.4], [2, 64, 44.8, 50, 51.8], [3, 37.2, 52.4, 42.2, 67.4]]},
+"do": [
+ ["Read the plate inside the refrigerator.", [["ref", "Refrigerant", ""], ["plate", "Charge", "oz"]], [["plate", "<1", "Read the plate again. The charge goes in here in ounces."], ["plate", ">80", "More than 5 lb is no small appliance. Is that grams?"]]],
+ ["Ask your teacher if the compressor still runs. If it does, the goal is 90 percent. If it is dead, 80.", [["goal", "Goal", "%"]], [["goal", "<80", "80 or 90."], ["goal", ">90", "80 or 90."]]],
+ ["Open the doors, so the cold parts warm up. See that both gauges rest on 0. Weigh the cylinder.", [["a", "Before", "oz"]], [["a", "<100", "Is that in ounces?"]]],
+ ["The card holder clamps a valve on the low side (1) and the high side (2), and lets a puff clear each hose. No pressure? Ask.", [["g0", "At rest", "psig"]], [["g0", "<1", "A charge shows pressure. Is the needle through the pipe, and is the valve open?"]]],
+ ["Open the valves from the cylinder back, then start. Tap the compressor (3) with the mallet, so the oil lets go of more.", []],
+ ["At 4 inches of mercury vacuum, shut the gauge valves. Wait 5 minutes. If it comes back up, tap and run the machine again.", [["vac", "Vacuum after the wait", "in. Hg"]], [["vac", "<4", "It came back up. Refrigerant is still in the oil, or a clamp-on valve lets air in. Run the machine again."], ["vac", ">30", "No vacuum is deeper than 30. Look at the scale of the gauge."]]],
+ ["Run the hoses and the machine empty into the cylinder. Shut it, hose off, weigh it again.", [["b", "After", "oz"]]],
+ ["The card holder takes both valves off. Mark both holes: they get brazed shut before a new charge goes in. Tag the plug.", []]
+],
+"sum": [
+ ["got", "Recovered", "b-a", "oz", [["<0.1", "Nothing came over, or the two weights are swapped. Read both again."], [">plate", "More than the plate says. Check both weights. Is one of them in pounds?"]], 1],
+ ["share", "Share you got", "100*(b-a)/plate", "%", [["<goal", "Less than the goal. Then only the 4 inches of vacuum count."], [">110", "More than the plate holds. Check both weights. Is one of them in pounds?"]]]
+],
+"ask": [
+ ["Which of your numbers says that you are done, the share or the vacuum? Which one counts if it had leaked for months?", "Either one is enough: the share you had to reach, or 4 inches of mercury vacuum. After a leak nobody knows how much was in there. The plate is no help then, so only the vacuum counts."],
+ ["Which goal did you write down, 80 or 90? What does the compressor have to do with it?", "One that runs can pump the charge out, so the rule asks for 90. With a dead one more stays in the oil. That is why you tap the shell and take it out on both sides."]
+],
+"teacher": {
+ "set": ["With help means: the card holder clamps on, and they tap, read and weigh. Alone without a card: on a refrigerator that you emptied before.", "Try the compressor yourself before class, so they know which goal counts.", "With a recovery machine made before November 15, 1993, the goal is 80 percent either way."],
+ "good": ["The rule: 90 percent with a running compressor, 80 percent with a dead one, or 4 inches of mercury vacuum.", "Example: 5.0 oz on the plate and a compressor that runs. 90 percent of that is 4.5 oz.", "One maker says a modern refrigerator usually holds less than 6 oz."],
+ "watch": ["A gauge at 0 right after they clamp on proves nothing. The needle may not be through the pipe.", "They weigh while the hoses are still full. One maker warns that a gauge set’s hoses can hold up to 2 oz of liquid.", "They mix up pounds and ounces on the scale. 0.1 lb is 1.6 oz.", "They leave the clamp-on valves on. One cabinet maker found that 40 percent of the ones left on leak."]
+},
+"src": [["cfr82-156", "(b)"], ["cfr82-152", "Small appliance"], ["cfr82-161", "(a)"], ["cfr29-1910-147", "(a)(2)"], ["cfr49-173-301", "(a)"], ["epatopics", "Type 1, Recovery Techniques"], ["whirlpool-r112", "p. 6 to 8"], ["whirlpool-r105", "p. 8 and 9"], ["whirlpool-w11105483", "p. 1-3"], ["ior-leak-testing", "p. 6"]]
+}

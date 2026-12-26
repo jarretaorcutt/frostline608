@@ -10,14 +10,16 @@ function browser({room=Infinity,blocked=false,data={}}={}){
  const size=()=>[...m].reduce((a,[k,v])=>a+k.length+v.length,0),B={m,tabs,size,get room(){return room},set room(v){room=v},
   tell(from,key,newValue){for(const t of tabs)if(t!==from)t.fire('storage',{key,newValue})},
   pass(sec,wall=sec){mono+=sec*1000;clock+=wall*1000},jump(ms){clock+=ms},set clock(v){clock=v},get clock(){return clock},
-  tab(){
+  /** pass: what a school's system says when it opens the page. framed: the page stands inside a course page. */
+  tab({pass=null,framed=false}={}){
    const on={},t={hidden:false,fire(k,e={}){for(const f of on[k]||[])f(e)}};
    const store={getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem(k,v){k=String(k);v=String(v);if(size()-(m.has(k)?k.length+m.get(k).length:0)+k.length+v.length>room){const e=new Error('full');e.name='QuotaExceededError';throw e}m.set(k,v);B.tell(t,k,v)},removeItem(k){if(m.delete(k))B.tell(t,k,null)},key:i=>[...m.keys()][i]??null,get length(){return m.size}};
    const doc={get hidden(){return t.hidden},addEventListener(k,f){(on['doc:'+k]||(on['doc:'+k]=[])).push(f)}};
    class Clock extends Date{constructor(...a){a.length?super(...a):super(clock)}static now(){return clock}}
    const w={document:doc,performance:{now:()=>mono},addEventListener(k,f){(on[k]||(on[k]=[])).push(f)},console:{error(e){t.errors.push(e)}}};t.errors=[];
    Object.defineProperty(w,'localStorage',{get(){if(blocked)throw new Error('SecurityError');return store}});
-   vm.runInContext(SRC,vm.createContext({window:w,Date:Clock,console}));t.R=w.Record;t.hide=()=>{t.hidden=true;t.fire('doc:visibilitychange')};t.show=()=>{t.hidden=false;t.fire('doc:visibilitychange')};tabs.push(t);return t}};
+   if(pass){const hold=new Map;Object.assign(w,{location:{pathname:'/course/cycle.html',search:'',hash:'#school='+Buffer.from(JSON.stringify(pass)).toString('base64url')},history:{replaceState(a,b,to){t.at=to}},parent:framed?{}:null,sessionStorage:{getItem:k=>hold.get(k)??null,setItem:(k,v)=>{hold.set(k,v)}}});w.parent??=w;Object.assign(doc,{currentScript:{src:'https://x/record.js'},createElement:()=>({}),head:{append(){}}})}
+   vm.runInContext(SRC,vm.createContext({window:w,Date:Clock,console,atob,TextDecoder,Uint8Array}));t.R=w.Record;t.hide=()=>{t.hidden=true;t.fire('doc:visibilitychange')};t.show=()=>{t.hidden=false;t.fire('doc:visibilitychange')};tabs.push(t);return t}};
  return B}
 const lesson={kind:'lesson',ref:'cycle',title:'Follow the refrigerant',of:3},bare=l=>JSON.parse(JSON.stringify(l)).map(({n,...t})=>t);   // n is only this browser's own count
 
@@ -110,6 +112,13 @@ const lesson={kind:'lesson',ref:'cycle',title:'Follow the refrigerant',of:3},bar
  b.pass(60);const was=t.end;a.answer({id:'cycle/three/more-1',ok:true});t=R.tries()[0];eq([t.open,t.end,t.score,t.extra],[false,was,100,{right:1,done:3}],'a follow-up later does not open it again');eq([R.last(),R.open('lesson','cycle'),ends],[null,null,[100]]);
  const again=b.tab().R;eq(again.tries()[0].extra,{right:1,done:3});eq(bare(browser().tab().R.read(again.save()).tries),bare(again.tries()));
 }
+{ // One more on a question, days after the exam: it joins that exam, for the skill. The result, the time and the date stay.
+ const b=browser(),{R}=b.tab(),heard=[];const a=R.begin({kind:'mock',ref:'core+type1',title:'Mock exam',of:2});b.pass(30);a.answer({id:'exam/core-01',skill:'k',ok:true,pick:2}).answer({id:'exam/core-02',skill:'k',ok:false,pick:0});b.pass(90);a.end();const was=bare(R.tries())[0];eq([was.right,was.done,was.score,was.used],[1,2,50,120]);
+ b.pass(86400*3);const tab=b.tab(),S=tab.R;S.on('end',()=>heard.push('end'));const l=S.late(was.id);ok(l,'the exam is there in a new tab');b.pass(300);l.answer({id:'exam/core-02/more-1',skill:'k',ok:false,tries:1,pick:1}).answer({id:'exam/core-02/more-1',skill:'k',ok:true,tries:2,pick:0});
+ const t=bare(S.tries())[0];eq(t.items.at(-1),{id:'exam/core-02/more-1',skill:'k',ok:false,tries:2,pick:1},'the first answer counts');eq(t.extra,{right:0,done:1});
+ for(const k of ['right','done','score','used','start','end','open','place'])eq(t[k],was[k]??null,k+' stays');eq([S.skills().k.seen,S.skills().k.right,S.tries().length,heard],[3,1,1,[]],'the skill hears of it, and nobody hears of a finished exam');eq([S.last(),S.open('mock','core+type1')],[null,null]);
+ eq([S.late('nobody'),S.late()],[null,null],'no such try');const o=R.begin({kind:'exam',ref:'core',title:'Core',of:2});o.answer({id:'exam/core-01',ok:true});eq(S.late(R.open('exam','core').data.id),null,'a try that is still open is not late');
+}
 { // Practice on a few steps of a finished lesson: it feeds the skill and fixes the miss. The score stays, nothing is open, and nobody hears of a finished lesson.
  const b=browser(),{R}=b.tab(),ends=[];R.on('end',t=>ends.push(t.score));const a=R.begin({...lesson,of:4});'abcd'.split('').forEach((k,i)=>a.answer({id:'cycle/'+k,skill:'k',ok:i>2}));a.end();eq(R.misses('lesson','cycle'),{all:['cycle/a','cycle/b','cycle/c'],left:['cycle/a','cycle/b','cycle/c']});
  b.pass(9);const p=R.begin({...lesson,of:4,part:true});p.answer({id:'cycle/b',skill:'k',ok:true});p.answer({id:'cycle/c',skill:'k',ok:false});p.end();const t=R.tries().pop();eq([t.part,t.left,t.open,t.score,t.right,t.done],[true,true,false,null,1,2]);eq(R.misses('lesson','cycle').left,['cycle/a','cycle/c']);eq([R.best('lesson','cycle').score,ends,R.last(),R.open('lesson','cycle')],[25,[25],null,null]);eq(R.skills().k.seen,6);
@@ -157,5 +166,20 @@ const lesson={kind:'lesson',ref:'cycle',title:'Follow the refrigerant',of:3},bar
 { // A year of heavy use stays quick and small.
  const b=browser(),{R}=b.tab(),t0=process.hrtime.bigint();for(let i=0;i<600;i++){const a=R.begin({kind:i%5?'lesson':'exam',ref:'r'+i%30,title:'Something to learn',of:15});for(let j=0;j<15;j++)a.answer({id:'r'+i%30+'/a-step-with-a-long-name-'+j,skill:'cyc-'+j,ok:j%4>0,tries:1});a.end()}const ms=Number(process.hrtime.bigint()-t0)/1e6;ok(ms<20000,ms+' ms');ok(b.size()<1.2e6,b.size()+' characters for 600 tries');const t1=process.hrtime.bigint();b.tab();ok(Number(process.hrtime.bigint()-t1)/1e6<1500);
  console.log(`600 tries, 9,000 answers: ${Math.round(ms)} ms, ${Math.round(b.size()/1000)} kB`);
+}
+{ // Opened inside a course that kept the open work from another computer (school.js sends it there with Record.save([try])).
+ const school=(text,more)=>({pass:{k:'lesson/cycle',w:'s',g:true,to:'https://learn.example.edu',p:'word',had:text},framed:true,...more});
+ const home=browser(),{R}=home.tab();R.who({name:'Ana',class:'HVAC 101'});const a=R.begin(lesson);a.answer({id:'cycle/one',ok:true,tries:1}).answer({id:'cycle/two',ok:false,tries:2});a.place({step:2});const text=R.save([R.tries()[0]]);ok(!/Ana|HVAC 101/.test(text),'no name in it');ok(text.length<1000);
+ const lab=browser(),other=lab.tab().R;other.begin(lesson).answer({id:'cycle/one',ok:false}).place({step:1});other.begin({kind:'lesson',ref:'heat',title:'Heat',of:4}).answer({id:'heat/one',ok:true});
+ const t=lab.tab(school(text)),open=t.R.open('lesson','cycle').data;eq([open.done,open.right,open.place.step],[2,1,2],'their own work, not what somebody else left there');eq(t.at,'/course/cycle.html','the pass is gone from the address');eq([t.R.school.p.k,t.R.school.p.w],['lesson/cycle','s']);eq(t.errors,[]);
+ eq(t.R.tries({ref:'cycle'}).map(t=>[t.open,!!t.left,t.done]),[[false,true,1],[true,false,2]],'the other one stays in the record, closed');eq(t.R.open('lesson','heat').data.done,1,'other lessons are not touched');
+ t.R.open('lesson','cycle').answer({id:'cycle/three',ok:true}).end();eq(t.R.best('lesson','cycle').score,67);
+ // The same work comes in again after more was done here: nothing is lost, and finished stays finished.
+ const again=lab.tab(school(text));eq(again.R.open('lesson','cycle'),null);eq(again.R.best('lesson','cycle').score,67);
+ // What does not belong there stays out: outside a course, broken, finished, empty, several.
+ const end=browser().tab().R,e=end.begin(lesson);for(const k of ['one','two','three'])e.answer({id:'cycle/'+k,ok:true});e.end();const two=browser().tab().R;two.begin(lesson).answer({id:'x',ok:true});two.begin({...lesson,ref:'heat'}).answer({id:'y',ok:true});
+ for(const [what,x,more] of [['outside a course',text,{framed:false}],['cut short',text.slice(0,-40)],['not a file','hello'],['finished',end.save([end.tries()[0]])],['two of them',two.save(two.tries())],['nothing',''],['not text',{a:1}]]){const b=browser().tab(school(x,more));eq(b.R.tries().length,0,what);eq(b.errors,[],what)}
+ // A browser that keeps nothing: the open work is there for this visit.
+ const shut=browser({blocked:true}).tab(school(text));eq(shut.R.open('lesson','cycle').data.done,2);eq(shut.R.saving,'no');
 }
 console.log(`record: ${checks} checks passed`);

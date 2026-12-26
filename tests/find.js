@@ -9,11 +9,15 @@ let bad=0;const fail=(...a)=>{bad++;console.log('FAIL',...a)};
 
 const SEARCHES=`
 # what a dean, a teacher and a new student ask first
-is it free > page:for-programs-and-funders
-privacy > page:for-programs-and-funders
-student data ~ page:for-programs-and-funders | page:class-page
-accreditation > page:for-programs-and-funders
-is there an app > page:for-programs-and-funders
+is it free > page:frostline-for-schools
+privacy > page:frostline-for-schools
+student data ~ page:frostline-for-schools | page:class-page
+accreditation > page:frostline-for-schools
+is there an app > page:frostline-for-schools
+firewall > page:frostline-for-schools
+for schools ~ page:frostline-for-schools
+screen reader ~ page:frostline-for-schools
+without internet ~ page:frostline-for-schools
 rubric > page:lesson-plan-lab-design
 who made this > page:about-the-author
 contactor > part:contactor

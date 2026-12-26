@@ -579,12 +579,12 @@ def kept(b):
         g.evaluate(QUESTION, ok)
         g.click('[data-do=next]')
     go(g, 'report.html')
-    check('Practice exam, Type III: low pressure' in g.inner_text('.resume h2') and '3 of 41 questions answered' in g.inner_text('.resume') and g.locator('.resume a').get_attribute('href') == 'exam.html#section=type3', 'My record knows the section and how far')
+    check('Practice exam, Type III: low pressure' in g.inner_text('.resume h2') and '3 of 45 questions answered' in g.inner_text('.resume') and g.locator('.resume a').get_attribute('href') == 'exam.html#section=type3', 'My record knows the section and how far')
     go(g, ex + '#section=type3')
     g.wait_for_selector('.went')
     g.evaluate(QUESTION, True)
     t = g.evaluate("Record.tries({kind:'exam'})")
-    check('3 of 41 done' in plain(g) or len(t) == 1 and t[0]['done'] == 4 and t[0]['right'] == 3, 'the section goes on, as the same try')
+    check('3 of 45 done' in plain(g) or len(t) == 1 and t[0]['done'] == 4 and t[0]['right'] == 3, 'the section goes on, as the same try')
     small = g.evaluate("(()=>{const n={};for(const q of ExamBank.questions){const k=q.section+'.'+q.topic;(n[k]??=[]).push(q.id)}return Object.entries(n).sort((a,b)=>a[1].length-b[1].length)[0]})()")
     for turn in (1, 2):
         go(g, ex + '#topic=' + small[0])
@@ -930,6 +930,7 @@ def room(b):
     g.evaluate("dispatchEvent(new Event('afterprint'))")
     g.click('[data-do=reports]')
     g.click('.recAsk button[value=yes]')
+    g.wait_for_selector('#paper .paper', state='attached')
     check(g.locator('#paper .paper').count() == g.evaluate('Class.people().length'), 'one report for each student in one print')
     g.evaluate("dispatchEvent(new Event('afterprint'))")
 
@@ -1066,6 +1067,7 @@ def desk(b):
     n = int(re.search(r'about (\d+) pages', asked)[1])
     check('Print 3 reports?' in asked and 3 <= n <= 6, f'printing every report says first how much paper it takes: {n} pages')
     g.click('.recAsk button[value=yes]')
+    g.wait_for_selector('#paper .paper', state='attached')
     real = len(re.findall(rb'/Type\s*/Page\b', g.pdf(prefer_css_page_size=True)))
     check(real == n, f'and it takes {real}')
     g.evaluate("dispatchEvent(new Event('afterprint'))")
@@ -1100,6 +1102,7 @@ def desk(b):
     g.wait_for_selector('.clsT')
     g.click('[data-do=reports]')
     g.click('.recAsk button[value=yes]')
+    g.wait_for_selector('#paper .paper', state='attached')   # the reports are drawn after the box is gone
     n = g.locator('#paper .paper').count()
     check(n == 8 and sheets(g) <= 2 * n, 'the report of each made-up student is one sheet of paper, front and back')
     g.evaluate("dispatchEvent(new Event('afterprint'))")

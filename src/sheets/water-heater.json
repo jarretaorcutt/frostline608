@@ -1,0 +1,34 @@
+{
+"name": "Give a tank water heater its checkup",
+"goal": "Check what keeps it safe, see how hot the water gets, and let the grit out of the tank.",
+"min": 90, "team": "In groups of three", "power": "covers",
+"skills": ["hot-06"],
+"need": ["A gas water heater with a draft hood, and its manual", "A pressure gauge on a cold faucet or the cold pipe", "A thermometer, a cup and a bucket", "Goggles and gloves", "A smoke stick and a carbon monoxide meter for your teacher", "A working carbon monoxide alarm"],
+"first": ["The hot water can burn. Keep your hands out of it, and stay away from the end of the relief pipe (2).", "Only your teacher touches the relief valve and the gas.", "Gas smell, steam or an alarm: touch no switch, everybody goes out, call from outside."],
+"pic": {"stop": "cold-in-hot-out", "view": {"at": [0.45, 3.02, 0], "yaw": -26, "pitch": 6, "dist": 13.9}, "hide": ["basementWall", "chimney", "exhaustFan"], "at": [[1, "relief", -10, -3, 1.2, 0.2], [2, [-1.233, 0.5, -0.44], -10, 1], [3, [-0.15, 4.97, 0.27], -13, -6], [4, "drainValve", 10, 4], [5, "houseGauge", 9, -2]], "alt": "A gas water heater with a sink beside it. Five numbers show the relief valve, the end of its pipe, the draft hood, the drain valve and a pressure gauge", "w": 1200, "h": 800, "dots": [[1, 27.4, 27.2, 38.6, 30.4], [2, 24.8, 87.9, 34.8, 86.9], [3, 33.1, 15.3, 46.1, 21.3], [4, 57.9, 83.3, 47.9, 79.3], [5, 61.9, 6.7, 52.9, 8.7]]},
+"do": [
+ ["Read the plate. Ask how its serial number tells the year.", [["age", "Age", "years"], ["inp", "Burner", "Btu/h"]]],
+ ["Read the tag on the relief valve (1). Its heat must beat the burner’s. Follow its pipe (2) down: no plug, no valve, no uphill.", [["rb", "Its heat", "Btu/h"], ["rp", "Its pressure", "psi"], ["end", "Gap to floor", "inches"], ["pipe", "Pipe", ""]]],
+ ["Read the gauge (5). Let the cold tap run until it stops changing. Read it in a cup in the sink. Then the hot tap.", [["p1", "Gauge", "psi"], ["cold", "Cold tap", "°F"], ["hot", "Hot tap", "°F"], ["dial", "Dial", "°F"]], [["hot-cold", "<1", "Not warmer? Let it run on."]]],
+ ["Shut doors and windows. After 5 minutes of flame, your teacher holds smoke at the draft hood (3). Then again, all fans on.", [["s1", "The smoke", ""], ["s2", "With the fans", ""]]],
+ ["Close every tap and wait until the burner shuts off. Read the gauge (5) again.", [["p2", "Gauge, now", "psi"]], [["p2-p1", "<0", "Lower than before? Is a tap still open? If not, the pressure from the street went down. Read it again."]]],
+ ["Your teacher shuts off the gas. Let the hot tap run until it is below 100°F.", [["cool", "Now", "°F"]], [["cool", ">99", "Still too hot. Let the tap run longer before anybody opens a valve."], ["cool", "<33", "That is ice. Read it again."]]],
+ ["Stay clear of the pipe (2). Your teacher lifts the lever at (1). Does water come, and stop?", [["lever", "Seen", ""]]],
+ ["Open the drain valve (4) until the bucket is half full. Close it. What came out?", [["grit", "In the bucket", ""]]]
+],
+"sum": [
+ ["beats", "Valve against burner", "rb/inp", "times", [["<1.01", "This valve lets out no more heat than the burner makes. Tell your teacher. The heater goes off."], [">10", "Two heat numbers on the tag? Take the smaller one. Write both numbers in full, such as 40,000."], ["1.01..10", "The tag promises more heat than the burner makes. The lever test shows if the valve still moves."]], 1],
+ ["share", "Share of the limit", "p2/rp*100", "%", [["<10", "That is hardly any pressure. Is the faucet behind the gauge open?"], [">75", "One maker wants 75% at most. Ask about the expansion tank and the pressure from the street."], ["10..75", "One maker allows up to 75%."]]],
+ ["gap", "Dial against hot tap", "dial-hot", "°F", [["<-10", "The tap is hotter than the dial. Many short burns pile up heat at the top of the tank."], [">10", "The tap is cooler than the dial. Does a mixing valve add cold water on the way?"], ["-10..10", "The dial and the tap are within 10 degrees."]]]
+],
+"ask": [
+ ["How far did the pressure climb while the burner ran? What gives the water room, and what happens without it?", "Water grows when it warms up. The expansion tank takes it in, or the pipe to the street does. Without either, the pressure climbs with every burn, until the relief valve drips."],
+ ["What came out into the bucket? What does it do at the bottom of a tank, and when would you flush again?", "Grit wastes gas, and a thick layer can harm the heater. One maker flushes after 6 months, then every year. If a lot comes out, do it more often."]
+],
+"teacher": {
+ "set": ["Before class: check for gas leaks, press the alarm’s test button, and see that the valve’s Btu number beats the burner’s. If it does not, this heater stays off.", "Leave the faucet behind the gauge open. Put a short hose on the drain valve. Let the hot tap run until the burner starts. At the end, light it again only with the tank full.", "The smoke and the lever are yours. Lift it after step 6, when the water is cool. Smoke spills? Gas and fans off. No water at the lever? Gas off. Then a licensed tech has to fix the heater first.", "All the rest is the student’s own work, and that is what you sign. No hot water drawn for two weeks? Let the hot tap run for some minutes first, no flame near it. Hydrogen can build up in the tank."],
+ "good": ["One maker’s table: water at 120°F takes more than 5 minutes to burn skin, at 130 about 30 seconds, at 140 less than 5 seconds.", "One relief valve opens at 150 psi or 210°F. Its maker wants no more than 75% of that pressure in the system, about 113 psi.", "Two heater makers end the relief pipe at most 6 inches above the floor or drain. A valve maker wants at least 6 above a drain. Go by the heater’s manual. No plug, no valve, no thread at its end.", "One maker wants the lever lifted once a year, and the valve looked at by a plumber at least every 3 years."],
+ "watch": ["They read the hot tap too early, while the pipe is still warming up. Or they take the larger of two heat numbers on the valve’s tag. The temperature rating counts.", "They hold a hand in the water to see if it is hot.", "Grit can clog the drain valve, or keep it from closing tight. Try it yourself before class.", "The dial may show letters, not degrees. The manual says what they mean."]
+},
+"src": [["bw-238-51012", "p. 6, 8, 11, 12 and 22"], ["watts-1429", "p. 1 and 2"], ["ao-100263112", "p. 4, 19 and 23 to 29"]]
+}

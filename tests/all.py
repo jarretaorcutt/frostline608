@@ -51,11 +51,16 @@ BROWSER = {
     'deep': (parts_of_deep, 420),
     'rig_stop': (None, 300),
     'rig_lost': (None, 300),
-    'exam_page': (['practice', 'mock', 'small', '3d'], 600),
-    'bench_page': (['recover', 'repair', 'evacuate', 'find-leak', 'find-wet', 'find-oil', 'job', 'mistakes', 'page', 'fit', 'clear', 'moving'], 600),
+    'exam_page': (['practice', 'more', 'mock', 'small', '3d'], 600),
+    'bench_page': (['recover', 'repair', 'evacuate', 'find-leak', 'find-wet', 'find-oil', 'job', 'mistakes', 'page', 'fit', 'clear', 'written', 'moving'], 600),
     'record_pages': (['lesson', 'tools', 'student', 'shared', 'kept', 'written', 'trouble', 'move', 'list', 'class', 'teacher', 'hostile', 'paper'], 420),
+    'school_page': (['link', 'frame', 'closed', 'pick', 'offline', 'old', 'plain', 'greeting', 'lesson', 'walk', 'package', 'carry'], 300),
     'faults_page': (None, 600),
     'deeper_page': (None, 420),
+    'keys_page': ([*LESSONS, 'bench', 'call', 'exam'], 420),
+    'schools_page': (['page', 'paper', 'promises'], 420),
+    'sheets_page': (['page', 'paper', 'work', 'plain'], 420),
+    'tour_page': (['stops:1/3', 'stops:2/3', 'stops:3/3', 'keys', 'apart', 'self', 'small', 'folder', 'bare', 'plain'], 420),
     'system': (['desktop', 'wide', 'lessons:1/4', 'lessons:2/4', 'lessons:3/4', 'lessons:4/4', 'tasks', 'phone', 'still'], 600),
     'system_tour': (['desk', 'phone', 'small', 'keys', 'widths:1/2', 'widths:2/2'], 600),
     'inside': (None, 900),
@@ -65,7 +70,7 @@ BROWSER = {
     'service_calls': (None, 600),
     'workshop': (None, 600),
 }
-NO_ADDRESS = {'release', 'playthrough', 'service_calls', 'workshop'}   # these open the files themselves
+NO_ADDRESS = {'release', 'playthrough', 'service_calls', 'workshop', 'school_page'}   # these open the files themselves
 
 
 def jobs():

@@ -1,0 +1,35 @@
+{
+"name": "Read a tower and log a chiller",
+"goal": "Five temperatures and one flow: how hard does the chiller work, and how well the tower?",
+"min": 60, "team": "In pairs, with the plant operator", "power": "covers",
+"skills": ["big-02"],
+"need": ["A running water-cooled chiller with an open tower, and its log", "Two thermometers, ice and water in a bucket", "A thermometer with a wet sock, distilled water", "A conductivity meter, goggles and gloves", "Ear plugs, if the room is loud"],
+"first": ["The refrigerant alarm sounds or flashes? Everybody out, and nobody goes in.", "Only the operator touches valves, covers and hoses.", "No ladders. On a roof, stay behind the railing. Keep out of the tower’s mist. It can make you sick."],
+"pic": {"stop": "gallons-for-each-ton", "run": "const f=rig.frame;rig.frame=(q,s)=>f(0,s);rig.world.traverse(o=>{if(o.material&&o.material.uniforms&&o.material.uniforms.lean)o.visible=false});rig.world.updateMatrixWorld(true);rig.part('purgeUnit').traverse(o=>{if(o.isMesh&&new T.Box3().setFromObject(o).max.y>9)o.visible=false})", "view": {"at": [0.6, 7.4, 0], "yaw": -12, "pitch": 8, "dist": 56}, "hide": ["officeFloor", "officeView", "officeDesk", "officeLight", "officeDuct", "airHandler", "ahuDoor", "returnGrille", "ahuFilter", "ahuCoil", "ahuPan", "ahuFan", "ventPipe"], "at": [[1, "pipeThermo", 9, -9], [2, [2.1, 8.2, -2.2], -6, -13], [3, [5.8, 6.1, 2], -7, 12], [4, "towerBasin", 6, 16]], "alt": "A water-cooled chiller and its cooling tower, both drawn open, and four numbers: the chilled water thermometers, the pipe to the tower, the louvers and the basin", "w": 1200, "h": 800, "dots": [[1, 19.5, 32.9, 10.5, 41.9], [2, 46.1, 33.1, 52.1, 46.1], [3, 55.2, 67.1, 62.2, 55.1], [4, 86.5, 80.4, 80.5, 64.4]]},
+"do": [
+ ["Stir ice and water. All three thermometers should read 32°F in it. If one is off, correct all its readings.", []],
+ ["Read the chilled water (1) at the chiller, and the tons on its plate. The operator shows you where your thermometers go.", [["back", "Comes back", "°F"], ["out", "Goes out", "°F"], ["gpm", "Flow", "gal/min"], ["plate", "Plate", "tons"]], [["gpm", "<1", "No flow, and the chiller runs? Tell the operator now."]]],
+ ["Read the tower water (2), before the tower and after it.", [["hot", "Into it", "°F"], ["cold", "Out of it", "°F"]]],
+ ["Wet the sock. Read it upwind of the tower, in the shade, in moving air.", [["wb", "Wet bulb", "°F"]]],
+ ["Goggles and gloves on. The operator draws two samples, you measure both. Ask for the target and the fan’s speed.", [["tw", "Tower water", "µS/cm"], ["mk", "Fresh water", "µS/cm"], ["goal", "Target", "cycles"], ["fan", "Fan", "%"]], [["tw", "<1", "No number? Dip the tip and try again."], ["mk", "<1", "No number? Dip the tip and try again."], ["goal", "<1", "Cycles start at 1. Ask again."], ["fan", "<1", "The fan stands still? Then today says nothing about the tower."]]],
+ ["No climbing: scale, slime or leaves on the louvers (3) or in the basin (4)?", [["see", "You see", ""]]],
+ ["Do the sums. Find a day in the log with about the same tons, range, fan and wet bulb.", [["old", "Approach then", "°F"]]],
+ ["Write today’s numbers in the log, with the date and your name.", []]
+],
+"sum": [
+ ["tons", "Tons", "gpm*(back-out)/24", "tons", [["<1", "No cooling? Check the flow and both temperatures."], [">plate", "More than the plate says. Check the flow and both temperatures."]]],
+ ["range", "Range", "hot-cold", "°F", [["<1", "No range? Is the tower in use, or are the two swapped?"]]],
+ ["gap", "Approach", "cold-wb", "°F", [["<1", "Water can’t get as cold as the wet bulb. Is the sock wet and clean?"], [">old", "Wider than in the log. One degree can be the thermometers. More than that is question a."]]],
+ ["cyc", "Cycles", "tw/mk", "cycles", [["<1", "The tower water should be the stronger one. Swapped, or is one in mS/cm? 1 mS is 1,000 µS."], [">goal", "Above the target. Close to it is fine. If not, that is question b."], ["<goal", "Below the target. Close to it is fine. If not, that is question b."]], 1]
+],
+"ask": [
+ ["Compare the two approaches. Is the tower doing its part, and why did the two days have to match?", "About the same gap: yes. A wider one says that the tower changed: dirty fill, plugged nozzles or its own damp air coming back. More tons, another wet bulb, less water or a slower fan move the gap of a clean tower too, so other days prove nothing."],
+ ["Are your cycles above or below the target? What has to change, and what happens if nobody does anything?", "Above: bleed more. If nobody does, minerals settle as scale on the fill and in the tubes. Below: bleed less, and look for a leak or an overflow. If nobody does, good water and its treatment run down the drain. The water treater sets the target."]
+],
+"teacher": {
+ "set": ["No chiller? Book a tour. Many hospitals, colleges and office towers have one. If the operator does the reading, sign with help. A tower on a roof? Only behind a railing, or with fall protection.", "Or use a small tower on a trainer and cross out what it does not have. The printed set is for practice. It signs nothing.", "Printed set: chilled water 54 and 44°F, 480 gal/min, plate 300 tons. Tower 95 and 85°F, wet bulb 78°F. Water 1,500 and 500 µS/cm, target 4, fan 100 percent. In the log: 5°F.", "Hoses are not part of this. A low-pressure chiller takes a Type III or Universal card, others take a Type II or Universal."],
+ "good": ["The printed set makes 200 tons, a range of 10, an approach of 7 and 3 cycles. The gap grew by 2 degrees, and the tower bleeds or leaks too much.", "Two energy codes rate a tower with 95°F in, 85°F out and a wet bulb of 75°F. That is a range of 10 and an approach of 10.", "EPA says that many towers run at two to four cycles. About 1 percent of the water evaporates for every 10 degrees of range.", "With 10 degrees between back and out, each ton takes 2.4 gallons a minute. One degree wrong is a tenth of the tons. The 24 counts for plain water, so ask about glycol."],
+ "watch": ["They blame the tower on a busy day. More tons widen the gap of a clean tower, too. So does a fan that the controls have slowed down.", "They praise a wide range. It can also mean that less water flows.", "They read the wet bulb in the mist or in the sun, or the sock is dry."]
+},
+"src": [["epa-towers", "p. 6-9 to 6-13"], ["peterson-tower-2016", "p. 50, 53"], ["sugarman-2007", "p. 13, 23, 26"], ["kirkpatrick-2017", "p. 75"], ["ufm-3-230-13", "p. 103, 104"], ["epa-legion", "p. 1"], ["ashrae15-2022-o", "8.9.5"], ["cfr29-1910-28", "(b)(13)"], ["cfr82-161", "(a)"]]
+}

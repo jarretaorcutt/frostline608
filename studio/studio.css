@@ -76,6 +76,8 @@ body{height:100svh;overflow:hidden;font:15px/1.5 'Segoe UI',system-ui,sans-serif
 .kitRow i{display:block;aspect-ratio:16/10;background:#0f202d url(pieces.webp) no-repeat;background-size:600% auto}.kitRow b{display:block;padding:7px 6px 9px}
 .kitRow button:disabled{opacity:.42;cursor:default}
 .kits .btns{justify-content:center;margin:0 0 8px}.skip2{margin-top:3px;padding:8px 12px;color:#b9cddb;font-size:14px;border-radius:8px}.skip2:hover{color:#fff;text-decoration:underline}
+/* A low window, as on a small laptop: the cards take less height and the room gets it. */
+@media (max-height:690px) and (min-width:1180px){.kits{bottom:12px;padding:10px 14px 12px}.kitSay{margin:0 170px 9px;text-wrap:balance}.kits[data-all] .kitSay{margin-inline:0}.kitRow i{margin:-6% 0 -4%}.kitRow b{position:relative;background:#0f2231;padding:6px 6px 8px}.kits .btns{margin:0}.kits .skip2{position:absolute;right:10px;top:4px;margin:0}}
 #app[data-quick] :is(.add,.side,.tools,.head nav,#check,.undo){display:none}#app[data-quick] .stage{grid-area:2/1/-1/-1}
 #app[data-quick] .meter{top:var(--gap);bottom:auto;right:auto;left:50%;transform:translateX(-50%)}
 /* walk in: the room fills the window */

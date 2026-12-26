@@ -1,0 +1,34 @@
+{
+"name": "One service call, start to finish",
+"goal": "Listen, look, measure, suspect, prove it, fix it, and tell the customer.",
+"min": 75, "team": "In pairs, with a card holder", "power": "covers", "lesson": "charging",
+"skills": ["job-11", "job-02"],
+"need": ["A split system in cooling, with a fault your teacher set", "Its manual with the fault table", "Gauges, pipe clamps and air thermometers", "A flashlight and a clean filter", "Goggles and gloves"],
+"first": ["Only a Type II or Universal card holder touches hoses. The others read and write.", "Covers stay on. To look inside: power off, your own lock and tag on, your teacher proves it dead.", "Goggles and gloves on to the end. Hands out of the fans."],
+"pic": {"stop": "the-target-moves", "run": "const f=rig.frame;rig.frame=(q,s)=>f(0,s);await rig.glass(['airCabinet','coilDoor','blowerDoor','returnBox','supplyDuct'],true,0);await new Promise(r=>setTimeout(r,900))", "view": {"at": [-0.82, 2.0, 0.1], "yaw": -20, "pitch": 10, "dist": 14.2}, "hide": ["probe"], "at": [[1, "filter", -13, 14, 1.2, 2.1], [2, "drainPan", 8, -13], [3, "louverFront", -3, -28], [4, "liquidValve", 9, 14]], "alt": "A split system with the air handler drawn like glass, and four numbers: the filter, the drain pan, the outdoor coil and the two service valves", "w": 1200, "h": 800, "dots": [[1, 64.8, 72.9, 79, 61], [2, 95.1, 45.1, 87.1, 58.1], [3, 10.6, 35.5, 13.6, 63.5], [4, 39.3, 89.3, 30.3, 75.3]]},
+"do": [
+ ["Ask the customer what it does, and since when.", [["said", "It does", ""], ["since", "Since", ""]]],
+ ["Look at the thermostat, registers, outdoor coil (3). Locked out: filter (1), drain pan (2).", [["seen", "You see", ""]]],
+ ["Let it run 15 minutes. Read the air at the indoor coil.", [["ain", "Going in", "°F"], ["aout", "Coming out", "°F"]]],
+ ["See that both gauges rest on 0. The card holder puts them on at the two valves (4). Read both gauges and both pipes.", [["boil", "Boils at", "°F"], ["big", "Big pipe", "°F"], ["cond", "Condenses at", "°F"], ["small", "Small pipe", "°F"]], [["cond-boil", "<20", "The two sides are too close. Does it run, in cooling?"]]],
+ ["Work out the numbers below and find them in the fault table. Show your teacher answer a before you touch anything.", []],
+ ["Pick one test that can prove you right or wrong. Do it.", [["test", "Test", ""], ["res", "Result", ""]]],
+ ["Fix that one thing. Inside the cabinet? Lock out first. Covers on, let it run 15 minutes and read again.", [["dropb", "Air drop", "°F"], ["shb", "Superheat", "°F"], ["scb", "Subcooling", "°F"]], [["dropb", "<1", "Still no colder. Go back to question a."], ["shb", "<1", "That can’t stay so. Stop and ask."], ["scb", "<1", "That can’t stay so. Stop and ask."], ["dropb", ">24", "Still big. Look at the air again."], ["shb", ">40", "That is a lot. Read it again."], ["scb", ">30", "That is a lot. Read it again."]]],
+ ["Hoses off, caps on, covers on. Take off only your own lock. Tell the customer, and write it under b.", []]
+],
+"sum": [
+ ["drop", "Air drop", "ain-aout", "°F", [["<1", "No colder? Check the two readings, then the thermostat and the outdoor unit."], [">24", "More than any number in one maker’s table. Too little air gets through the coil."]]],
+ ["sh", "Superheat", "big-boil", "°F", [["<1", "Liquid may be on its way to the compressor, or two readings are swapped. Stop and ask."], [">40", "That is a lot. Read the gauge and the clamp again. Does the hose press the core?"]]],
+ ["sc", "Subcooling", "cond-small", "°F", [["<1", "None at all? Look if two readings are swapped. If not, it is a clue for the fault table."], [">30", "That is a lot. Read the gauge and the clamp again. Does the hose press the core?"]]]
+],
+"ask": [
+ ["What do you suspect, and which of your readings point to it?", "It has to fit the fault you set. Clogged filter or closed registers: a big air drop, a cold coil, low superheat. Covered outdoor coil: it condenses hot, subcooling is low. Wrong thermostat setting: the readings look normal, so its display has to tell."],
+ ["What do you tell the customer, without a single trade word?", "What was wrong, what you did and what to watch. For example: the filter was full of dust, so the house got too little cool air. It has a new one now."]
+],
+"teacher": {
+ "set": ["Set one harmless fault: a clogged filter, closed registers, cardboard on part of the outdoor coil, or a wrong thermostat setting.", "Leave the charge, the line voltage and the safety switches alone. Watch the unit while the fault is in. Stop it if ice shows up or the high side goes past the manual’s limit.", "You play the customer: the house stays warm, since yesterday. With help means that you put the gauges on. Alone takes a card.", "Take all the readings yourself, before and after you set the fault. One maker trusts them in cooling only from 55°F outdoors up. Have small test holes ready before and after the coil."],
+ "good": ["Low airflow in one maker’s fault table: head, suction, superheat, subcooling and amps are all low.", "A dirty outdoor coil in that table: head, suction and amps high, superheat and subcooling low.", "A low charge there: head, suction and subcooling low, superheat high. With a plugged drier, subcooling is high as well.", "Another maker’s table wants an air drop of 18 degrees at 80°F and a wet bulb of 67. If it is 4 over, it asks for more air."],
+ "watch": ["They hook up gauges before they have seen the filter.", "They change two things at once. Then nobody knows which one it was.", "They leave without reading again."]
+},
+"src": [["rheem-rp14", "p. 42, 48"], ["rheem-ra15", "p. 29, 50"], ["lennox-14hpx", "p. 25, 26"], ["cfr82-161", "(a)"], ["cfr29-1910-333", "(b)(2)"]]
+}
