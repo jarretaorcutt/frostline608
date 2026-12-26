@@ -102,4 +102,6 @@ The terms cover our own words, code, models and pictures. The books and standard
 
 Frostline is an independent project by **Jarret A. Orcutt**, EPA Section 608 Universal certified technician. It was built with AI-assisted development.
 
+For help building your own learning tools with AI, Jarret offers [private AI tutoring and consulting](https://jarretaorcutt.github.io/ai-tutoring/) and teaches [TMCC AI classes in Reno and online](https://jarretaorcutt.github.io/ai-classes/).
+
 It uses Three.js (MIT, [license](vendor/THREE-LICENSE.txt)) and the typeface Schibsted Grotesk (SIL Open Font License, [license](vendor/SCHIBSTED-GROTESK-LICENSE.txt)). Refrigerant numbers were checked with [CoolProp](http://www.coolprop.org/).
