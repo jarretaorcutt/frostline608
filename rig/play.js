@@ -94,10 +94,10 @@ function open(host,L,first){
  const rig=Rig.open(room,{look:L.look||'studio',label:T('3D view for {title}. Arrow keys turn it, plus and minus zoom, Home resets.',{title:T(L.title)}),wheel:'focus',canPoint:n=>!!n&&(task?.kind==='pick'||task?.kind==='order'||free())});
  if(!rig){host.classList.remove('on','framed');host.classList.add('off');host.innerHTML=`<p class="play-none">${T(document.getElementById('flat')?'Your browser cannot show the 3D version of this lesson. The written lesson below teaches the same things, and the deeper page of each step is under it.':'Your browser cannot show the 3D version of this lesson. The written lesson below teaches the same things.')}</p>`;return null}
  const top=h('div','play-top'),bar=h('ol','play-bar'),card=h('div','play-card'),tools=h('div','play-tools'),reads=h('dl','play-reads'),cap=h('p','play-tell'),live=h('p','play-live'),low=h('div','play-low'),hint=h('p','play-hint',T(matchMedia('(pointer:coarse)').matches?'Drag to turn. Pinch to zoom.':'Drag to turn. Scroll to zoom.')),place=btn('play-at',`<span class="at"></span><span class="all">${T('All steps')}</span>`+svg('down'),()=>steps.open?steps.shut(true):steps.all()),menu=h('div','play-steps');rig.host=stage;   // what a lesson puts next to the picture goes after all of it
- bar.setAttribute('aria-label',T('Steps'));cap.setAttribute('aria-live','polite');live.setAttribute('aria-live','polite');cap.hidden=true;reads.hidden=true;menu.hidden=true;menu.id='steps-'+(++knobs);place.setAttribute('aria-controls',menu.id);place.setAttribute('aria-expanded','false');top.append(h('p','play-name',T(L.title)),place,bar,menu);low.append(reads,cap);
+ bar.setAttribute('aria-label',T('Steps'));cap.setAttribute('aria-live','polite');live.setAttribute('aria-live','polite');cap.hidden=true;reads.hidden=true;menu.hidden=true;menu.id='steps-'+(++knobs);place.setAttribute('aria-controls',menu.id);place.setAttribute('aria-expanded','false');top.append(h('p','play-name',T(L.title)),place,bar,menu);low.append(reads,cap);const nameEl=top.firstChild,named=()=>{nameEl.style.fontSize='';if(nameEl.clientWidth){const w=nameEl.clientWidth-parseFloat(getComputedStyle(nameEl).paddingRight),r=document.createRange();r.selectNodeContents(nameEl);const k=w/r.getBoundingClientRect().width;if(k<1)nameEl.style.fontSize=Math.max(.74,.98*k-.01)+'rem'}};
  pane.append(hint);stage.append(top,tools,low);host.append(card,live);   // what lies on the picture stays with it when a phone scrolls the card
  /* Listeners on things that outlive this lesson. They go when the picture goes, because the bench puts one lesson after another on the same page. */
- const tidy=[],hear=(on,e,f,o)=>{on.addEventListener(e,f,o);tidy.push(()=>on.removeEventListener(e,f,o))};rig.on('close',()=>{++run;hold();deep?.leave();for(const f of tidy.splice(0))f();if(host.contains(stage)){host.classList.remove('framed','told','few');for(const k of ['--pic','--full'])host.style.removeProperty(k)}});
+ const tidy=[],hear=(on,e,f,o)=>{on.addEventListener(e,f,o);tidy.push(()=>on.removeEventListener(e,f,o))};rig.on('close',()=>{++run;hold();deep?.leave();for(const f of tidy.splice(0))f();if(host.contains(stage)){host.classList.remove('framed','told','few','crowd');for(const k of ['--pic','--full'])host.style.removeProperty(k)}});
  const up=rig.on('frame',()=>{up();soon.remove()});
  const saved=store.get(KEY)[L.slug]||{},score=L.stops.map(()=>null),ends=[];let at=-1,run=0,task=null,auto=!rig.calm&&store.get(KEY).auto!==false,timer=null,state={},done=saved.done||false;
  const free=()=>!task||task.solved;
@@ -114,13 +114,16 @@ function open(host,L,first){
  /** Where to go on from step i: there, or at the next step with no answer. */
  const from=i=>{for(let k=0;k<many;k++)if(open((i+k)%many))return(i+k)%many;return i};
  const ahead=()=>gaps?left().find(i=>i>at)??left().find(i=>i!==at)??many:hunt?missed('left').find(i=>i>at)??many:linked&&from(at)>at+1?from(at):at+1;
- /** Remember the place, but only of someone who has answered something. Looking around leaves no mark. */
- const keep=()=>{if(over||rec&&!rec.data.items.length)return;const step=from(at),d=store.get(KEY);d[L.slug]={...d[L.slug],step,done,half:undefined};store.put(KEY,d);rec?.place({step,of:many})};
+ /** Remember the place. Someone who has answered nothing yet leaves only that: no try, no score. */
+ const keep=()=>{if(over)return;const looks=rec&&!rec.data.items.length;if(looks&&done)return;const step=from(at),d=store.get(KEY);if(looks&&!step&&!d[L.slug])return;d[L.slug]={...d[L.slug],step,done,half:undefined,wait:pend.size?[...pend]:undefined};store.put(KEY,d);if(!looks)rec?.place({step,of:many})};
+ /** Steps with a wrong answer and no right one yet. They are still open, and the right answer is not the first try any more, also after they went to another step or loaded the page again. */
+ const pend=new Set;
  /** A wrong answer counts at once. Who closes the page before the right one comes back to this step, or they would never read the reason. */
- const halfway=()=>{if(over||drill)return;const d=store.get(KEY);d[L.slug]={...d[L.slug],half:at};store.put(KEY,d)};
+ const halfway=()=>{if(over||drill)return;const d=store.get(KEY);pend.add(at);d[L.slug]={...d[L.slug],half:at,wait:[...pend]};store.put(KEY,d)};
  /** Someone who opens one step of a lesson they finished wants that step, not the whole lesson again. */
  const again=()=>{const t=Rec?.tries?.({kind,ref:L.slug}).filter(t=>!t.open&&!t.left&&t.items.length).pop();begin(true);show(t?.items);result=t?{first:t.right,of:t.done}:Number.isFinite(saved.first)?{first:saved.first,of:saved.of}:null;const l=missed('left');for(const i of missed('all'))if(!l.includes(i))score[i]=true};
  rec=Rec?.open?.(kind,L.slug)||null;const was=rec?.data;if(was){show(was.items);if(was.old)known=Math.min(was.place?.step||0,many-1)}else begin();
+ for(const i of was&&Array.isArray(saved.wait)?saved.wait:[])if(asks[i]&&score[i]===false){score[i]=null;pend.add(i)}
  const shout=(k,detail)=>host.dispatchEvent(new CustomEvent('play:'+k,{bubbles:true,detail})),answer=a=>{rec?.answer(a);shout('answer',a)};
  const c={rig,data:{},L,get step(){return at},
   alive:id=>id===run,now:()=>c.sys?.now,
@@ -214,10 +217,11 @@ function open(host,L,first){
  function seat(){
   if(wide.matches){if(full){full=pic=0;host.style.removeProperty('--pic');host.style.removeProperty('--full');rig.measure()}return false}
   const H=document.documentElement.clientHeight,told=host.classList.contains('told'),tall=Math.round(Rig.clamp(H*.56,250,620)),least=Math.round(Rig.clamp(H*.26,158,280));if(tall!==full){full=tall;host.style.setProperty('--full',full+'px');rig.measure()}
-  const strips=stage.offsetHeight-pane.offsetHeight,above=home?parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0:Math.max(0,Math.min(H*.35,host.getBoundingClientRect().top)),end=told&&(body.querySelector('.dig-row')||body.querySelector('.why')),left=feet=>Math.round(H-above-strips-Math.max(0,card.offsetTop-stage.offsetHeight)-(end||body).getBoundingClientRect().bottom+card.getBoundingClientRect().top-(end?14:0)-(feet?foot.offsetHeight:0));   // the sources under the reason may wait below the edge
+  const strips=stage.offsetHeight-pane.offsetHeight,above=home?parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0:Math.max(0,Math.min(H*.35,host.getBoundingClientRect().top)),end=told&&(body.querySelector('.dig-row')||body.querySelector('.why')),left=feet=>Math.round(H-above-strips-Math.max(0,card.offsetTop-stage.offsetHeight)-(end||body).getBoundingClientRect().bottom+card.getBoundingClientRect().top-(end?14:0)-(feet||!low?foot.offsetHeight:0)),low=H<620;   // the sources under the reason may wait below the edge
   card.classList.remove('tight','bare','lean','fine');card.classList.add('gauge');let v=left(true);if(end&&v<H*.4){card.classList.add('tight');v=left(true);if(v<H*.36){card.classList.add('bare');v=left(true)}}   // what was read before the question gives way first, then the title
   if(!told&&(v<H*.4||body.querySelector('.range')))v=left();   // and while they are asked something, Back may wait under the edge. A slider stands on that edge from the start, so it keeps its place under the thumb when a hint comes up over it
   card.classList.remove('gauge');
+  host.classList.toggle('crowd',!told&&!low&&v<least);   // no room for everything: then the way past waits at the end, under the slider or the answers
   v=Rig.clamp(v,least,full);if(v>pic&&v-pic<26&&pic&&(told||!body.querySelector('.range')))v=pic;if(v!==pic){pic=v;host.style.setProperty('--pic',v+'px')}layout(true);return true}
  const by=y=>{if(Math.abs(y)>2)scrollBy({top:y,behavior:rig.calm?'auto':'smooth'})};
  /** Where things will be on a phone once the picture has its new height and the lesson stands at the top of the screen: how far to scroll for that, how far everything moves with it, and the edge under the picture and the readings. */
@@ -228,14 +232,14 @@ function open(host,L,first){
  const backUp=()=>{if(!wide.matches)return;const r=host.getBoundingClientRect(),under=r.bottom-innerHeight,bar=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;if(r.top<-4||under>4&&r.top-under>=bar-4)host.scrollIntoView({block:host.offsetHeight<innerHeight-4?'end':'start',behavior:rig.calm?'auto':'smooth'})};
  /** On a phone, what a tap brings up can land behind what stands at the bottom. Bring its end above that, and never so far that its start goes under the picture. */
  function reveal(first,last=first){
-  if(!first?.isConnected||deep?.page)return;if(wide.matches)return inCard(first,last);const {up,move,lid}=soonAt(),H=document.documentElement.clientHeight,knob=body.querySelector('.range'),floor=H-(host.classList.contains('told')?foot.offsetHeight:knob&&!knob.contains(first)?knob.offsetHeight:0);
+  if(!first?.isConnected||deep?.page)return;if(wide.matches)return inCard(first,last);const {up,move,lid}=soonAt(),H=document.documentElement.clientHeight,knob=body.querySelector('.range'),floor=H-((H<620||host.classList.contains('crowd'))&&!host.classList.contains('told')?0:foot.offsetHeight)-(!host.classList.contains('told')&&knob&&!knob.contains(first)?knob.offsetHeight:0);
   const end=last.getBoundingClientRect().bottom+move+10-floor,room=first.getBoundingClientRect().top+move-8-lid;by(up+(end>0||room<0?Math.min(Math.max(0,end),room):0));home=true}
  /** The same beside the picture. There the card scrolls by itself when the window is low. */
  function inCard(first,last){
   const box=[body,card].find(e=>e.scrollHeight-e.clientHeight>2&&/auto|scroll/.test(getComputedStyle(e).overflowY));if(!box)return;const r=box.getBoundingClientRect(),knob=body.querySelector('.range'),floor=r.bottom-(knob&&!knob.contains(first)&&getComputedStyle(knob).position==='sticky'?knob.offsetHeight:0);
   const end=last.getBoundingClientRect().bottom+8-floor,room=first.getBoundingClientRect().top-6-r.top;if(end>0||room<0)box.scrollBy({top:Math.min(Math.max(0,end),room),behavior:rig.calm?'auto':'smooth'})}
  hear(wide,'change',()=>{if(!fit())layout(true);const s=L.stops[at];if(s&&!free()&&!c.busy&&!deep?.away)Promise.resolve(rig.fly(frame(s.view||L.view),500)).then(()=>task?.ring?.());const w=body.querySelector('.why');if(w)reveal(w)});   // a phone that was turned has another free part, and what they were reading stays in sight
- let last='';const ro=new ResizeObserver(()=>{const now=host.clientWidth+' '+(wide.matches?host.clientHeight:document.documentElement.clientHeight);if(now===last)return;last=now;if(!fit())layout(true);task?.ring?.()});ro.observe(host);tidy.push(()=>ro.disconnect());
+ let last='';const ro=new ResizeObserver(()=>{const now=host.clientWidth+' '+(wide.matches?host.clientHeight:document.documentElement.clientHeight);if(now===last)return;last=now;named();if(!fit())layout(true);task?.ring?.()});ro.observe(host);tidy.push(()=>ro.disconnect());
 
  /* ---------- the card ---------- */
  const head=h('div','play-head'),body=h('div','play-body'),foot=h('div','play-foot');card.append(head,body,foot);let titleEl;
@@ -243,17 +247,17 @@ function open(host,L,first){
  const mark=i=>score[i]===true?'first':score[i]===false?'later':'';
  /** Straight to a step, or to its deeper page or one of its follow-up questions. Every step is open from the start: looking around is free, and only an answer counts. */
  function jump(i,part,n){
-  steps.shut();const show=part&&(()=>part==='deeper'?deep.open(i):deep.more(i,n)),here=i===at&&!ended;if(here&&show)return show();if(here&&deep?.away)return deep.shut();go(i,show,{fast:show?300:700})}
+  steps.shut();const show=part&&(()=>part==='deeper'?deep.open(i):deep.more(i,n)),here=i===at&&!ended;if(here&&show)return show();if(here&&deep?.away)return deep.shut();go(i,show,{fast:show?1:700})}
  /* The menu under the strip. With a mouse, a step shows what it holds when the pointer rests on it. "All steps" shows the whole lesson, also for the keyboard and for a finger. */
  const steps=(()=>{
-  let one=-1,off=-1,wait=0;const row=i=>{const x=extra(i),s=L.stops[i],g=h('div','step-row'+(i===at?' now':'')),b=btn('step-go '+mark(i),`<i>${i+1}</i><span>${T(s.title)}</span>`,()=>jump(i));if(i===at)b.setAttribute('aria-current','step');if(score[i]!==null)b.setAttribute('aria-label',`${i+1}. ${T(s.title)}, ${T('finished')}`);g.append(b);
-   if(deep&&x?.deep)g.append(btn('step-part','<span>'+T('Go deeper')+'</span>',()=>jump(i,'deeper')));if(deep)(x?.more||[]).forEach((m,n)=>g.append(btn('step-part'+(dug.has(idOf(i)+'/more-'+(n+1))?' had':''),'<span>'+T(n?'Another question':'One more question')+'</span>',()=>jump(i,'more',n))));return g};
+  let one=-1,off=-1,over=-1,wait=0;/* one: the step whose menu is out. over: the bar under the pointer. off: they clicked this bar, so its menu stays away until the pointer has left it */const row=i=>{const x=extra(i),s=L.stops[i],parts=h('div','step-parts'),g=h('div','step-row'+(i===at?' now':'')),b=btn('step-go '+mark(i),`<i>${i+1}</i><span>${T(s.title)}</span>`,()=>jump(i));if(i===at)b.setAttribute('aria-current','step');if(score[i]!==null)b.setAttribute('aria-label',`${i+1}. ${T(s.title)}, ${T('finished')}`);g.append(b);
+   if(deep&&x?.deep)parts.append(btn('step-part','<span>'+T('Go deeper')+'</span>',()=>jump(i,'deeper')));if(deep)(x?.more||[]).forEach((m,n)=>parts.append(btn('step-part'+(dug.has(idOf(i)+'/more-'+(n+1))?' had':''),'<span>'+T(n?'Another question':'One more question')+'</span>',()=>jump(i,'more',n))));if(parts.children.length)g.append(parts);return g};
   const self={open:false,
    put(rows,whole){clearTimeout(wait);touched=true;hold();menu.textContent='';menu.classList.toggle('whole',whole);menu.append(...rows);menu.hidden=false;self.open=whole;place.setAttribute('aria-expanded',whole)},
-   all(){one=-1;menu.style.left='';self.put(L.stops.map((s,i)=>row(i)),true);const b=menu.querySelector('[aria-current]')||menu.querySelector('button');b.focus({preventScroll:true});menu.scrollTop=b.parentElement.offsetTop-60},
-   peek(i,li){if(self.open||one===i||off===i)return;clearTimeout(wait);wait=setTimeout(()=>{one=i;self.put([row(i)],false);const w=top.clientWidth;menu.style.left=Math.max(0,Math.min(li.offsetLeft-8,w-menu.offsetWidth))+'px'},one<0?140:40)},
-   away(){off=-1;if(self.open)return;clearTimeout(wait);wait=setTimeout(()=>self.shut(),260)},
-   shut(back){clearTimeout(wait);off=one;one=-1;if(menu.hidden)return;const had=menu.contains(document.activeElement);menu.hidden=true;self.open=false;place.setAttribute('aria-expanded','false');if(back||had)place.focus({preventScroll:true})}};
+   all(){if(!wide.matches&&deep?.page)deep.shut();one=-1;menu.style.left='';self.put(L.stops.map((s,i)=>row(i)),true);const b=menu.querySelector('[aria-current]')||menu.querySelector('button');b.focus({preventScroll:true});menu.scrollTop=b.parentElement.offsetTop-60},
+   peek(i,li){over=i;if(self.open)return;clearTimeout(wait);if(off!==i)off=-1;if(one===i||off===i)return;wait=setTimeout(()=>{one=i;self.put([row(i)],false);const w=top.clientWidth;menu.style.left=Math.max(0,Math.min(li.offsetLeft-8,w-menu.offsetWidth))+'px'},one<0?140:40)},
+   away(){off=over=-1;if(self.open)return;clearTimeout(wait);wait=setTimeout(()=>self.shut(),260)},
+   shut(back){clearTimeout(wait);off=over;one=-1;if(menu.hidden)return;const had=menu.contains(document.activeElement);menu.hidden=true;self.open=false;place.setAttribute('aria-expanded','false');if(back||had)place.focus({preventScroll:true})}};
   bar.addEventListener('pointerover',e=>{const li=e.target.closest('li');if(li&&e.pointerType==='mouse')self.peek([...bar.children].indexOf(li),li)});for(const e of [bar,menu]){e.addEventListener('pointerleave',v=>v.pointerType==='mouse'&&self.away())}menu.addEventListener('pointerenter',()=>clearTimeout(wait));
   hear(document,'pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!place.contains(e.target)&&!bar.contains(e.target))self.shut()},true);
   hear(document,'keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented||menu.hidden)return;e.preventDefault();self.shut(self.open)});
@@ -267,7 +271,7 @@ function open(host,L,first){
  function footer(ready,ms){
   hold();const to=ahead();let {back,mid,skip,n}=feet;
   if(n?.parentElement!==foot||feet.review!==review){
-   foot.textContent='';back=btn('back',svg('back')+`<span>${T('Back')}</span>`,()=>go(at-1));skip=btn('passby','',()=>go(ahead(),null,{fast:800}));n=btn('onward','',()=>{hold();go(ahead())});fresh();
+   foot.textContent='';back=btn('back',svg('back')+`<span>${T('Back')}</span>`,()=>go(at-1));skip=btn('passby','',e=>{if(e.detail)hot={t:performance.now(),x:e.clientX,y:e.clientY};go(ahead(),null,{fast:800})});n=btn('onward','',()=>{hold();go(ahead())});fresh();
    if(review)mid=btn('auto again',T('Try it again'),()=>go(at,undefined,{ask:true}));else{mid=btn('auto',T('Auto next'),()=>setAuto(!auto));mid.title=T('Move on by itself after each answer');mid.setAttribute('aria-label',mid.title)}
    foot.append(back,mid,skip,n);feet={back,mid,skip,n,review}}
   const say=to>at+1&&to<many&&linked?T('Go to step {n}',{n:to+1}):T(to>=many?'Finish':'Continue');if(n.textContent!==say)n.textContent=say;const by=T(to>=many?'Finish':'Next step');if(skip.textContent!==by)skip.textContent=by;if(!review)mid.setAttribute('aria-pressed',auto);
@@ -284,6 +288,12 @@ function open(host,L,first){
  const TOLD='frostline-hint';let old=setTimeout(learned,9000);function learned(){clearTimeout(old);hint.classList.add('gone');try{sessionStorage.setItem(TOLD,1)}catch{}}tidy.push(()=>clearTimeout(old));try{if(sessionStorage.getItem(TOLD))learned()}catch{}
  // Someone who zooms in may lose sight of what they wanted, so that is when they learn to slide the picture. Once.
  let slid=false;hear(rig.canvas,'wheel',()=>{if(slid)return;slid=true;clearTimeout(old);hint.textContent=T('Right-drag to slide the picture.');hint.classList.remove('gone');old=setTimeout(()=>hint.classList.add('gone'),5000)},{passive:true});
+ /** Next step, and again, without moving the mouse: that means the next step, whatever has come up under the pointer in between. It is never an answer, and never a grip on the picture. */
+ let hot=null;for(const [k,v] of [['keydown',true],['pointerdown',false]])hear(document,k,()=>host.classList.toggle('keys',v),{capture:true,passive:true});   // the title shows that it has the focus only to someone who works with the keyboard
+ const same=e=>!!hot&&performance.now()-hot.t<2500&&Math.hypot(e.clientX-hot.x,e.clientY-hot.y)<(e.pointerType==='touch'?20:7),eat=e=>{e.preventDefault();e.stopPropagation()};
+ for(const k of ['pointerdown','mousedown','pointerup','mouseup'])hear(host,k,e=>{if(same(e)&&!e.target.closest?.('.passby'))eat(e)},{capture:true});
+ hear(host,'click',e=>{if(!e.detail||!same(e))return;eat(e);const t=performance.now();if(t-hot.t<180||ended)return;hot.t=t;go(ahead(),null,{fast:800})},{capture:true});
+ hear(host,'pointermove',e=>{if(e.pointerType==='mouse'&&hot&&!same(e))hot=null},{passive:true});
  /** A double tap is one tap. The second one must not hit a button that has only just come up under the finger. */
  let tap=null,new0=0;const fresh=()=>{new0=performance.now()};
  card.addEventListener('click',e=>{if(!e.detail)return;const t=performance.now();if(tap&&t-tap.t<600&&new0>=tap.t&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<44){e.preventDefault();e.stopPropagation();return}tap={t,x:e.clientX,y:e.clientY}},true);hear(host,'pointerdown',e=>{if(!card.contains(e.target))tap=null},true);   // a tap on the picture in between: then these are two
@@ -333,7 +343,7 @@ function open(host,L,first){
   const next=onward&&!cut&&!review?{only:null,...s.scene}:{open:false,xray:false,air:false,read:[],only:null,...sum(i)};if(due)next.set={...due,...next.set};due=null;
   for(const k in tags)if(!next.tags?.[k]){tags[k].remove();delete tags[k]}apply(next,onward&&!cut&&!review?undefined:500);
   if(!linked){keep();if(!put&&asked(location.hash))write('')}shout('step',{step:i,id:idOf(i)});   // the # has done its work once they move on by themselves
-  const begun=s.start?.(c);quiet(begun);fill();begun?.then?.(()=>{if(id===run)fill()},()=>{});paintBar();task=make(s);topic(`Step ${i+1} of ${many}`,s.title);card.classList.remove('tight','bare','lean','fine');body.textContent='';if(!i&&kind==='lesson')body.append(h('p','realWarn',T(document.body.dataset.warn||WARN)));/* the bench has it above the picture */body.append(h('div','say',text(s.say,c)));if(task){body.append(task.el);task.el.hidden=review}else body.append(...list(deep?.after(i)));
+  const begun=s.start?.(c);quiet(begun);fill();begun?.then?.(()=>{if(id===run)fill()},()=>{});paintBar();task=make(s);topic(`Step ${i+1} of ${many}`,s.title);card.classList.remove('tight','bare','lean','fine');body.classList.remove('goes');body.textContent='';if(!i&&kind==='lesson')body.append(h('p','realWarn',T(document.body.dataset.warn||WARN)));/* the bench has it above the picture */body.append(h('div','say',text(s.say,c)));if(task){body.append(task.el);task.el.hidden=review}else body.append(...list(deep?.after(i)));
   if(task&&!review){blind=secrets(s);fill()}fresh();footer(!task||review);if(had||onward||linked)titleEl.focus({preventScroll:true});card.scrollTop=0;body.scrollTop=0;
   const top=(!wide.matches||innerHeight<=500)&&prev>=0;if(top)home=true;drawing=false;if(!fit())layout();
   if(top)host.scrollIntoView({block:'start',behavior:rig.calm?'auto':'smooth'});else if(prev>=0)backUp();
@@ -354,7 +364,7 @@ function open(host,L,first){
  const goOn=(box,ready=()=>true)=>{const born=performance.now();box.setAttribute('aria-keyshortcuts','Enter');box.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target!==box||e.repeat||!ready()||performance.now()-born<700)return;e.preventDefault();foot.querySelector('.onward:not(:disabled)')?.click()})};
  /** The right answer. First only that it is right, then the machine shows it, and then comes the reason. While it plays there is nothing to read and nothing to press but a way to the reason. */
  function right(first){
-  const s=L.stops[at],id=run,again=quietly,had=card.contains(document.activeElement);task.solved=true;undo();undo=()=>{};blind.clear();fill();if(!again){touched=false;if(score[at]===null||drill&&first)score[at]=first;if(!over)left().length?keep():seal();paintBar()}
+  const s=L.stops[at],id=run,again=quietly,had=card.contains(document.activeElement);task.solved=true;undo();undo=()=>{};blind.clear();fill();if(!again){touched=false;if(score[at]===null||drill&&first)score[at]=first;pend.delete(at);if(!over)left().length?keep():seal();paintBar()}
   rig.mark('want',[]);const box=h('div','why'),yes=`<p class="yes">${T((drill&&!again?first:score[at])?'Right.':'That is it.')}</p>`,under=list(deep?.after(at)),why=()=>text(s.why,c),plays=!!s.play&&!again;box.tabIndex=-1;box.innerHTML=yes;task.el.replaceWith(box);let read=false;goOn(box,()=>read&&!c.busy);
   const show=()=>{if(read)return;read=true;box.innerHTML=yes+why();box.after(...under);c.tell('');footer(true);fit()},look=always=>{if(!again&&(always||!touched)&&id===run)reveal(box,body.querySelector('.dig-row')||box)};
   told=()=>{if(id===run)show()};
@@ -365,8 +375,8 @@ function open(host,L,first){
   act(s,id,()=>{const was=read;told();if(again)return;if(plays&&!deep?.away&&!was){speak(why());if(had&&document.activeElement===document.body)box.focus({preventScroll:true})}look();if(!deep?.on)footer(true,1600+words(why())*260)})}
  /** Build the control for whatever the stop asks. `recall` answers it again without a word, for a step that was answered before. */
  function make(s,id=idOf(at),done=right){
-  const box=h('div','task'),note=h('p','note'),skill=extra(at)?.skill;note.setAttribute('aria-live','polite');let miss=0,tries=0;const press=(ok,pick)=>quietly||answer({id,...(s.skill||skill?{skill:s.skill||skill}:{}),ok:ok&&!miss,tries:++tries,...(pick>=0?{pick}:{})});
-  const wrong=(t,parts,pick)=>{press(false,pick);if(!miss++)halfway();note.innerHTML=t;note.className='note no';if(parts){rig.mark('bad',parts);setTimeout(()=>rig.mark('bad',[]),1300)}reveal(note)},ok=pick=>{press(true,pick);done(miss===0)},off=()=>task?.solved||deep?.away;
+  const box=h('div','task'),note=h('p','note'),skill=extra(at)?.skill;note.setAttribute('aria-live','polite');let miss=!drill&&!over&&id===idOf(at)&&pend.has(at)?1:0,tries=miss;const own=id===idOf(at),press=(ok,pick)=>quietly||answer({id,...(s.skill||skill?{skill:s.skill||skill}:{}),ok:ok&&!miss,tries:++tries,...(pick>=0?{pick}:{})});
+  const wrong=(t,parts,pick)=>{press(false,pick);miss++;if(own)halfway();note.innerHTML=t;note.className='note no';if(parts){rig.mark('bad',parts);setTimeout(()=>rig.mark('bad',[]),1300)}reveal(note)},ok=pick=>{press(true,pick);done(miss===0)},off=()=>task?.solved||deep?.away;
   const lead=(k,t)=>box.append(h('p','play-do '+k,T(t))),isIt=n=>T('That is the {part}.',{part:lower(nameOf(n))});
   if(s.pick||s.order){
    const p=s.pick||s.order,seq=!!s.order,want=list(p.want),got=[],walks=seq&&/\.fly\(/.test(String(p.on||''));/* walks: the step itself flies the camera from part to part, so only the next one has to be in sight */lead('tap',p.ask);const names=p.list||[...new Set([...L.stops.flatMap(q=>q.pick?list(q.pick.want).slice(0,1):[]),...want])];
@@ -410,22 +420,24 @@ function open(host,L,first){
  /* ---------- the end ---------- */
  /** Every step has its answer, so the lesson has its score, even for someone who closes the page now. */
  function seal(){over=done=true;rec?.end();const l=score.filter(v=>v!==null),r=result={first:l.filter(Boolean).length,of:l.length},d=store.get(KEY);d[L.slug]={step:0,done:true,...r};store.put(KEY,d);const p=store.get(COURSE);p[L.slug]=Math.max(p[L.slug]||0,1);store.put(COURSE,p);dispatchEvent(new Event('pageshow'));shout('end',r)}
- const visit=l=>{if(!l.length)return;const g=h('div','answers');for(const i of l)g.append(btn('',T(L.stops[i].title),()=>go(i,undefined,{ask:true})));body.append(g)};
- const restart=()=>{score.fill(null);dug.clear();ends.length=0;result=null;begin();go(0)};
+ /** A list that goes on under the edge fades out there, so it can be seen that it goes on. */
+ const goesOn=()=>body.classList.toggle('goes',body.scrollHeight-body.clientHeight-body.scrollTop>6);body.addEventListener('scroll',goesOn,{passive:true});
+ const visit=l=>{if(!l.length)return;const g=h('div','answers'+(l.length>5?' many':''));for(const i of l)g.append(btn('',T(L.stops[i].title),()=>go(i,undefined,{ask:true})));body.append(g)};
+ const restart=()=>{score.fill(null);pend.clear();dug.clear();ends.length=0;result=null;begin();go(0)};
  /** The way to the next lesson of the course, when there is one. */
  const nextLesson=cls=>{const nx=document.querySelector('.turns a:last-child');if(!nx||!/\.html$/.test(nx.getAttribute('href'))||L.next===false)return;const a=h('a',cls,T('Next lesson'));a.href=nx.getAttribute('href');foot.append(a)};
  function finish(){
   if(!over&&!left().length)seal();++run;hold();undo();c.tell('');for(const k in tags){tags[k].remove();delete tags[k]}for(const t of c._t||[])t.remove();c._t=[];if(due){c.sys?.set(due,600);due=null}blind.clear();host.classList.add('told');home=true;review=false;ended=true;touched=true;fresh();card.classList.remove('tight','bare','lean','fine');foot.textContent='';task=null;const l=left();
   if(!over){   // They came in at the middle, so some steps are still waiting.
    gaps=true;topic('Not finished yet',l.length===1?'One step has no answer yet':`${l.length} steps have no answer yet`);body.innerHTML=`<p class="say">${T('The lesson is finished, with a score, when every step has an answer. What you answered so far is kept.')}</p>`;visit(l);
-   nextLesson('words');foot.append(btn('onward',T('Go to step {n}',{n:l[0]+1}),()=>go(l[0])));paintBar();titleEl.focus({preventScroll:true});fit();seeCard();return}
+   nextLesson('words');foot.append(btn('onward',T('Go to step {n}',{n:l[0]+1}),()=>go(l[0])));paintBar();titleEl.focus({preventScroll:true});fit();goesOn();seeCard();return}
   if(drill&&rec?.data.items.some(x=>stepOf(x.id)>=0)){   // They came back for single steps, and answered at least one.
    const all=missed('all').length,rest=missed('left'),best=Rec?.tries?.({kind,ref:L.slug}).filter(t=>!t.open&&!t.left).pop()?.score;topic('Practice',!all?'That was practice':rest.length?'Getting there':'Every miss is fixed');
    body.innerHTML=(all?`<p class="tallyPlay">${T('<b>{n} of {of}</b> missed steps fixed',{n:all-rest.length,of:all})}</p>`:'')+(Number.isFinite(best)?`<p class="say">${T('Practice does not change your lesson score. It is still {n}%. For a new score, go through the whole lesson again.',{n:best})}</p>`:'');
    if(rest.length)body.append(h('p','play-do',T('Still to fix')));visit(rest)}
   else{topic('Lesson finished',L.done||'You ran the whole thing.');body.innerHTML=(result?`<p class="tallyPlay">${T(`<b>${result.first} of ${result.of}</b> on the first try`)}</p>`:'')+text(L.end,c)+`<p class="realWarn">${T(document.body.dataset.warn||WARN)}</p>`;const miss=score.map((v,i)=>v===false?i:-1).filter(i=>i>=0);if(miss.length)body.append(h('p','play-do',T('Worth another look')));visit(miss)}
   body.append(...list(deep?.pages()),h('p','say',T('Now it is yours. Turn it, zoom in, and tap any part to see what it is.')));const go2=[...document.querySelectorAll('.shop a')].map(x=>{const a=h('a','',T(x.textContent));a.href=x.href;return a});if(go2.length){const p=h('p','say',T('Now do it on a real one, with your teacher. Lab sheet:')+' ');go2.forEach((a,i)=>p.append(i?', ':'',a));body.append(p)}Rec?.after?.(body,{kind,ref:L.slug});foot.append(btn('back words',T('Start over'),restart));nextLesson('onward');
-  paintBar();titleEl.focus({preventScroll:true});body.scrollTop=0;fit();seeCard();rig.fly(view(L.view)||{part:rig.world,yaw:-20,pitch:14})}
+  paintBar();titleEl.focus({preventScroll:true});body.scrollTop=0;fit();goesOn();seeCard();rig.fly(view(L.view)||{part:rig.world,yaw:-20,pitch:14})}
 
  /** What the second page and the follow-up questions work with (rig/deep.js). */
  const deep=window.Extra?.[L.slug]&&Rig.deep?Rig.deep({c,L,rig,host,stage,card,head,body,foot,state,h,btn,svg,num,slug,idOf,extra,text,nameOf,reading,apply,sum,make,topic,addr,hold,speak,layout,fit,seeCard,reveal,footer,fresh,go,ahead,free,wide,rush,view,quiet,list,dug,settle,lay,lift,hear,goOn,get at(){return at},
@@ -434,7 +446,7 @@ function open(host,L,first){
 
  L.build(c);c.sys?.on?.('change',n=>fill(n));c.api={go,finish,score,find,deep,settle,get task(){return task},right:()=>task?.solve?task.solve():task?.pass()};if(store.get(KEY).still??rig.calm)rig.pause(true);/* what they chose in the last lesson counts here too */paintTools();if(!seat())layout();rig.jump(view(L.view)||{part:rig.world,yaw:-20,pitch:14});
  // The step to go on from is in the open try. The older note in this browser counts only when there is no such try.
- const half=asks[saved.half]&&score[saved.half]===false?saved.half:null,stop=half??from(Math.max(0,Math.min(many-1,Math.floor(+(was?was.place?.step:saved.done?0:saved.step)||0))));
+ const half=asks[saved.half]&&(score[saved.half]===false||pend.has(saved.half))?saved.half:null,stop=half??from(Math.max(0,Math.min(many-1,Math.floor(+(was?was.place?.step:saved.done?0:saved.step)||0))));
  if(first&&find(first)){c.linked=true;return c}
  if(was?was.items.length||stop:stop){topic('Welcome back','Pick up where you left off?');body.innerHTML=`<p class="say">${T('You stopped at step {n}: {title}.',{n:stop+1,title:T(L.stops[stop].title)}).replace(/([?!.])\.$/,'$1')}</p>`;foot.textContent='';host.classList.add('told');foot.append(btn('back words',T('Start over'),restart),btn('onward',T('Continue'),()=>go(stop,undefined,half===null?{}:{ask:true})));paintBar();fit()}else go(0);
  return c}

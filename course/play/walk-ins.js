@@ -6,7 +6,7 @@
 const WALLS=['boxRight','buildingWall','kitchenWall','defrostClock','pipeSleeves','valveWire'],LINES=['coldSuction','coldLiquid','solenoid','drainLine','drainTrap'],HEAT=['defrostHeat','drainHeat'],ALL=[...WALLS,...LINES,...HEAT,'cuHood','boxFront','boxDoor','boxBack','shelves','roomStat'],but=(...out)=>({hide:out,show:ALL.filter(p=>!out.includes(p))});
 const whole=but(...HEAT),clear=but(...WALLS,'roomStat'),coil=but(...WALLS,...LINES,'roomStat','drainHeat'),cooler=but(...WALLS,...LINES,'roomStat',...HEAT);
 /** Put the box back to a known state before a step. */
-const tidy=(c,food,v)=>{const s=c.sys;s.door(0,0);s.plug(0,0);s.wilt(0);s.beads(false);s.stock(food);s.doorHeat(food==='frozen'?1:0);c.rig.show(['boxClosed','kitchenSide'],false);if(c.data.cable)c.data.cable.visible=false;s.set({gap:10,defrost:true,on:true,phase:'cool',...v},0)};
+const tidy=(c,food,v)=>{const s=c.sys;s.door(0,0);s.plug(0,0);s.wilt(0);s.beads(false);s.stock(food);s.doorHeat(food==='frozen'?1:0);c.rig.show(['boxClosed','kitchenSide'],false);if(c.data.cable)c.data.cable.visible=false;s.set({gap:10,frost:0,defrost:true,on:true,phase:'cool',...v},0)};
 const frozen=(c,v)=>tidy(c,'frozen',{set:0,frost:.6,...v});
 Rig.lesson({
  slug:'walk-ins',title:'Refrigerators, freezers and walk-ins',

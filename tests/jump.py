@@ -108,10 +108,52 @@ def menus(browser, slug, wide):
     page.context.close()
 
 
+def again(browser, slug):
+    """The menu opens on every visit and never after a click. A second click on Next step answers nothing. A wrong answer is still open after a reload, and so is the place."""
+    page = browser.new_context(viewport={'width': 1366, 'height': 768}, reduced_motion='reduce').new_page()
+    page.goto(f'{BASE}course/{slug}.html?rigq=-1')
+    ready(page, 0)
+    bar, menu = page.locator('.play-bar button'), page.locator('.play-steps')
+    for k in range(2):
+        bar.nth(3).hover()
+        page.wait_for_timeout(350)
+        check(menu.is_visible(), slug, f'the menu does not open on visit {k + 1}')
+        page.mouse.move(900, 500)
+        page.wait_for_timeout(420)
+    bar.nth(1).click()
+    page.wait_for_timeout(600)
+    check(not menu.is_visible(), slug, 'the menu comes back after a click')
+    page.mouse.move(900, 500)
+    ready(page, 1)
+    page.wait_for_timeout(700)
+    box = page.locator('.play-foot .passby').bounding_box()
+    for gap in (400, 700):
+        page.mouse.click(box['x'] + 30, box['y'] + 20)
+        page.wait_for_timeout(gap)
+    check(page.evaluate('Rig.current.step') == 3, slug, 'two clicks on Next step do not lead two steps on')
+    check(page.evaluate('Rig.current.api.score.every(v=>v===null)'), slug, 'a second click on Next step gave an answer')
+    page.reload()
+    ready(page)
+    check('Pick up where' in page.locator('.play-head').inner_text(), slug, 'a reload does not offer the place')
+    page.context.close()
+
+
+def names(browser, slug):
+    """On a phone the name of the lesson is whole, and Next step is in sight unless the step says it has no room for it."""
+    page = browser.new_context(viewport={'width': 390, 'height': 760}, reduced_motion='reduce', has_touch=True).new_page()
+    page.goto(f'{BASE}course/{slug}.html?rigq=-1')
+    ready(page, 0)
+    short, foot, crowd = page.evaluate("""()=>{const e=document.querySelector('.play-name'),r=document.createRange();r.selectNodeContents(e);
+     return[r.getBoundingClientRect().width-e.getBoundingClientRect().width,document.querySelector('.play-foot .passby,.play-foot .onward').getBoundingClientRect().bottom-innerHeight,document.querySelector('.play').classList.contains('crowd')]}""")
+    check(short <= 1, slug, 'the name is cut off on a phone by', round(short))
+    check(foot <= 0 or crowd, slug, 'Next step is out of sight on a phone')
+    page.context.close()
+
+
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome')
     for s in SLUGS:
-        for f, *a in ((walk,), (menus, True), (menus, False)):
+        for f, *a in ((walk,), (menus, True), (menus, False), (again,), (names,)):
             try:
                 f(b, s, *a)
             except Exception as e:

@@ -92,7 +92,7 @@ Rig.lesson({
   why:'<p>Reaching 500 only shows what the pump can do. Holding there shows what the system can do.</p>'},
 
  {title:'Three systems, ten minutes',say:'<p>Each of these was pulled below 500 microns, and then the valve was shut. The green line is 500. Ten minutes go by.</p>',
-  scene:{read:[]},view:{at:F(-3,44,-20),yaw:-3,pitch:2,dist:7},start:c=>job(c,{trace:0}),arrive:c=>c.go(4200,t=>c.B.set({trace:10*t}),'line'),
+  scene:{read:[]},view:{at:F(3,43,-20),yaw:-3,pitch:2,dist:8.3},start:c=>job(c,{trace:0}),arrive:c=>c.go(4200,t=>c.B.set({trace:10*t}),'line'),
   pick:{ask:'Tap the one with a leak.',want:'chartC',hint:'Air never stops coming in through a hole.',hints:{chartA:'It rose a little and went flat below 500. That one is tight and dry.',chartB:'It climbed, then went flat. A hole does not stop by itself. What does?'},list:['chartA','chartB','chartC']},
   async play(c){c.B.set({trace:10});for(const [p,t] of [['chartA','A: flat, and under 500. Tight and dry. Go ahead and charge it.'],['chartB','B: up, then flat near 1,400. Water is still boiling inside. Keep pumping.'],['chartC','C: up, and still going up. A leak. Back to nitrogen and bubbles.']]){c.mark('want',[p]);c.tell(t);await c.wait(3000)}c.mark('want',[])},
   why:'<p>Look at the shape. <b>Flat and low is good. A rise that levels off is water. A rise that never stops is a leak.</b></p>'},

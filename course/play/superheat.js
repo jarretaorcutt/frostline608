@@ -12,8 +12,8 @@ function kit(c,low,hoses,high){
 /** The marker that rides with the refrigerant. */
 function bead(c,coil,s,word){
  const d=c.data,p=c.sys.along(coil,s,1);d.bead.visible=true;d.bead.position.set(...p.at);const wet=word||(p.q>=.995?'all vapor':p.q<=.005?'all liquid':'part liquid, part vapor'),t=`<b>${Math.round(p.t)}°F</b> ${wet}`;
- if(!d.beadTag)d.beadTag=c.rig.tag(()=>d.bead.position,t,{cls:'live',dy:-40});else d.beadTag.set(t);d.beadTag.top=true;c.rig.shade()}
-function noBead(c){const d=c.data;d.bead.visible=false;d.beadTag?.remove();d.beadTag=null}
+ if(!d.beadTag)d.beadTag=c.rig.tag(()=>d.bead.position,t,{cls:'live',dy:-40});else d.beadTag.set(t);d.beadTag.top=true;d.last=[coil,s,word];c.rig.shade()}
+function noBead(c){const d=c.data;d.bead.visible=d.follow=false;d.beadTag?.remove();d.beadTag=null}
 
 Rig.lesson({
  slug:'superheat',title:'Superheat and subcooling',
@@ -39,7 +39,7 @@ Rig.lesson({
   d.bead=new THREE.Mesh(new THREE.SphereGeometry(.062,24,16),new THREE.MeshBasicMaterial({color:'#fff3b0',depthTest:false,transparent:true}));d.bead.renderOrder=9;d.bead.userData={keep:true,loose:true,ghost:true};d.bead.raycast=()=>{};d.bead.visible=false;rig.add(d.bead);
   d.tagA=rig.tag(()=>d.clampA.position,'',{cls:'live',dy:-46});d.tagB=rig.tag(()=>d.clampB.position,'',{cls:'live',dy:-70});
   d.airA=1;d.airB=1;// 1 while a clamp still hangs in the outdoor air, 0 once the pipe has cooled or warmed it
-  d.show=m=>{g.userData.set({low:m.suction*(d.low||0),high:m.head*(d.high||0)});const mix=(t,k)=>Math.round(t+(m.outdoor-t)*k);d.tagA.el.style.opacity=d.onA?1:0;d.tagB.el.style.opacity=d.onB?1:0;d.tagA.set(`<b>${mix(m.suctionT,d.onA?0:d.airA)}°F</b> suction line`);d.tagB.set(`<b>${mix(m.liquidT,d.onB?0:d.airB)}°F</b> liquid line`);if(d.follow)bead(c,'evaporator',c.sys.ends(m).evaporator,'last drop')};
+  d.show=m=>{g.userData.set({low:m.suction*(d.low||0),high:m.head*(d.high||0)});const mix=(t,k)=>Math.round(t+(m.outdoor-t)*k);d.tagA.el.style.opacity=d.onA?1:0;d.tagB.el.style.opacity=d.onB?1:0;d.tagA.set(`<b>${mix(m.suctionT,d.onA?0:d.airA)}°F</b> suction line`);d.tagB.set(`<b>${mix(m.liquidT,d.onB?0:d.airB)}°F</b> liquid line`);if(d.follow)bead(c,'evaporator',c.sys.ends(m).evaporator,'last drop');else if(d.bead.visible)bead(c,...d.last)};
   c.sys.on('change',m=>d.show(m));kit(c,false,false,false)},
  done:'You can prove what is inside the pipes.',
  end:'<p><b>Superheat</b> is how far the vapor has warmed past boiling. <b>Subcooling</b> is how far the liquid has cooled past condensing. Each one needs a pressure and a pipe temperature.</p><p>Some blends boil across a range of temperatures. For those, use the dew point for superheat and the bubble point for subcooling.</p>',
@@ -74,7 +74,7 @@ Rig.lesson({
   async play(c){c.scene({read:['suctionT','evap','superheat']});c.tell(`${n(c,'suctionT')} − ${n(c,'evap')} = ${SH(c)}`);await c.wait(3000)},
   why:c=>`<p><b>Superheat = suction line temperature − boiling temperature.</b> This vapor is ${SH(c)} degrees past boiling, so there is no liquid left in it.</p>`},
 
- {title:'The last drop',say:'<p>Now see where those degrees come from. The bright marker rides along with the refrigerant through the coil.</p>',start:c=>{kit(c,true,true,false);bead(c,'evaporator',0)},
+ {title:'The last drop',say:'<p>Now see where those degrees come from. The bright marker rides along with the refrigerant through the coil.</p>',start:c=>{noBead(c);kit(c,true,true,false);bead(c,'evaporator',0)},
   scene:{open:true,xray:true,only:['feeders','evaporator','suctionOut'],read:['evap','superheat']},view:{part:'evaporator',yaw:28,pitch:8,fill:.86},
   slide:{ask:'Move the marker to the first spot with no liquid left.',label:'Through the coil',min:0,max:100,step:1,from:0,show:v=>Math.round(v)+'%',on:(v,c)=>bead(c,'evaporator',v/100),best:89,goal:(v,m,c)=>{const e=c.sys.ends(m).evaporator*100;return v>=e-1.5&&v<=e+4.5?true:v<e?`Still ${Math.round(m.evap)}°F here, because liquid is still boiling.`:'It is already warmer than boiling. The liquid ran out before this spot.'}},
   async play(c){const e=c.sys.ends(c.now()).evaporator;c.tell('No liquid left. Now any heat makes the vapor warmer.');await c.wait(1500);await c.go(3200,t=>bead(c,'evaporator',e+(1-e)*t),'line');await c.wait(1500)},

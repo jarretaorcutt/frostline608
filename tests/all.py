@@ -78,7 +78,7 @@ def jobs():
     """(name, command without the address, needs the address, seconds)"""
     for f in sorted(TESTS.glob('*.js')):
         if f.stem not in HELPERS:
-            yield f.stem, ['node', str(f)] + (['--so-far'] if f.stem == 'extra' else []), False, 300, 'quick'
+            yield f.stem, ['node', str(f)] + (['--so-far'] if f.stem == 'extra' else []), False, 700 if f.stem == 'bench_turns' else 300, 'quick'   # bench_turns plays thousands of jobs and needs five minutes
     for name, (parts, most) in BROWSER.items():
         if not (TESTS / f'{name}.py').is_file():
             continue   # a copy may hold fewer tests than this list

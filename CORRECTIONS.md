@@ -4,6 +4,11 @@
 
 **Found something?** [Fill in the form](https://github.com/jarretaorcutt/frostline608/issues/new?template=mistake.yml). Say where it is, what is right, and where you saw it. If somebody could get hurt by following what we wrote, say that first. If you want credit, add your name.
 
+## December 27, 2026: old numbers after going back a step
+
+1. **Superheat.** If you went back a step, the label on the coil could keep the temperature of the step before. It follows the machine now.
+2. **Walk-ins.** Going back from the frosted coil left some of the frost in the numbers. Each step starts with a clean coil now, unless frost is the topic.
+
 ## December 26, 2026: the exam again, and working without a mouse
 
 **The exam:**

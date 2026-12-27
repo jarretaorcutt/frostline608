@@ -30,9 +30,11 @@ const heard=(w,yes)=>w.Record?.on?.('answer',()=>yes());
 /** The hand goes to a control of the page and presses it. A page may draw its buttons again while the hand is on its way, so look a second time. */
 const press=async(w,h,find,ms)=>{let b=await wait(w,find,ms);if(!b)return null;b.scrollIntoView({block:'nearest',inline:'center'});await h.on(b);await h.press();if(!b.isConnected)b=await wait(w,find,1500);b?.click();return b};
 const PUMP='Find the pump';
+/** They looked around in the lesson. The hand works on the step this stop is about, so go back to it first. */
+const backTo=async(w,hash)=>{const c=w.Rig?.current,on=()=>w.Rig.slug(c.L.stops[c.step]?.title||'')===hash.split('/').pop();if(!c?.api||!w.Rig.slug||on())return;c.api.find('#'+hash);await until1(w,()=>on()&&!c.rig.flying,5);await nap(300)};
 const STOPS={
  ask:{url:'course/cycle.html#find-the-pump',ready:lesson,done:heard,
-  async show(w,h){const a=api(w);if(!a?.task||a.task.solved)return;await h.to(...h.part(w,'compressor'));await h.press();a.task.tried?a.task.tried('compressor'):a.right()}},
+  async show(w,h){await backTo(w,'find-the-pump');const a=api(w);if(!a?.task||a.task.solved)return;await h.to(...h.part(w,'compressor'));await h.press();a.task.tried?a.task.tried('compressor'):a.right()}},
  deeper:{url:'course/cycle.html#find-the-pump/deeper',same:'ask',ready:lesson,done:heard,
   stay:w=>/^#find-the-pump(\/|$)/.test(w.location.hash)&&!!api(w)?.deep,
   /** Coming from the stop before, the page slides out of the lesson that is there already. */
@@ -45,7 +47,7 @@ const STOPS={
  bench:{url:'bench.html#recover/blue-goes-on-the-low-side',ready:lesson,done:heard,
   enter(w){const p=$('.play',w.document);p?.scrollIntoView({block:p.offsetHeight>w.innerHeight?'start':'end'})},
   async show(w,h){
-   const a=api(w),t=a?.task,to=t?.places?.().suction;if(!t||t.solved)return;
+   await backTo(w,'recover/blue-goes-on-the-low-side');const a=api(w),t=a?.task,to=t?.places?.().suction;if(!t||t.solved)return;
    if(t.tool&&to){await h.drag(w,h.spot(w,t.tool),h.spot(w,to));for(let i=0;i<30&&!t.solved;i++)await new Promise(r=>setTimeout(r,100))}
    if(!t.solved)await a.right()}},
  fault:{url:'faults.html?call=101',ready:lesson,

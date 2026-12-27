@@ -103,12 +103,13 @@ paint();document.documentElement.classList.remove('mnWait');R?.on('change',later
 document.addEventListener('play:step',e=>{if(Number.isInteger(e.detail?.step)){step=e.detail.step;later()}});
 
 /* ---------- on a phone the bar steps aside when you read down, and comes back when you go up. It never pushes the page. ---------- */
+const play=document.querySelector('.play[data-play]');   // a lesson comes up under the bar by less than the bar is tall
 let was=0,up=0,tall=0;addEventListener('scroll',()=>{
  const y=Math.max(0,scrollY),d=y-was;was=y;if(!slim.matches||view)return;
  // A card above that gets shorter or taller moves the page by as much, to keep the reader's place. Nobody scrolled, so the bar stays as it is.
  const now=document.documentElement.scrollHeight,by=now-(tall||now);tall=now;if(y>=60&&by*d>0&&Math.abs(d)<=Math.abs(by)+2)return;
  up=d<0?up-d:0;
- if(y<60||up>44)bar.classList.remove('mnAway');else if(d>4&&!bar.contains(document.activeElement))bar.classList.add('mnAway')},{passive:true});
+ if(y<(play?24:60)||up>44)bar.classList.remove('mnAway');else if(d>4&&!bar.contains(document.activeElement))bar.classList.add('mnAway')},{passive:true});
 bar.addEventListener('focusin',()=>bar.classList.remove('mnAway'));
 
 /* ---------- everything the panel needs, brought in the first time somebody reaches for it ---------- */

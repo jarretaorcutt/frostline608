@@ -5,7 +5,7 @@ let S,B;// the test duct, and the bottle of water
 const n0=x=>Math.round(x),at=(x,y,z)=>[x/12,y/12,z/12];
 const ROOM={db:75,rh:50,coil:75,heat:0,fan:1,air:1,pull:1,H:2,dry:0,none:0,sock:1},COLD={...ROOM,coil:45};
 /** How things stand when a step begins. */
-function kit(o={}){B.visible=false;S.rig.show('fillCap',true);S.rig.show(['meterIn','coilMeter','meterOut','tankIn','tankOut'],!!o.boards);S.table(o.table??null);S.vapor(o.vapor!==false);S.rule(!!o.rule);S.jar(o.jar||0);if(o.pan!==undefined)S.level(o.pan)}
+function kit(o={}){B.visible=false;S.rig.show('fillCap',true);S.rig.show(['meterIn','coilMeter','meterOut','tankIn','tankOut'],!!o.boards);S.table(o.table??null);S.vapor(o.vapor!==false);S.rule(!!o.rule);S.jar(o.jar||0);S.level(o.pan??.02)}
 /** How cold the coil gets when less air crosses it, from the same model as the refrigeration lessons. */
 const coilAt=air=>Rig.cycle.run({air,indoor:75,wet:63,outdoor:95}).evap;
 const table=at(-66,37,6),drain=at(9,33,14),btu=x=>(Math.round(x/100)*100).toLocaleString('en-US');

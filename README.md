@@ -57,7 +57,7 @@ That is more than 600 things to do on screen, before you print a lab sheet.
 | | |
 | --- | --- |
 | ![An air conditioner in a backyard with the wall of the house cut open](assets/play/cycle-wide.webp) | ![A recovery cylinder on a scale with its liquid level showing](assets/play/exam-core-wide.webp) |
-| **25 lessons in 3D**, 324 steps in all. Each one is a machine you work on. All of them go a page deeper at every step, with charts, sums and sources. | **210 exam questions**: 82 for Core, 34 for Type I, 49 for Type II and 45 for Type III, with every topic on EPA's list. The machine shows why each answer is right, and each one has one more question behind it. |
+| **25 lessons in 3D**, 324 steps in all. Each one is a machine you work on. All of them go a page deeper at every step, with charts, sums and sources. Every step is open: go to the next one, or pick any from the menu. | **210 exam questions**: 82 for Core, 34 for Type I, 49 for Type II and 45 for Type III, with every topic on EPA's list. The machine shows why each answer is right, and each one has one more question behind it. |
 | ![A school opened up to show its ducts, pipes, chillers and cooling towers](assets/system-school.webp) | ![A training lab seen from above, with benches, hoods, an eyewash and exits](assets/home-class.webp) |
 | **8 buildings to design**, from a house to a gold mine. Pick the equipment, test it, and take 24 service calls. Three of them you can walk through. | **A lab design studio** that checks a shop floor plan against 31 rules from OSHA, the ADA and good lab practice. |
 
