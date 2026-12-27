@@ -6,10 +6,13 @@ var KEY='frostline-sound',AC=window.AudioContext||window.webkitAudioContext;
 var ctx=null,sfx=null,amb=null,noiseBuf=null,want=null,cur=null,lastTick=0,muted=false;
 try{muted=localStorage.getItem(KEY)==='off'}catch(e){}
 
-function ensure(){
+var soon=false;
+/** Starting the sound can take a fifth of a second. So the page answers the first tap before that, and `then` runs when there is sound. */
+function ensure(then,now){
  if(!AC)return false;
  // A door can tick before the visitor has touched the page. Nothing could be heard yet, and starting the sound takes a third of a second.
  if(!ctx){if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return false;
+  if(!now){if(!soon){soon=true;requestAnimationFrame(function(){setTimeout(function(){soon=false;if(ensure(null,true)&&then)then()},30)})}return false}
   try{ctx=new AC()}catch(e){return false}
   sfx=ctx.createGain();sfx.gain.value=.5;sfx.connect(ctx.destination);
   amb=ctx.createGain();amb.gain.value=heardGain();amb.connect(ctx.destination);
@@ -25,9 +28,9 @@ function tone(f,t0,dur,vol,type,f2){
  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.004);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
  o.connect(g);g.connect(sfx);o.start(t0);o.stop(t0+dur+.02)}
 
-function click(){if(!ensure()||!live())return;var t=ctx.currentTime;tone(1500,t,.045,.10,'sine',900);tone(300,t,.03,.05,'triangle')}
+function click(){if(!ensure(click)||!live())return;var t=ctx.currentTime;tone(1500,t,.045,.10,'sine',900);tone(300,t,.03,.05,'triangle')}
 function tick(){if(!ensure()||!live())return;var n=performance.now();if(n-lastTick<50)return;lastTick=n;tone(2300,ctx.currentTime,.018,.04,'sine')}
-function good(){if(!ensure()||!live())return;var t=ctx.currentTime;tone(659.25,t,.28,.11,'sine');tone(880,t+.11,.42,.11,'sine');tone(1318.5,t+.11,.3,.025,'sine')}
+function good(){if(!ensure(good)||!live())return;var t=ctx.currentTime;tone(659.25,t,.28,.11,'sine');tone(880,t+.11,.42,.11,'sine');tone(1318.5,t+.11,.3,.025,'sine')}
 function bad(){if(!ensure()||!live())return;var t=ctx.currentTime;tone(150,t,.22,.2,'sine',60);tone(90,t,.2,.08,'triangle',50)}
 
 /* ---------- ambience ---------- */
@@ -97,7 +100,7 @@ function heard(db){heardDb=(db==null||!isFinite(db))?null:db;if(amb&&ctx)amb.gai
 
 function setMuted(b){
  muted=!!b;try{localStorage.setItem(KEY,muted?'off':'on')}catch(e){}
- paint();if(ctx)sync();if(!muted&&ensure()){sync();click()}}
+ paint();if(ctx)sync();if(!muted){if(ensure(function(){sync();click()})){sync();click()}}}
 
 /* ---------- the nav button ---------- */
 var btn=null;
@@ -112,7 +115,7 @@ var watchers=[];function onChange(f){watchers.push(f)}
 var api=window.FrostSound={click:click,tick:tick,good:good,bad:bad,ambient:ambient,heard:heard,onChange:onChange,muted:muted,setMuted:setMuted};
 
 /* ---------- gestures ---------- */
-function first(){if(ensure())sync()}
+function first(){if(ensure(sync))sync()}
 ['pointerdown','keydown','touchend'].forEach(function(n){addEventListener(n,first,{once:false,passive:true,capture:true})});
 document.addEventListener('visibilitychange',function(){if(ctx)sync()});
 document.addEventListener('click',function(e){

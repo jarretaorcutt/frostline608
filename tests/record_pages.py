@@ -804,7 +804,10 @@ def lists(b):
     print("A teacher's list")
     t = fresh(b)
     go(t, 'class.html')
+    t.wait_for_function('window.Find', timeout=30_000)   # the search arrives when the page is idle
     t.fill('[data-in=find]', 'superheat')
+    t.wait_for_function('Find.list', timeout=30_000)
+    t.wait_for_timeout(200)
     shown = t.evaluate("[...document.querySelectorAll('.it')].filter(l=>!l.hidden).map(l=>[l.dataset.k,l.dataset.find])")
     teach = t.evaluate("[...new Set(Find.search('superheat').map(x=>/course\\/([\\w-]+)/.exec(x.h||'')).filter(Boolean).map(m=>'lesson/'+m[1]))]")
     check(0 < len(shown) < 15 and shown[0][0] == 'lesson/superheat' and all('superheat' in f or k in teach for k, f in shown), f'the search narrows it to {len(shown)}: called that, or a lesson that teaches it')

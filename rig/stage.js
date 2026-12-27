@@ -94,6 +94,7 @@ Rig.open=function(host,o={}){
  let renderer;try{renderer=new T.WebGLRenderer({antialias:!Rig.able,powerPreference:'high-performance'})}catch{return null}
  const look={...LOOKS[o.look||'studio'],...(o.light||{})},canvas=renderer.domElement,scene=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||28,1,.05,400),post=Rig.finish(renderer);
  canvas.className='rig-canvas';canvas.tabIndex=0;canvas.setAttribute('role','application');canvas.setAttribute('aria-roledescription',say('3D view'));canvas.setAttribute('aria-label',o.label||say('3D view. Arrow keys turn it. Plus and minus zoom.'));host.prepend(canvas);
+ renderer.debug.checkShaderErrors=/^(127\.|localhost$)/.test(location.hostname);   // asking after each shader makes the page wait for the chip. The tests ask, students do not
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=look.exposure;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
  /* Nearest first, so what is hidden behind something is never painted. The machine comes before the scenery, the ground after that and the backdrop last (by its renderOrder). Three.js on its own sorts by material first. */
  const mid=V();let look1=0;const isSet=o=>{for(let q=o;q;q=q.parent)if(q===set)return true;return false};
@@ -143,7 +144,7 @@ Rig.open=function(host,o={}){
   const to=solve(v);if(v.home!==false)Object.assign(home,to);spin.yaw=spin.pitch=0;
   // The short way around.
   const from={...at};to.yaw=from.yaw+((((to.yaw-from.yaw)%360)+540)%360-180);const go=Math.hypot(to.x-from.x,to.y-from.y,to.z-from.z),turn=Math.abs(to.yaw-from.yaw)+Math.abs(to.pitch-from.pitch),zoom=Math.abs(Math.log(to.dist/from.dist));
-  ms=ms??clamp(520+turn*7+go/Math.min(from.dist,to.dist)*420+zoom*420,650,2400);flight?.done(false);
+  ms=ms??clamp(460+turn*5+go/Math.min(from.dist,to.dist)*300+zoom*300,600,1600);flight?.done(false);
   if(calm.matches||ms<=0||skip()){Object.assign(at,to);Object.assign(want,to);place();wake(400);if(!calm.matches||skip())return Promise.resolve(true);return dip()}
   // Back off a little on a long move, so you see where you are going.
   const lift=clamp(go/Math.max(from.dist,to.dist)*.42-.05,0,.7);
@@ -170,14 +171,17 @@ Rig.open=function(host,o={}){
  let ready=level<0,warming=false,tock=0,late=false,spent=0,built=0,due=false,gone=false,first=null;const shown=new Promise(r=>first=r);
  /** Order the shaders of these things, then wait until the chip has them. Things may be taken off the stage in the meantime, and then nobody waits for theirs. Six seconds are the most. */
  /* A finished shader still takes some milliseconds the first time it is touched. One after another here, not all of them in the first frame. */
- let finish=false;const met=new WeakSet(),touch=(t0,done)=>{const t=performance.now();for(const p of [...renderer.info.programs]){if(dead||gone||t-t0>6000)break;if(met.has(p)||!p.usedTimes)continue;if(!p.isReady())return setTimeout(touch,10,t0,done);met.add(p);p.getUniforms();p.getAttributes();if(performance.now()-t>6)return setTimeout(touch,0,t0,done)}done()};
+ let finish=false,spare=null;const met=new WeakSet(),touch=(t0,done)=>{const t=performance.now();for(const p of [...renderer.info.programs]){if(dead||gone||t-t0>6000)break;if(met.has(p)||!p.usedTimes)continue;if(!p.isReady())return setTimeout(touch,10,t0,done);met.add(p);p.getUniforms();p.getAttributes();if(performance.now()-t>6)return setTimeout(touch,0,t0,done)}done()};
  const order=list=>new Promise(done=>{let set=null;const was=renderer.getRenderTarget(),t0=performance.now();try{if(post&&!finish){/* The finishing steps go through their paces once without drawing, so their shaders are ordered with the rest. */finish=true;const draw=renderer.render;renderer.render=(s,c)=>{renderer.compile(s,c)};try{post.render(new T.Scene(),cam,1)}finally{renderer.render=draw}}post?.aim();set=renderer.compile({traverse:f=>list.forEach(f),traverseVisible(){}},cam,scene)}catch{}renderer.setRenderTarget(was);
   (function look(){if(dead||gone||!set||performance.now()-t0>6000)return done();for(const m of set){const p=renderer.properties.get(m).currentProgram;if(!p||p.isReady())set.delete(m)}if(set.size)setTimeout(look,10);else touch(t0,done)})()});
  function warm(){
   raf=0;if(warming)return;warming=true;if(due){due=false;take();apply()}surround();const now=[],later=[];scene.traverse(o=>{if(!o.material)return;let v=true;for(let p=o;p&&v;p=p.parent)v=p.visible;(v?now:later).push(o)});
   for(const o of now)for(const m of [].concat(o.material))for(const k of ['map','normalMap','roughnessMap','alphaMap','emissiveMap'])if(m[k]?.image)renderer.initTexture(m[k]);
   order(now).then(()=>{warming=false;if(dead||gone)return;ready=true;last=0;shadeNow=true;wake(600);
-   const left=[...new Map(later.map(o=>[[].concat(o.material).map(m=>m.uuid)+!!o.isInstancedMesh,o])).values()],more=()=>{if(dead||gone||!left.length)return;(seen?order([left.pop()]):Promise.resolve()).then(()=>setTimeout(more,seen?70:500))};setTimeout(more,1200)})}
+   const left=[...new Map(later.map(o=>[[].concat(o.material).map(m=>m.uuid)+!!o.isInstancedMesh,o])).values()],more=()=>{if(dead||gone||!left.length)return;(seen?order([left.pop()]):Promise.resolve()).then(()=>setTimeout(more,seen?70:500))};
+   /* Glass and its edges are only made when a step looks inside something. One of each is ordered here, so the first look inside does not stop the page. They are kept, or the chip would forget the shader. */
+   if(!spare){const g=new T.BoxGeometry,e=new T.LineSegments(g,new T.LineBasicMaterial({transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));spare=[new T.Mesh(g,glassInk()),new T.InstancedMesh(g,glassInk(),1),e];left.push(...spare)}
+   setTimeout(more,500)})}
  /** One frame at a time. While a frame runs raf is -1, so a wake() from inside it adds time but never books a second frame. */
  function frame(now){
   if(dead||gone||!seen){raf=tock=0;return}if(!ready){warm();return}const free=caughtUp(),waits=fences.length>0;if(tock)pace.screen(now-tock,waits);tock=now;if(waits)late=true;if(!free){raf=requestAnimationFrame(frame);return}raf=-1;try{turn(now)}catch(e){raf=0;throw e}
@@ -237,11 +241,13 @@ Rig.open=function(host,o={}){
 
  /* ---------- see through, take apart, hide ---------- */
  const clear=new Set;
+ /** The edges of the glass take the longest to work out. They come a few at a time, so the page never stands still for a whole cabinet. */
+ const bare=[];let lining=0;function line(){lining=0;const t0=performance.now();while(bare.length&&performance.now()-t0<5){if(dead||gone)return;const g=bare.shift(),eg=new T.EdgesGeometry(g.geometry,28),busy=eg.attributes.position.count>1400,e=new T.LineSegments(eg,new T.LineBasicMaterial({color:busy?'#39444b':'#8b99a1',transparent:true,opacity:g.material.uniforms.k.value*.42,depthWrite:false,blending:T.AdditiveBlending}));e.raycast=()=>{};e.userData.shell=true;e.renderOrder=6;g.add(e);g.userData.edge=e}wake();if(bare.length)lining=setTimeout(line,4)}
  function glass(list,on=true,ms=650,touch=false){
   for(const n of [].concat(list))on?clear.add(n):clear.delete(n);emit('clear',clear.size,ms);
   const all=[];for(const n of [].concat(list)){const p=part(n);if(!p)continue;p.traverse(m=>{if(m.isMesh&&!m.userData.shell&&!m.userData.flow&&nearest(m)===p&&(on||m.userData.pane))all.push(m)})}
   if(!all.length)return Promise.resolve();
-  for(const m of all){if(!m.userData.pane){const g=m.isInstancedMesh?new T.InstancedMesh(m.geometry,glassInk(),m.count):new T.Mesh(m.geometry,glassInk());if(m.isInstancedMesh)g.instanceMatrix=m.instanceMatrix;g.userData.shell=true;g.raycast=()=>{};g.renderOrder=6;g.visible=false;m.add(g);if(!m.isInstancedMesh&&m.geometry.attributes.position.count<9000){const eg=new T.EdgesGeometry(m.geometry,28),busy=eg.attributes.position.count>1400,e=new T.LineSegments(eg,new T.LineBasicMaterial({color:busy?'#39444b':'#8b99a1',transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));e.raycast=()=>{};e.userData.shell=true;e.renderOrder=6;g.add(e);g.userData.edge=e}m.userData.pane=g;m.userData.lit=m.castShadow}m.userData.pane.visible=true;m.userData.clear=on;m.layers[on&&touch?'enable':'disable'](25)}
+  for(const m of all){if(!m.userData.pane){const g=m.isInstancedMesh?new T.InstancedMesh(m.geometry,glassInk(),m.count):new T.Mesh(m.geometry,glassInk());if(m.isInstancedMesh)g.instanceMatrix=m.instanceMatrix;g.userData.shell=true;g.raycast=()=>{};g.renderOrder=6;g.visible=false;m.add(g);if(!m.isInstancedMesh&&m.geometry.attributes.position.count<9000)bare.push(g);m.userData.pane=g;m.userData.lit=m.castShadow}m.userData.pane.visible=true;m.userData.clear=on;m.layers[on&&touch?'enable':'disable'](25)}if(bare.length&&!lining)lining=setTimeout(line,0);
   const was=all.map(m=>m.userData.pane.material.uniforms.k.value);
   return go(ms,t=>{all.forEach((m,i)=>{const k=mix(was[i],on?1:0,t);m.userData.pane.material.uniforms.k.value=k;if(m.userData.pane.userData.edge)m.userData.pane.userData.edge.material.opacity=k*.42;const solid=k<.5;m.layers[solid?'enable':'disable'](0);m.castShadow=solid&&m.userData.lit;m.userData.pane.visible=k>.001})},'whole')}
  const nearest=m=>{while(m&&!m.userData.part)m=m.parent;return m};

@@ -116,7 +116,7 @@ python make_site.py
 
 ```sh
 python tests/all.py --quick     # the ones that need no browser, a few minutes
-python tests/all.py             # everything: 270 tests
+python tests/all.py             # everything: 295 tests
 ```
 
 The quick ones need Node. The rest also need [Playwright for Python](https://playwright.dev/python/) and Google Chrome.

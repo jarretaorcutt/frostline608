@@ -202,7 +202,7 @@ const deep=function(P){
    dig.append(...[under,cite(i,{src:m.src,skill,at:here(i,at),says:asked(m.q,m.a,m.c)+`<p>Why: ${T(m.why||'')}</p>`})].filter(Boolean));
    t.el.replaceWith(h('div','say',`<p>${T(m.q)}</p>`),why,dig);foot.querySelector('.onward')?.classList.remove('soft');P.fresh();P.fit();body.scrollTop=body.scrollHeight;if(had)why.focus({preventScroll:true});else P.speak(yes+' '+T(m.why||''));P.reveal(why,under||why)});
   const title=P.topic(`Step ${i+1} of ${L.stops.length}`,n?'Another question':'One more question');body.textContent='';card.classList.remove('tight');body.append(t.el);body.scrollTop=0;
-  foot.textContent='';foot.append(btn('back',svg('back')+`<span>${T('Back to the lesson')}</span>`,()=>less()));if(P.free()){const to=P.ahead();foot.append(btn('onward soft',T(to>=L.stops.length?'Finish':'Continue'),()=>P.go(to)))}
+  foot.textContent='';foot.append(btn('back',svg('back')+`<span>${T('Back to the lesson')}</span>`,()=>less()));const to=P.ahead(),free=P.free();foot.append(btn(free?'onward soft':'passby',T(to>=L.stops.length?'Finish':free?'Continue':'Next step'),()=>P.go(to)));
   P.fresh();title.focus({preventScroll:true});P.fit();P.seeCard();P.lay(at)}
  /** Back to the answered step, just as it was. */
  function less(o={}){

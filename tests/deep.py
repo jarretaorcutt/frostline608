@@ -165,7 +165,7 @@ def links():
     saved = lambda: p.evaluate('(JSON.parse(localStorage["frostline-play-1"]).cycle||{}).step')
     check(saved() == 7, 'following a link moved the saved place', saved())
     locked = p.evaluate('[...document.querySelectorAll(".play-bar button")].filter(b=>b.disabled).length')
-    check(locked == 5, 'the steps up to the saved place are not open', f'{locked} locked')
+    check(locked == 0, 'a step is locked, and every one should be open', f'{locked} locked')
     p.evaluate('void Rig.current.api.right()')
     p.wait_for_function('!Rig.current.busy&&!document.querySelector(".onward").disabled')
     check('8' in p.locator('.play-foot .onward').inner_text(), 'the button does not lead back to the saved place', p.locator('.play-foot .onward').inner_text())

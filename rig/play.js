@@ -51,7 +51,7 @@ const slug=t=>String(t).toLowerCase().replace(/<[^>]+>|['’]/g,'').replace(/&am
 const num=(v,d=0)=>{const [a,b]=(d<0?String(Math.round(v*10**d)/10**d):v.toFixed(d)).replace(/^-(?=0*\.?0*$)/,'').split('.');return a.replace(/^-/,'−').replace(/\B(?=(\d{3})+$)/g,',')+(b?'.'+b:'')};Rig.num=num;
 /** ?rush skips the reading pauses, so tests and pictures do not sit and wait. */
 const rush=/[?&]rush\b/.test(location.search);
-const ICON={back:'M15 5l-7 7 7 7',in:'M12 5v14M5 12h14',out:'M5 12h14',home:'M4 11l8-7 8 7M7 10v9h10v-9',full:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',next:'M5 6l6 6-6 6M13 6l6 6-6 6',dots:'M5.5 11.4a.6.6 0 100 1.2.6.6 0 000-1.2zM12 11.4a.6.6 0 100 1.2.6.6 0 000-1.2zM18.5 11.4a.6.6 0 100 1.2.6.6 0 000-1.2z',pause:'M8 5v14M16 5v14',go:'M7 4l13 8-13 8z',see:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z',air:'M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h8a3 3 0 11-3 3'},svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+const ICON={back:'M15 5l-7 7 7 7',in:'M12 5v14M5 12h14',out:'M5 12h14',home:'M4 11l8-7 8 7M7 10v9h10v-9',full:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',next:'M5 6l6 6-6 6M13 6l6 6-6 6',down:'M6 9l6 6 6-6',dots:'M5.5 11.4a.6.6 0 100 1.2.6.6 0 000-1.2zM12 11.4a.6.6 0 100 1.2.6.6 0 000-1.2zM18.5 11.4a.6.6 0 100 1.2.6.6 0 000-1.2z',pause:'M8 5v14M16 5v14',go:'M7 4l13 8-13 8z',see:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z',air:'M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h8a3 3 0 11-3 3'},svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
 /* Readings a system can show: label, value from the live model, digits, unit, side.
    Superheat and subcooling subtract the two numbers as shown, so what a student works out always matches. A machine that stands still has neither. */
 const gap=(n,a,b)=>n?Math.round(n[a])-Math.round(n[b]):undefined;Rig.gap=gap;
@@ -93,13 +93,13 @@ function open(host,L,first){
  const stage=h('div','play-stage'),pane=h('div','play-view'),room=h('div','play-room'),soon=h('p','play-wait',T('Loading the 3D lesson.'));pane.append(room);stage.append(pane);host.append(stage,soon);
  const rig=Rig.open(room,{look:L.look||'studio',label:T('3D view for {title}. Arrow keys turn it, plus and minus zoom, Home resets.',{title:T(L.title)}),wheel:'focus',canPoint:n=>!!n&&(task?.kind==='pick'||task?.kind==='order'||free())});
  if(!rig){host.classList.remove('on','framed');host.classList.add('off');host.innerHTML=`<p class="play-none">${T(document.getElementById('flat')?'Your browser cannot show the 3D version of this lesson. The written lesson below teaches the same things, and the deeper page of each step is under it.':'Your browser cannot show the 3D version of this lesson. The written lesson below teaches the same things.')}</p>`;return null}
- const top=h('div','play-top'),bar=h('ol','play-bar'),card=h('div','play-card'),tools=h('div','play-tools'),reads=h('dl','play-reads'),cap=h('p','play-tell'),live=h('p','play-live'),low=h('div','play-low'),hint=h('p','play-hint',T(matchMedia('(pointer:coarse)').matches?'Drag to turn. Pinch to zoom.':'Drag to turn. Scroll to zoom.')),place=h('span','play-at');rig.host=stage;   // what a lesson puts next to the picture goes after all of it
- bar.setAttribute('aria-label',T('Steps'));cap.setAttribute('aria-live','polite');live.setAttribute('aria-live','polite');cap.hidden=true;reads.hidden=true;place.setAttribute('aria-hidden','true');top.append(h('p','play-name',T(L.title)),place,bar);low.append(reads,cap);
+ const top=h('div','play-top'),bar=h('ol','play-bar'),card=h('div','play-card'),tools=h('div','play-tools'),reads=h('dl','play-reads'),cap=h('p','play-tell'),live=h('p','play-live'),low=h('div','play-low'),hint=h('p','play-hint',T(matchMedia('(pointer:coarse)').matches?'Drag to turn. Pinch to zoom.':'Drag to turn. Scroll to zoom.')),place=btn('play-at',`<span class="at"></span><span class="all">${T('All steps')}</span>`+svg('down'),()=>steps.open?steps.shut(true):steps.all()),menu=h('div','play-steps');rig.host=stage;   // what a lesson puts next to the picture goes after all of it
+ bar.setAttribute('aria-label',T('Steps'));cap.setAttribute('aria-live','polite');live.setAttribute('aria-live','polite');cap.hidden=true;reads.hidden=true;menu.hidden=true;menu.id='steps-'+(++knobs);place.setAttribute('aria-controls',menu.id);place.setAttribute('aria-expanded','false');top.append(h('p','play-name',T(L.title)),place,bar,menu);low.append(reads,cap);
  pane.append(hint);stage.append(top,tools,low);host.append(card,live);   // what lies on the picture stays with it when a phone scrolls the card
  /* Listeners on things that outlive this lesson. They go when the picture goes, because the bench puts one lesson after another on the same page. */
  const tidy=[],hear=(on,e,f,o)=>{on.addEventListener(e,f,o);tidy.push(()=>on.removeEventListener(e,f,o))};rig.on('close',()=>{++run;hold();deep?.leave();for(const f of tidy.splice(0))f();if(host.contains(stage)){host.classList.remove('framed','told','few');for(const k of ['--pic','--full'])host.style.removeProperty(k)}});
  const up=rig.on('frame',()=>{up();soon.remove()});
- const saved=store.get(KEY)[L.slug]||{},score=L.stops.map(()=>null),ends=[];let at=-1,run=0,task=null,auto=!rig.calm&&store.get(KEY).auto!==false,timer=null,seen=0,state={},done=saved.done||false;
+ const saved=store.get(KEY)[L.slug]||{},score=L.stops.map(()=>null),ends=[];let at=-1,run=0,task=null,auto=!rig.calm&&store.get(KEY).auto!==false,timer=null,state={},done=saved.done||false;
  const free=()=>!task||task.solved;
  /* ---------- what is remembered ---------- */
  const kind=/^bench/.test(L.slug)?'bench':'lesson',idOf=i=>L.slug+'/'+slug(L.stops[i].title),extra=i=>window.Extra?.[L.slug]?.stops?.[L.stops[i]?.title];let rec=null;
@@ -119,7 +119,7 @@ function open(host,L,first){
  /** A wrong answer counts at once. Who closes the page before the right one comes back to this step, or they would never read the reason. */
  const halfway=()=>{if(over||drill)return;const d=store.get(KEY);d[L.slug]={...d[L.slug],half:at};store.put(KEY,d)};
  /** Someone who opens one step of a lesson they finished wants that step, not the whole lesson again. */
- const again=()=>{const t=Rec?.tries?.({kind,ref:L.slug}).filter(t=>!t.open&&!t.left&&t.items.length).pop();begin(true);show(t?.items);result=t?{first:t.right,of:t.done}:Number.isFinite(saved.first)?{first:saved.first,of:saved.of}:null;const l=missed('left');for(const i of missed('all'))if(!l.includes(i))score[i]=true;seen=many-1};
+ const again=()=>{const t=Rec?.tries?.({kind,ref:L.slug}).filter(t=>!t.open&&!t.left&&t.items.length).pop();begin(true);show(t?.items);result=t?{first:t.right,of:t.done}:Number.isFinite(saved.first)?{first:saved.first,of:saved.of}:null;const l=missed('left');for(const i of missed('all'))if(!l.includes(i))score[i]=true};
  rec=Rec?.open?.(kind,L.slug)||null;const was=rec?.data;if(was){show(was.items);if(was.old)known=Math.min(was.place?.step||0,many-1)}else begin();
  const shout=(k,detail)=>host.dispatchEvent(new CustomEvent('play:'+k,{bubbles:true,detail})),answer=a=>{rec?.answer(a);shout('answer',a)};
  const c={rig,data:{},L,get step(){return at},
@@ -239,20 +239,38 @@ function open(host,L,first){
 
  /* ---------- the card ---------- */
  const head=h('div','play-head'),body=h('div','play-body'),foot=h('div','play-foot');card.append(head,body,foot);let titleEl;
- function paintBar(){bar.textContent='';place.textContent=at<0?'':T(`Step ${at+1} of ${many}`);L.stops.forEach((s,i)=>{const li=h('li'),b=btn(score[i]===true?'first':score[i]===false?'later':'',`<span>${i+1}</span>`,()=>go(i));b.disabled=i>seen&&score[i]===null&&i!==at;b.setAttribute('aria-label',T(`Step ${i+1} of ${L.stops.length}`)+': '+T(s.title)+(score[i]===null?'':', '+T('finished')));if(i===at)b.setAttribute('aria-current','step');li.append(b);bar.append(li)})}
+ function paintBar(){bar.textContent='';place.hidden=at<0;place.firstChild.textContent=T(`Step ${at+1} of ${many}`);place.setAttribute('aria-label',T('All steps'));L.stops.forEach((s,i)=>{const li=h('li'),b=btn(mark(i),`<span>${i+1}</span>`,()=>jump(i));b.setAttribute('aria-label',T(`Step ${i+1} of ${L.stops.length}`)+': '+T(s.title)+(score[i]===null?'':', '+T('finished')));if(i===at)b.setAttribute('aria-current','step');li.append(b);bar.append(li)})}
+ const mark=i=>score[i]===true?'first':score[i]===false?'later':'';
+ /** Straight to a step, or to its deeper page or one of its follow-up questions. Every step is open from the start: looking around is free, and only an answer counts. */
+ function jump(i,part,n){
+  steps.shut();const show=part&&(()=>part==='deeper'?deep.open(i):deep.more(i,n)),here=i===at&&!ended;if(here&&show)return show();if(here&&deep?.away)return deep.shut();go(i,show,{fast:show?300:700})}
+ /* The menu under the strip. With a mouse, a step shows what it holds when the pointer rests on it. "All steps" shows the whole lesson, also for the keyboard and for a finger. */
+ const steps=(()=>{
+  let one=-1,off=-1,wait=0;const row=i=>{const x=extra(i),s=L.stops[i],g=h('div','step-row'+(i===at?' now':'')),b=btn('step-go '+mark(i),`<i>${i+1}</i><span>${T(s.title)}</span>`,()=>jump(i));if(i===at)b.setAttribute('aria-current','step');if(score[i]!==null)b.setAttribute('aria-label',`${i+1}. ${T(s.title)}, ${T('finished')}`);g.append(b);
+   if(deep&&x?.deep)g.append(btn('step-part','<span>'+T('Go deeper')+'</span>',()=>jump(i,'deeper')));if(deep)(x?.more||[]).forEach((m,n)=>g.append(btn('step-part'+(dug.has(idOf(i)+'/more-'+(n+1))?' had':''),'<span>'+T(n?'Another question':'One more question')+'</span>',()=>jump(i,'more',n))));return g};
+  const self={open:false,
+   put(rows,whole){clearTimeout(wait);touched=true;hold();menu.textContent='';menu.classList.toggle('whole',whole);menu.append(...rows);menu.hidden=false;self.open=whole;place.setAttribute('aria-expanded',whole)},
+   all(){one=-1;menu.style.left='';self.put(L.stops.map((s,i)=>row(i)),true);const b=menu.querySelector('[aria-current]')||menu.querySelector('button');b.focus({preventScroll:true});menu.scrollTop=b.parentElement.offsetTop-60},
+   peek(i,li){if(self.open||one===i||off===i)return;clearTimeout(wait);wait=setTimeout(()=>{one=i;self.put([row(i)],false);const w=top.clientWidth;menu.style.left=Math.max(0,Math.min(li.offsetLeft-8,w-menu.offsetWidth))+'px'},one<0?140:40)},
+   away(){off=-1;if(self.open)return;clearTimeout(wait);wait=setTimeout(()=>self.shut(),260)},
+   shut(back){clearTimeout(wait);off=one;one=-1;if(menu.hidden)return;const had=menu.contains(document.activeElement);menu.hidden=true;self.open=false;place.setAttribute('aria-expanded','false');if(back||had)place.focus({preventScroll:true})}};
+  bar.addEventListener('pointerover',e=>{const li=e.target.closest('li');if(li&&e.pointerType==='mouse')self.peek([...bar.children].indexOf(li),li)});for(const e of [bar,menu]){e.addEventListener('pointerleave',v=>v.pointerType==='mouse'&&self.away())}menu.addEventListener('pointerenter',()=>clearTimeout(wait));
+  hear(document,'pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!place.contains(e.target)&&!bar.contains(e.target))self.shut()},true);
+  hear(document,'keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented||menu.hidden)return;e.preventDefault();self.shut(self.open)});
+  menu.addEventListener('focusout',e=>{if(self.open&&e.relatedTarget&&!menu.contains(e.relatedTarget)&&e.relatedTarget!==place)self.shut()});return self})();
  const words=t=>t.replace(/<[^>]+>/g,' ').split(/\s+/).length;
  /* touched: they did something after the answer, so nothing moves on by itself. review: this step was answered before. watch: waits until the reason is really on the screen. */
  let touched=false,review=false,watch=null;
  function hold(){clearTimeout(timer);timer=null;watch?.disconnect();watch=null;foot.querySelector('.onward')?.classList.remove('count')}
  let feet={};
- /** The three buttons under the card. They are built once and then only change, so a finger or the keyboard that rests on Continue keeps its place while an answer plays out. */
+ /** The buttons under the card. While a question is open, Next step stands where Continue will be: a way past it that counts as no answer. They are built once and then only change, so a finger or the keyboard that rests on Continue keeps its place while an answer plays out. */
  function footer(ready,ms){
-  hold();const to=ahead();let {back,mid,n}=feet;
+  hold();const to=ahead();let {back,mid,skip,n}=feet;
   if(n?.parentElement!==foot||feet.review!==review){
-   foot.textContent='';back=btn('back',svg('back')+`<span>${T('Back')}</span>`,()=>go(at-1));n=btn('onward','',()=>{hold();go(ahead())});fresh();
+   foot.textContent='';back=btn('back',svg('back')+`<span>${T('Back')}</span>`,()=>go(at-1));skip=btn('passby','',()=>go(ahead(),null,{fast:800}));n=btn('onward','',()=>{hold();go(ahead())});fresh();
    if(review)mid=btn('auto again',T('Try it again'),()=>go(at,undefined,{ask:true}));else{mid=btn('auto',T('Auto next'),()=>setAuto(!auto));mid.title=T('Move on by itself after each answer');mid.setAttribute('aria-label',mid.title)}
-   foot.append(back,mid,n);feet={back,mid,n,review}}
-  const say=to>at+1&&to<many&&linked?T('Go to step {n}',{n:to+1}):T(to>=many?'Finish':'Continue');if(n.textContent!==say)n.textContent=say;if(!review)mid.setAttribute('aria-pressed',auto);
+   foot.append(back,mid,skip,n);feet={back,mid,skip,n,review}}
+  const say=to>at+1&&to<many&&linked?T('Go to step {n}',{n:to+1}):T(to>=many?'Finish':'Continue');if(n.textContent!==say)n.textContent=say;const by=T(to>=many?'Finish':'Next step');if(skip.textContent!==by)skip.textContent=by;if(!review)mid.setAttribute('aria-pressed',auto);
   back.disabled=at<=0;if(n.disabled===!!ready)fresh();n.disabled=!ready;host.classList.toggle('told',!!ready);if(ready&&ms&&auto&&!touched)count(n,ms);return n}
  /** Move on by itself, but only after the reason and the row under it have been on the screen long enough to read. */
  function count(n,ms){
@@ -306,20 +324,20 @@ function open(host,L,first){
   if(i<0)return;const call=++calls;hold();
   // Someone who moves on while an answer is still playing gets its end at once, out of sight, so no tool stays lying around.
   if(c.busy&&!deep?.away&&!quietly){const at=rig.view();leaving=true;setSwift(true);await Promise.race([playing,nap(700)]);setSwift(false);leaving=false;if(call!==calls)return;rig.jump(at)}
-  const had=card.contains(document.activeElement)||bar.contains(document.activeElement),prev=at,cut=deep?.leave()||c.busy;c.busy=quietly=false;setSwift(false);linked=!!how.link;if(i>=many)return finish();
+  const had=card.contains(document.activeElement)||bar.contains(document.activeElement),prev=at,cut=deep?.leave()||c.busy||!free();c.busy=quietly=false;setSwift(false);linked=!!how.link;if(i>=many)return finish();
   told=()=>{};const onward=i===at+1&&at>=0&&!linked;if(done&&!over&&!onward&&i>0&&!rec?.data.items.length)again();if(over&&!drill)begin(true);if(drill)hunt=missed('all').includes(i);
-  const id=++run,s=L.stops[i],here=rig.view();review=!how.ask&&score[i]!==null&&!(drill&&missed('left').includes(i));ended=false;at=i;if(window.T)window.T.at=`${L.slug}: ${s.title}`;if(i<=seen+1)seen=Math.max(seen,i);undo();rig.stop();c.tell('');rig.mark('good',[]);rig.mark('bad',[]);rig.mark('want',[]);
+  const id=++run,s=L.stops[i],here=rig.view();review=!how.ask&&score[i]!==null&&!(drill&&missed('left').includes(i));ended=false;at=i;if(window.T)window.T.at=`${L.slug}: ${s.title}`;undo();rig.stop();c.tell('');rig.mark('good',[]);rig.mark('bad',[]);rig.mark('want',[]);
   Object.assign(c,guard(id));for(const t of c._t||[])t.remove();c._t=[];if(review)setSwift(true);
   drawing=true;spoke=false;before=null;blind.clear();state.tags={};away=packed();host.classList.remove('told');
-  // Someone who moves on before an answer has played out left the machine halfway. Then everything is set, not only what changes.
+  // Someone who moves on before an answer, or before it has played out, left the machine halfway. Then everything is set, not only what changes.
   const next=onward&&!cut&&!review?{only:null,...s.scene}:{open:false,xray:false,air:false,read:[],only:null,...sum(i)};if(due)next.set={...due,...next.set};due=null;
   for(const k in tags)if(!next.tags?.[k]){tags[k].remove();delete tags[k]}apply(next,onward&&!cut&&!review?undefined:500);
   if(!linked){keep();if(!put&&asked(location.hash))write('')}shout('step',{step:i,id:idOf(i)});   // the # has done its work once they move on by themselves
-  const begun=s.start?.(c);quiet(begun);fill();begun?.then?.(()=>{if(id===run)fill()},()=>{});paintBar();task=make(s);topic(`Step ${i+1} of ${many}`,s.title);card.classList.remove('tight','bare','lean','fine');body.textContent='';if(!i&&kind==='lesson')body.append(h('p','realWarn',T(WARN)));/* the bench has it above the picture */body.append(h('div','say',text(s.say,c)));if(task){body.append(task.el);task.el.hidden=review}else body.append(...list(deep?.after(i)));
+  const begun=s.start?.(c);quiet(begun);fill();begun?.then?.(()=>{if(id===run)fill()},()=>{});paintBar();task=make(s);topic(`Step ${i+1} of ${many}`,s.title);card.classList.remove('tight','bare','lean','fine');body.textContent='';if(!i&&kind==='lesson')body.append(h('p','realWarn',T(document.body.dataset.warn||WARN)));/* the bench has it above the picture */body.append(h('div','say',text(s.say,c)));if(task){body.append(task.el);task.el.hidden=review}else body.append(...list(deep?.after(i)));
   if(task&&!review){blind=secrets(s);fill()}fresh();footer(!task||review);if(had||onward||linked)titleEl.focus({preventScroll:true});card.scrollTop=0;body.scrollTop=0;
   const top=(!wide.matches||innerHeight<=500)&&prev>=0;if(top)home=true;drawing=false;if(!fit())layout();
   if(top)host.scrollIntoView({block:'start',behavior:rig.calm?'auto':'smooth'});else if(prev>=0)backUp();
-  quiet((async()=>{await c.fly(frame(s.view||L.view));s.arrive?.(c);fill();task?.arrive?.();if(review&&!await recall(id,here))return go(i,then,{...how,ask:true});then?.();if(!task&&s.play&&!deep?.away)act(s,id)})())}
+  quiet((async()=>{await c.fly(frame(s.view||L.view),how.fast??(onward&&!cut?undefined:800));s.arrive?.(c);fill();task?.arrive?.();if(review&&!await recall(id,here))return go(i,then,{...how,ask:true});then?.();if(!task&&s.play&&!deep?.away)act(s,id)})())}
  /** Play out what a step shows, then `after`. busy until it is over. */
  function act(s,id,after){const ends={};c.busy=true;playing=quiet((async()=>{try{if(s.play)await s.play(only(id,ends))}catch(e){if(e===STOP||id!==run)throw e;console.error(e)}due=ends.back?.()||due;c.busy=false;fill();if(!leaving)after?.()})())}
  /** A step they answered before. The machine does it all again at once, out of sight, so it stands as it did when they read the reason. False when it could not, and then the question is asked again. */
@@ -342,7 +360,7 @@ function open(host,L,first){
   told=()=>{if(id===run)show()};
   if(!plays){if(!(again&&s.play))show();/* else the numbers in the reason are not there yet: act() below puts it up when the machine stands at its end */if(!again){if(had)box.focus({preventScroll:true});else speak(yes+' '+why());backUp()}look()}
   else{
-   const w=h('div','watch',`<span>${T('Watch the machine.')}</span>`);w.append(btn('',T('Show me why'),async()=>{await settle();if(id!==run)return;told();if(box.isConnected){box.focus({preventScroll:true});look(true)}}));box.append(w);
+   const w=h('div','watch',`<span>${T(L.watch||'Watch the machine.')}</span>`);w.append(btn('',T('Show me why'),async()=>{await settle();if(id!==run)return;told();if(box.isConnected){box.focus({preventScroll:true});look(true)}}));box.append(w);
    footer(false);fit();if(had)box.focus({preventScroll:true});speak(yes);if(!wide.matches){home=true;by(soonAt().up);seeCard()}else backUp()}
   act(s,id,()=>{const was=read;told();if(again)return;if(plays&&!deep?.away&&!was){speak(why());if(had&&document.activeElement===document.body)box.focus({preventScroll:true})}look();if(!deep?.on)footer(true,1600+words(why())*260)})}
  /** Build the control for whatever the stop asks. `recall` answers it again without a word, for a step that was answered before. */
@@ -393,18 +411,20 @@ function open(host,L,first){
  /** Every step has its answer, so the lesson has its score, even for someone who closes the page now. */
  function seal(){over=done=true;rec?.end();const l=score.filter(v=>v!==null),r=result={first:l.filter(Boolean).length,of:l.length},d=store.get(KEY);d[L.slug]={step:0,done:true,...r};store.put(KEY,d);const p=store.get(COURSE);p[L.slug]=Math.max(p[L.slug]||0,1);store.put(COURSE,p);dispatchEvent(new Event('pageshow'));shout('end',r)}
  const visit=l=>{if(!l.length)return;const g=h('div','answers');for(const i of l)g.append(btn('',T(L.stops[i].title),()=>go(i,undefined,{ask:true})));body.append(g)};
- const restart=()=>{score.fill(null);dug.clear();ends.length=0;seen=0;result=null;begin();go(0)};
+ const restart=()=>{score.fill(null);dug.clear();ends.length=0;result=null;begin();go(0)};
+ /** The way to the next lesson of the course, when there is one. */
+ const nextLesson=cls=>{const nx=document.querySelector('.turns a:last-child');if(!nx||!/\.html$/.test(nx.getAttribute('href'))||L.next===false)return;const a=h('a',cls,T('Next lesson'));a.href=nx.getAttribute('href');foot.append(a)};
  function finish(){
   if(!over&&!left().length)seal();++run;hold();undo();c.tell('');for(const k in tags){tags[k].remove();delete tags[k]}for(const t of c._t||[])t.remove();c._t=[];if(due){c.sys?.set(due,600);due=null}blind.clear();host.classList.add('told');home=true;review=false;ended=true;touched=true;fresh();card.classList.remove('tight','bare','lean','fine');foot.textContent='';task=null;const l=left();
   if(!over){   // They came in at the middle, so some steps are still waiting.
-   gaps=true;seen=many-1;topic('Not finished yet',l.length===1?'One step has no answer yet':`${l.length} steps have no answer yet`);body.innerHTML=`<p class="say">${T('The lesson is finished, with a score, when every step has an answer. What you answered so far is kept.')}</p>`;visit(l);
-   foot.append(btn('onward',T('Go to step {n}',{n:l[0]+1}),()=>go(l[0])));paintBar();titleEl.focus({preventScroll:true});fit();seeCard();return}
+   gaps=true;topic('Not finished yet',l.length===1?'One step has no answer yet':`${l.length} steps have no answer yet`);body.innerHTML=`<p class="say">${T('The lesson is finished, with a score, when every step has an answer. What you answered so far is kept.')}</p>`;visit(l);
+   nextLesson('words');foot.append(btn('onward',T('Go to step {n}',{n:l[0]+1}),()=>go(l[0])));paintBar();titleEl.focus({preventScroll:true});fit();seeCard();return}
   if(drill&&rec?.data.items.some(x=>stepOf(x.id)>=0)){   // They came back for single steps, and answered at least one.
    const all=missed('all').length,rest=missed('left'),best=Rec?.tries?.({kind,ref:L.slug}).filter(t=>!t.open&&!t.left).pop()?.score;topic('Practice',!all?'That was practice':rest.length?'Getting there':'Every miss is fixed');
    body.innerHTML=(all?`<p class="tallyPlay">${T('<b>{n} of {of}</b> missed steps fixed',{n:all-rest.length,of:all})}</p>`:'')+(Number.isFinite(best)?`<p class="say">${T('Practice does not change your lesson score. It is still {n}%. For a new score, go through the whole lesson again.',{n:best})}</p>`:'');
    if(rest.length)body.append(h('p','play-do',T('Still to fix')));visit(rest)}
-  else{topic('Lesson finished',L.done||'You ran the whole thing.');body.innerHTML=(result?`<p class="tallyPlay">${T(`<b>${result.first} of ${result.of}</b> on the first try`)}</p>`:'')+text(L.end,c)+`<p class="realWarn">${T(WARN)}</p>`;const miss=score.map((v,i)=>v===false?i:-1).filter(i=>i>=0);if(miss.length)body.append(h('p','play-do',T('Worth another look')));visit(miss)}
-  body.append(...list(deep?.pages()),h('p','say',T('Now it is yours. Turn it, zoom in, and tap any part to see what it is.')));const go2=[...document.querySelectorAll('.shop a')].map(x=>{const a=h('a','',T(x.textContent));a.href=x.href;return a});if(go2.length){const p=h('p','say',T('Now do it on a real one, with your teacher. Lab sheet:')+' ');go2.forEach((a,i)=>p.append(i?', ':'',a));body.append(p)}Rec?.after?.(body,{kind,ref:L.slug});foot.append(btn('back words',T('Start over'),restart));const nx=document.querySelector('.turns a:last-child');if(nx&&/\.html$/.test(nx.getAttribute('href'))&&L.next!==false){const a=h('a','onward',T('Next lesson'));a.href=nx.getAttribute('href');foot.append(a)}
+  else{topic('Lesson finished',L.done||'You ran the whole thing.');body.innerHTML=(result?`<p class="tallyPlay">${T(`<b>${result.first} of ${result.of}</b> on the first try`)}</p>`:'')+text(L.end,c)+`<p class="realWarn">${T(document.body.dataset.warn||WARN)}</p>`;const miss=score.map((v,i)=>v===false?i:-1).filter(i=>i>=0);if(miss.length)body.append(h('p','play-do',T('Worth another look')));visit(miss)}
+  body.append(...list(deep?.pages()),h('p','say',T('Now it is yours. Turn it, zoom in, and tap any part to see what it is.')));const go2=[...document.querySelectorAll('.shop a')].map(x=>{const a=h('a','',T(x.textContent));a.href=x.href;return a});if(go2.length){const p=h('p','say',T('Now do it on a real one, with your teacher. Lab sheet:')+' ');go2.forEach((a,i)=>p.append(i?', ':'',a));body.append(p)}Rec?.after?.(body,{kind,ref:L.slug});foot.append(btn('back words',T('Start over'),restart));nextLesson('onward');
   paintBar();titleEl.focus({preventScroll:true});body.scrollTop=0;fit();seeCard();rig.fly(view(L.view)||{part:rig.world,yaw:-20,pitch:14})}
 
  /** What the second page and the follow-up questions work with (rig/deep.js). */
@@ -413,8 +433,8 @@ function open(host,L,first){
   halt(){const was=!!c.busy;++run;rig.stop();c.busy=false;Object.assign(c,guard(run));c.tell('');if(was)told();return was},solo:()=>only(run)}):null;
 
  L.build(c);c.sys?.on?.('change',n=>fill(n));c.api={go,finish,score,find,deep,settle,get task(){return task},right:()=>task?.solve?task.solve():task?.pass()};if(store.get(KEY).still??rig.calm)rig.pause(true);/* what they chose in the last lesson counts here too */paintTools();if(!seat())layout();rig.jump(view(L.view)||{part:rig.world,yaw:-20,pitch:14});
- // The step to go on from is in the open try. The older note in this browser counts only when there is no such try. Someone who finished this lesson before can open any step.
- const half=asks[saved.half]&&score[saved.half]===false?saved.half:null,stop=half??from(Math.max(0,Math.min(many-1,Math.floor(+(was?was.place?.step:saved.done?0:saved.step)||0))));seen=Math.max(done?many-1:0,stop,score.reduce((a,v,i)=>v===null?a:i,0));
+ // The step to go on from is in the open try. The older note in this browser counts only when there is no such try.
+ const half=asks[saved.half]&&score[saved.half]===false?saved.half:null,stop=half??from(Math.max(0,Math.min(many-1,Math.floor(+(was?was.place?.step:saved.done?0:saved.step)||0))));
  if(first&&find(first)){c.linked=true;return c}
  if(was?was.items.length||stop:stop){topic('Welcome back','Pick up where you left off?');body.innerHTML=`<p class="say">${T('You stopped at step {n}: {title}.',{n:stop+1,title:T(L.stops[stop].title)}).replace(/([?!.])\.$/,'$1')}</p>`;foot.textContent='';host.classList.add('told');foot.append(btn('back words',T('Start over'),restart),btn('onward',T('Continue'),()=>go(stop,undefined,half===null?{}:{ask:true})));paintBar();fit()}else go(0);
  return c}
