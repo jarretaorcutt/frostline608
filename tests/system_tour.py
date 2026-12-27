@@ -121,6 +121,7 @@ with sync_playwright() as p:
             check(g.evaluate('document.activeElement.closest(".tour-card")!==null'), 'Tab stays in the card')
         g.keyboard.press('Enter')
         check(g.evaluate('FrostlineTour.step') == 'view', 'Enter on Next goes to the next step')
+        g.wait_for_function("document.getElementById('tour-say').textContent!==''")   # the words come a moment after the step
         check(g.inner_text('#tour-say') != '', 'each step is announced')
         g.keyboard.press('Escape')
         check(not g.evaluate('FrostlineTour.open'), 'Escape closes it')

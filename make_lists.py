@@ -110,6 +110,17 @@ def behind(M, home):
     return spots, named
 
 
+def idle(M):
+    """The sources nobody has read and nothing on the site uses. They stay in src/sources.json as notes to ourselves, and no page or search shows them."""
+    have, home = all_sources(M)
+    spots, named = behind(M, home)
+    # Some files name a source by its id or by its address and not in a list of their own: the library, the towns, the lab planner, the simulator.
+    text = ''.join(f.read_text('utf8') for f in [M.ROOT / n for n in ('src/library.json', 'src/skills.json', 'src/exam/bank.json', 'system/places.js', 'references.js')] + sorted((M.ROOT / 'studio/data').glob('*.json')))
+    there = {bare(u) for u in re.findall(r'https?://[^\s"\'<>`\\]+', text)}
+    return {k for k, s in have.items() if not s.get('opened') and k not in spots and k not in named and f'"{k}"' not in text
+            and not any(bare(u) in there for u in [s.get('url'), *s.get('more', [])] if u)}
+
+
 def cites_in(x):
     """The sources one file of src/extra names, in order."""
     out = []
@@ -131,7 +142,7 @@ def source_row(M, key, s, spots):
     pages = spots.get(key, [])
     links = ', '.join(f'<a href="{h}">{escape(n)}</a>' for n, h in pages[:4]) + (f' and {len(pages) - 4} more' if len(pages) > 4 else '')
     links = f'<p class="lsAt">Behind: {links}</p>' if pages else ''
-    read = f'Read {day(s["opened"])}' if s.get('opened') else '<em>Not read by us yet</em>'
+    read = f'Read {day(s["opened"])}' if s.get('opened') else '<em>Further reading: open it to learn more</em>'
     return f'<li id="{key}" data-k="{"read" if s.get("opened") else "not"}">{title}{note}<p class="by">{by}. {read}.</p>{links}</li>'
 
 
@@ -143,21 +154,18 @@ def count(M):
 def sources_page(M):
     have, home = all_sources(M)
     spots, named = behind(M, home)
+    for k in idle(M):
+        del have[k]
     read = sum(bool(s.get('opened')) for s in have.values())
     law = [s for s in have.values() if s['kind'] == 'law']
     lost = sorted({s['kind'] for s in have.values()} - {k for k, *_ in KINDS})
     assert not lost, f'src/sources.json: make_lists.py has no drawer for the kind {lost}'
-    # What nobody has read and nothing on the site points to is a lead, not a source. It stands apart, in the last drawer.
-    leads = {k for k, s in have.items() if not s.get('opened') and k not in spots and k not in named}
     drawers = []
     for kind, name, say in KINDS:
-        mine = sorted((k for k, s in have.items() if s['kind'] == kind and k not in leads), key=lambda k: natural(have[k]['title'] if kind in ('law', 'book') else have[k]['by'] + ' ' + have[k]['title']))
+        mine = sorted((k for k, s in have.items() if s['kind'] == kind), key=lambda k: natural(have[k]['title'] if kind in ('law', 'book') else have[k]['by'] + ' ' + have[k]['title']))
         if mine:
             drawers.append(drawer('kind-' + kind, name, say, [source_row(M, k, have[k], spots) for k in mine]))
-    if leads:
-        drawers.append(drawer('leads', 'Further leads, not checked', 'We have not read these, and no question, step or skill names them. A few stand behind a number in Design the System, such as the rain in a city. Open one before you lean on it.',
-                              [source_row(M, k, have[k], spots) for k in sorted(leads, key=lambda k: natural(have[k]['by'] + ' ' + have[k]['title']))]))
-    listed = len(have) - len(leads)
+    listed = len(have)
     good = sum(bool(have[k].get('opened')) for k in named)
     body = f"""<body class="hub lists">
 {M.bar('sources.html')}
@@ -173,12 +181,12 @@ def sources_page(M):
 <li><b>We go to the rule itself.</b> For a law we read the text of the law, not somebody’s summary of it. We have read {sum(bool(s.get('opened')) for s in law)} of the {len(law)} laws on this list that way.</li>
 <li><b>We work the numbers out again.</b> Refrigerant pressures and temperatures are checked with <a href="#coolprop">CoolProp</a>, an open library that scientists use.</li>
 <li><b>We draw claims at random.</b> On December 24, 2026 we checked 80 claims from the exam, the lessons and the deeper pages. 76 held. In the other four, the source we had named did not say it, or the page number was off. Those four are corrected. For some of the 76 we could not open the page itself that day, so we relied on a saved copy, a second source or our own notes.</li>
-<li><b>We say what we have not read.</b> We have opened and read {read:,} of the {listed:,} sources in the drawers below ourselves. The rest are marked <em>Not read by us yet</em>. We know them from a search result or from another page that quotes them, so open one before you lean on it. {len(leads):,} more have a drawer of their own at the end: we have not read them, and no question, step or skill names them.</li>
+<li><b>We mark what we have read.</b> We have opened and read {read:,} of the {listed:,} sources below ourselves, and each one shows the day. The rest are marked <em>Further reading</em>. We know those from a search result or from another page that quotes them. Open one to learn more.</li>
 </ol>
 <p class="fine">Frostline was built with AI-assisted development, and AI helped with this checking too. That is one more reason to look things up yourself. On a real job, the equipment’s own manual and your local code come first.</p>
 </section>
 <section class="lsList" aria-labelledby="list"><h2 class="sr" id="list">All sources</h2>
-{find_box('Find a source', 'leak repair, Trane, 40 CFR 82.156', [('', 'All'), ('read', 'Read by us'), ('not', 'Not read yet')])}
+{find_box('Find a source', 'leak repair, Trane, 40 CFR 82.156', [('', 'All'), ('read', 'Read by us'), ('not', 'Further reading')])}
 <div class="lsGroups">{''.join(drawers)}</div>
 <p class="fine">Looking for a book to start with? <a href="library.html">The library</a> sorts the best ones by the question you have.</p>
 </section>

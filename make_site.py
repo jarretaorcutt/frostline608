@@ -152,7 +152,8 @@ def extra_data():
         write('skills.data.js', MADE.format('skills.json') + f'window.Strands={{...window.Strands,...{small(STRANDS)}}};\nwindow.Skills={{...window.Skills,...{small(SKILLS)}}};\n'
               + (f'window.Assign={small({k: " ".join(v) for k, v in by_skill.items()})};\n' if by_skill else '') + (f'window.Standards={small(outside)};\n' if outside else ''))   # each skill once, with the ids it is asked in
     if CITED:
-        write('sources.data.js', MADE.format('sources.json') + f'window.Sources={{...window.Sources,...{small({k: {**cited(k), **({"opened": c["opened"]} if c.get("opened") else {})} for k, c in CITED.items()})}}};\n')
+        idle = make_lists.idle(sys.modules[__name__])   # what no page shows, the search does not offer
+        write('sources.data.js', MADE.format('sources.json') + f'window.Sources={{...window.Sources,...{small({k: {**cited(k), **({"opened": c["opened"]} if c.get("opened") else {})} for k, c in CITED.items() if k not in idle})}}};\n')
     bare = sorted(k for k in CITED if not cited(k).get('url'))
     if bare:
         print(f'src/sources.json: no link for {", ".join(bare)}. Every source has to have one. Add "url", or "also": ["library:..."] for a book on our library page.')

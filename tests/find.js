@@ -492,6 +492,8 @@ for(const t of ['454b 330 psi','410 psi','22 psi','r22 dew point','r410a pressur
 // The sources join the list when the panel is open. Nobody else's document may stand above ours for the same words, and every score is a number.
 load('sources.data.js');const papers=Object.values(global.Sources),before=L.size;F.learn('source',papers.map(s=>`${String(s.short||s.title).replace(/[|\n]/g,' ')}||sources.html|||`),papers.map((s,i)=>[i,`${s.short||''} ${s.title}`,0]));
 for(const q of [...SEARCHES.split('\n').map(l=>/^([^#].*?) [>~] /.exec(l)?.[1]).filter(Boolean),'superheat','boiler','capacitor','txv','thermostat','smell gas']){const h=F.search(q);if(h.some(x=>'score' in x&&!Number.isFinite(x.score)))fail(`"${q}" gives a hit without a score`);if(h[0]?.k==='source')fail(`"${q}" opens with a source: ${h[0].n}`)}
-if(F.search('sporlan 10-143')[0]?.k!=='source')fail('a source can still be found by its own name');
+if(F.search('aspen a2l sensor kit')[0]?.k!=='source')fail('a source can still be found by its own name');
+// What the search offers has a line on the page it opens.
+{const page=require('fs').readFileSync(require('path').join(__dirname,'..','sources.html'),'utf8'),lost=Object.keys(global.Sources).filter(k=>!page.includes(`<li id="${k}"`));if(lost.length)fail(`the search offers sources that are not on the page: ${lost.slice(0,5).join(', ')}`)}
 console.log(`${before} things in ${(size/1e3).toFixed(0)} KB, ${links} addresses looked up, ${TRY.length} texts read the same way twice.`);
 console.log(bad?`${bad} failed`:'All passed.');process.exitCode=bad?1:0;
