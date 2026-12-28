@@ -331,7 +331,7 @@ function open(host,L,first){
  const packed=()=>{const l=new Set;rig.world.traverse(o=>{if(!o.visible)l.add(o)});return l};let away=null;
  /** Step i. `then` runs when it stands. how.link: an address brought them here. how.ask: put the question again, although they answered it before. */
  async function go(i,then,how={}){
-  if(i<0)return;const call=++calls;hold();
+  if(i<0)return;held=null;const call=++calls;hold();
   // Someone who moves on while an answer is still playing gets its end at once, out of sight, so no tool stays lying around.
   if(c.busy&&!deep?.away&&!quietly){const at=rig.view();leaving=true;setSwift(true);await Promise.race([playing,nap(700)]);setSwift(false);leaving=false;if(call!==calls)return;rig.jump(at)}
   const had=card.contains(document.activeElement)||bar.contains(document.activeElement),prev=at,cut=deep?.leave()||c.busy||!free();c.busy=quietly=false;setSwift(false);linked=!!how.link;if(i>=many)return finish();
@@ -343,11 +343,23 @@ function open(host,L,first){
   const next=onward&&!cut&&!review?{only:null,...s.scene}:{open:false,xray:false,air:false,read:[],only:null,...sum(i)};if(due)next.set={...due,...next.set};due=null;
   for(const k in tags)if(!next.tags?.[k]){tags[k].remove();delete tags[k]}apply(next,onward&&!cut&&!review?undefined:500);
   if(!linked){keep();if(!put&&asked(location.hash))write('')}shout('step',{step:i,id:idOf(i)});   // the # has done its work once they move on by themselves
-  const begun=s.start?.(c);quiet(begun);fill();begun?.then?.(()=>{if(id===run)fill()},()=>{});paintBar();task=make(s);topic(`Step ${i+1} of ${many}`,s.title);card.classList.remove('tight','bare','lean','fine');body.classList.remove('goes');body.textContent='';if(!i&&kind==='lesson')body.append(h('p','realWarn',T(document.body.dataset.warn||WARN)));/* the bench has it above the picture */body.append(h('div','say',text(s.say,c)));if(task){body.append(task.el);task.el.hidden=review}else body.append(...list(deep?.after(i)));
+  const begun=s.start?.(c);quiet(begun);fill();begun?.then?.(()=>{if(id===run)fill()},()=>{});paintBar();task=make(s);topic(`Step ${i+1} of ${many}`,s.title);card.classList.remove('tight','bare','lean','fine');body.classList.remove('goes');body.textContent='';if(!i&&kind==='lesson')body.append(h('p','realWarn',T(document.body.dataset.warn||WARN)));/* the bench has it above the picture */body.append(h('div','say',text(s.say,c)));if(task){body.append(task.el);task.el.hidden=review}else body.append(...list(deep?.after(i)));teach();
   if(task&&!review){blind=secrets(s);fill()}fresh();footer(!task||review);if(had||onward||linked)titleEl.focus({preventScroll:true});card.scrollTop=0;body.scrollTop=0;
   const top=(!wide.matches||innerHeight<=500)&&prev>=0;if(top)home=true;drawing=false;if(!fit())layout();
   if(top)host.scrollIntoView({block:'start',behavior:rig.calm?'auto':'smooth'});else if(prev>=0)backUp();
-  quiet((async()=>{await c.fly(frame(s.view||L.view),how.fast??(onward&&!cut?undefined:800));s.arrive?.(c);fill();task?.arrive?.();if(review&&!await recall(id,here))return go(i,then,{...how,ask:true});then?.();if(!task&&s.play&&!deep?.away)act(s,id)})())}
+  quiet((async()=>{await c.fly(frame(s.view||L.view),how.fast??(onward&&!cut?undefined:800));s.arrive?.(c);fill();if(held)held.there=true;else task?.arrive?.();if(review&&!await recall(id,here))return go(i,then,{...how,ask:true});then?.();if(!task&&s.play&&!deep?.away)act(s,id)})())}
+ /* ---------- teach first, then ask ---------- */
+ /** What the question needs, said before it is asked: `first` in extra/SLUG.js. Until they say that they have it, the question is out of sight and nothing in the picture counts as an answer. Tapping a part still tells its name.
+    held: they are reading it. there: the camera has arrived in the meantime. again: they had seen the question already and came back to read it once more. */
+ const learnFace=on=>{card.classList.toggle('learning',on);host.classList.toggle('learning',on)};
+ let held=null;const taught=new Set(),teaches=!rush||/[?&]learn\b/.test(location.search);
+ function teach(){
+  learnFace(false);const t=task&&!review&&teaches&&extra(at)?.first;if(!t)return;
+  const box=h('div','learnFirst',`<p class="cue">${T('Learn this first')}</p>${T(t)}`),got=btn('got',T('Got it. Ask me'),()=>{askNow();const q=body.querySelector('.say');q.tabIndex=-1;q.focus({preventScroll:true});seeCard()});box.append(got);body.querySelector('.say').before(box);
+  const back=btn('reread',T('Read it again'),()=>{if(task?.solved||c.busy)return;held={again:true};learnFace(true);body.scrollTop=card.scrollTop=0;fit();goesOn();got.focus({preventScroll:true});seeCard()});head.querySelector('.where').append(back);
+  if(taught.has(at))return;held={};learnFace(true)}
+ /** On to the question. */
+ function askNow(){if(!held)return;const {there,again}=held;held=null;taught.add(at);learnFace(false);fresh();body.scrollTop=card.scrollTop=0;if(there&&!again)task?.arrive?.();fit();goesOn()}
  /** Play out what a step shows, then `after`. busy until it is over. */
  function act(s,id,after){const ends={};c.busy=true;playing=quiet((async()=>{try{if(s.play)await s.play(only(id,ends))}catch(e){if(e===STOP||id!==run)throw e;console.error(e)}due=ends.back?.()||due;c.busy=false;fill();if(!leaving)after?.()})())}
  /** A step they answered before. The machine does it all again at once, out of sight, so it stands as it did when they read the reason. False when it could not, and then the question is asked again. */
@@ -376,7 +388,7 @@ function open(host,L,first){
  /** Build the control for whatever the stop asks. `recall` answers it again without a word, for a step that was answered before. */
  function make(s,id=idOf(at),done=right){
   const box=h('div','task'),note=h('p','note'),skill=extra(at)?.skill;note.setAttribute('aria-live','polite');let miss=!drill&&!over&&id===idOf(at)&&pend.has(at)?1:0,tries=miss;const own=id===idOf(at),press=(ok,pick)=>quietly||answer({id,...(s.skill||skill?{skill:s.skill||skill}:{}),ok:ok&&!miss,tries:++tries,...(pick>=0?{pick}:{})});
-  const wrong=(t,parts,pick)=>{press(false,pick);miss++;if(own)halfway();note.innerHTML=t;note.className='note no';if(parts){rig.mark('bad',parts);setTimeout(()=>rig.mark('bad',[]),1300)}reveal(note)},ok=pick=>{press(true,pick);done(miss===0)},off=()=>task?.solved||deep?.away;
+  const wrong=(t,parts,pick)=>{press(false,pick);miss++;if(own)halfway();note.innerHTML=t;note.className='note no';if(parts){rig.mark('bad',parts);setTimeout(()=>rig.mark('bad',[]),1300)}reveal(note)},ok=pick=>{press(true,pick);done(miss===0)},off=()=>task?.solved||deep?.away||!!held;
   const lead=(k,t)=>box.append(h('p','play-do '+k,T(t))),isIt=n=>T('That is the {part}.',{part:lower(nameOf(n))});
   if(s.pick||s.order){
    const p=s.pick||s.order,seq=!!s.order,want=list(p.want),got=[],walks=seq&&/\.fly\(/.test(String(p.on||''));/* walks: the step itself flies the camera from part to part, so only the next one has to be in sight */lead('tap',p.ask);const names=p.list||[...new Set([...L.stops.flatMap(q=>q.pick?list(q.pick.want).slice(0,1):[]),...want])];
@@ -390,7 +402,7 @@ function open(host,L,first){
     arrive(){if(!seq||deep?.away)return;live=true;ring();undo=()=>{live=false;for(const n in rings)drop(n);undo=()=>{}}},recall(){if(seq)for(const n of want)p.on?.(n,c);ok()},best:under=>under.find(n=>seq?n===want[got.length]:want.includes(n)),/** They hit another part of the row, right on it. Then that is their answer, however near the right one lies. */ other:n=>seq&&n!==want[got.length]&&want.includes(n)&&!got.includes(n)?n:null}}
   if(s.ask){const q=s.ask,said=text(q.why,c)||[];lead('ask',text(q.q,c));const g=h('div','answers');text(q.a,c).forEach((a,i)=>{const b=btn('',a,()=>{if(b.ariaDisabled==='true')return;if(i===q.c){b.classList.add('right');ok(i)}else{b.setAttribute('aria-disabled','true');/* not disabled: that would drop the keyboard's place */b.classList.add('wrong');wrong(said[i]||T('Not that one. Look again.'),null,i)}});g.append(b)});box.append(g,note);const pass=()=>ok(q.c);return{kind:'ask',el:box,pass,recall:pass}}
   if(s.slide||s.turn){const q=s.slide||s.turn,min=q.min??0,max=q.max??1,start=(typeof q.from==='function'?q.from(c):q.from)??min;lead(s.turn?'turn':'slide',q.ask);const lab=h('label','range'),out=h('output'),r=h('input');r.type='range';r.min=min;r.max=max;r.step=q.step||(max-min)/100;r.value=start;lab.htmlFor=r.id='knob-'+(++knobs);r.setAttribute('aria-label',T(q.label));out.setAttribute('aria-hidden','true');lab.append(h('span','',T(q.label)),out,r);box.append(lab,note);let late=null,knob=null;
-   const digits=q.digits??(q.step<1||max<=1?2:0),show=v=>{out.textContent=q.show?T(q.show(v)):`${num(+v,digits)}${q.unit?' '+T(q.unit):''}`;r.setAttribute('aria-valuetext',out.textContent);r.style.setProperty('--p',(100*(v-min)/((max-min)||1)).toFixed(1)+'%')},take=v=>{if(!before&&c.sys?.state)before={...c.sys.state};show(v);if(q.key)c.sys.set({[q.key]:v},160);q.on?.(v,c);fill()},good=v=>q.goal(v,c.sys?.now,c);
+   const digits=q.digits??(q.step<1||max<=1?2:0),show=v=>{out.textContent=q.show?T(q.show(v)):`${num(+v,digits)}${q.unit?' '+T(q.unit):''}`;r.setAttribute('aria-valuetext',out.textContent);r.style.setProperty('--p',(100*(v-min)/((max-min)||1)).toFixed(1)+'%')},take=v=>{if(!before&&c.sys?.state)before={...c.sys.state};show(v);if(q.key)c.sys.set({[q.key]:v},160);q.on?.(v,c);fill();rig.shade();/* a still scene sleeps: draw what the slider has changed */},good=v=>q.goal(v,c.sys?.now,c);
    const moved=v=>{v=+v;take(v);clearTimeout(late);if(task?.solved)return;note.classList.add('old');/* what it says was about the last place */late=setTimeout(()=>{if(task?.el!==box||task.solved)return;const g=good(v);if(g===true){ends[at]=v;ok()}else{note.className='note';note.innerHTML=typeof g==='string'?T(g):'';if(g)reveal(note)}},rush&&rig.calm?40:q.settle??420)};r.oninput=()=>{knob?.set(+r.value,true);moved(r.value)};show(start);
    /** Put it where it is right: where it stood when they had it, or where the lesson says. On another day nobody knows, so look: the two ends first, then finer and finer in between. False when there is no such place, or it takes too long. */
    const aim=()=>{const hit=v=>{if(v===undefined||v===null)return false;r.value=v;knob?.set(+r.value,true);take(+r.value);return good(+r.value)===true},t0=performance.now();if(hit(ends[at])||hit(typeof q.best==='function'?q.best(c):q.best)||hit(max)||hit(min))return true;
@@ -410,7 +422,7 @@ function open(host,L,first){
  /** The parts under a tap, and the bigger thing each of them is a piece of. Who taps the handle of a faucet has tapped the faucet. */
  const whole=l=>{const r=[...l];for(const n of l)for(let p=rig.part(n)?.parent;p;p=p.parent){const k=p.userData.part;if(k&&!r.includes(k))r.push(k)}return r};
  rig.on('pick',(n,hit,e)=>{
-  if((task?.kind==='pick'||task?.kind==='order')&&!task.solved&&!deep?.away){
+  if(!held&&(task?.kind==='pick'||task?.kind==='order')&&!task.solved&&!deep?.away){
    const best=l=>task.best(whole(l)),touch=e?.pointerType==='touch',look=(...a)=>e?near(e,...a):null;
    task.tried(e&&close(e,Object.keys(task.rings),touch?24:18,true)||best(hit?.all||[])||task.other(n)||e&&close(e,task.wanted(),touch?16:9)||look(touch?[8,15]:[4,8],best)||n||look(touch?[15,26]:[8,14],l=>best(l)||l[0]));return}
   about(n||e?.pointerType==='touch'&&near(e,[9,18],l=>l[0])||null)});
@@ -427,7 +439,7 @@ function open(host,L,first){
  /** The way to the next lesson of the course, when there is one. */
  const nextLesson=cls=>{const nx=document.querySelector('.turns a:last-child');if(!nx||!/\.html$/.test(nx.getAttribute('href'))||L.next===false)return;const a=h('a',cls,T('Next lesson'));a.href=nx.getAttribute('href');foot.append(a)};
  function finish(){
-  if(!over&&!left().length)seal();++run;hold();undo();c.tell('');for(const k in tags){tags[k].remove();delete tags[k]}for(const t of c._t||[])t.remove();c._t=[];if(due){c.sys?.set(due,600);due=null}blind.clear();host.classList.add('told');home=true;review=false;ended=true;touched=true;fresh();card.classList.remove('tight','bare','lean','fine');foot.textContent='';task=null;const l=left();
+  held=null;learnFace(false);if(!over&&!left().length)seal();++run;hold();undo();c.tell('');for(const k in tags){tags[k].remove();delete tags[k]}for(const t of c._t||[])t.remove();c._t=[];if(due){c.sys?.set(due,600);due=null}blind.clear();host.classList.add('told');home=true;review=false;ended=true;touched=true;fresh();card.classList.remove('tight','bare','lean','fine');foot.textContent='';task=null;const l=left();
   if(!over){   // They came in at the middle, so some steps are still waiting.
    gaps=true;topic('Not finished yet',l.length===1?'One step has no answer yet':`${l.length} steps have no answer yet`);body.innerHTML=`<p class="say">${T('The lesson is finished, with a score, when every step has an answer. What you answered so far is kept.')}</p>`;visit(l);
    nextLesson('words');foot.append(btn('onward',T('Go to step {n}',{n:l[0]+1}),()=>go(l[0])));paintBar();titleEl.focus({preventScroll:true});fit();goesOn();seeCard();return}
@@ -444,7 +456,7 @@ function open(host,L,first){
   /** Stop whatever is playing in the picture. Says if something was. */
   halt(){const was=!!c.busy;++run;rig.stop();c.busy=false;Object.assign(c,guard(run));c.tell('');if(was)told();return was},solo:()=>only(run)}):null;
 
- L.build(c);c.sys?.on?.('change',n=>fill(n));c.api={go,finish,score,find,deep,settle,get task(){return task},right:()=>task?.solve?task.solve():task?.pass()};if(store.get(KEY).still??rig.calm)rig.pause(true);/* what they chose in the last lesson counts here too */paintTools();if(!seat())layout();rig.jump(view(L.view)||{part:rig.world,yaw:-20,pitch:14});
+ L.build(c);c.sys?.on?.('change',n=>fill(n));c.api={go,finish,score,find,deep,settle,get task(){return task},right:()=>{askNow();return task?.solve?task.solve():task?.pass()},get held(){return!!held},ready:()=>askNow()};if(store.get(KEY).still??rig.calm)rig.pause(true);/* what they chose in the last lesson counts here too */paintTools();if(!seat())layout();rig.jump(view(L.view)||{part:rig.world,yaw:-20,pitch:14});
  // The step to go on from is in the open try. The older note in this browser counts only when there is no such try.
  const half=asks[saved.half]&&(score[saved.half]===false||pend.has(saved.half))?saved.half:null,stop=half??from(Math.max(0,Math.min(many-1,Math.floor(+(was?was.place?.step:saved.done?0:saved.step)||0))));
  if(first&&find(first)){c.linked=true;return c}

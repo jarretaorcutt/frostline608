@@ -475,6 +475,7 @@
    ]
   },
   "Rails and rungs": {
+   "first": "<p>A <b>load</b> uses the power to do work, like a motor. Power starts at one rail. It goes through the switches, then the load. It ends at the other rail. The black meter wire waits <b>where the power ends</b>. The red one moves.</p>",
    "skill": "ele-04",
    "src": [
     [
@@ -728,6 +729,7 @@
    ]
   },
   "Fan yes, compressor no": {
+   "first": "<p>A <b>pulled in</b> contactor has power on its coil. Its contacts closed. The fan and compressor are both fed through it. A working motor proves the parts it uses are good. Think about what the two do not share.</p>",
    "skill": "ele-04",
    "src": [
     [
@@ -1004,6 +1006,7 @@
    ]
   },
   "Prove it on the unit": {
+   "first": "<p>To read <b>across</b> a switch, touch both sides. Use one tip each. Black is already on the side where power goes in. Find the low-pressure switch. Its other side is where the second tip belongs.</p>",
    "skill": "ele-04",
    "src": [
     [
@@ -1204,6 +1207,7 @@
    ]
   },
   "Run it on paper": {
+   "first": "<p>The <b>thermostat</b> notices the warm house and closes its switch. That lets power reach <b>coil CC</b>. The coil pulls its contacts shut. Closed contacts feed power to the <b>compressor</b>, the big pump.</p>",
    "skill": "ele-03",
    "src": [
     [

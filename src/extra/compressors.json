@@ -575,6 +575,7 @@
    ]
   },
   "An older way to pump": {
+   "first": "<p>A <b>cylinder</b> is a round, hollow space. Picture inside a can.</p><p>Something can slide up and down inside, like in a bike pump.</p>",
    "skill": "cyc-10",
    "src": [
     [

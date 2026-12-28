@@ -3,6 +3,7 @@
  "title": "Tubing and joints",
  "stops": {
   "What size is this tube?": {
+   "first": "<p>Plumbers name copper tube <b>one eighth inch</b> smaller than its outside measures.</p><p>Refrigeration tube is named by its real size straight across the outside. Helpful to know: one half inch is the same as four eighths.</p>",
    "skill": "shp-01",
    "src": [
     [
@@ -336,6 +337,7 @@
    ]
   },
   "Everyone forgets this once": {
+   "first": "<p>A <b>flare</b> is a cone at the end of a tube. A <b>flare nut</b> slides along the tube and later pulls the joint tight. It cannot slide over a finished cone. So it goes on before you make the cone.</p>",
    "skill": "shp-02",
    "src": [
     [
@@ -633,6 +635,7 @@
    ]
   },
   "Would you trust it?": {
+   "first": "<p>A <b>flare</b> is the cone shape on the end of the tube. It has to seal tight.</p><p>A good one has a smooth edge, even all the way around. Cracks, scratches or a lopsided side can leak.</p>",
    "skill": "shp-02",
    "src": [
     [
@@ -885,6 +888,7 @@
    ]
   },
   "Now prove it": {
+   "first": "<p>Techs test joints with <b>dry nitrogen</b>. It carries no water. Shop air does.</p><p>It comes in a tall tank. A <b>regulator</b> controls its pressure. Read the labels to find it. Look for the word <b>NITROGEN</b>.</p>",
    "skill": "vac-01",
    "src": [
     [
@@ -1124,6 +1128,7 @@
    ]
   },
   "Bend it without a kink": {
+   "first": "<p><b>Diameter</b> is how wide the tube is, straight across. <b>Radius</b> here tells how wide the curve of the bend is.</p><p>Five times a size means adding that size five times. Eight eighths make one whole inch.</p>",
    "skill": "shp-01",
    "src": [
     [

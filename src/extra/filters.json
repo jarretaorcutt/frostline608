@@ -3,6 +3,7 @@
  "title": "Filters and indoor air",
  "stops": {
   "What the air carries": {
+   "first": "<p>A <b>filter</b> is a flat panel that air passes through. It catches dust. The <b>return duct</b> is the big air pipe coming from the rooms. The <b>blower</b> is the fan. Air goes through the filter before reaching the fan.</p>",
    "skill": "air-06",
    "src": [
     [
@@ -323,6 +324,7 @@
    ]
   },
   "Nothing is free": {
+   "first": "<p>To catch tinier specks, a filter is woven tighter. Tight weave makes it harder for air to get through. Picture breathing through a screen door. Now try a thick towel. The <b>airflow</b> is how much air moves.</p>",
    "skill": "air-06",
    "src": [
     [
@@ -420,6 +422,7 @@
    ]
   },
   "Same rating, easier air": {
+   "first": "<p>A filter is folded, like a paper fan. A <b>deeper</b> filter has room for much more folded material. The air spreads out over all of it and slips through easier. The <b>rating</b> tells you how small a speck it catches.</p>",
    "skill": "air-06",
    "src": [
     [
@@ -515,6 +518,7 @@
    ]
   },
   "How fast is too fast?": {
+   "first": "<p><b>cfm</b> means cubic feet of air each minute. Speed depends on how big the opening is. Divide the cfm by the square feet. The answer is feet per minute.</p>",
    "skill": "air-05",
    "src": [
     [
@@ -1194,6 +1198,7 @@
    ]
   },
   "A full room": {
+   "first": "<p>You breathe out a gas called <b>carbon dioxide</b>. Outdoor air brings it down. A pipe starts at a hood on the outside wall. It joins the return duct. Inside is a damper, a flap with a handle. It opens and shuts the way in.</p>",
    "skill": "air-07",
    "src": [
     [
@@ -1468,6 +1473,7 @@
    ]
   },
   "The other gas": {
+   "first": "<p><b>Carbon monoxide</b> is a poison gas. You cannot see or smell it. When its alarm sounds, people come first. They must leave the bad air right away. Call for help from outside, not from inside.</p>",
    "skill": "saf-03",
    "src": [
     [

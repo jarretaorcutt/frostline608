@@ -3,6 +3,7 @@
  "title": "Commercial cooling: chillers and towers",
  "stops": {
   "Where the heat goes": {
+   "first": "<p>A big building can move its heat outside with water. The warm water goes to a <b>cooling tower</b>. A tower is a large box that stands outdoors. A big fan sits in a round hole on top. Heat goes skyward.</p>",
    "skill": "big-01",
    "src": [
     [
@@ -109,6 +110,7 @@
    ]
   },
   "Ride along with the heat": {
+   "first": "<p>Upstairs, a coil passes room heat into cold water. In the chiller, evaporator tubes pass it to <b>refrigerant</b>, a special fluid. The compressor squeezes that fluid hot. Condenser tubes pass the heat to tower water. Tower fill lets it go into air.</p>",
    "skill": "big-01",
    "src": [
     [
@@ -498,6 +500,7 @@
    ]
   },
   "Inside the barrel": {
+   "first": "<p>To keep two fluids apart, one can run inside thin pipes. These pipes are called <b>tubes</b>. The other fluid sits around the outside of them. Look in the front barrel for thin copper lines, end to end.</p>",
    "skill": "big-01",
    "src": [
     [
@@ -643,6 +646,7 @@
    ]
   },
   "Pressure below zero": {
+   "first": "<p>A <b>vacuum</b> means the pressure inside is lower than the air outside. Things get pushed from high pressure toward low pressure. That is how a drink goes up a straw. A gasket is a seal between two metal parts.</p>",
    "skill": "big-08",
    "src": [
     [
@@ -1031,6 +1035,7 @@
    ]
   },
   "Before you open it up": {
+   "first": "<p>Moving water is much harder to freeze than still water. The front barrel, the <b>evaporator</b>, can get very cold now. The building's water runs through it. A pump is the machine that keeps that water moving. Follow the water pipe.</p>",
    "skill": "big-10",
    "src": [
     [
@@ -1668,6 +1673,7 @@
    ]
   },
   "Same weather, worse tower": {
+   "first": "<p>A tower cools well when water and air meet well. The <b>fill</b> is folded plastic sheets that spread the water out. A clean tower cools better than a dirty one. Look beyond the fan and the water sprayers, at those sheets.</p>",
    "skill": "big-02",
    "src": [
     [
@@ -1905,6 +1911,7 @@
    ]
   },
   "What stays behind": {
+   "first": "<p>Tower water keeps collecting minerals, the stuff that leaves white crust. A little water is let out to carry some away. It leaves through a <b>bleed line</b>. That is a thin pipe going to a floor drain.</p>",
    "skill": "big-02",
    "src": [
     [

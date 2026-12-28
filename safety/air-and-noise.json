@@ -1,0 +1,1044 @@
+{
+ "sources": {
+  "otp-gi-2024": {
+   "title": "Outreach Training Program: General Industry Procedures",
+   "short": "OSHA general industry procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_General_Industry_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 30-hour class"
+  },
+  "cfr29-1910-1000": {
+   "title": "29 CFR 1910.1000: Air contaminants",
+   "short": "29 CFR 1910.1000",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Z/section-1910.1000",
+   "opened": "2026-12-27",
+   "note": "Limits, ceilings, the 8-hour sum, fix the air first"
+  },
+  "cfr29-1910-95": {
+   "title": "29 CFR 1910.95: Occupational noise exposure",
+   "short": "29 CFR 1910.95",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-G/section-1910.95",
+   "opened": "2026-12-27",
+   "note": "85 and 90 dBA, hearing tests, protection, records"
+  },
+  "cfr29-1910-94": {
+   "title": "29 CFR 1910.94: Ventilation",
+   "short": "29 CFR 1910.94",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-G/section-1910.94",
+   "opened": "2026-12-27",
+   "note": "Spray booths and the air that goes in and out"
+  },
+  "cfr29-1910-134": {
+   "title": "29 CFR 1910.134: Respiratory protection",
+   "short": "29 CFR 1910.134",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-I/section-1910.134",
+   "opened": "2026-12-27",
+   "note": "Fix the air first; filters and cartridges"
+  },
+  "cfr29-1910-1020": {
+   "title": "29 CFR 1910.1020: Access to employee exposure and medical records",
+   "short": "29 CFR 1910.1020",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Z/section-1910.1020",
+   "opened": "2026-12-27",
+   "note": "Who may see a result, and how long it is kept"
+  },
+  "wac-296-841": {
+   "title": "WAC 296-841-099: Definitions (airborne contaminants)",
+   "short": "Washington State WAC 296-841-099",
+   "by": "Washington State Department of Labor and Industries",
+   "year": 2017,
+   "kind": "law",
+   "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-841-099",
+   "opened": "2026-12-27",
+   "note": "Plain definitions of gas, vapor, mist, dust, fume and breathing zone"
+  },
+  "hse-hsg258": {
+   "title": "Controlling airborne contaminants at work: A guide to local exhaust ventilation (HSG258, third edition)",
+   "short": "HSE HSG258",
+   "by": "Health and Safety Executive (Great Britain)",
+   "year": 2017,
+   "kind": "guide",
+   "url": "https://www.hse.gov.uk/pubns/priced/hsg258.pdf",
+   "opened": "2026-12-27",
+   "note": "Where a hood goes, how fast its pull fades, and where the air leaves"
+  },
+  "niosh-co": {
+   "title": "Carbon Monoxide Hazards at Work",
+   "short": "NIOSH, carbon monoxide",
+   "by": "National Institute for Occupational Safety and Health (NIOSH)",
+   "year": 2026,
+   "kind": "government",
+   "url": "https://www.cdc.gov/niosh/carbon-monoxide/about/index.html",
+   "opened": "2026-12-27",
+   "note": "No color, no smell; signs and first steps"
+  },
+  "atsdr-tdi": {
+   "title": "Medical Management Guidelines for Toluene Diisocyanate",
+   "short": "ATSDR, TDI",
+   "by": "Agency for Toxic Substances and Disease Registry",
+   "year": 2014,
+   "kind": "government",
+   "url": "https://wwwn.cdc.gov/TSP/MMG/MMGDetails.aspx?mmgid=1139&toxid=245",
+   "opened": "2026-12-27",
+   "note": "You smell it only far above the limit"
+  },
+  "atsdr-h2s": {
+   "title": "Medical Management Guidelines for Hydrogen Sulfide",
+   "short": "ATSDR, hydrogen sulfide",
+   "by": "Agency for Toxic Substances and Disease Registry",
+   "year": 2014,
+   "kind": "government",
+   "url": "https://wwwn.cdc.gov/TSP/MMG/MMGDetails.aspx?mmgid=385&toxid=67",
+   "opened": "2026-12-27",
+   "note": "The nose goes numb"
+  },
+  "niosh-noise": {
+   "title": "Understand Noise Exposure",
+   "short": "NIOSH, understand noise",
+   "by": "National Institute for Occupational Safety and Health (NIOSH)",
+   "year": 2024,
+   "kind": "government",
+   "url": "https://www.cdc.gov/niosh/noise/prevent/understand.html",
+   "opened": "2026-12-27",
+   "note": "85 dBA for 8 hours, and half the time for every 3 more"
+  },
+  "niosh-ototoxic": {
+   "title": "Preventing Hearing Loss Caused by Chemical (Ototoxicity) and Noise Exposure",
+   "short": "OSHA and NIOSH, chemicals and hearing",
+   "by": "OSHA and NIOSH",
+   "year": 2018,
+   "kind": "government",
+   "url": "https://www.cdc.gov/niosh/docs/2018-124/pdfs/2018-124.pdf",
+   "opened": "2026-12-27",
+   "note": "Some solvents harm hearing, more so together with noise"
+  },
+  "niosh-hoc": {
+   "title": "Hierarchy of Controls",
+   "short": "NIOSH, hierarchy of controls",
+   "by": "National Institute for Occupational Safety and Health (NIOSH)",
+   "year": 2026,
+   "kind": "government",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html",
+   "opened": "2026-12-27",
+   "note": "The five kinds of fixes, strongest first"
+  }
+ },
+ "stops": {
+  "Four kinds of trouble": {
+   "src": [
+    [
+     "cfr29-1910-1020",
+     "paragraph (c)(13)"
+    ],
+    [
+     "otp-gi-2024",
+     "introduction to industrial hygiene"
+    ]
+   ],
+   "deep": {
+    "title": "How much, and for how long",
+    "say": "<p>For each of the four kinds you ask the same two questions: <b>how much</b>, and <b>for how long</b>. One minute next to the compressor is not the same as eight hours next to it. One casting is not the same as sixty.</p><p>Some things are easy to miss. A grinder shakes your hands all day. A radiator shop is hot in August, and a freezer is cold in every month. A small part that you turn the same way 2,000 times is body strain too, even if it weighs nothing.</p>",
+    "job": "Walk your shop once with only this list in your hand: chemical, physical, biological, body strain. Write down one of each.",
+    "rule": "OSHA’s rule on records names them together: chemicals, germs and fungus, and physical stress like noise, heat, cold, vibration, radiation and doing the same motion again and again.",
+    "src": [
+     [
+      "cfr29-1910-1020",
+      "paragraph (c)(13)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Someone packs boxes with the same twist of the wrist all day. The boxes are light. Which kind of trouble is that?",
+     "a": [
+      "None, they are light",
+      "Body strain",
+      "Chemical"
+     ],
+     "c": 1,
+     "not": [
+      "Light things can wear you out too, if you do it often enough.",
+      "",
+      "There is nothing in the air or on the skin here."
+     ],
+     "why": "The same motion again and again is strain, even without weight.",
+     "src": [
+      [
+       "cfr29-1910-1020",
+       "paragraph (c)(13)"
+      ]
+     ]
+    }
+   ]
+  },
+  "What gets through the filter?": {
+   "src": [
+    [
+     "wac-296-841",
+     "definitions of dust, fume, gas, mist and vapor"
+    ],
+    [
+     "cfr29-1910-134",
+     "paragraph (b), definitions of filter and cartridge"
+    ]
+   ],
+   "deep": {
+    "title": "One job, two forms",
+    "say": "<p>Spray paint is mist <b>and</b> vapor at the same time. The drops get caught by a filter. The thinner in them dries, turns into vapor and goes through. So a painter with only a dust mask still breathes the thinner.</p><p>That is why some respirators have two layers: a <b>filter</b> for the bits and a <b>cartridge</b> for the vapor. A cartridge is made for certain chemicals, and it says so on the label. And a cartridge fills up. When it is full, the vapor comes through, and it may do that without any sign.</p>",
+    "job": "Before anyone puts on a respirator, name the thing in the air and its form. “It’s dusty” or “it stinks” is not enough to pick one.",
+    "rule": "OSHA wants a respirator picked for the danger. For gas and vapor that is clean air from a tank or hose, or a cartridge with a plan for when to change it. For dust, mist and fume it is the right filter.",
+    "src": [
+     [
+      "cfr29-1910-134",
+      "paragraphs (b), (d)(3)(iii) and (d)(3)(iv)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A sander and a spray gun run in the same room. What is in the air?",
+     "a": [
+      "Only dust",
+      "Dust, mist and vapor",
+      "Only vapor"
+     ],
+     "c": 1,
+     "not": [
+      "That is the sander. What does the spray gun add?",
+      "",
+      "That is part of the spray. What about its drops, and the sander?"
+     ],
+     "why": "Each job adds its own form. You need something against all of them.",
+     "src": [
+      [
+       "wac-296-841",
+       "definitions of dust, mist and vapor"
+      ]
+     ]
+    }
+   ]
+  },
+  "Where does the pump go?": {
+   "src": [
+    [
+     "cfr29-1910-1000",
+     "Table Z-1, note 1"
+    ],
+    [
+     "wac-296-841",
+     "definition of breathing zone"
+    ]
+   ],
+   "deep": {
+    "title": "Pick an honest day",
+    "say": "<p>The pump only tells you about the day it ran. So pick a <b>normal day</b>, or a bad one. Not the slow Friday with all the doors open. Write down what Rosa did, for how long, and whether the fan was on.</p><p>If there is more than one shift, or if summer and winter are different, one test is not the whole story.</p><p>Noise works the same way. The noise meter rides on the shoulder, and it counts the noise <b>as if you had no ear protection on</b>. Your muffs do not make the shop any quieter.</p>",
+    "job": "Don’t turn the pump off for the smelly part of the job, and don’t park it on the bench. If something odd happens, write it down.",
+    "rule": "OSHA’s air limits are set for samples from the breathing zone. For noise, OSHA wants samples that show what people really hear, and it does not subtract the muffs.",
+    "src": [
+     [
+      "cfr29-1910-1000",
+      "Table Z-1, note 1"
+     ],
+     [
+      "cfr29-1910-95",
+      "paragraphs (c)(2) and (d)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Rosa takes the sampler off for lunch and forgets to put it back on. It spends the afternoon in the break room. What now?",
+     "a": [
+      "Use the result, it is better than nothing",
+      "Write it down and measure again on another day",
+      "Double the number to make up for it"
+     ],
+     "c": 1,
+     "not": [
+      "Half of it is break room air. It will look far too good.",
+      "",
+      "You can’t guess the hours that nobody measured."
+     ],
+     "why": "The number has to show the air at the job. If it doesn’t, you do it again.",
+     "src": [
+      [
+       "cfr29-1910-1000",
+       "paragraph (a) and Table Z-1, note 1"
+      ]
+     ]
+    }
+   ]
+  },
+  "Average or ceiling?": {
+   "src": [
+    [
+     "cfr29-1910-1000",
+     "paragraphs (a)(1) and (a)(2), and Table Z-1"
+    ]
+   ],
+   "deep": {
+    "title": "Two that pass can fail together",
+    "say": "<p>Dev breathes butyl acetate and xylene <b>at the same time</b>. Each one alone is under its limit. But together they add up.</p><p>OSHA has a sum for that. Divide each result by its own limit, and add the parts. If the total is <b>over 1</b>, the mix is over the limit, even when each line looks fine.</p><p>Some chemicals have three numbers. Toluene has an average of 200, a ceiling of 300, and a peak of 500 that may last only 10 minutes in a shift.</p>",
+    "sum": {
+     "title": "Both paints together",
+     "rows": [
+      [
+       "Butyl acetate, limit 150",
+       40,
+       "ppm",
+       "a"
+      ],
+      [
+       "Xylene, limit 100",
+       30,
+       "ppm",
+       "b"
+      ]
+     ],
+     "eq": "a/150+b/100",
+     "out": [
+      "Total, may not go over 1",
+      "of 1",
+      2
+     ],
+     "note": "Each result divided by its own limit. Then add them up."
+    },
+    "job": "When a report comes back, look for three things: Does the limit have a C? Which column goes with it? Is there more than one chemical?",
+    "rule": "OSHA: a limit with a C may not be passed at any time. If you can’t read the air from moment to moment, you use the average of the worst 15 minutes.",
+    "src": [
+     [
+      "cfr29-1910-1000",
+      "paragraphs (a)(1), (b) and (d)(2)(i), and Table Z-2"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A limit says C 5 ppm. The average was 2, and for ten minutes it was 7. Is that OK?",
+     "a": [
+      "Yes, the average is under 5",
+      "No, it went over the ceiling",
+      "Only if it was the last hour"
+     ],
+     "c": 1,
+     "not": [
+      "The C means the average does not count.",
+      "",
+      "A ceiling holds in every hour."
+     ],
+     "why": "C stands for ceiling. Even a short time over it is too much.",
+     "src": [
+      [
+       "cfr29-1910-1000",
+       "paragraph (a)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Eight hours, one number": {
+   "first": "<p>An <b>average</b> over 8 hours mixes high and low times. For each place, multiply the air level by the hours there. Add the two answers. Divide by 8. The hours must add up to 8.</p>",
+   "src": [
+    [
+     "cfr29-1910-1000",
+     "paragraph (d)(1) and Table Z-1"
+    ]
+   ],
+   "deep": {
+    "title": "Always divide by 8",
+    "say": "<p>Say a job takes only 2 hours, and the rest of the day the air is clean. You still divide by <b>8</b>, not by 2. The clean hours count as zero.</p><p>That makes short jobs look good on paper. Two hours at 500 ppm give an average of 125. The limit is 200, so it passes. But nobody would call 500 ppm good air.</p><p>So look at both numbers: the average, and the <b>worst part</b> of the day. The worst part tells you what to fix.</p>",
+    "sum": {
+     "title": "A short job in bad air",
+     "rows": [
+      [
+       "At the pan",
+       500,
+       "ppm",
+       "a"
+      ],
+      [
+       "Time there",
+       2,
+       "hours",
+       "h"
+      ],
+      [
+       "The rest of the day",
+       0,
+       "ppm",
+       "b"
+      ]
+     ],
+     "eq": "(a*h+b*(8-h))/8",
+     "out": [
+      "8-hour average",
+      "ppm",
+      0
+     ],
+     "note": "The limit for MEK is 200 ppm."
+    },
+    "job": "Ask for the times along with the numbers. “300 ppm” alone means nothing until you know if it was ten minutes or all day.",
+    "rule": "OSHA’s sum: each level times its hours, all added up, divided by 8. The answer may not be over the limit in the table.",
+    "src": [
+     [
+      "cfr29-1910-1000",
+      "paragraphs (d)(1)(i) and (d)(1)(ii)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "6 hours at 100 ppm and 2 hours at 200 ppm. What is the 8-hour average?",
+     "a": [
+      "150 ppm",
+      "125 ppm",
+      "300 ppm"
+     ],
+     "c": 1,
+     "not": [
+      "That is the middle of the two numbers. But the hours are not the same.",
+      "",
+      "You can’t end up higher than the worst hour."
+     ],
+     "why": "6 times 100 is 600, and 2 times 200 is 400. That makes 1,000, and divided by 8 it is 125.",
+     "src": [
+      [
+       "cfr29-1910-1000",
+       "paragraph (d)(1)(i)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Your nose is no meter": {
+   "src": [
+    [
+     "niosh-co",
+     "what it is, and first steps"
+    ],
+    [
+     "cfr29-1910-1000",
+     "Table Z-1"
+    ]
+   ],
+   "deep": {
+    "title": "When the nose gives up",
+    "say": "<p>Hydrogen sulfide comes from sewers, pits and manure. A little of it smells like rotten eggs. But at a high level it makes the nose <b>go numb</b> within minutes. The smell is gone, and the gas is still there. People think it got better, and it got worse.</p><p>TDI, from the hardener in Dev’s paint, is the other way around. You smell it only when it is about <b>100 times</b> over OSHA’s limit. By then you have breathed far too much of it.</p>",
+    "sum": {
+     "title": "TDI: when do you smell it?",
+     "rows": [
+      [
+       "You start to smell it at",
+       2.1,
+       "ppm",
+       "s"
+      ],
+      [
+       "OSHA’s ceiling",
+       0.02,
+       "ppm",
+       "l"
+      ]
+     ],
+     "eq": "s/l",
+     "out": [
+      "That is over the limit by",
+      "times",
+      0
+     ],
+     "note": "The nose is about 100 times too late."
+    },
+    "job": "If a bad smell suddenly stops and nobody fixed anything, don’t relax. Leave, and have the air measured.",
+    "rule": "The limits in OSHA’s tables are numbers for a meter or a laboratory. None of them says “until you can smell it.”",
+    "src": [
+     [
+      "atsdr-h2s",
+      "health effects"
+     ],
+     [
+      "atsdr-tdi",
+      "routes of exposure, inhalation"
+     ],
+     [
+      "cfr29-1910-1000",
+      "Table Z-1"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Two people in the wash room get a headache and feel dizzy. Nothing smells. What do you do first?",
+     "a": [
+      "Look for the leak",
+      "Get everybody out into fresh air",
+      "Give them water and wait"
+     ],
+     "c": 1,
+     "not": [
+      "Then you are breathing it too. People come first.",
+      "",
+      "If it is the air, waiting makes it worse."
+     ],
+     "why": "Headache, dizziness and feeling sick can be carbon monoxide. Out first, then call for medical help.",
+     "src": [
+      [
+       "niosh-co",
+       "signs and first steps"
+      ]
+     ]
+    }
+   ]
+  },
+  "Where does the hood go?": {
+   "first": "<p>A <b>hood</b> pulls in air, a bit like a vacuum cleaner. It works best close to where fumes start. The fumes move toward its open front. Your face should never be between the fumes' source and the hood.</p>",
+   "src": [
+    [
+     "hse-hsg258",
+     "paragraphs 58, 100 and 146"
+    ],
+    [
+     "cfr29-1910-1000",
+     "paragraph (e)"
+    ]
+   ],
+   "deep": {
+    "title": "The pull fades fast",
+    "say": "<p>You can blow out a candle from two feet away. Now try to <b>suck</b> it out. You can’t, not even from two inches. Blown air flies in a line. Pulled air comes from all sides at once, so it gets weak right away.</p><p>A guide from the British safety agency says it with a number: one hood width away, the air moves only about <b>one tenth</b> as fast as at the opening. That is why six more inches can turn a good hood into decoration.</p>",
+    "tags": {
+     "anHood": "Close to the pan"
+    },
+    "sum": {
+     "title": "One hood width away",
+     "rows": [
+      [
+       "Air speed at the opening",
+       150,
+       "feet a minute",
+       "v"
+      ]
+     ],
+     "eq": "v/10",
+     "out": [
+      "Air speed one width away",
+      "feet a minute",
+      0
+     ],
+     "note": "A rule of thumb from the British guide."
+    },
+    "job": "Hold a thin strip of tissue where the vapor comes up. If the hood doesn’t pull the strip toward it, it doesn’t pull the vapor either.",
+    "rule": "OSHA wants the air fixed first, by a change in the work or by equipment like a hood, wherever that can be done. Where exactly the hood goes is good practice from the British guide.",
+    "src": [
+     [
+      "hse-hsg258",
+      "paragraphs 143 and 146"
+     ],
+     [
+      "cfr29-1910-1000",
+      "paragraph (e)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "It is hot, and Rosa sets a big floor fan next to the bench. What can it do to the hood?",
+     "a": [
+      "Nothing, the hood is stronger",
+      "It can blow the vapor away from the hood",
+      "It helps the hood pull"
+     ],
+     "c": 1,
+     "not": [
+      "A fan close by moves far more air than a hood can pull in.",
+      "",
+      "It pushes the air past the hood, not into it."
+     ],
+     "why": "A draft across the bench carries the vapor off before the hood gets it. Cool the person another way.",
+     "src": [
+      [
+       "hse-hsg258",
+       "paragraphs 143 and 146"
+      ]
+     ]
+    }
+   ]
+  },
+  "Where does the bad air go?": {
+   "src": [
+    [
+     "cfr29-1910-94",
+     "paragraph (c)(7)(i)"
+    ],
+    [
+     "hse-hsg258",
+     "paragraphs 220 and 221"
+    ]
+   ],
+   "deep": {
+    "title": "What goes out must come in",
+    "say": "<p>The booth fan throws out thousands of cubic feet of air each minute. The same amount has to come <b>in</b>. If the building is shut tight, the fan starves. The booth pulls less, and nobody sees it.</p><p>But you can feel it. Doors are hard to open, or they slam. Cold air whistles in through every gap. The worst part: air may come backward down a flue, and it brings the burned gas along.</p><p>So a new fan always comes with a question: where does the fresh air come from?</p>",
+    "tags": {
+     "anStack": "Taller now",
+     "anIntake": "Far from the stack now"
+    },
+    "sum": {
+     "title": "How much air does this booth need?",
+     "rows": [
+      [
+       "Width of the opening",
+       10,
+       "feet",
+       "w"
+      ],
+      [
+       "Height of the opening",
+       8,
+       "feet",
+       "h"
+      ],
+      [
+       "Air speed into the booth",
+       100,
+       "feet a minute",
+       "v"
+      ]
+     ],
+     "eq": "w*h*v",
+     "out": [
+      "Fresh air needed",
+      "cubic feet a minute",
+      0
+     ],
+     "note": "100 feet a minute is OSHA’s design number for a large booth with an air spray gun and little cross draft."
+    },
+    "job": "Look at the gauge on the booth before each shift. When it reaches the mark, the filters are full, and it is time to change them.",
+    "rule": "OSHA, spray booths: clean fresh air comes in, as much as the fan takes out. A gauge shows when the filters are clogged.",
+    "src": [
+     [
+      "cfr29-1910-94",
+      "paragraphs (c)(7)(i) and (c)(7)(iii)(b), and Table G-10"
+     ],
+     [
+      "hse-hsg258",
+      "paragraphs 237 to 239"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Since the new booth fan was put in, the front door is hard to pull open. What does that tell you?",
+     "a": [
+      "The hinge needs oil",
+      "The fan takes out more air than comes in",
+      "The fan is off"
+     ],
+     "c": 1,
+     "not": [
+      "It started with the new fan. That is no accident.",
+      "",
+      "Then the door would open as it did before."
+     ],
+     "why": "The building is short of air. It needs an opening or a fan that brings in clean air.",
+     "src": [
+      [
+       "hse-hsg258",
+       "paragraphs 237 to 239"
+      ],
+      [
+       "cfr29-1910-94",
+       "paragraph (c)(7)(i)"
+      ]
+     ]
+    }
+   ]
+  },
+  "85 and 90": {
+   "src": [
+    [
+     "cfr29-1910-95",
+     "paragraphs (b)(1), (c), (e), (g), (i) and (k)"
+    ]
+   ],
+   "deep": {
+    "title": "What the hearing test is for",
+    "say": "<p>The first test is your <b>starting line</b>. Before it you need 14 hours without loud noise at work, so your ears are rested. Every year after that, the new test is held against the first one.</p><p>They look at three high tones. If your ears got worse by <b>10 decibels</b> on average, that is a shift. You hear about it in writing within 21 days. Then ear protection is a must for you, even under 90.</p><p>A shift is a message to the lead as well: something in this shop is not working.</p>",
+    "tags": {
+     "anBox": "Treat the noise first"
+    },
+    "sum": {
+     "title": "Is it a shift?",
+     "rows": [
+      [
+       "Worse at 2,000 hertz",
+       6,
+       "dB",
+       "a"
+      ],
+      [
+       "Worse at 3,000 hertz",
+       11,
+       "dB",
+       "b"
+      ],
+      [
+       "Worse at 4,000 hertz",
+       16,
+       "dB",
+       "c"
+      ]
+     ],
+     "eq": "(a+b+c)/3",
+     "out": [
+      "Average, a shift from 10 on",
+      "dB",
+      1
+     ],
+     "note": "Compared with the first test. The rule allows a correction for age."
+    },
+    "job": "Don’t mow the lawn or go to a loud show the night before your first test. Rest your ears, and you get a true starting line.",
+    "rule": "OSHA: a first test within 6 months of the first day at 85 or more, and a new one every year. It costs the worker nothing.",
+    "src": [
+     [
+      "cfr29-1910-95",
+      "paragraphs (g)(3), (g)(5) to (g)(8), (g)(10) and (i)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You bring in one more loud machine. Omar’s number is from last year. What do you do?",
+     "a": [
+      "Keep the old number",
+      "Measure again",
+      "Add 5 to the old number"
+     ],
+     "c": 1,
+     "not": [
+      "It was measured without the new machine.",
+      "",
+      "Nobody can guess noise that way."
+     ],
+     "why": "When a change could put more people over 85, or make their protection too weak, you measure again.",
+     "src": [
+      [
+       "cfr29-1910-95",
+       "paragraph (d)(3)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The law and the advice": {
+   "src": [
+    [
+     "cfr29-1910-95",
+     "paragraph (b)(1) and Appendix A"
+    ],
+    [
+     "niosh-noise",
+     "recommended limit"
+    ]
+   ],
+   "deep": {
+    "title": "When noise and solvent team up",
+    "say": "<p>Some solvents harm your hearing all by themselves. They reach the inner ear through your <b>blood</b>. Toluene, xylene and styrene are on that list. Together with noise, the harm can be bigger than both added up, even when each one is under its limit.</p><p>So a painter next to a compressor needs more care than either number shows. Ear muffs help against only half of it.</p><p>The noise sum on this page works for a mixed day. You add up how much of the allowed time each part has used.</p>",
+    "sum": {
+     "title": "A mixed day",
+     "rows": [
+      [
+       "At 95 dBA, 4 hours allowed",
+       3,
+       "hours",
+       "a"
+      ],
+      [
+       "At 90 dBA, 8 hours allowed",
+       3,
+       "hours",
+       "b"
+      ]
+     ],
+     "eq": "100*(a/4+b/8)",
+     "out": [
+      "Used up",
+      "percent of the limit",
+      0
+     ],
+     "note": "The other 2 hours are quiet and do not count here."
+    },
+    "job": "If your crew works with solvents in noise, ask for hearing tests even below 85. And look for a paint or cleaner without those solvents.",
+    "rule": "OSHA adds up the noise of a day: the hours at each level divided by the hours allowed there. Over 100 percent is over the limit. The part about solvents is advice from OSHA and NIOSH, not a rule with a number.",
+    "src": [
+     [
+      "niosh-ototoxic",
+      "what the chemicals do, and how to prevent it"
+     ],
+     [
+      "cfr29-1910-95",
+      "Table G-16 and its note, and Appendix A"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A grinder makes 95 dBA. How long does NIOSH advise at most?",
+     "a": [
+      "4 hours",
+      "About 48 minutes",
+      "8 hours"
+     ],
+     "c": 1,
+     "not": [
+      "That is the law. Which number is the advice?",
+      "",
+      "That holds for 85, not for 95."
+     ],
+     "why": "NIOSH starts at 85 and cuts the time in half for every 3 more. At 94 that is one hour, so at 95 it is a little less.",
+     "src": [
+      [
+       "niosh-noise",
+       "recommended limit"
+      ]
+     ]
+    }
+   ]
+  },
+  "The result comes back": {
+   "first": "<p>Sickness from bad air can show up many <b>years</b> later. Old air tests show what a worker breathed. So records of breathed air are kept at least 30 years.</p>",
+   "src": [
+    [
+     "cfr29-1910-1020",
+     "paragraphs (d)(1)(ii) and (e)"
+    ],
+    [
+     "cfr29-1910-95",
+     "paragraph (m)"
+    ]
+   ],
+   "deep": {
+    "title": "Thirty years is not enough for some",
+    "say": "<p>An air test stays 30 years. A <b>medical record</b> stays even longer: the whole time you work there, <b>plus</b> 30 years. People who left may still ask. So may someone you name in writing, like a doctor or a lawyer.</p><p>Why would you want it? Say your lungs give you trouble at 60. The doctor asks what you breathed at 25. You no longer know the name of that hardener. The folder does.</p>",
+    "sum": {
+     "title": "How long does the folder stay?",
+     "rows": [
+      [
+       "Your age at the air test",
+       25,
+       "",
+       "y"
+      ]
+     ],
+     "eq": "y+30",
+     "out": [
+      "Kept at least until you are",
+      "",
+      0
+     ],
+     "note": "If the rule for one chemical gives another time, that one counts."
+    },
+    "job": "Before you change jobs, ask for a copy of your own results. Keep it with your papers at home.",
+    "rule": "OSHA: when you ask, you see the record within 15 working days, or they tell you why it takes longer and when you get it. The copy is free. Once a year they tell you where the records are.",
+    "src": [
+     [
+      "cfr29-1910-1020",
+      "paragraphs (c)(4), (d)(1)(i), (e)(1) and (g)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Someone who left four years ago calls and wants to see the air tests from their old job. What do you say?",
+     "a": [
+      "Sorry, only for people who work here",
+      "Yes, I will get you a copy",
+      "Only if you hire a lawyer"
+     ],
+     "c": 1,
+     "not": [
+      "The right does not end with the job.",
+      "",
+      "Nobody needs a lawyer for this."
+     ],
+     "why": "People who used to work here have the same right to see their results.",
+     "src": [
+      [
+       "cfr29-1910-1020",
+       "paragraphs (c)(4) and (e)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "You pick the fix": {
+   "first": "<p>The strongest fix removes the danger. Stop using the chemical, or trade it for a safer one. Next best, <b>catch</b> fumes where they start. Weakest are taking turns there and, last of all, a mask.</p>",
+   "src": [
+    [
+     "niosh-hoc",
+     "the five kinds of controls"
+    ],
+    [
+     "cfr29-1910-1000",
+     "paragraph (e)"
+    ],
+    [
+     "cfr29-1910-134",
+     "paragraph (a)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "The mask is for the gap",
+    "say": "<p>The hood comes in three weeks. What about tomorrow? This is where the bottom of the list has its place. Shorter turns and the right respirator can carry you <b>until the fix is in</b>. But write down the day it will be in, or three weeks turn into three years.</p><p>Look twice at a swap, too. The new cleaner may not smell, and still harm the skin, or burn, or make the floor slick. Read its data sheet before the first drum comes in.</p><p>Then <b>measure again</b>. A fix that nobody measured is a hope.</p>",
+    "tags": {
+     "anPlan": "Strongest first"
+    },
+    "sum": {
+     "title": "Did it work?",
+     "rows": [
+      [
+       "At the pan, before",
+       300,
+       "ppm",
+       "a"
+      ],
+      [
+       "At the pan, after",
+       30,
+       "ppm",
+       "b"
+      ]
+     ],
+     "eq": "100*(a-b)/a",
+     "out": [
+      "Less vapor by",
+      "percent",
+      0
+     ],
+     "note": "Example numbers. Yours come from the pump."
+    },
+    "job": "Put a name and a date next to each fix. “Somebody should” never bought a hood.",
+    "rule": "OSHA: first change the work or the equipment, as far as that can be done. Respirators are for what is left, and for the time while the fix is being put in.",
+    "src": [
+     [
+      "cfr29-1910-1000",
+      "paragraph (e)"
+     ],
+     [
+      "cfr29-1910-134",
+      "paragraph (a)(1)"
+     ],
+     [
+      "niosh-hoc",
+      "substitution"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The boss says, “Masks are cheaper than a hood. Just hand out masks.” What do you answer?",
+     "a": [
+      "Fine, a mask is a mask",
+      "Masks until the hood is in, not in place of it",
+      "Then we do nothing"
+     ],
+     "c": 1,
+     "not": [
+      "A mask covers one face. The vapor stays in the shop.",
+      "",
+      "Until the hood is in, people still need something."
+     ],
+     "why": "If the air can be fixed, it has to be fixed. A mask covers the days in between.",
+     "src": [
+      [
+       "cfr29-1910-134",
+       "paragraph (a)(1)"
+      ],
+      [
+       "cfr29-1910-1000",
+       "paragraph (e)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "skill": [
+   "osha-31",
+   "Read an air or noise result and pick the right control"
+  ],
+  "goal": "read an air report or a noise number, say if it is too much, and pick a fix that helps everybody.",
+  "own": "I don’t trust my nose. I ask for the number, and I fix the source before I hand out a mask.",
+  "src": [
+   [
+    "otp-gi-2024",
+    "introduction to industrial hygiene"
+   ],
+   [
+    "cfr29-1910-1000",
+    "paragraphs (a), (d) and (e)"
+   ],
+   [
+    "cfr29-1910-95",
+    "paragraphs (b) to (m)"
+   ],
+   [
+    "cfr29-1910-1020",
+    "paragraphs (d) and (e)"
+   ],
+   [
+    "niosh-hoc",
+    "the five kinds of controls"
+   ]
+  ],
+  "body": "<p class=\"lede\">Bad air and noise don’t leave a cut. The harm builds up over months and years, and what is lost may never come back. So you don’t wait until it hurts. You measure, you read the number, and you fix the source.</p>\n<h2>What is it?</h2>\n<ul class=\"plain\"><li><b>Four kinds:</b> chemical, physical, biological, body strain.</li><li><b>Five forms in the air:</b> gas, vapor, mist, dust, fume. A dust filter stops the last three. Gas and vapor go through.</li><li><b>Smell tells you nothing.</b> Carbon monoxide has none. Other things stink long before they harm you.</li></ul>\n<h2>How much is too much?</h2>\n<table><thead><tr><th>What you see</th><th>What it means</th></tr></thead><tbody><tr><td>A limit without a C</td><td>The average of 8 hours counts</td></tr><tr><td>A limit with a C</td><td>A ceiling. Never over it, not even for a short time</td></tr><tr><td>85 dBA, average of 8 hours</td><td>Hearing tests, training, free ear protection to choose from</td></tr><tr><td>90 dBA, average of 8 hours</td><td>OSHA’s limit. The noise or the hours come down</td></tr><tr><td>5 dBA more</td><td>By law, half the time</td></tr><tr><td>3 dBA more</td><td>By the advice of NIOSH, half the time</td></tr></tbody></table>\n<h2>What do you do about it?</h2>\n<p>Go down the list and stop at the first one that works: skip the job, swap the stuff, catch it at the source, take turns, wear a mask. A hood sits close to the source, and the face is never between the two. What the fan throws out must not come back in through the next opening.</p>\n<aside class=\"worked\"><h3>Worked example: is this shift OK?</h3><p>A worker glues panels for 3 hours at 260 ppm. Then come 5 hours at 90 ppm. The limit is 200 ppm, with no C.</p><ol><li>No C, so the <b>average</b> counts.</li><li>3 × 260 is 780. 5 × 90 is 450. Together that is <b>1,230</b>.</li><li>1,230 divided by 8 is about <b>154 ppm</b>. That is under 200.</li><li>But 260 at the glue table is the worst part. So the hood goes there.</li></ol><p>The shift is legal, and you still know what to fix first.</p></aside>\n<h2>The papers</h2>\n<p>Air tests stay for at least 30 years, noise measurements for 2, and hearing tests as long as the person works there. If you ask to see your result, you get to see it. If nobody measured your own air, you may see the result of someone with the same job.</p>",
+  "quiz": [
+   {
+    "q": "The limit is C 0.02 ppm. The average was 0.005, and the worst 15 minutes had 0.04. What do you say?",
+    "a": [
+     "Fine, the average is low",
+     "Over the limit, because of the C",
+     "Fine, it was only 15 minutes"
+    ],
+    "c": 1,
+    "why": "C means ceiling. The air may not go over it at any time."
+   },
+   {
+    "q": "Someone averages 88 dBA over 8 hours. What does OSHA want?",
+    "a": [
+     "Nothing, it is under 90",
+     "Hearing tests, training and ear protection to choose from",
+     "The machine has to be shut off"
+    ],
+    "c": 1,
+    "why": "All of that starts at 85. At 90 comes the limit for the noise itself."
+   },
+   {
+    "q": "Vapor from a glue pot drifts into the face. What do you try first?",
+    "a": [
+     "A respirator for whoever glues",
+     "Shorter turns",
+     "A glue without the solvent, or a hood close to the pot"
+    ],
+    "c": 2,
+    "why": "First take the vapor away or catch it. That helps everybody. Turns and masks come last."
+   }
+  ]
+ }
+}

@@ -1,10 +1,10 @@
-# Frostline 608: free EPA 608 practice test and 3D HVAC training
+# Frostline 608: free EPA 608 practice test, 3D HVAC training and OSHA 10 and 30 study
 
-**Learn HVAC/R by opening the machine.** 25 interactive 3D lessons, a 210-question EPA Section 608 practice exam, a refrigerant recovery bench and 8 buildings to design. Free, in your browser. No account, no ads, nothing to install.
+**Learn HVAC/R by opening the machine.** 25 interactive 3D lessons, a 210-question EPA Section 608 practice exam, a refrigerant recovery bench, 8 buildings to design, and a Safety Center with 33 lessons for OSHA 10 and OSHA 30. Free, in your browser. No account, no ads, nothing to install.
 
 ### **[Start Frostline 608](https://jarretaorcutt.github.io/frostline608/)**
 
-[EPA 608 practice exam](https://jarretaorcutt.github.io/frostline608/exam.html) · [The 25 lessons](https://jarretaorcutt.github.io/frostline608/course.html) · [Recovery bench](https://jarretaorcutt.github.io/frostline608/bench.html) · [For teachers](https://jarretaorcutt.github.io/frostline608/instructor.html) · [For schools](https://jarretaorcutt.github.io/frostline608/schools.html) · [Five-minute demo](https://jarretaorcutt.github.io/frostline608/demo.html)
+[EPA 608 practice exam](https://jarretaorcutt.github.io/frostline608/exam.html) · [The 25 lessons](https://jarretaorcutt.github.io/frostline608/course.html) · [Safety Center](https://jarretaorcutt.github.io/frostline608/safety.html) · [Recovery bench](https://jarretaorcutt.github.io/frostline608/bench.html) · [For teachers](https://jarretaorcutt.github.io/frostline608/instructor.html) · [For schools](https://jarretaorcutt.github.io/frostline608/schools.html) · [Five-minute demo](https://jarretaorcutt.github.io/frostline608/demo.html)
 
 ![A town at dusk seen from above, with a gold mine cut open in the hills behind it. Every place in it opens a lesson, a building or a tool.](assets/city.webp)
 
@@ -20,9 +20,10 @@ So, as an instructional designer, I built Frostline 608 to tutor them through th
 
 | What you get | |
 | --- | --- |
-| Interactive 3D lessons | **25** |
-| Hands-on steps, each with a deeper page and its source | **365** (324 in the lessons, 41 on the recovery bench) |
+| Interactive 3D lessons | **58** (25 for HVAC, 33 for safety) |
+| Hands-on steps, each with a deeper page and its source | **761** (324 in the HVAC lessons, 396 in the safety lessons, 41 on the recovery bench) |
 | EPA 608 practice questions, each with a follow-up | **210** |
+| Safety practice questions for OSHA 10 and OSHA 30 | **470** |
 | Buildings to design, from a house to a gold mine | **8** |
 | Service calls in those buildings | **24** |
 | Buildings you can walk through | **3** (a hospital, a data center and a gold mine) |
@@ -31,7 +32,7 @@ So, as an instructional designer, I built Frostline 608 to tutor them through th
 | Skills mapped to lessons and test topics | **132** |
 | Sources cited right where you need them | **436** |
 
-That is more than 600 things to do on screen, before you print a lab sheet.
+That is more than 1,400 things to do on screen, before you print a lab sheet.
 
 | What it took to build | |
 | --- | --- |
@@ -48,6 +49,7 @@ That is more than 600 things to do on screen, before you print a lab sheet.
 | You are | Open |
 | --- | --- |
 | Studying for the EPA 608 test | [The practice exam](https://jarretaorcutt.github.io/frostline608/exam.html) |
+| Getting ready for an OSHA 10 or OSHA 30 class | [The Safety Center](https://jarretaorcutt.github.io/frostline608/safety.html) |
 | New to HVAC | [Lesson 1: heat, pressure and state](https://jarretaorcutt.github.io/frostline608/course/heat.html) |
 | An HVAC instructor | [For teachers](https://jarretaorcutt.github.io/frostline608/instructor.html), then [INSTRUCTOR.md](INSTRUCTOR.md) |
 | Deciding for a school or a program | [Frostline for schools](https://jarretaorcutt.github.io/frostline608/schools.html), or the [five-minute demo](https://jarretaorcutt.github.io/frostline608/demo.html) |
@@ -61,6 +63,8 @@ That is more than 600 things to do on screen, before you print a lab sheet.
 | ![A school opened up to show its ducts, pipes, chillers and cooling towers](assets/system-school.webp) | ![A training lab seen from above, with benches, hoods, an eyewash and exits](assets/home-class.webp) |
 | **8 buildings to design**, from a house to a gold mine. Pick the equipment, test it, and take 24 service calls. Three of them you can walk through. | **A lab design studio** that checks a shop floor plan against 31 rules from OSHA, the ADA and good lab practice. |
 
+- **Safety Center.** 33 lessons in 3D, 396 steps: falls, ladders, power, trenches, cranes, lockout, chemicals, confined spaces and more. Follow the topics of OSHA 10 or OSHA 30, for construction or general industry, or pick your trade. The practice test has 470 questions to draw from. It is a study tool. The card comes from an OSHA-authorized trainer.
+- **It teaches before it asks.** When a step needs something you have not met yet, the card tells you first, in plain words. 392 steps do that.
 - **Refrigerant recovery bench.** One whole job on a 3 ton unit: recover, repair, pressure test with nitrogen, evacuate, weigh in the charge. Then three failed vacuum tests to diagnose.
 - **HVAC troubleshooting.** One air conditioner and 8 hidden faults. Choose your checks, read the gauges, name the problem.
 - **EPA 608 simulator.** Recovery calls on a split system, a window unit and a chiller, a pressure and temperature bench for superheat and subcooling, and 24 volt controls.
@@ -74,6 +78,9 @@ That is more than 600 things to do on screen, before you print a lab sheet.
 Heat and pressure, the refrigeration cycle, superheat and subcooling, refrigerants and the EPA rules, leak testing, recovery, evacuation, charging, A2L refrigerants (R-32 and R-454B), tubing and brazing, electricity, wiring diagrams, motors, compressors, airflow, filters, heating and heat pumps, boilers, water heaters, chillers and cooling towers, evaporative coolers, walk-in coolers, refrigerators, heating and cooling loads, vehicle air conditioning (Section 609) and lab safety. [See them all](https://jarretaorcutt.github.io/frostline608/course.html).
 
 ## Questions people ask
+
+**Can I study for OSHA 10 or OSHA 30 here?**
+Yes, in the [Safety Center](https://jarretaorcutt.github.io/frostline608/safety.html), free. It follows the topics of the classes and has a [practice test](https://jarretaorcutt.github.io/frostline608/safety-test.html). Frostline does not give the OSHA card, and OSHA did not make or approve it. You get the card by taking the class with an OSHA-authorized trainer.
 
 **Is there a free EPA 608 practice test?**
 Yes, [this one](https://jarretaorcutt.github.io/frostline608/exam.html). It has 210 questions for Core, Type I, Type II and Type III, and every answer is explained on a 3D machine. The mock exam draws 25 questions a section and asks for 70 percent, like the real test.
@@ -116,7 +123,7 @@ python make_site.py
 
 ```sh
 python tests/all.py --quick     # the ones that need no browser, a few minutes
-python tests/all.py             # everything: 295 tests
+python tests/all.py             # everything: 520 tests
 ```
 
 The quick ones need Node. The rest also need [Playwright for Python](https://playwright.dev/python/) and Google Chrome.
@@ -132,6 +139,7 @@ The quick ones need Node. The rest also need [Playwright for Python](https://pla
 | `course/play/` | The 3D part of each lesson, one file for each |
 | `rig/` | The 3D stage, the lesson player and the machines (`rig/gear/`) |
 | `exam/`, `bench/`, `faults/` | The practice exam, the recovery bench, find the fault |
+| `safety/`, `make_safety.py` | The Safety Center: the words of its lessons, the courses and what builds them |
 | `system/`, `studio/`, `city/` | The buildings, the lab design studio, the town |
 | `tests/` | What checks all of it |
 

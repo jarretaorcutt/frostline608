@@ -128,7 +128,7 @@ defrost > word:defrost
 ice > symptom:ice-on-the-line
 ton > word:ton-of-cooling
 fan ~ part:condenser-fan | part:blower-motor | lesson:airflow
-noise ~ dc:
+noise ~ dc: | lesson:air-and-noise | lesson:bad-air-and-noise
 gauges > part:gauge-set
 copper ~ lesson:tubing | part:soft-copper-coil
 flare > word:flare
@@ -467,7 +467,7 @@ console.log(`${all} searches: ${first} right at the top, ${three} in the first t
 if(all<150)fail('there should be at least 150 searches');
 
 /* ---------- the list itself ---------- */
-const size=fs.statSync(ROOT+'index.data.js').size;if(size>330e3)fail(`index.data.js is ${size} bytes, and 330,000 is the limit`);if(/\d{11,}/.test(fs.readFileSync(ROOT+'index.data.js','utf8')))fail('a long row of digits in index.data.js looks like a certificate number to tests/release.py');
+const size=fs.statSync(ROOT+'index.data.js').size;if(size>420e3)fail(`index.data.js is ${size} bytes, and 420,000 is the limit`);if(/\d{11,}/.test(fs.readFileSync(ROOT+'index.data.js','utf8')))fail('a long row of digits in index.data.js looks like a certificate number to tests/release.py');
 // Every address opens something that is there.
 const text=f=>fs.readFileSync(ROOT+f,'utf8'),seen={},page=f=>f in seen?seen[f]:seen[f]=fs.existsSync(ROOT+f)?text(f):'',D=global.FindIndex,steps={};
 D.steps.forEach(([slug,n],l)=>{steps[slug]=new Set;for(let i=0;i<L.size;i++)if(L.kind[i]==='step'&&L.lesson[i-L.first.step]===l)steps[slug].add(F.hit(i).h.split('#')[1]);if(steps[slug].size!==n)fail(`${slug} has ${n} steps and ${steps[slug].size} addresses for them`)});

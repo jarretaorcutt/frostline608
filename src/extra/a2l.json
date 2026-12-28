@@ -3,6 +3,7 @@
  "title": "A2L refrigerants",
  "stops": {
   "Two gray cylinders": {
+   "first": "<p>Some refrigerants can catch fire. Their cylinders carry a warning you can see. Look for a <b>red band</b> near the rounded top. The label shows a safety class. A2L means it can carry a flame.</p>",
    "skill": "a2l-02",
    "src": [
     [
@@ -936,6 +937,7 @@
    ]
   },
   "The old R-410A unit": {
+   "first": "<p>A system built for one refrigerant must keep that one. New kinds like R-454B go only into new equipment made for them. An old <b>R-410A</b> system can still be fixed with R-410A parts. The <b>condenser</b> is the outdoor box.</p>",
    "skill": "ref-04",
    "src": [
     [
@@ -1031,6 +1033,7 @@
    ]
   },
   "Read the right ring": {
+   "first": "<p>The <b>data plate</b> is a metal label on the unit. It names the refrigerant inside. Each refrigerant boils at its own temperature. So each one has its own ring on the gauge.</p>",
    "skill": "heat-03",
    "src": [
     [

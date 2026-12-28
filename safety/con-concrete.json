@@ -1,0 +1,1147 @@
+{
+ "sources": {
+  "cfr29-1926-701": {
+   "title": "29 CFR 1926.701: General requirements (concrete and masonry)",
+   "short": "29 CFR 1926.701",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.701",
+   "opened": "2026-12-27",
+   "note": "Loads on a structure, steel bars, strands, buckets"
+  },
+  "cfr29-1926-702": {
+   "title": "29 CFR 1926.702: Requirements for equipment and tools (concrete and masonry)",
+   "short": "29 CFR 1926.702",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.702",
+   "opened": "2026-12-27",
+   "note": "Pumps, buckets, trowels, floats and lockout"
+  },
+  "cfr29-1926-703": {
+   "title": "29 CFR 1926.703: Requirements for cast-in-place concrete",
+   "short": "29 CFR 1926.703",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.703",
+   "opened": "2026-12-27",
+   "note": "Forms, shores, reshores and when they come out"
+  },
+  "cfr29-1926-704": {
+   "title": "29 CFR 1926.704: Requirements for precast concrete",
+   "short": "29 CFR 1926.704",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.704",
+   "opened": "2026-12-27",
+   "note": "Braces, lifting parts and who may be under a panel"
+  },
+  "cfr29-1926-705": {
+   "title": "29 CFR 1926.705: Requirements for lift-slab construction operations",
+   "short": "29 CFR 1926.705",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.705",
+   "opened": "2026-12-27",
+   "note": "Who stays out while a floor is jacked up"
+  },
+  "cfr29-1926-706": {
+   "title": "29 CFR 1926.706: Requirements for masonry construction",
+   "short": "29 CFR 1926.706",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.706",
+   "opened": "2026-12-27",
+   "note": "The closed strip and the braces of a block wall"
+  },
+  "cfr29-1926-501": {
+   "title": "29 CFR 1926.501: Duty to have fall protection",
+   "short": "29 CFR 1926.501",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.501",
+   "opened": "2026-12-27",
+   "note": "The 6 foot rule on forms and steel bars"
+  },
+  "cfr29-1926-51": {
+   "title": "29 CFR 1926.51: Sanitation",
+   "short": "29 CFR 1926.51",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.51",
+   "opened": "2026-12-27",
+   "note": "A place to wash close to the work"
+  },
+  "cfr29-1926-50": {
+   "title": "29 CFR 1926.50: Medical services and first aid",
+   "short": "29 CFR 1926.50",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.50",
+   "opened": "2026-12-27",
+   "note": "Water to flush eyes and skin at once"
+  },
+  "ca-8-1712": {
+   "title": "California Code of Regulations, title 8, section 1712: Requirements for Impalement Protection",
+   "short": "California title 8, section 1712",
+   "by": "California Department of Industrial Relations",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.dir.ca.gov/title8/1712.html",
+   "opened": "2026-12-27",
+   "note": "How big and how strong a cap has to be in California"
+  },
+  "cpwr-wet-concrete": {
+   "title": "Toolbox Talk: Wet Concrete",
+   "short": "CPWR, Wet Concrete",
+   "by": "CPWR, The Center for Construction Research and Training",
+   "year": 2017,
+   "kind": "guide",
+   "url": "https://stacks.cdc.gov/view/cdc/157126",
+   "opened": "2026-12-27",
+   "note": "What to wear, and what to wash with"
+  },
+  "wa-face-burn-2009": {
+   "title": "Worker Severely Burned by Wet Concrete",
+   "short": "Washington State FACE, wet concrete",
+   "by": "Washington State Department of Labor and Industries, FACE program",
+   "year": 2009,
+   "kind": "guide",
+   "url": "https://stacks.cdc.gov/view/cdc/228684",
+   "opened": "2026-12-27",
+   "note": "One case, and what would have prevented it"
+  },
+  "wa-face-hose-2010": {
+   "title": "Carpenter Struck By Concrete Pump Hose",
+   "short": "Washington State FACE, pump hose",
+   "by": "Washington State Department of Labor and Industries, FACE program",
+   "year": 2010,
+   "kind": "guide",
+   "url": "https://stacks.cdc.gov/view/cdc/228784",
+   "opened": "2026-12-27",
+   "note": "When to clear the reach of the hose"
+  },
+  "otp-con-2024": {
+   "title": "OSHA Outreach Training Program, Construction Industry Procedures",
+   "short": "OSHA construction procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_Construction_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 30-hour class"
+  }
+ },
+ "stops": {
+  "The bars that stand up": {
+   "src": [
+    [
+     "cfr29-1926-701",
+     "paragraph (b)"
+    ]
+   ],
+   "deep": {
+    "title": "Not every cap is made for a fall",
+    "say": "<p>Some small round caps are made only to stop scratches. If somebody falls on one, the bar can come right through it. Look at what the maker says a cap can hold.</p><p>The federal rule gives no size. California does: a cap is at least <b>4 by 4 inches</b>, or 4 ½ inches across if it is round. One that is built on the job also has to stop <b>250 pounds dropped from 10 feet</b>. That is a good yardstick in any state.</p><p>A cap also gets lost. Somebody takes one off to tie steel, and it stays off. So look again every morning.</p>",
+    "sum": {
+     "title": "How many caps do you order?",
+     "rows": [
+      [
+       "Length of the footing",
+       40,
+       "ft",
+       "l"
+      ],
+      [
+       "Bars for each foot, in one row",
+       1,
+       "",
+       "b"
+      ],
+      [
+       "Rows",
+       2,
+       "",
+       "r"
+      ]
+     ],
+     "eq": "(l*b+1)*r",
+     "out": [
+      "Caps",
+      "",
+      0
+     ],
+     "note": "One more for each row, because there is a bar at both ends. Order some spares."
+    },
+    "tags": {
+     "ccBare": "Now a wide cap on each"
+    },
+    "job": "Have the caps on the truck with the steel. If the steel comes first and the caps come next week, you have a week of bare bars.",
+    "rule": "OSHA: all steel bars that stick out, and that people could fall on or into, are guarded so that nobody can be impaled.",
+    "src": [
+     [
+      "cfr29-1926-701",
+      "paragraph (b)"
+     ],
+     [
+      "ca-8-1712",
+      "subsections (d)(2) and (d)(4)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Sam climbs a wall of steel bars to tie them together, 10 feet up. The bars below have caps. Is that enough?",
+     "a": [
+      "Yes, caps are all the rule asks for",
+      "No. Sam also needs something that stops the fall",
+      "Yes, if Sam keeps both hands on the bars"
+     ],
+     "c": 1,
+     "not": [
+      "Caps are for the bar. What is there for the fall?",
+      "",
+      "To tie steel, Sam needs both hands for the work."
+     ],
+     "why": "From 6 feet up on a wall of steel bars or on a form, you need a harness, a net or a positioning belt or harness system. Caps come on top of that, not in place of it.",
+     "src": [
+      [
+       "cfr29-1926-501",
+       "paragraph (b)(5)"
+      ],
+      [
+       "cfr29-1926-701",
+       "paragraph (b)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Which way does the bucket go?": {
+   "src": [
+    [
+     "cfr29-1926-701",
+     "paragraphs (e)(1) and (e)(2)"
+    ]
+   ],
+   "deep": {
+    "title": "What hangs up there",
+    "say": "<p>A bucket looks small in the air. Look at the sum. If the gate opens too soon, all of that comes down at once.</p><p>So a bucket with a gate that works by air or oil has a <b>safety latch</b>. It keeps the gate from opening by accident. The bucket is also shaped so that concrete does not get stuck in it.</p><p>And nobody <b>rides</b> a concrete bucket. Not up, not down, not even a few feet to save a climb.</p>",
+    "sum": {
+     "title": "A full bucket",
+     "rows": [
+      [
+       "Concrete in it",
+       1,
+       "cu yd",
+       "y"
+      ],
+      [
+       "One cubic yard weighs about",
+       4000,
+       "lb",
+       "w"
+      ],
+      [
+       "The empty bucket",
+       600,
+       "lb",
+       "b"
+      ]
+     ],
+     "eq": "y*w+b",
+     "out": [
+      "On the hook",
+      "lb",
+      0
+     ],
+     "note": "An example. Your mix ticket and the plate on the bucket have the real numbers."
+    },
+    "job": "Walk the way of the bucket yourself before the first lift. Then tell each crew on the slab when it comes and where it passes.",
+    "rule": "OSHA: nobody works under a bucket while it is raised or lowered. If you can, plan the way so that nobody, or as few people as possible, are in danger if it falls. Nobody rides on one.",
+    "src": [
+     [
+      "cfr29-1926-701",
+      "paragraphs (d) and (e)"
+     ],
+     [
+      "cfr29-1926-702",
+      "paragraph (f)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The bucket hangs over the form, and the gate is stuck. A worker wants to climb on and kick it loose. What do you say?",
+     "a": [
+      "“Only for a second.”",
+      "“No. Everybody stays clear, and the crane sets it down.”",
+      "“Tie yourself to the bucket first.”"
+     ],
+     "c": 1,
+     "not": [
+      "It takes less than a second for the gate to open.",
+      "",
+      "Then you are tied to the thing that can fall."
+     ],
+     "why": "Nobody rides or climbs on a hanging bucket. Set it down in a clear spot and fix it there.",
+     "src": [
+      [
+       "cfr29-1926-701",
+       "paragraphs (d) and (e)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The form pushes back": {
+   "first": "<p>A <b>form</b> is a mold that holds wet concrete in shape. A tie is a steel rod holding its two sides together. A wedge is a small slanted piece that locks a tie.</p>",
+   "src": [
+    [
+     "cfr29-1926-703",
+     "paragraph (a)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "Fill it faster, and it pushes harder",
+    "say": "<p>As long as the concrete is wet, each foot of height adds more push at the bottom. When the lower part gets stiff, it stops pushing so hard.</p><p>That is why the person who designs the form also sets <b>how fast you may fill it</b>. On a cold day, concrete stays wet longer. Then the same speed can be too fast. If the truck driver is in a hurry, the form does not care.</p><p>During the pour, watch the wedges, the braces and the line of the wall. A wall that bends out is telling you to stop.</p>",
+    "sum": {
+     "title": "The push at the bottom",
+     "rows": [
+      [
+       "Height of wet concrete",
+       8,
+       "ft",
+       "h"
+      ],
+      [
+       "This mix weighs",
+       150,
+       "lb/cu ft",
+       "w"
+      ]
+     ],
+     "eq": "h*w",
+     "out": [
+      "Push at the bottom",
+      "lb/sq ft",
+      0
+     ],
+     "note": "An example for concrete that is still wet from top to bottom."
+    },
+    "chart": {
+     "title": "Deeper means harder",
+     "x": [
+      "Below the top of the concrete",
+      "ft",
+      0,
+      8
+     ],
+     "y": [
+      "Push on each square foot",
+      "lb",
+      0,
+      1400
+     ],
+     "lines": [
+      {
+       "name": "All of it still wet",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         300
+        ],
+        [
+         4,
+         600
+        ],
+        [
+         6,
+         900
+        ],
+        [
+         8,
+         1200
+        ]
+       ]
+      }
+     ],
+     "note": "For a mix of 150 pounds per cubic foot."
+    },
+    "job": "Tap each wedge with a hammer on your walk. A tight one rings. A loose one rattles. During the pour, one person does nothing but watch the form.",
+    "rule": "OSHA: forms are designed, built, held up, braced and kept in shape so that they carry every load you can expect, down and sideways, without failing.",
+    "src": [
+     [
+      "cfr29-1926-703",
+      "paragraph (a)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Tomorrow a wall gets its steel first: a cage of bars, 12 feet tall. The forms come after lunch. What does the cage need until then?",
+     "a": [
+      "Nothing, steel does not tip",
+      "Something that holds it up, like braces or guy lines",
+      "A sign that says “Do not lean on it”"
+     ],
+     "c": 1,
+     "not": [
+      "A tall, thin cage can lean and fold over, all at once.",
+      "",
+      "Wind does not read signs."
+     ],
+     "why": "Steel for walls and columns has to be held up so it can neither tip over nor collapse. That counts from the first hour, not only once the forms stand.",
+     "src": [
+      [
+       "cfr29-1926-703",
+       "paragraph (d)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Does it match the drawing?": {
+   "src": [
+    [
+     "cfr29-1926-703",
+     "paragraphs (a)(2), (b)(1), (b)(2), (b)(5) and (b)(6)"
+    ]
+   ],
+   "deep": {
+    "title": "One post on top of another",
+    "say": "<p>Sometimes a deck is so high that single posts are stacked. That is a different job, and you do not make it up on the site.</p><p>A <b>qualified designer</b> plans it, and an <b>engineer</b> who knows structural design looks at it when it stands. The posts line up exactly. Where they meet, they are joined so they cannot slip, and braced in <b>two directions</b>. Each level also gets diagonal braces both ways.</p><p>The load has to sit in the <b>middle</b> of a post. A beam that rests on one edge of the head bends the post, unless it was designed for that.</p>",
+    "tags": {
+     "ccPlan": "The newest one, on the site"
+    },
+    "job": "Look at the date and the number of the change on your drawing. Then call the office: is this the newest one? An old drawing is worse than none, because everybody trusts it.",
+    "rule": "OSHA: the plans, with all changes, are at the site. Shores are checked against them before they go up. Damaged ones that are too weak are not used.",
+    "src": [
+     [
+      "cfr29-1926-703",
+      "paragraphs (a)(2), (b)(1), (b)(2), (b)(7) and (b)(8)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "One steel shore has a dent in the middle, as deep as your thumb. You are one short. What do you do?",
+     "a": [
+      "Put it at the edge, where the load is smaller",
+      "Turn the dent to the back",
+      "Leave it out and get a good one"
+     ],
+     "c": 2,
+     "not": [
+      "You do not know what it can still hold. Nobody planned for a weak post there.",
+      "The post is just as weak from every side.",
+      ""
+     ],
+     "why": "A shore that is damaged so much that it is too weak is not used. A dent is where a post starts to fold. If you cannot be sure, it stays out.",
+     "src": [
+      [
+       "cfr29-1926-703",
+       "paragraphs (b)(1) and (b)(2)"
+      ]
+     ]
+    }
+   ]
+  },
+  "“The deck just moved”": {
+   "src": [
+    [
+     "cfr29-1926-703",
+     "paragraphs (b)(3), (b)(4) and (b)(9)"
+    ]
+   ],
+   "deep": {
+    "title": "What one post carries",
+    "say": "<p>Look at the sum. That is what each post holds before you count the people, the forms and the hose. If one gives way, the posts beside it get its share on top of their own. They can go too, one after the other.</p><p>That is why the watcher needs two things from you before the pour: a <b>safe place</b> to see the shores from outside, and the <b>right to stop the pump</b> without asking.</p><p>The people who add support go in only when the person in charge of the shoring says how.</p>",
+    "sum": {
+     "title": "Wet concrete on one post",
+     "rows": [
+      [
+       "Strip it holds, along the front",
+       7,
+       "ft",
+       "a"
+      ],
+      [
+       "Strip it holds, front to back",
+       7,
+       "ft",
+       "b"
+      ],
+      [
+       "Thickness of the floor",
+       0.6,
+       "ft",
+       "t"
+      ],
+      [
+       "This mix weighs",
+       150,
+       "lb/cu ft",
+       "w"
+      ]
+     ],
+     "eq": "a*b*t*w",
+     "out": [
+      "On one post",
+      "lb",
+      -1
+     ],
+     "note": "An example, and only the concrete."
+    },
+    "job": "Agree on one word that stops the pump, and say it at the morning talk. “Stop” works in many languages. Test it once before the first truck.",
+    "rule": "OSHA: shores are checked right before, during and right after the pour. A weak one is made stronger at once. Forms are not raised by adjusting single posts after the concrete is placed.",
+    "src": [
+     [
+      "cfr29-1926-703",
+      "paragraphs (b)(3), (b)(4) and (b)(9)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The last truck is gone, and the floor is full. The person who watched the shores packs up. Is that right?",
+     "a": [
+      "No, the shores get one more look now",
+      "Yes, nothing more is coming",
+      "Yes, the next check is when the shores come out"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "The whole weight is on them now, more than at any time today.",
+      "That is days away. The load is there now."
+     ],
+     "why": "The check right after the pour is part of the rule. Now every post carries its full load for the first time.",
+     "src": [
+      [
+       "cfr29-1926-703",
+       "paragraph (b)(3)"
+      ]
+     ]
+    }
+   ]
+  },
+  "When may the shores come out?": {
+   "first": "<p><b>Psi</b> measures how much squeeze something can take. A higher number means stronger. Each day, a lab crushes a sample of the same concrete. Compare that day's number with the number in the plan.</p>",
+   "src": [
+    [
+     "cfr29-1926-703",
+     "paragraph (e)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "Reshores: posts that go back in",
+    "say": "<p>The forms are needed upstairs, but the young floor will have to hold more than it can. So as the first posts come out, other posts go in. They are called <b>reshores</b>.</p><p>They help the floor carry the wet concrete of the next one. Reshores are checked against the drawings just like shores. And they stay until the concrete they hold can carry <b>itself and everything on it</b>.</p><p>Forms for a slab that lies on the ground are different. The ground holds it up, so this test rule does not count there.</p>",
+    "chart": {
+     "title": "Warm week, cold week",
+     "x": [
+      "Day after the pour",
+      "",
+      3,
+      28
+     ],
+     "y": [
+      "Test cylinder",
+      "psi",
+      0,
+      6000
+     ],
+     "lines": [
+      {
+       "name": "A warm week",
+       "pts": [
+        [
+         3,
+         1700
+        ],
+        [
+         5,
+         2700
+        ],
+        [
+         7,
+         3300
+        ],
+        [
+         9,
+         3700
+        ],
+        [
+         11,
+         4000
+        ],
+        [
+         14,
+         4300
+        ],
+        [
+         21,
+         4800
+        ],
+        [
+         28,
+         5000
+        ]
+       ]
+      },
+      {
+       "name": "A cold week",
+       "pts": [
+        [
+         3,
+         600
+        ],
+        [
+         5,
+         1600
+        ],
+        [
+         7,
+         2200
+        ],
+        [
+         9,
+         2700
+        ],
+        [
+         11,
+         3100
+        ],
+        [
+         14,
+         3400
+        ],
+        [
+         21,
+         3800
+        ],
+        [
+         28,
+         4000
+        ]
+       ]
+      }
+     ],
+     "limits": [
+      {
+       "y": 3000,
+       "name": "Plan"
+      }
+     ],
+     "note": "Made-up numbers for this lesson. Yours come from the lab."
+    },
+    "job": "Write the test result and the date on the post by the stairs, or on the board. Then nobody has to guess, and nobody pulls a shore because “it has been a week.”",
+    "rule": "OSHA: forms and shores stay until your employer knows the concrete is strong enough. Either the conditions in the plans have been met, or a proper standard test shows it.",
+    "src": [
+     [
+      "cfr29-1926-703",
+      "paragraphs (b)(1), (b)(10) and (e)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A plumber asks you to take out one reshore for an hour. It stands right where the pipe goes. What do you say?",
+     "a": [
+      "“One is fine, there are eleven more.”",
+      "“No. I ask the people who planned the shoring first.”",
+      "“Take it, but put it back tonight.”"
+     ],
+     "c": 1,
+     "not": [
+      "Which one can be missing? You do not know, and neither does the plumber.",
+      "",
+      "The load does not wait until tonight."
+     ],
+     "why": "A reshore stays until the concrete it holds can carry itself and all the loads on it. If it is in the way, the person who planned it finds another place for it first.",
+     "src": [
+      [
+       "cfr29-1926-703",
+       "paragraph (e)(2)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Blocks on a young floor": {
+   "src": [
+    [
+     "cfr29-1926-701",
+     "paragraph (a)"
+    ]
+   ],
+   "deep": {
+    "title": "Small feet, big load",
+    "say": "<p>It is not only how many pounds. It is also how many pounds on <b>each square foot</b>. A pallet puts a car on the space of a small table. A stack of two doubles it.</p><p>When you ask the engineer, bring three things: <b>what</b> it weighs, <b>where</b> it will stand, and <b>how old</b> the concrete is. Then you get a real answer, maybe with a map that shows where loads may go.</p><p>Machines count too: a lift, a mixer, a pallet jack with a load on it.</p>",
+    "sum": {
+     "title": "One pallet of blocks",
+     "rows": [
+      [
+       "Blocks and pallet",
+       3000,
+       "lb",
+       "w"
+      ],
+      [
+       "Length",
+       4,
+       "ft",
+       "a"
+      ],
+      [
+       "Width",
+       3.3,
+       "ft",
+       "b"
+      ]
+     ],
+     "eq": "w/(a*b)",
+     "out": [
+      "On each square foot",
+      "lb",
+      -1
+     ],
+     "note": "An example. The delivery ticket has your weight."
+    },
+    "tags": {
+     "ccNoload": "Anyone can read it"
+    },
+    "job": "Paint the answer on the floor: a box where pallets may stand, and how many. Drivers unload in seconds. They do not read e-mails.",
+    "rule": "OSHA: no construction loads on a concrete structure, or on a part of it, until the employer has found out that it can carry them. That is based on what a person qualified in structural design says.",
+    "src": [
+     [
+      "cfr29-1926-701",
+      "paragraph (a)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The masons finish a block wall, 12 feet tall. The roof steel that will hold it comes in three weeks. Somebody wants the braces for another wall. May they go?",
+     "a": [
+      "Yes, the mortar is dry",
+      "Yes, if the wind is calm",
+      "No, they stay until the roof steel holds the wall"
+     ],
+     "c": 2,
+     "not": [
+      "Dry mortar makes a stiff wall. It still can fall over as one piece.",
+      "And tomorrow? The wall stands there for three weeks.",
+      ""
+     ],
+     "why": "A block wall over 8 feet tall is braced so it cannot fall, unless it is held up well enough in another way. The braces stay until the parts of the building that will hold it for good are in place.",
+     "src": [
+      [
+       "cfr29-1926-706",
+       "paragraph (b)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The hose that jumps": {
+   "src": [
+    [
+     "wa-face-hose-2010",
+     "recommendations"
+    ]
+   ],
+   "deep": {
+    "title": "When the pump is stuck",
+    "say": "<p>The first start is one bad moment. A <b>blockage</b> is another. Pressure builds up behind the plug, and it can let go without warning. So clear the reach of the hose, and keep it clear until the operator says the line is good.</p><p>Nobody reaches into the pump while it could start. Before a repair, every source of energy is <b>locked out and tagged</b>. The tag says “Do not start.”</p><p>Air hoses on a pump need joints that <b>cannot come apart</b> under pressure.</p>",
+    "sum": {
+     "title": "How wide is the closed circle?",
+     "rows": [
+      [
+       "Rubber hose",
+       10,
+       "ft",
+       "h"
+      ],
+      [
+       "A bit more, to be sure",
+       2,
+       "ft",
+       "m"
+      ]
+     ],
+     "eq": "2*(h+m)",
+     "out": [
+      "From side to side",
+      "ft",
+      0
+     ],
+     "note": "Good practice. The maker of the pump may ask for more."
+    },
+    "tags": {
+     "ccHose": "Even flow: no more air"
+    },
+    "job": "Agree on it with the operator before the first truck: who gives the sign that the hose is safe, and what it looks like. If the operator cannot see the hose, one person passes on the sign.",
+    "rule": "OSHA: pipes of a pump rest on supports made for twice the load. No repair on a pump that could start by accident until it is locked out and tagged. OSHA has no rule on how far to stand from the hose.",
+    "src": [
+     [
+      "wa-face-hose-2010",
+      "recommendations"
+     ],
+     [
+      "cfr29-1926-702",
+      "paragraphs (e) and (j)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The concrete stops in the middle of the pour. The operator works on it. Your crew stands around the hose and waits. What do you do?",
+     "a": [
+      "Get them out of its reach until the operator gives the sign",
+      "Have two people hold the hose down",
+      "Look into the end to see what blocks it"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Nobody can hold it when the pressure lets go.",
+      "That is the worst place for your face."
+     ],
+     "why": "A delay or a blockage is just as dangerous as the first start. Clear the area, and wait for the sign.",
+     "src": [
+      [
+       "wa-face-hose-2010",
+       "recommendations"
+      ]
+     ]
+    }
+   ]
+  },
+  "Wet cement burns": {
+   "src": [
+    [
+     "cpwr-wet-concrete",
+     "skin contact"
+    ],
+    [
+     "cfr29-1926-51",
+     "paragraph (f)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "Keep it out in the first place",
+    "say": "<p>Wear <b>waterproof boots</b> that are high enough, gloves made for wet cement, long sleeves and safety glasses. Pants go <b>into</b> the boots, sleeves go <b>over</b> the gloves. Tape at the top of the boots keeps concrete out.</p><p>Kneel on a dry board or on waterproof pads. Take off rings and your watch, because cement collects under them.</p><p>In Washington State, a finisher worked in plain work boots. The burns put this worker in the <b>hospital for a week</b>.</p>",
+    "tags": {
+     "ccWater": "Clean water, close to the work"
+    },
+    "job": "Before the pour, turn the tap yourself. Is there water in the tank? Is there soap? Is it close enough that people really go there?",
+    "rule": "OSHA: where something at work can harm the skin, there is a good place to wash near the job. Where it can burn skin or eyes, there is water to flush them, right in the work area.",
+    "src": [
+     [
+      "cpwr-wet-concrete",
+      "what to wear"
+     ],
+     [
+      "wa-face-burn-2009",
+      "the case and what to do"
+     ],
+     [
+      "cfr29-1926-51",
+      "paragraph (f)(1)"
+     ],
+     [
+      "cfr29-1926-50",
+      "paragraph (g)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Concrete splashes, and some gets into Linh’s eye. What comes first?",
+     "a": [
+      "Rub it out with a clean cloth",
+      "Flush the eye with clean water, at once",
+      "Drive to a doctor right away"
+     ],
+     "c": 1,
+     "not": [
+      "There is sand in it. Rubbing scratches the eye.",
+      "",
+      "A doctor is needed too. But the cement keeps burning on the way there."
+     ],
+     "why": "Water first, right there and right away, and then a doctor. That is why the water has to be in the work area, and not in a truck at the gate.",
+     "src": [
+      [
+       "cfr29-1926-50",
+       "paragraph (g)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Brace it, then let go": {
+   "first": "<p>A <b>panel</b> is a big flat concrete wall piece. A brace is a slanted pole. It keeps the panel from tipping. Bolts hold each brace tight. The crane lets go only after that.</p>",
+   "src": [
+    [
+     "cfr29-1926-704",
+     "paragraphs (a) and (e)"
+    ]
+   ],
+   "deep": {
+    "title": "Two times, four times, five times",
+    "say": "<p>The parts that lift a panel have to be stronger than the load. How much stronger depends on the part.</p><p>The steel pieces cast into a <b>tilt-up panel</b> have to hold <b>2 times</b> what will pull on them. In other precast parts, like beams, it is <b>4 times</b>. The gear that hooks on to them has to hold <b>5 times</b>.</p><p>And the pull is not always split evenly. When a panel tilts up, one side can get more than its half for a moment.</p>",
+    "sum": {
+     "title": "The gear at one lifting point",
+     "rows": [
+      [
+       "Weight of the panel",
+       20000,
+       "lb",
+       "w"
+      ],
+      [
+       "Lifting points that share it",
+       2,
+       "",
+       "n"
+      ],
+      [
+       "Times stronger",
+       5,
+       "",
+       "s"
+      ]
+     ],
+     "eq": "w/n*s",
+     "out": [
+      "Has to hold",
+      "lb",
+      0
+     ],
+     "note": "If both points really carry the same. The lift plan has the real loads."
+    },
+    "tags": {
+     "ccBraces": "They hold the panel now"
+    },
+    "job": "Look at a braced panel again after a windy night. Pins, bolts and the slab around the feet. Do it before anyone works in its shadow.",
+    "rule": "OSHA: wall panels, frames and tilt-up panels are held up so they cannot tip or collapse until they are fixed for good. Nobody is under a part that is lifted or tilted, except those needed to set it.",
+    "src": [
+     [
+      "cfr29-1926-704",
+      "paragraphs (a) to (e)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A panel is halfway up. A painter wants to take the short way, right under it. What do you do?",
+     "a": [
+      "Stop the painter and close the way",
+      "Let the painter run, it takes two seconds",
+      "Slow the crane down until the painter is through"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Nobody can run from 10 tons.",
+      "Slow or fast, the panel still hangs over the way."
+     ],
+     "why": "Only people who are needed to set the panel may be there. A painter is not one of them. Close the area before the lift, then nobody has to be stopped.",
+     "src": [
+      [
+       "cfr29-1926-704",
+       "paragraph (e)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Nobody behind the jack": {
+   "first": "<p>A <b>jack</b> pulls steel strands, thick wire cables, with huge force. Think of a stretched slingshot. If something slips, parts can fly out past the jack's end.</p>",
+   "src": [
+    [
+     "cfr29-1926-701",
+     "paragraph (c)"
+    ]
+   ],
+   "deep": {
+    "title": "Jacks that lift a whole floor",
+    "say": "<p>There is another job where jacks and concrete meet. In a <b>lift-slab</b> building, floors are cast on the ground and then jacked up the columns.</p><p>While a floor goes up, <b>only the jacking crew</b> may be in the building, unless a second, independent engineer has worked out that one lost support cannot bring the rest down. Directly under a floor that is moving, there is nobody else, <b>ever</b>.</p><p>All the lifting points stay within <b>½ inch</b> of level. The lift is over when the floor is fastened, not when the jacks stop.</p>",
+    "tags": {
+     "ccLine": "Nobody here while it pulls"
+    },
+    "job": "Think of both ends of the strand. Good practice is to close off the far end too, where nobody is looking.",
+    "rule": "OSHA: during tensioning, nobody is behind the jack except those the work cannot do without. Signs and barriers limit who gets into the area.",
+    "src": [
+     [
+      "cfr29-1926-701",
+      "paragraphs (c)(1) and (c)(2)"
+     ],
+     [
+      "cfr29-1926-705",
+      "paragraphs (g) and (k)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The inspector wants a photo of the jack while it pulls, from straight behind. What do you say?",
+     "a": [
+      "“Yes, but be quick.”",
+      "“Yes, if you wear a face shield.”",
+      "“Not from there. Take it from the side, outside the barrier.”"
+     ],
+     "c": 2,
+     "not": [
+      "The strand does not know how long a photo takes.",
+      "A face shield does not stop steel that shoots out.",
+      ""
+     ],
+     "why": "A photo is not part of the work that has to be done there. The rule counts for an inspector and for the boss too.",
+     "src": [
+      [
+       "cfr29-1926-701",
+       "paragraph (c)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Before the first truck": {
+   "first": "<p>Before a pour, first know what the <b>supports</b> should look like. Then check how they really look. Next, clear out anyone who should not be there. The pump starts only after all that.</p>",
+   "src": [
+    [
+     "cfr29-1926-703",
+     "paragraphs (a)(2) and (b)(3)"
+    ]
+   ],
+   "deep": {
+    "title": "Two tools to check as well",
+    "say": "<p>While you wait for the truck, look at the finishers’ tools.</p><p>A <b>power trowel</b> that you steer by hand needs a switch that turns it off <b>as soon as you let go</b>. If it does not, the blades keep going and the handle swings around.</p><p>A <b>bull float</b> smooths the concrete with a long handle. Is there a power line that it could touch? Then the handle has to be made of something that carries no current, or be covered with it.</p><p>And the <b>wash water</b>: is the tank full?</p>",
+    "tags": {
+     "ccKeep": "Closed until the shores are checked again"
+    },
+    "job": "Write names on the board, not jobs: who watches the shores, who talks to the operator, who stops the pump. “Somebody” will not do it.",
+    "rule": "OSHA: shores are checked right before, during and right after the pour. A trowel steered by hand shuts off when the hands leave the handles. A float handle that could touch live wires does not carry current.",
+    "src": [
+     [
+      "cfr29-1926-703",
+      "paragraph (b)(3)"
+     ],
+     [
+      "cfr29-1926-702",
+      "paragraphs (c) and (h)"
+     ],
+     [
+      "cfr29-1926-51",
+      "paragraph (f)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You try out the power trowel. You let go of the handles, and it keeps turning. The finisher says, “It has always done that.” What now?",
+     "a": [
+      "Use it, but only with two people",
+      "It does not go on the slab. Get another one",
+      "Tape the switch and go on"
+     ],
+     "c": 1,
+     "not": [
+      "Two people cannot hold it when it starts to spin.",
+      "",
+      "That makes sure it never stops."
+     ],
+     "why": "It has to stop by itself when the hands leave the handles. A machine that breaks a rule like this is not used. “Always” only means that you were lucky.",
+     "src": [
+      [
+       "cfr29-1926-702",
+       "paragraph (c)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "skill": [
+   "osha-37",
+   "Keep a pour, a wall and a slab from hurting anyone"
+  ],
+  "goal": "check bars, forms, shores, hoses and panels before they can hurt somebody, and say when a pour has to stop.",
+  "own": "Nobody works under a deck, a bucket or a panel until you know what holds it up.",
+  "src": [
+   [
+    "otp-con-2024",
+    "on the 30-hour topics"
+   ],
+   [
+    "cfr29-1926-701",
+    "paragraphs (a) to (e)"
+   ],
+   [
+    "cfr29-1926-703",
+    "paragraphs (a), (b), (d) and (e)"
+   ],
+   [
+    "cfr29-1926-704",
+    "paragraphs (a) and (e)"
+   ],
+   [
+    "cfr29-1926-706",
+    "paragraphs (a) and (b)"
+   ],
+   [
+    "cpwr-wet-concrete",
+    "skin contact"
+   ]
+  ],
+  "body": "<p class=\"lede\">Concrete is strong when it is done. Until then it is heavy, it is wet, and something else has to hold it. If you lead the job, your question is always the same: what holds this up right now, and who checked it?</p><h2>Before the pour</h2><ul class=\"plain\"><li>Steel bars that somebody could fall on have strong caps, a cover or bent ends.</li><li>The newest drawings for forms and shores are on the site.</li><li>Every shore stands straight on a sound sill and sits tight at the top.</li><li>Every tie on the wall form has its wedge.</li><li>There is clean water and soap close by.</li></ul><h2>While it runs</h2><p>One person watches the shores from outside and may stop the pump. Nobody turns a single post up once the concrete is on it. Everybody stays out from under buckets, and out of the reach of the pump hose until the air is out.</p><h2>After the pour</h2><table><thead><tr><th>You want to</th><th>First you need</th></tr></thead><tbody><tr><td>Take out forms and shores</td><td>The conditions in the plans, or a strength test</td></tr><tr><td>Put a load on the floor</td><td>A yes that comes from a person qualified in structural design</td></tr><tr><td>Unhook a wall panel</td><td>Braces that keep it from tipping</td></tr><tr><td>Take braces off a block wall over 8 feet</td><td>The parts of the building that hold it for good</td></tr></tbody></table><h2>Block walls</h2><p>Before the first block is laid, close a strip on the side without the scaffold. It is as wide as the wall will be tall, plus 4 feet, and it runs along the whole wall. Only the crew that builds the wall goes in.</p><aside class=\"worked\"><h3>Worked example: may the shores go?</h3><p>A floor was poured on Monday a week ago. The schedule says the shores come out today, day 7. The plan asks for 3,000 psi. The last test says 2,200.</p><ol><li>The day on the schedule is a guess that was made weeks ago</li><li>The plan asks for 3,000 psi. 2,200 is 800 too little</li><li>So neither the plan nor the test says yes</li><li>The shores stay. Call the lab: when is the next test?</li></ol><p><b>Not today.</b> Tell the crew upstairs now, so they can plan around it. And look at the shores again while you are there.</p></aside><h2>Where this fits in the OSHA 30</h2><p>In the 30-hour construction class, concrete and masonry is one of the elective topics. Each class picks some of them.</p>",
+  "quiz": [
+   {
+    "q": "A shore bends in the middle of a pour. What is never allowed?",
+    "a": [
+     "To stop the pump",
+     "To raise the deck by turning that post",
+     "To add more support"
+    ],
+    "c": 1,
+    "why": "Once the concrete is on the form, single posts are not adjusted to raise it. Stop, get people out, and make it stronger."
+   },
+   {
+    "q": "The schedule says the shores come out today. What do you still need?",
+    "a": [
+     "The conditions in the plans, or a strength test that says yes",
+     "Good weather",
+     "Two more workers"
+    ],
+    "c": 0,
+    "why": "Shores stay until the concrete is known to be strong enough. The calendar alone does not show that."
+   },
+   {
+    "q": "A block wall will be 10 feet tall. How wide is the closed strip on the side without the scaffold?",
+    "a": [
+     "4 feet",
+     "10 feet",
+     "14 feet"
+    ],
+    "c": 2,
+    "why": "It is the height of the wall plus 4 feet: 10 plus 4 is 14."
+   }
+  ]
+ }
+}

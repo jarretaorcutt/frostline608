@@ -3,6 +3,7 @@
  "title": "Working safely with A2Ls",
  "stops": {
   "Read before you touch": {
+   "first": "<p>An <b>air handler</b> is the indoor box that moves house air. <b>Refrigerant</b> is the fluid inside that carries heat. Equipment often wears a label that says what is inside.</p>",
    "skill": "ref-02",
    "src": [
     [
@@ -428,6 +429,7 @@
    ]
   },
   "The part that watches": {
+   "first": "<p>A <b>leak sensor</b> is a small part. It notices escaped refrigerant. It waits where the gas would collect. This gas sinks. The <b>coil</b> is a set of thin tubes in the air handler. Leaks can start there.</p>",
    "skill": "a2l-03",
    "src": [
     [
@@ -539,6 +541,7 @@
    ]
   },
   "What should it do?": {
+   "first": "<p>The <b>compressor</b> is the pump that pushes refrigerant through the pipes. The <b>blower</b> is the fan that moves room air. Gas pooled in one place can burn. Mixed into lots of air, it gets too thin to burn.</p>",
    "skill": "a2l-03",
    "src": [
     [
@@ -1003,6 +1006,7 @@
    ]
   },
   "Get the room ready": {
+   "first": "<p>A <b>leak detector</b> is a hand tool. It finds gas in the air. The door lets fresh air in. The <b>gas cock</b> is the shutoff handle on the gas pipe. It starves the heater's flame. An <b>extinguisher</b> puts out fires.</p>",
    "skill": "a2l-04",
    "src": [
     [
@@ -1114,6 +1118,7 @@
    ]
   },
   "Recover it": {
+   "first": "<p>A <b>recovery cylinder</b> holds used refrigerant. R-454B is an A2L, so it can burn. A tank for burnable gas has a <b>red band</b>. It also has a flame sign. Look at its shoulder, the rounded top.</p>",
    "skill": "a2l-02",
    "src": [
     [
@@ -1373,6 +1378,7 @@
    ]
   },
   "Open the line": {
+   "first": "<p>A <b>joint</b> is where two pieces of pipe are connected. <b>Brazed</b> means they were sealed with melted metal. It often looks like a short sleeve or ring on the pipe. A <b>tubing cutter</b> slices pipe without any flame.</p>",
    "skill": "a2l-04",
    "src": [
     [
@@ -1453,6 +1459,7 @@
    ]
   },
   "Put it back in service": {
+   "first": "<p>Push in <b>nitrogen</b> gas to check that pipes hold tight. A <b>vacuum pump</b> sucks out air and water. The <b>charge tank</b> holds the new refrigerant to put in. The <b>board</b> is where you test the leak guard.</p>",
    "skill": "vac-07",
    "src": [
     [

@@ -1,0 +1,911 @@
+{
+ "sources": {
+  "cfr29-1926-300": {
+   "title": "29 CFR 1926.300: General requirements (tools)",
+   "short": "29 CFR 1926.300",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.300",
+   "opened": "2026-12-27",
+   "note": "Safe condition, guards, switches"
+  },
+  "cfr29-1926-301": {
+   "title": "29 CFR 1926.301: Hand tools",
+   "short": "29 CFR 1926.301",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.301",
+   "opened": "2026-12-27",
+   "note": "Wrenches, chisels and handles"
+  },
+  "cfr29-1926-302": {
+   "title": "29 CFR 1926.302: Power-operated hand tools",
+   "short": "29 CFR 1926.302",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.302",
+   "opened": "2026-12-27",
+   "note": "Cords, air, fuel and powder-actuated tools"
+  },
+  "cfr29-1926-304": {
+   "title": "29 CFR 1926.304: Woodworking tools",
+   "short": "29 CFR 1926.304",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.304",
+   "opened": "2026-12-27",
+   "note": "Saw guards and disconnects"
+  },
+  "cfr29-1926-305": {
+   "title": "29 CFR 1926.305: Jacks",
+   "short": "29 CFR 1926.305",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.305",
+   "opened": "2026-12-27",
+   "note": "Ratings, blocking and cribbing"
+  },
+  "cfr29-1926-152": {
+   "title": "29 CFR 1926.152: Flammable liquids",
+   "short": "29 CFR 1926.152",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.152",
+   "opened": "2026-12-27",
+   "note": "Safety cans and fueling areas"
+  },
+  "cfr29-1926-155": {
+   "title": "29 CFR 1926.155: Definitions for fire protection",
+   "short": "29 CFR 1926.155",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.155",
+   "opened": "2026-12-27",
+   "note": "What a safety can is"
+  },
+  "cfr29-1926-20": {
+   "title": "29 CFR 1926.20: General safety and health provisions",
+   "short": "29 CFR 1926.20",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.20",
+   "opened": "2026-12-27",
+   "note": "Inspections, and tagging out bad equipment"
+  },
+  "cfr29-1926-32": {
+   "title": "29 CFR 1926.32: Definitions",
+   "short": "29 CFR 1926.32",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.32",
+   "opened": "2026-12-27",
+   "note": "What a competent person is"
+  },
+  "cfr29-1910-213": {
+   "title": "29 CFR 1910.213: Woodworking machinery requirements",
+   "short": "29 CFR 1910.213",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.213",
+   "opened": "2026-12-27",
+   "note": "The general industry rule for table saws"
+  },
+  "niosh-nail": {
+   "title": "NIOSH, Nail Guns, and Consensus Standards: Where We Stand",
+   "short": "NIOSH on nail gun triggers",
+   "by": "National Institute for Occupational Safety and Health",
+   "year": 2015,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/niosh/bulletin/2015/nail-guns.html",
+   "opened": "2026-12-27",
+   "note": "Sequential and contact triggers"
+  },
+  "otp-con-2024": {
+   "title": "OSHA Outreach Training Program, Construction Industry Procedures",
+   "short": "OSHA construction procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_Construction_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 30-hour class"
+  }
+ },
+ "stops": {
+  "The gang box": {
+   "first": "<p>A <b>chisel</b> is a steel bar you hit with a hammer. Its hit end can spread out and chip. A wrench grips nuts with two jaws. Check handles for cracks, jaws for bends and cords for cuts.</p>",
+   "src": [
+    [
+     "cfr29-1926-301",
+     "paragraphs (a) to (d)"
+    ],
+    [
+     "cfr29-1926-300",
+     "paragraph (a)"
+    ]
+   ],
+   "deep": {
+    "title": "How long does a check take?",
+    "say": "<p>A check does not need a form or a meeting. You pick up the tool, look at the end you strike, the handle, the jaws and the cord, then try the switch with it unplugged or empty.</p><p>Do it before work, not after somebody has been hurt. Ten seconds a tool is enough for most hand tools. Power tools need a closer look, and the maker’s manual tells you what.</p>",
+    "job": "Put the check in your morning routine, right after the talk. Let each worker check their own tools, and spot check a few yourself.",
+    "rule": "Hand tools: the employer does not give out or allow unsafe ones. All tools are kept safe, whoever owns them.",
+    "src": [
+     [
+      "cfr29-1926-301",
+      "paragraph (a)"
+     ],
+     [
+      "cfr29-1926-300",
+      "paragraph (a)"
+     ]
+    ],
+    "sum": {
+     "title": "Checking the gang box",
+     "rows": [
+      [
+       "Tools in the box",
+       40,
+       "tools",
+       "n"
+      ],
+      [
+       "Seconds for each",
+       10,
+       "s",
+       "t"
+      ]
+     ],
+     "eq": "n*t/60",
+     "out": [
+      "Time for the whole box",
+      "minutes",
+      1
+     ],
+     "note": "An example. Put in your own count and time."
+    }
+   },
+   "more": [
+    {
+     "q": "A chisel’s struck end has started to spread. What now?",
+     "a": [
+      "Use it one more day",
+      "Take it out of use until it is dressed back or replaced",
+      "Hit it more gently"
+     ],
+     "c": 1,
+     "not": [
+      "Pieces can break off on the very next strike.",
+      "",
+      "Gentler hits still break off a mushroomed lip."
+     ],
+     "why": "A chisel head that spreads can lose a chip with the next blow. Grind it back to a clean edge, or replace it.",
+     "src": [
+      [
+       "cfr29-1926-301",
+       "paragraph (c)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The wrong tool": {
+   "first": "<p>A <b>form board</b> helps shape wet concrete. To lift off a nailed board, you need a lever. A pry bar is a strong steel bar. Its flat, bent end lifts and pulls.</p>",
+   "src": [
+    [
+     "cfr29-1926-301",
+     "paragraph (a)"
+    ]
+   ],
+   "deep": {
+    "title": "Why a bar lifts so much",
+    "say": "<p>A pry bar is a lever, and the bend is the point it turns on. Your hand is far from the bend. The nail is close to it. So a small push from you turns into a big pull on the nail.</p><p>A screwdriver gives you hardly any of that. You push harder, and the thin blade bends until it snaps. Safety glasses on, even for one nail.</p>",
+    "job": "If your crew keeps using the wrong tool, ask why. Often the right one is missing, broken or locked in somebody’s truck. Fix that.",
+    "rule": "This is good practice. OSHA’s rule says unsafe hand tools are not given out or allowed.",
+    "src": [
+     [
+      "cfr29-1926-301",
+      "paragraph (a)"
+     ]
+    ],
+    "sum": {
+     "title": "A simple lever",
+     "rows": [
+      [
+       "Your hand, from the bend",
+       14,
+       "in",
+       "a"
+      ],
+      [
+       "The board, from the bend",
+       2,
+       "in",
+       "b"
+      ],
+      [
+       "You push",
+       30,
+       "lb",
+       "f"
+      ]
+     ],
+     "eq": "f*a/b",
+     "out": [
+      "Lift at the board",
+      "lb",
+      0
+     ],
+     "note": "Plain lever arithmetic. The numbers are an example."
+    }
+   },
+   "more": [
+    {
+     "q": "The only chisel has a dull, chipped edge. The job needs one now. What do you do?",
+     "a": [
+      "Use it, it is only a little chipped",
+      "Get another, or have it sharpened first",
+      "Grind it while the crew waits, without glasses"
+     ],
+     "c": 1,
+     "not": [
+      "A chipped edge can slip or break under a strike.",
+      "",
+      "Grinding with no eye protection trades one injury for another."
+     ],
+     "why": "A chipped edge breaks further with each blow. Getting a good tool takes minutes.",
+     "src": [
+      [
+       "cfr29-1926-300",
+       "paragraphs (a) and (c)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Whose drill is it?": {
+   "src": [
+    [
+     "cfr29-1926-300",
+     "paragraph (a)"
+    ],
+    [
+     "cfr29-1926-20",
+     "paragraph (b)(3)"
+    ]
+   ],
+   "deep": {
+    "title": "What taking it off the job looks like",
+    "say": "<p>A tag alone is the weakest of the three. Somebody in a hurry can still plug the drill in. So tag it <b>and</b> carry it away. For a big machine that stays where it is, lock the switch.</p><p>Then decide the same day: somebody qualified repairs it, or it goes in the trash. A box full of “maybe later” is how a bad tool finds its way back.</p><p>Rented and borrowed tools are no different. Look at them when they arrive, not when the first person needs them.</p>",
+    "job": "Say what you found, not what kind of person they are. “The cord is cut, so it cannot run here. Take this one today.”",
+    "rule": "Equipment that does not meet the rules is tagged, locked out or removed. Using it is not allowed.",
+    "src": [
+     [
+      "cfr29-1926-20",
+      "paragraph (b)(3)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Dario says the tool only needs tape. Why is tape not enough?",
+     "a": [
+      "Tape can hide damage and does not restore the cord",
+      "Tape is fine if it is electrical tape",
+      "Only the boss can use tape"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Electrical tape does not put the insulation and strength back the way the cord was made.",
+      "The problem is the cord, not who tapes it."
+     ],
+     "why": "Tape covers the cut but does not repair it. The cord gets replaced, or somebody qualified repairs it.",
+     "src": [
+      [
+       "cfr29-1926-300",
+       "paragraph (a)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The guard that sticks open": {
+   "src": [
+    [
+     "cfr29-1926-304",
+     "paragraph (d)"
+    ],
+    [
+     "cfr29-1926-300",
+     "paragraph (b)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "How fast are the teeth?",
+    "say": "<p>Let go of the switch, and the blade keeps spinning for a while. If you put the saw down or let it hang by your leg in that time, only the lower guard is between you and the teeth.</p><p>People wedge the guard for a reason. It catches on a thin strip, or it is full of sawdust and closes slowly. Clean it or have it fixed. A wedge is never the answer.</p>",
+    "job": "Tell the crew: if the guard sticks, the saw comes to you. Then test it with the saw unplugged: lift the lower guard and let go.",
+    "rule": "Portable circular saws need guards above and below the base plate. The lower one returns automatically and instantly.",
+    "src": [
+     [
+      "cfr29-1926-304",
+      "paragraph (d)"
+     ]
+    ],
+    "sum": {
+     "title": "Teeth past one spot each second",
+     "rows": [
+      [
+       "Teeth on the blade",
+       24,
+       "teeth",
+       "n"
+      ],
+      [
+       "Turns in a minute",
+       5800,
+       "rpm",
+       "r"
+      ]
+     ],
+     "eq": "n*r/60",
+     "out": [
+      "Teeth each second",
+      "",
+      0
+     ],
+     "note": "An example saw. Read the speed on your own saw’s plate."
+    }
+   },
+   "more": [
+    {
+     "q": "Why must the upper guard cover the blade all the time?",
+     "a": [
+      "To look neat",
+      "To keep the teeth above the base plate away from hands and to stop flying chips",
+      "So the saw weighs less"
+     ],
+     "c": 1,
+     "not": [
+      "A guard is not decoration.",
+      "",
+      "A guard adds weight. It is there for your hands and eyes."
+     ],
+     "why": "The upper guard covers the teeth above the base plate the whole time. The lower one looks after the rest.",
+     "src": [
+      [
+       "cfr29-1926-304",
+       "paragraph (d)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The thin steel blade": {
+   "src": [
+    [
+     "cfr29-1926-304",
+     "paragraph (i)(1)"
+    ],
+    [
+     "cfr29-1910-213",
+     "paragraphs (c)(1) to (c)(3) and (s)(9)"
+    ]
+   ],
+   "deep": {
+    "title": "What the two rule books say",
+    "say": "<p>Two OSHA books talk about this saw. The one for building sites wants the hood and points to an old national standard for the rest. The one for shops spells it out: a <b>spreader</b> thinner than the cut, <b>fingers</b> that catch a board on its way back, and push sticks in the sizes you need.</p><p>So on a building site you may hear “the rule only says hood”. The board does not know which book you use. It comes back just as fast.</p><p>The saw also needs a main switch that you can lock or tag. You use it each time you change the blade.</p>",
+    "job": "Before the first cut, check the hood moves freely, the spreader lines up with the blade, and a push stick is within reach. Stand to the side of the wood’s path.",
+    "rule": "1926.304(a) and (i)(1) for the switch and hood. 1910.213(c) is the general industry list.",
+    "src": [
+     [
+      "cfr29-1926-304",
+      "paragraphs (a), (f) and (i)(1)"
+     ],
+     [
+      "cfr29-1910-213",
+      "paragraphs (c) and (s)(9)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Somebody takes the spreader off to make a groove. What must happen after?",
+     "a": [
+      "It goes back on right away",
+      "It stays off for the rest of the job",
+      "Nothing, grooves do not need one ever"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Then the next rip cut runs with nothing to hold the cut open.",
+      "Grooving is the exception, but only while you groove."
+     ],
+     "why": "For a groove, the spreader is in the way, so it may come off. But the next cut may go all the way through, and then you need it.",
+     "src": [
+      [
+       "cfr29-1910-213",
+       "paragraph (c)(2)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Pick a nail gun": {
+   "src": [
+    [
+     "niosh-nail",
+     "on trigger types and injury risk"
+    ],
+    [
+     "cfr29-1926-302",
+     "paragraph (b)(3)"
+    ]
+   ],
+   "deep": {
+    "title": "The muzzle safety device",
+    "say": "<p>A gun that feeds its own nails and runs on more than <b>100 pounds per square inch</b> must have a nose that will not fire in the air. The tip has to be pressed against something.</p><p>That sounds safe. But “something” can be a knee. The nose does not know wood from a leg. That is why the trigger matters so much.</p><p>Is it jammed? Take the hose off before you put your fingers near the nose. That is good practice with every gun.</p>",
+    "job": "Show a new person the trigger before the first nail. Watch them fire a few. Say: finger off the trigger when you walk, climb or reach.",
+    "rule": "OSHA names the muzzle safety device. The trigger choice comes from NIOSH’s advice and your employer’s rules.",
+    "src": [
+     [
+      "cfr29-1926-302",
+      "paragraph (b)(3)"
+     ],
+     [
+      "niosh-nail",
+      "on the safest trigger"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A framer is climbing a ladder with a nail gun and the trigger squeezed. What is wrong?",
+     "a": [
+      "Nothing, the nose guard protects them",
+      "A bump can fire a nail",
+      "The hose will be too short"
+     ],
+     "c": 1,
+     "not": [
+      "With a contact trigger held, any bump of the nose can fire.",
+      "",
+      "Hose length is not the danger here."
+     ],
+     "why": "Keep the finger off the trigger when you are not nailing, and use the sequential trigger.",
+     "src": [
+      [
+       "niosh-nail",
+       "on contact triggers"
+      ]
+     ]
+    }
+   ]
+  },
+  "A hose that could whip": {
+   "first": "<p>A <b>compressor</b> pumps air through a hose to run tools. Inside diameter means how wide the hole in the hose is. A hose wider than one half inch inside needs a safety device.</p>",
+   "src": [
+    [
+     "cfr29-1926-302",
+     "paragraphs (b)(1), (b)(5) and (b)(7)"
+    ]
+   ],
+   "deep": {
+    "title": "The push at an open end",
+    "say": "<p>The push at an open end is the pressure times the size of the hole. Twice as wide means four times the hole, so four times the push. That is why the rule looks at the size of the hose.</p><p>Look at the number below. Now picture that push on a brass fitting, at the end of a hose that swings around.</p><p>And never lift or lower a tool by its hose or cord. It pulls the connection loose, and nobody sees it.</p>",
+    "job": "Check couplings before you turn the air on. Turn off and bleed the line before you change a tool.",
+    "rule": "Hoses over 1/2 inch inside need a safety device at the source or branch line.",
+    "src": [
+     [
+      "cfr29-1926-302",
+      "paragraphs (a)(2), (b)(5), (b)(6) and (b)(7)"
+     ]
+    ],
+    "sum": {
+     "title": "Push at an open end",
+     "rows": [
+      [
+       "Air pressure",
+       100,
+       "psi",
+       "p"
+      ],
+      [
+       "Inside of the hose",
+       0.75,
+       "in",
+       "d"
+      ],
+      [
+       "Circle area factor",
+       0.785,
+       "",
+       "k"
+      ]
+     ],
+     "eq": "p*k*d*d",
+     "out": [
+      "Push",
+      "lb",
+      0
+     ],
+     "note": "Pressure times the area of the opening. Try 0.5 to compare."
+    }
+   },
+   "more": [
+    {
+     "q": "Why is a clip on the coupling needed if the hose is small?",
+     "a": [
+      "It is not needed",
+      "A tool that pops off can lash the hose and fly",
+      "It keeps the hose clean"
+     ],
+     "c": 1,
+     "not": [
+      "Every air tool needs a positive hold to its hose, whatever the size.",
+      "",
+      "The clip is for holding, not cleaning."
+     ],
+     "why": "Every air tool has to be held to its hose, whatever the size. A tool that comes off flies, and so does the end of the hose.",
+     "src": [
+      [
+       "cfr29-1926-302",
+       "paragraph (b)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Let go and it stops": {
+   "first": "<p>A circular saw spins a round blade with <b>teeth</b>. A chain saw runs teeth around a long bar. If one slips from your hand still running, it can cut badly. A jigsaw has only a thin little blade.</p>",
+   "src": [
+    [
+     "cfr29-1926-300",
+     "paragraph (d)"
+    ]
+   ],
+   "deep": {
+    "title": "Three kinds of switches",
+    "say": "<p><b>Stops when you let go:</b> circular saws, chain saws, and hammers that do not hold their bit in place.</p><p><b>May lock on, if the same finger turns it off in one move:</b> drills, grinders with wheels over 2 inches, belt sanders, reciprocating saws.</p><p><b>May have a plain on and off switch:</b> small grinders, routers, planers, shears, and jigsaws with a blade shank of ¼ inch or less.</p><p>Concrete breakers and jackhammers are not part of this rule. Read the switch before you read the list: pull, let go, and see what it does.</p>",
+    "job": "Pull the trigger and let go before you use a tool. If it keeps running when it should stop, tag it.",
+    "rule": "1926.300(d) sorts hand-held powered tools by the switch they must have.",
+    "src": [
+     [
+      "cfr29-1926-300",
+      "paragraph (d)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A worker tapes down the trigger of a circular saw to save their hand. What do you do?",
+     "a": [
+      "Allow it for long cuts",
+      "Take the tape off and stop the job until it is fixed",
+      "Tape it only when working alone"
+     ],
+     "c": 1,
+     "not": [
+      "Then the saw keeps cutting if it slips from their hand.",
+      "",
+      "Alone is worse: nobody can pull the plug."
+     ],
+     "why": "The switch is the only thing that stops the blade when the saw slips. Tape takes that away.",
+     "src": [
+      [
+       "cfr29-1926-300",
+       "paragraph (d)(3)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Before the first pin": {
+   "first": "<p>This tool works like a gun. A small charge, the <b>load</b>, drives a pin. First, the user must be trained. Next, test the empty tool every day. Then check the wall. The load goes in last.</p>",
+   "src": [
+    [
+     "cfr29-1926-302",
+     "paragraph (e)"
+    ]
+   ],
+   "deep": {
+    "title": "The rest of the rules",
+    "say": "<p>What if a pin goes in badly and the concrete breaks out around it? Leave that spot. The next pin goes into <b>sound concrete</b>, never into the crumbled part.</p><p>The wall has two sides. Before you shoot, somebody looks at the other one. A pin that goes through does not stop for a person.</p><p>Stay away from anything that can shatter: cast iron, glazed tile, hardened steel, glass block, live rock, face brick, hollow tile. And never use the tool where gas or fumes could be in the air.</p>",
+    "job": "Keep the loads with the trained person, not in the gang box. Keep others out of the area behind the wall.",
+    "rule": "Only workers trained on the particular tool may use it. Loaded tools are never left unattended.",
+    "src": [
+     [
+      "cfr29-1926-302",
+      "paragraph (e)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The first pin spalls the concrete and does not hold. What next?",
+     "a": [
+      "Fire into the same spot again, harder",
+      "Do not drive into that spalled spot",
+      "Use a stronger load without checking"
+     ],
+     "c": 1,
+     "not": [
+      "The rule says no fastener goes into a spalled area from a bad fastening.",
+      "",
+      "A stronger load on a bad spot makes it worse. Check the maker’s guide."
+     ],
+     "why": "Broken concrete holds nothing, and the next pin can fly out of it. Move over to a sound spot and find out why the first one failed.",
+     "src": [
+      [
+       "cfr29-1926-302",
+       "paragraph (e)(9)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Block it first": {
+   "src": [
+    [
+     "cfr29-1926-305",
+     "paragraphs (a), (c) and (d)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "How close to the rating?",
+    "say": "<p>The number on the jack is the most it may ever lift. A jack also has a stop, so it cannot be cranked too far.</p><p>Somebody has to look at jacks <b>at least every 6 months</b> if they stay at one place. If one goes out for a special job, look when it leaves and again when it comes back. After a hard bump, look right away.</p><p>A jack that leaks or sinks gets a tag and stays down until it is repaired.</p>",
+    "job": "Ask the weight of the load before you pick the jack. If nobody knows it, find out first.",
+    "rule": "1926.305 asks for a marked rating, a positive stop, blocking when needed, and securing the load at once.",
+    "src": [
+     [
+      "cfr29-1926-305",
+      "paragraphs (a) and (d)(1)"
+     ]
+    ],
+    "sum": {
+     "title": "Load against rating",
+     "rows": [
+      [
+       "Load on the jack",
+       4000,
+       "lb",
+       "w"
+      ],
+      [
+       "Rated capacity",
+       3,
+       "tons",
+       "c"
+      ]
+     ],
+     "eq": "w/(c*2000)*100",
+     "out": [
+      "Share of the rating",
+      "%",
+      0
+     ],
+     "note": "An example. A short ton is 2,000 pounds."
+    }
+   },
+   "more": [
+    {
+     "q": "The load is up, and the jack is holding it. May the crew start working under it?",
+     "a": [
+      "Yes, the jack is rated for it",
+      "No, crib or block it first",
+      "Yes, if one person watches the jack"
+     ],
+     "c": 1,
+     "not": [
+      "A rating does not stop a jack from slipping or leaking down.",
+      "",
+      "Watching does not hold a load."
+     ],
+     "why": "A jack can slip, leak or tip. The blocks under the load do not.",
+     "src": [
+      [
+       "cfr29-1926-305",
+       "paragraph (d)(1)(i)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The can and the engine": {
+   "first": "<p>Gasoline gives off <b>fumes</b>. You cannot see them, but they travel through the air. A running engine has hot parts and sparks. Either one can set fumes on fire.</p>",
+   "src": [
+    [
+     "cfr29-1926-302",
+     "paragraph (c)(1)"
+    ],
+    [
+     "cfr29-1926-152",
+     "paragraphs (a)(1) and (g)"
+    ]
+   ],
+   "deep": {
+    "title": "Cans and air",
+    "say": "<p>Up to 5 gallons, gas belongs in an <b>approved safety can</b> or a container approved by the Department of Transportation. The lid of a safety can shuts by itself, and it lets pressure out before the can swells.</p><p>An open bucket or a milk jug does neither.</p><p>The other danger has no color and no smell. An engine makes carbon monoxide. In a closed room it can knock you out before you notice anything. So engines stay outside, away from doors and windows.</p>",
+    "job": "Keep a fire extinguisher by the fueling spot. Fuel in the open, away from heaters, grinders and smokers.",
+    "rule": "Fueling areas need an extinguisher, no smoking or open flame, and engines off.",
+    "src": [
+     [
+      "cfr29-1926-152",
+      "paragraphs (a)(1), (g)(8), (g)(10) and (g)(11)"
+     ],
+     [
+      "cfr29-1926-302",
+      "paragraph (c)(2)"
+     ],
+     [
+      "cfr29-1926-155",
+      "paragraph (l)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Someone wants to run the generator inside a closed room to keep warm. What is the problem?",
+     "a": [
+      "It is loud",
+      "The exhaust can build up toxic gas",
+      "It wastes fuel"
+     ],
+     "c": 1,
+     "not": [
+      "Noise matters, but it is not the deadly danger here.",
+      "",
+      "Fuel cost is not the point."
+     ],
+     "why": "The exhaust has carbon monoxide in it. You cannot see it or smell it. Engines stay outside.",
+     "src": [
+      [
+       "cfr29-1926-302",
+       "paragraph (c)(2)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Your tool round": {
+   "src": [
+    [
+     "cfr29-1926-20",
+     "paragraphs (b)(2) and (b)(3)"
+    ],
+    [
+     "cfr29-1926-32",
+     "paragraph (f)"
+    ]
+   ],
+   "deep": {
+    "title": "Who does the inspections",
+    "say": "<p>OSHA wants <b>competent persons</b> to look over the site, the materials and the tools, often and on a regular schedule. The company names them.</p><p>Competent means two things at once: you can see what is wrong, <b>and</b> you may stop it right away. If one of the two is missing, it is not a real check.</p><p>So ask your boss before the first round: “If I pull a tool, will you back me up?”</p>",
+    "job": "Keep a short list: date, tool, what was wrong, who fixes it. Close each line.",
+    "rule": "1926.20(b)(2) and (b)(3) set the inspections and what happens to bad equipment.",
+    "src": [
+     [
+      "cfr29-1926-20",
+      "paragraphs (b)(2) and (b)(3)"
+     ],
+     [
+      "cfr29-1926-32",
+      "paragraph (f)"
+     ]
+    ],
+    "sum": {
+     "title": "Cost of a round",
+     "rows": [
+      [
+       "Workers",
+       6,
+       "people",
+       "n"
+      ],
+      [
+       "Minutes each",
+       2,
+       "min",
+       "m"
+      ]
+     ],
+     "eq": "n*m",
+     "out": [
+      "Crew time for the round",
+      "minutes",
+      0
+     ],
+     "note": "An example. A few minutes against a hurt hand."
+    }
+   },
+   "more": [
+    {
+     "q": "Who counts as competent for this round?",
+     "a": [
+      "Anybody who has been there the longest",
+      "Somebody who can spot the hazard and has power to fix it",
+      "Only an outside inspector"
+     ],
+     "c": 1,
+     "not": [
+      "Time on the job does not give the power to act.",
+      "",
+      "The employer names competent persons. They are often on the crew."
+     ],
+     "why": "Both have to come together: seeing the problem, and having the power to stop it right away.",
+     "src": [
+      [
+       "cfr29-1926-32",
+       "paragraph (f)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "goal": "check a crew’s hand and power tools before work, stop the bad ones, keep guards working, decide who may use the tools that need training, and run the tool round.",
+  "own": "Never use a tool you have not been trained on, and never use one that is damaged or has a guard that does not work.",
+  "src": [
+   [
+    "otp-con-2024",
+    "on the 30-hour topics"
+   ],
+   [
+    "cfr29-1926-300",
+    ""
+   ],
+   [
+    "cfr29-1926-302",
+    ""
+   ]
+  ],
+  "body": "<p class=\"lede\">A tool that is sharp, whole and guarded does the job. One that is cracked, wedged open or plugged into a cut cord hurts somebody. As the lead, you catch it first.</p><h2>Check before work</h2><ul class=\"plain\"><li>Mushroomed heads on chisels, wedges and punches.</li><li>Cracked or loose wooden handles.</li><li>Wrenches whose jaws are sprung and slip.</li><li>Cut or damaged cords.</li><li>Guards missing, stuck or wedged.</li></ul><h2>Power and air</h2><table><thead><tr><th>Tool</th><th>What the rule asks</th></tr></thead><tbody><tr><td>Circular saw</td><td>Guards above and below, lower guard returns by itself, switch stops when you let go</td></tr><tr><td>Table saw</td><td>Hood over the blade; general industry adds spreader, anti-kickback fingers and push sticks</td></tr><tr><td>Air tools</td><td>Held to the hose; over 1/2 inch hose needs a safety device</td></tr><tr><td>Powder-actuated</td><td>Trained on that tool, tested daily, loaded last, right material</td></tr><tr><td>Fuel powered</td><td>Stopped for refueling and service</td></tr><tr><td>Jacks</td><td>Rated load marked, block it, crib it at once</td></tr></tbody></table><h2>When you are the lead</h2><ul class=\"plain\"><li>A worker’s own tool follows the same rules.</li><li>Tag it, lock it or take it away. Then give them a good one.</li><li>Pick the sequential nail gun for new people.</li><li>Decide who may fire a powder-actuated tool.</li></ul><aside class=\"worked\"><h3>Worked example: is this hose covered?</h3><p>A hose has a 3/4 inch inside diameter and runs to a chipping hammer.</p><ol><li>3/4 is more than 1/2.</li><li>So a safety device goes at the source or branch line.</li><li>And the hammer is secured to the hose with a clip or other positive means.</li></ol><p><b>Put the device in before the air goes on.</b></p></aside><h2>Where this fits in the OSHA 30</h2><p>Hand and power tools is one of the topics of the 30-hour construction class. The main rules are 29 CFR 1926.300 to 1926.307. This lesson does not train you on any tool. Your employer does that.</p>",
+  "quiz": [
+   {
+    "q": "A wrench’s jaws are spread so it slips. What do you do?",
+    "a": [
+     "Squeeze the jaws while you pull",
+     "Take it out of use",
+     "Use it only for small nuts"
+    ],
+    "c": 1,
+    "why": "Wrenches with sprung jaws that slip are not to be used."
+   },
+   {
+    "q": "When a circular saw comes out of the cut, the lower guard should",
+    "a": [
+     "Stay up until you push it down",
+     "Come down by itself, at once",
+     "Be tied up for short cuts"
+    ],
+    "c": 1,
+    "why": "The lower guard has to return automatically and instantly to cover the blade."
+   },
+   {
+    "q": "A worker brings their own grinder with no guard. Who has to make it safe?",
+    "a": [
+     "Nobody, it is their own property",
+     "It must be safe before use, whoever owns it",
+     "Only the maker"
+    ],
+    "c": 1,
+    "why": "The rule covers tools furnished by the employer or the employee."
+   }
+  ],
+  "skill": [
+   "osha-36",
+   "Choose, check and use hand and power tools without getting hurt"
+  ]
+ }
+}

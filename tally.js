@@ -82,7 +82,9 @@ function rows(tries){
 /** Rows under their headings, in the order of the site. */
 function groups(list){const by=new Map;for(const r of list)by.has(r.thing.g)?by.get(r.thing.g).push(r):by.set(r.thing.g,[r]);return[...by].map(([name,rows])=>({name,rows}))}
 /** Lessons that are finished: in 3D, or by the questions under the written lesson. */
-const lessons=tries=>{const all=Object.keys(C()).filter(k=>k.startsWith('lesson/')),got=new Set(tries.filter(t=>real(t)&&/^(lesson|check)$/.test(t.kind)).map(t=>'lesson/'+t.ref));return{done:all.filter(k=>got.has(k)),all}};
+/* The HVAC course and the Safety Center are counted apart: only the one you have begun counts, both when you have begun both, and HVAC before you begin. */
+const lessons=tries=>{const every=Object.keys(C()).filter(k=>k.startsWith('lesson/')),safe=k=>C()[k].g==='Safety Center',seen=new Set(tries.filter(t=>/^(lesson|check)$/.test(t.kind)).map(t=>'lesson/'+t.ref)),got=new Set(tries.filter(t=>real(t)&&/^(lesson|check)$/.test(t.kind)).map(t=>'lesson/'+t.ref)),
+ s=every.some(k=>safe(k)&&seen.has(k)),h=!s||every.some(k=>!safe(k)&&seen.has(k)),all=every.filter(k=>safe(k)?s:h);return{done:all.filter(k=>got.has(k)),all}};
 
 /* ---------- the 608 exam ---------- */
 const PASS=18,PER=25,LOW=70,SEC=['core','type1','type2','type3'],secOf=id=>/^exam\/([a-z]+\d?)-\d+$/.exec(id)?.[1]||'';

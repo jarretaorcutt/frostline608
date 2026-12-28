@@ -1,0 +1,978 @@
+{
+ "sources": {
+  "cfr29-1926-450": {
+   "title": "29 CFR 1926.450: Scope, application and definitions (scaffolds)",
+   "short": "29 CFR 1926.450",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.450",
+   "opened": "2026-12-27",
+   "note": "What a competent person and a maximum intended load are"
+  },
+  "cfr29-1926-451": {
+   "title": "29 CFR 1926.451: General requirements (scaffolds)",
+   "short": "29 CFR 1926.451",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.451",
+   "opened": "2026-12-27",
+   "note": "Load, planks, ties, ladders, use and fall protection"
+  },
+  "cfr29-1926-452": {
+   "title": "29 CFR 1926.452: Additional requirements for specific types of scaffolds",
+   "short": "29 CFR 1926.452",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.452",
+   "opened": "2026-12-27",
+   "note": "Frame scaffolds, rolling scaffolds and hanging scaffolds"
+  },
+  "cfr29-1926-453": {
+   "title": "29 CFR 1926.453: Aerial lifts",
+   "short": "29 CFR 1926.453",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.453",
+   "opened": "2026-12-27",
+   "note": "Boom lifts and bucket trucks"
+  },
+  "cfr29-1926-454": {
+   "title": "29 CFR 1926.454: Training requirements (scaffolds)",
+   "short": "29 CFR 1926.454",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.454",
+   "opened": "2026-12-27",
+   "note": "Who trains the people on a scaffold"
+  },
+  "cfr29-1926-l-a": {
+   "title": "29 CFR 1926, Subpart L, Appendix A: Scaffold Specifications (guidelines, not mandatory)",
+   "short": "Subpart L, Appendix A",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-L/appendix-Appendix%20A%20to%20Subpart%20L%20of%20Part%201926",
+   "opened": "2026-12-27",
+   "note": "Light, medium and heavy duty in pounds per square foot"
+  },
+  "cfr29-1926-502": {
+   "title": "29 CFR 1926.502: Fall protection systems criteria and practices",
+   "short": "29 CFR 1926.502",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.502",
+   "opened": "2026-12-27",
+   "note": "What a harness and a belt may be used for"
+  },
+  "cfr29-1910-27": {
+   "title": "29 CFR 1910.27: Scaffolds and rope descent systems",
+   "short": "29 CFR 1910.27",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.27",
+   "opened": "2026-12-27",
+   "note": "Scaffolds in plants and shops follow the construction rules"
+  },
+  "otp-con-2024": {
+   "title": "OSHA Outreach Training Program, Construction Industry Procedures",
+   "short": "OSHA construction procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_Construction_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 30-hour class"
+  }
+ },
+ "stops": {
+  "Four tags, one yes": {
+   "first": "<p>A <b>scaffold</b> is a frame with boards to stand on up high. A competent person must check it before each shift. That person can spot danger and has power to fix it. It gets checked again after anything that could weaken it.</p>",
+   "src": [
+    [
+     "cfr29-1926-451",
+     "paragraphs (f)(3) and (f)(4)"
+    ],
+    [
+     "cfr29-1926-450",
+     "paragraph (b), on the competent person"
+    ]
+   ],
+   "deep": {
+    "title": "A tag is only paper",
+    "say": "<p>OSHA asks for the check, not for the tag. The tag is a <b>good habit</b>, because it answers the question before anyone has to ask.</p><p>A scaffold needs more than one kind of trained person. The crew that puts it up, moves it or takes it down works under a <b>competent person</b> who is qualified for that. Everyone who works on it is trained too: how it can hurt you, what it may carry, how to use it.</p><p>If a part is damaged, there are three choices: fix or replace it now, brace it, or take it out of use.</p>",
+    "tags": {
+     "cfLadGood": "Checked today"
+    },
+    "job": "Write the name, the day and the time on the tag. If something hits the scaffold at 10, take the tag off. It goes back on after a new check.",
+    "rule": "OSHA: a competent person inspects before each work shift and after anything that could affect the strength. Only trained, experienced workers put a scaffold up, picked by the competent person. In a plant or a shop, the same scaffold rules hold.",
+    "src": [
+     [
+      "cfr29-1926-451",
+      "paragraphs (f)(3), (f)(4) and (f)(7)"
+     ],
+     [
+      "cfr29-1926-454",
+      "paragraphs (a) and (b)"
+     ],
+     [
+      "cfr29-1910-27",
+      "paragraph (a)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The scaffold was checked at 6:45. At 10 a forklift bumps one leg. Nothing looks bent. What now?",
+     "a": [
+      "Go on. It was checked today.",
+      "Everyone comes down until the competent person has checked it again",
+      "The forklift driver looks at the leg"
+     ],
+     "c": 1,
+     "not": [
+      "That check was before the bump. It says nothing about the leg now.",
+      "",
+      "The driver may see a dent. But this needs someone who can judge a scaffold and may close it."
+     ],
+     "why": "A bump can crack a weld or shift a base plate, and you may not see it. After something like that, the check starts over.",
+     "src": [
+      [
+       "cfr29-1926-451",
+       "paragraph (f)(3)"
+      ]
+     ]
+    }
+   ]
+  },
+  "How much brick goes up?": {
+   "first": "<p>A <b>bay</b> is one section of a scaffold. A sign gives the most weight it may carry. Add up everything on it: people, tools and brick. Never go past the sign. Extra strength is not yours to use.</p>",
+   "src": [
+    [
+     "cfr29-1926-451",
+     "paragraphs (a)(1) and (f)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "Where the four comes in",
+    "say": "<p>The person who designs the scaffold starts with the load you plan for. Then it has to hold <b>4 times</b> that, plus its own weight, without failing.</p><p>This bay is planned for 50 pounds on each square foot. That is called medium duty. Light duty is 25, and heavy duty is 75.</p><p>These numbers count when the load is <b>spread out</b>. All the brick in one spot is much harder on the planks. If a plank sags more than 1/60 of the space it spans, there is too much on it. Over 7 feet, that is 1.4 inches.</p>",
+    "sum": {
+     "title": "What must this bay hold?",
+     "rows": [
+      [
+       "Length of the bay",
+       7,
+       "ft",
+       "l"
+      ],
+      [
+       "Width",
+       5,
+       "ft",
+       "w"
+      ],
+      [
+       "Planned load",
+       50,
+       "lb per sq ft",
+       "q"
+      ]
+     ],
+     "eq": "4*l*w*q",
+     "out": [
+      "At least",
+      "lb",
+      0
+     ],
+     "note": "Plus its own weight. The planned load itself is 7 × 5 × 50 = 1,750 pounds. That is the number on the sign."
+    },
+    "job": "Tell the forklift driver the number, not only the mason. Send up what one hour needs. Count the people, the mortar and the snow too.",
+    "rule": "OSHA: never load a scaffold past what it is planned or rated for, whichever is less. The words light, medium and heavy duty come from a guideline that is not mandatory.",
+    "src": [
+     [
+      "cfr29-1926-451",
+      "paragraphs (a)(1), (a)(6), (f)(1) and (f)(16)"
+     ],
+     [
+      "cfr29-1926-l-a",
+      "on load ratings"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "This bay carries 1,650 pounds now, and the sign says 1,750. A helper who weighs 220 pounds with gear wants to climb up. What do you say?",
+     "a": [
+      "Yes. It is made to hold 4 times as much.",
+      "Yes, if the helper stays only a minute",
+      "Not yet. First something has to come off."
+     ],
+     "c": 2,
+     "not": [
+      "The 4 is a safety margin for the scaffold. It does not belong to you.",
+      "The scaffold does not know how long you stay.",
+      ""
+     ],
+     "why": "1,650 plus 220 is 1,870. That is over the sign. People count as load, just like brick.",
+     "src": [
+      [
+       "cfr29-1926-451",
+       "paragraph (f)(1)"
+      ],
+      [
+       "cfr29-1926-450",
+       "paragraph (b), on the maximum intended load"
+      ]
+     ]
+    }
+   ]
+  },
+  "The end that tips": {
+   "first": "<p>A <b>plank</b> is a long board you stand on. A loose end reaches past its support. Measure from the support's middle. It must stick out at least 6 inches. For planks over 10 feet, it may reach 18 inches at most. Too far, and it tips.</p>",
+   "src": [
+    [
+     "cfr29-1926-451",
+     "paragraphs (b)(4) and (b)(5)"
+    ]
+   ],
+   "deep": {
+    "title": "When one plank is not long enough",
+    "say": "<p>Long platforms need more than one plank in a row. There are two ways to join them.</p><p>You can lay one over the other. Then they overlap by at least <b>12 inches</b>, and only on top of a support. Or you put them end to end. Then each end needs its <b>own</b> place to rest.</p><p>Hooks or cleats change the first number. A plank that is held that way cannot slide off, so it does not need the 6 inches.</p>",
+    "tags": {
+     "cfTape": "12 inches past both supports"
+    },
+    "sum": {
+     "title": "How long a plank do you order?",
+     "rows": [
+      [
+       "Support to support",
+       14,
+       "ft",
+       "s"
+      ],
+      [
+       "Past each support",
+       12,
+       "in",
+       "e"
+      ]
+     ],
+     "eq": "s+2*e/12",
+     "out": [
+      "Plank",
+      "ft",
+      1
+     ],
+     "note": "Measured from the middle of one support to the middle of the other."
+    },
+    "job": "Look at the ends before you step on a platform. Walk only between the supports. If a plank moves under your boot, get off and tell the scaffold crew.",
+    "rule": "OSHA: at least 6 inches past the center of the support, unless the end is cleated or hooked. At most 12 inches for a platform of 10 feet or less, 18 for a longer one, unless it cannot tip or a rail keeps you off the end.",
+    "src": [
+     [
+      "cfr29-1926-451",
+      "paragraphs (b)(4) to (b)(7)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A plank is 8 feet long. One end reaches 15 inches past its support. No rail blocks that end. Is that fine?",
+     "a": [
+      "Yes. The most is 18 inches.",
+      "No. For a plank this short, 12 inches is the most.",
+      "Yes, because longer is always safer"
+     ],
+     "c": 1,
+     "not": [
+      "That number is for planks over 10 feet long.",
+      "",
+      "A long end is a lever. Step on it, and the other end comes up."
+     ],
+     "why": "A platform of 10 feet or less may go at most 12 inches past its support, unless it is built so it cannot tip or a rail keeps people off that end.",
+     "src": [
+      [
+       "cfr29-1926-451",
+       "paragraph (b)(5)(i)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Fill the frame": {
+   "first": "<p>A work <b>platform</b> is the floor you stand on up high. Boards must fill it from the front posts to the back rail. No gap may be wider than 1 inch.</p>",
+   "src": [
+    [
+     "cfr29-1926-451",
+     "paragraphs (b)(1) and (b)(2)"
+    ]
+   ],
+   "deep": {
+    "title": "Bare wood tells the truth",
+    "say": "<p>You see six planks with small gaps. Change the numbers below and watch the gap grow.</p><p>Sometimes something is in the way, like a post, and the gap has to be wider. Then your boss must be able to show why. Even then, the open space next to the posts may never be more than <b>9 ½ inches</b>.</p><p>Leave the wood bare. <b>Solid paint</b> hides cracks, so it is not allowed on the top or the bottom. You may mark the edges. Clear coats that stop slipping or fire are fine if you still see the wood.</p>",
+    "sum": {
+     "title": "How big is each gap?",
+     "rows": [
+      [
+       "Inside the frame",
+       60,
+       "in",
+       "w"
+      ],
+      [
+       "Planks",
+       6,
+       "",
+       "n"
+      ],
+      [
+       "Width of a plank",
+       9.25,
+       "in",
+       "b"
+      ]
+     ],
+     "eq": "(w-n*b)/(n+1)",
+     "out": [
+      "Each gap",
+      "in",
+      2
+     ],
+     "note": "Spread out evenly, with one gap on each side of every plank."
+    },
+    "job": "Keep the platform clean. Scraps, bands and spilled mortar make people trip, and they fall through gaps. Never stand on a box or a barrel to get higher.",
+    "rule": "OSHA: full planking, with gaps of 1 inch at most, and at least 18 inches wide. Ladder jack scaffolds and a few other narrow types: 12 inches. A platform used only as a walkway does not have to be full.",
+    "src": [
+     [
+      "cfr29-1926-451",
+      "paragraphs (b)(1), (b)(2), (b)(9), (f)(13) and (f)(14)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "New planks arrive. Somebody has painted them solid yellow on all sides, so they look nice. What do you do with them?",
+     "a": [
+      "Use them. Paint protects the wood.",
+      "Do not use them for the platform",
+      "Use them with the painted side down"
+     ],
+     "c": 1,
+     "not": [
+      "It may. But it also covers every crack and rotten spot.",
+      "",
+      "Then the bottom is hidden, and the top is too. All sides are painted."
+     ],
+     "why": "Wood platforms may not have a finish that you cannot see through. Only the edges may be covered or marked.",
+     "src": [
+      [
+       "cfr29-1926-451",
+       "paragraph (b)(9)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The side with no rail": {
+   "first": "<p>A gap between you and the wall is a place to fall. The <b>platform</b> is the boards you stand on. Say that side has no rail. Its front edge may be 14 inches from the wall, at most.</p>",
+   "src": [
+    [
+     "cfr29-1926-451",
+     "paragraph (b)(3)"
+    ],
+    [
+     "cfr29-1926-450",
+     "paragraph (b), on open sides and ends"
+    ]
+   ],
+   "deep": {
+    "title": "When something keeps you away",
+    "say": "<p>A ledge or a wide footing may keep the frames far from the wall. Then you can hang <b>side brackets</b> on the frames, with planks on them. They bring your feet closer.</p><p>But a bracket pulls on the scaffold from one side. It can tip it. So the scaffold has to be tied or braced against that, no matter how low it is.</p><p>Brackets are for <b>people only</b>. No brick and no mortar, unless an engineer planned it that way.</p>",
+    "sum": {
+     "title": "How far is it now?",
+     "rows": [
+      [
+       "Frame to the wall",
+       26,
+       "in",
+       "d"
+      ],
+      [
+       "Planks on the brackets",
+       2,
+       "",
+       "n"
+      ],
+      [
+       "Width of a plank",
+       9.25,
+       "in",
+       "b"
+      ]
+     ],
+     "eq": "d-n*b",
+     "out": [
+      "Planks to the wall",
+      "in",
+      1
+     ],
+     "note": "14 inches or less, and you need no rail on that side. The small gaps between the planks are left out."
+    },
+    "job": "The wall goes up, and you go up with it. Look again after every move. An open window in that wall is a place to fall through too.",
+    "rule": "OSHA: 14 inches at most from the work, or a rail or a harness. 18 inches for plastering and lathing. Outrigger scaffolds: 3 inches.",
+    "src": [
+     [
+      "cfr29-1926-451",
+      "paragraphs (b)(3) and (c)(1)(iii)"
+     ],
+     [
+      "cfr29-1926-452",
+      "paragraph (c)(5)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A crew puts plaster on a wall. The platform is 16 inches from it, with no rail on that side. Is that allowed?",
+     "a": [
+      "No. 14 inches is the most for everyone.",
+      "Yes. For plaster work the limit is 18 inches.",
+      "Yes, if they work fast"
+     ],
+     "c": 1,
+     "not": [
+      "That is the number for most work. One kind of work has its own.",
+      "",
+      "The rule counts inches. It does not count minutes."
+     ],
+     "why": "Plastering and lathing may go out to 18 inches. For almost all other work it is 14. The deeper page names the one other exception.",
+     "src": [
+      [
+       "cfr29-1926-451",
+       "paragraph (b)(3)(ii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Four ways up": {
+   "first": "<p>Never climb the <b>cross braces</b>, the bars that make an X. A scaffold ladder starts 24 inches off the ground, at most. Stepping over from a building has limits. At most 14 inches across, and 24 up or down.</p>",
+   "src": [
+    [
+     "cfr29-1926-451",
+     "paragraphs (e)(1), (e)(2)(ii) and (e)(8)"
+    ]
+   ],
+   "deep": {
+    "title": "Can you ever climb the frame?",
+    "say": "<p>Some end frames are <b>made as a ladder</b>. Their bars are all the same distance apart, no more than 16 ¾ inches, and at least 8 inches wide. Those you may climb. The frames here are not like that.</p><p>A clamped ladder has to be made for this kind of scaffold. Its rungs are at least 11 ½ inches wide. On a scaffold more than 35 feet high, you need a place to rest at least every 35 feet.</p><p>The crew that builds the scaffold puts the ladder on as soon as it can.</p>",
+    "tags": {
+     "cfLadGood": "Starts 16 inches up"
+    },
+    "job": "Climb with free hands and pull your tools up on a rope. If people climb the braces, ask why. Often the ladder is at the wrong end, so have the scaffold crew move it.",
+    "rule": "OSHA: more than 2 feet up or down needs a ladder, a stair, a ramp or another proper way. Cross braces are never a way up. That goes for the crew that builds the scaffold too.",
+    "src": [
+     [
+      "cfr29-1926-451",
+      "paragraphs (e)(1), (e)(2), (e)(6) and (e)(9)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You stand on a finished floor. The platform is 10 inches away and 15 inches lower. May you step across?",
+     "a": [
+      "Yes. Both numbers are inside the limits.",
+      "No. You always need a ladder.",
+      "No. It is too far down."
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "A direct step is one of the allowed ways, if the platform is close enough.",
+      "The limit up or down is 24 inches."
+     ],
+     "why": "A direct step is fine up to 14 inches across and 24 inches up or down.",
+     "src": [
+      [
+       "cfr29-1926-451",
+       "paragraph (e)(8)"
+      ]
+     ]
+    }
+   ]
+  },
+  "When does it need the wall?": {
+   "first": "<p>The <b>base</b> is the bottom of the scaffold. A <b>joint</b> is where one frame stacks on the next. A <b>tie</b> holds the scaffold to the wall so it cannot tip.</p>",
+   "src": [
+    [
+     "cfr29-1926-451",
+     "paragraph (c)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "The next tie, and the last one",
+    "say": "<p>After the first tie, count again. On a scaffold wider than 3 feet, the next ties come at most <b>26 feet</b> higher. On one that is 3 feet wide or less, it is 20 feet.</p><p>The top counts too. The last tie may not be farther from the top than 4 times the base. Here that is 20 feet.</p><p>Ties go where a cross bar joins the inner and the outer leg. The maker of the scaffold may set its own places. Outriggers make the base wider, so they change the sum.</p>",
+    "tags": {
+     "cfTies": "19 ½ feet up, at both ends"
+    },
+    "sum": {
+     "title": "When does yours need a tie?",
+     "rows": [
+      [
+       "Width of the base",
+       5,
+       "ft",
+       "b"
+      ]
+     ],
+     "eq": "4*b",
+     "out": [
+      "Taller than",
+      "ft",
+      0
+     ],
+     "note": "Always use the short side of the base."
+    },
+    "job": "Never take out a tie because it is in the way of your work. Ask the scaffold crew to move it. A tarp or a net on the scaffold catches the wind, and that pulls much harder on the ties.",
+    "rule": "OSHA: taller than 4 to 1 means guys, ties or braces, at each end and at most 30 feet apart along the scaffold. A load that hangs out to one side needs them at any height.",
+    "src": [
+     [
+      "cfr29-1926-451",
+      "paragraph (c)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A narrow scaffold has a base 3 feet wide. It is 14 feet high, with no ties and no outriggers. Is that fine?",
+     "a": [
+      "Yes. Ties start at 20 feet.",
+      "No. It is taller than 4 times its base.",
+      "Yes, if the ground is level"
+     ],
+     "c": 1,
+     "not": [
+      "20 feet was for a base of 5 feet. This one is narrower.",
+      "",
+      "Level ground is a must anyway. It does not make the base wider."
+     ],
+     "why": "4 times 3 is 12. This one is 14 feet high, so it has to be tied, braced or guyed, or get outriggers.",
+     "src": [
+      [
+       "cfr29-1926-451",
+       "paragraph (c)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Rails, harness, or both?": {
+   "first": "<p>Over 10 feet, you need fall protection. Most standing scaffolds allow rails or a <b>harness</b>. That is a strap suit. A ladder jack scaffold, boards on two ladders, needs a harness. One hanging from two ropes needs rails and harness.</p>",
+   "src": [
+    [
+     "cfr29-1926-451",
+     "paragraph (g)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "What counts as a rail up here?",
+    "say": "<p>On a scaffold from the year 2000 or later that stands on the ground, the top rail is <b>38 to 45 inches</b> above the planks. On hanging scaffolds, and on older ones, it may start at 36.</p><p>The top rail takes a push of 200 pounds. On a scaffold that hangs from two ropes, 100 is enough, because you wear a harness too.</p><p>Cross braces can stand in for <b>one</b> rail. If they cross 20 to 30 inches up, they count as the midrail. If they cross 38 to 48 inches up, they count as the top rail. They never count as both.</p>",
+    "job": "Keep people out from under the platform, or put up toe boards. If brick is stacked higher than the toe board, you also need a screen up to the rail. Hard hats alone are not enough.",
+    "rule": "OSHA: more than 10 feet up, each person is protected from falling. Rails are up before the crew may use the scaffold. The people who build it get protection wherever a competent person finds that it can be done safely.",
+    "src": [
+     [
+      "cfr29-1926-451",
+      "paragraphs (g)(1), (g)(2), (g)(4), (h)(1) and (h)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A frame scaffold is 14 feet up. It has rails along the front, but one short end is open. What does the crew need?",
+     "a": [
+      "Nothing. The long side is closed.",
+      "A cone at the open end",
+      "A rail at that end too, or a harness"
+     ],
+     "c": 2,
+     "not": [
+      "You can walk off a short end just as easily.",
+      "A cone does not stop anyone.",
+      ""
+     ],
+     "why": "Rails go along all open sides and ends. Until the end is closed, everyone up there needs a harness that is hooked on.",
+     "src": [
+      [
+       "cfr29-1926-451",
+       "paragraphs (g)(1)(vii) and (g)(4)(i)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Nobody rides": {
+   "first": "<p>Before a rolling scaffold moves, get people off. Clear the floor. Then unlock the <b>casters</b>, which are its wheels. Push down low so it does not tip. Never push above 5 feet.</p>",
+   "src": [
+    [
+     "cfr29-1926-452",
+     "paragraphs (w)(2), (w)(3) and (w)(6)"
+    ]
+   ],
+   "deep": {
+    "title": "The list for riding along",
+    "say": "<p>OSHA does not forbid it completely. But <b>all</b> of this has to be true:</p><p>The floor is almost level, within 3 degrees. It has no holes and nothing in the way. The scaffold is no more than twice as high as its base is wide, unless it was built and tested to be that stable. Nobody stands outside the line of the wheels. If a motor pushes it, it goes 1 foot per second at most.</p><p>And before it moves, <b>every person</b> on it knows. If one of these is missing, everyone gets off. That takes a minute.</p>",
+    "tags": {
+     "cfCaster": "Locked again"
+    },
+    "sum": {
+     "title": "Is it low enough?",
+     "rows": [
+      [
+       "Height",
+       7,
+       "ft",
+       "h"
+      ],
+      [
+       "Width of the base",
+       5,
+       "ft",
+       "b"
+      ]
+     ],
+     "eq": "h/b",
+     "out": [
+      "Height to base",
+      "to 1",
+      1
+     ],
+     "note": "With somebody on it, 2 to 1 is the most while it rolls, unless it was built and tested for more."
+    },
+    "job": "Look up too. A pipe, a sprinkler or a wire can catch the top while you watch the wheels. Take loose tools down before you push.",
+    "rule": "OSHA: lock the wheels when the scaffold stands still. Push close to the base and never above 5 feet. The wheels are pinned to the legs, so they cannot drop out.",
+    "src": [
+     [
+      "cfr29-1926-452",
+      "paragraphs (w)(2), (w)(3), (w)(6), (w)(9) and (w)(10)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You need the scaffold in one place for only five minutes. Do you have to lock the wheels?",
+     "a": [
+      "No, not for five minutes",
+      "Yes. Every time someone works on it.",
+      "Only if the floor slopes"
+     ],
+     "c": 1,
+     "not": [
+      "Lean out to drill once, and it rolls away under you.",
+      "",
+      "Even on a flat floor, a push against the wall sends you backward."
+     ],
+     "why": "While the scaffold is used in one place, its wheels are locked. The rule does not give a shortest time.",
+     "src": [
+      [
+       "cfr29-1926-452",
+       "paragraph (w)(2)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Your own line": {
+   "first": "<p>A <b>lifeline</b> is a safety rope that catches you. It needs its own strong anchor in the building. Never tie it to pipes, vents or roof beams. Never use counterweights. Those are heavy blocks that balance the scaffold.</p>",
+   "src": [
+    [
+     "cfr29-1926-451",
+     "paragraphs (g)(3)(i), (g)(3)(iv), (d)(7) and (d)(10)"
+    ]
+   ],
+   "deep": {
+    "title": "What a bad rope looks like",
+    "say": "<p>Run your eyes along the whole rope. It has to go if you find one of these: a <b>kink</b>, burn marks, or damage from a live wire. The same goes for <b>6 broken wires</b> in one lay, or 3 in one strand. A lay is the length in which a strand goes around the rope once.</p><p>Worn wires count too. If the outside wires have lost more than a third of their thickness, the rope is done.</p><p>A rope that holds the scaffold is made stronger than the rest: at least <b>6 times</b> its load, not 4.</p>",
+    "view": {
+     "at": [
+      27.6,
+      31.6,
+      1.8
+     ],
+     "yaw": -24,
+     "pitch": 8,
+     "dist": 11
+    },
+    "tags": {
+     "cfRope": "Look at all of it"
+    },
+    "sum": {
+     "title": "What must one rope hold?",
+     "rows": [
+      [
+       "Load on this rope",
+       1000,
+       "lb",
+       "l"
+      ]
+     ],
+     "eq": "6*l",
+     "out": [
+      "At least",
+      "lb",
+      0
+     ],
+     "note": "The strength of the hoist can make this number bigger. The person who designs the scaffold works it out."
+    },
+    "job": "On the roof, look at three things: the beams, the weights and the cables that tie the beams back. If somebody took a weight away to use it as a doorstop, nobody goes over the edge.",
+    "rule": "OSHA: a competent person checks the ropes before every shift, and after anything that could have hurt them. The weights are made for this job, are fastened to the beams, and stay until the scaffold is taken down.",
+    "src": [
+     [
+      "cfr29-1926-451",
+      "paragraphs (a)(4), (d)(3) and (d)(10)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The roof beam feels light. A coworker wants to add two buckets of sand as extra weight. Good idea?",
+     "a": [
+      "Yes. More weight is always better.",
+      "Yes, if the buckets have lids",
+      "No. Only weights made for this, fastened to the beam."
+     ],
+     "c": 2,
+     "not": [
+      "Only if it stays there. Sand runs out of a cracked bucket.",
+      "The lid does not fasten the bucket to the beam. And sand is on the list of things that are not allowed.",
+      ""
+     ],
+     "why": "Counterweights may not be made of anything that can flow, like sand or gravel. Brick and rolls of roofing are not allowed either.",
+     "src": [
+      [
+       "cfr29-1926-451",
+       "paragraphs (d)(3)(ii) to (d)(3)(iv)"
+      ]
+     ]
+    }
+   ]
+  },
+  "“I don’t want to go up”": {
+   "first": "<p>Ice makes boards slick. Wind can push a person or a whole scaffold over. When it is like that, everybody stays down. A <b>competent person</b>, here Rosa, checks the scaffold before anyone goes up again.</p>",
+   "src": [
+    [
+     "cfr29-1926-451",
+     "paragraphs (f)(8) and (f)(12)"
+    ]
+   ],
+   "deep": {
+    "title": "There is no number for the wind",
+    "say": "<p>People ask, “At how many miles per hour do we stop?” The scaffold rule does <b>not</b> give a number. It says that a competent person decides. The book from the maker may give one. Then you use it.</p><p>Wind does not push a little harder when it gets a little faster. At twice the speed, it pushes <b>four times</b> as hard. Try it below with a sheet of plywood in your hands.</p><p>Wind screens catch the wind too. They may only go up if the scaffold is secured for that push.</p>",
+    "sum": {
+     "title": "How hard does it push?",
+     "rows": [
+      [
+       "Wind",
+       30,
+       "mph",
+       "v"
+      ],
+      [
+       "Sheet of plywood, 4 by 8",
+       32,
+       "sq ft",
+       "a"
+      ]
+     ],
+     "eq": "0.00256*v*v*a",
+     "out": [
+      "Push on the sheet",
+      "lb",
+      0
+     ],
+     "note": "This is plain physics for a flat sheet that faces the wind. It is not a number from OSHA."
+    },
+    "job": "Say who decides before the wind comes up. Look at the forecast at the morning talk. When you stop, take loose sheets and buckets down first, if that is still safe.",
+    "rule": "OSHA: no work on a scaffold with snow, ice or anything else that is slick, except to remove it. No work in storms or high wind, unless a competent person says it is safe and there is a harness or a wind screen.",
+    "src": [
+     [
+      "cfr29-1926-451",
+      "paragraphs (f)(8) and (f)(12)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "There is snow on the planks. The wind is calm. May anyone go up to clear it off?",
+     "a": [
+      "Yes, to clear it, protected from a fall",
+      "No. Nobody may go up until it melts.",
+      "Yes, and they can start the brick work at the same time"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Somebody has to be able to clear it. The rule allows just that.",
+      "Other work has to wait until the planks are clear."
+     ],
+     "why": "Clearing the snow is the one reason to be up there. More than 10 feet up, they need protection from a fall, as always.",
+     "src": [
+      [
+       "cfr29-1926-451",
+       "paragraphs (f)(8) and (g)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Feet on the floor": {
+   "first": "<p>A <b>boom lift</b> is a basket on a long arm. On a slope, block the wheels with wedges called chocks. Stand only on the basket floor, never on anything added. Hook your line to the boom or basket, nothing else.</p>",
+   "src": [
+    [
+     "cfr29-1926-453",
+     "paragraphs (b)(2)(iii), (iv), (v) and (vii)"
+    ]
+   ],
+   "deep": {
+    "title": "Before the basket leaves the ground",
+    "say": "<p><b>Each day</b>, before the first ride, test the controls: the ones in the basket and the ones on the ground. Only people who are allowed to may run the lift.</p><p>The ground controls can take over from the basket. So nobody touches them unless the person up there <b>says yes</b>, or it is an emergency.</p><p>The rule for lifts still says “body belt”. But since 1998, a belt may not be used to stop a fall. It may only hold you back, so you never get to the edge. A harness is the safe choice.</p>",
+    "tags": {
+     "cfRight": "Hooked to the basket"
+    },
+    "sum": {
+     "title": "What can still go in the basket?",
+     "rows": [
+      [
+       "The plate on the lift says",
+       500,
+       "lb",
+       "m"
+      ],
+      [
+       "You with your gear",
+       230,
+       "lb",
+       "y"
+      ],
+      [
+       "Tools and steel plate",
+       90,
+       "lb",
+       "t"
+      ]
+     ],
+     "eq": "m-y-t",
+     "out": [
+      "Room left",
+      "lb",
+      0
+     ],
+     "note": "A sample. Read the plate on your own lift."
+    },
+    "job": "If you cannot reach it, move the lift. Do not lean out and do not climb. Look up for wires before you raise the boom.",
+    "rule": "OSHA: stay on the basket floor, hooked to the boom or the basket. Set the brakes, put chocks at the wheels on a slope if that can be done safely, and never go past the load on the plate. A truck with people up in its basket does not drive, unless it was made for that.",
+    "src": [
+     [
+      "cfr29-1926-453",
+      "paragraph (b)(2)"
+     ],
+     [
+      "cfr29-1926-502",
+      "paragraphs (d) and (e)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You are bolting steel, up in the basket. Someone on the ground reaches for the ground controls to move you over a bit. They have not asked you. Is that all right?",
+     "a": [
+      "Yes. They can see better from below.",
+      "No. They need your permission, except in an emergency.",
+      "Yes, if they move it slowly"
+     ],
+     "c": 1,
+     "not": [
+      "They cannot see where your hands are.",
+      "",
+      "Your hand can be between the steel and the rail. Slow still crushes."
+     ],
+     "why": "The ground controls override yours. So they stay untouched until you say yes, unless it is an emergency.",
+     "src": [
+      [
+       "cfr29-1926-453",
+       "paragraph (b)(2)(ix)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "skill": [
+   "osha-33",
+   "Tell a scaffold you can climb from one you cannot"
+  ],
+  "goal": "look over a scaffold from the ground up, say yes or no, and name the rule behind it.",
+  "own": "Never build, move or change a scaffold unless that is your trained job, and never climb one that nobody has checked today.",
+  "body": "<p class=\"lede\">A scaffold looks the same on Monday and on Tuesday. But at night it froze, a truck backed into it, or somebody borrowed a plank. If you lead a crew, they climb because you said yes. So know what you are saying yes to.</p><h2>Look from the ground up</h2><table><thead><tr><th>Where</th><th>What to look for</th></tr></thead><tbody><tr><td>Tag and person</td><td>Checked today, by a competent person, and nothing has hit it since</td></tr><tr><td>Height</td><td>Taller than 4 times the base: tied, braced or guyed</td></tr><tr><td>Way up</td><td>A ladder that starts 24 inches or less from the ground. Never the braces.</td></tr><tr><td>Planks</td><td>Full, with gaps of 1 inch at most. Ends 6 inches past the support, but not too far.</td></tr><tr><td>Wall side</td><td>14 inches or less, or a rail or a harness</td></tr><tr><td>Load</td><td>Never more than the sign says</td></tr><tr><td>Fall protection</td><td>More than 10 feet up: rails, a harness, or both</td></tr></tbody></table><h2>Some have their own rules</h2><ul class=\"plain\"><li><b>Rolling:</b> everyone off, floor clear, push low, lock the wheels.</li><li><b>Hanging from two ropes:</b> rails and a harness, and a lifeline with its own anchor.</li><li><b>Ladder jack:</b> always a harness.</li><li><b>Boom lift:</b> feet on the floor, hooked to the boom or the basket.</li></ul><h2>When to stop</h2><p>Ice, snow, a storm or high wind closes a scaffold. So does a bump from a truck. It opens again when the competent person says so.</p><aside class=\"worked\"><h3>Worked example: yes or no?</h3><p>A frame scaffold is 26 feet high. Its base is 5 feet wide. Nothing ties it to the wall. The planks are 10 inches from the wall, and the front has rails.</p><ol><li>4 × 5 = 20 feet</li><li>26 is more than 20, so it needs ties</li><li>10 inches is less than 14, so the wall side needs no rail</li><li>26 feet is more than 10, so the open sides and ends need rails or harnesses</li></ol><p><b>The answer is no, until it is tied and both ends have rails.</b> Tell the scaffold crew. Do not add the ties yourself.</p></aside><h2>Where this fits in the OSHA 30</h2><p>In the 30-hour construction class, scaffolds is one of the topics a trainer can choose. Falls are a required topic, and a scaffold is one more place to fall from.</p>",
+  "quiz": [
+   {
+    "q": "A scaffold was checked yesterday morning, and all was fine. May your crew climb it today?",
+    "a": [
+     "Yes, if the weather was good",
+     "Not until a competent person has checked it for this shift",
+     "Yes. A check is good for a week."
+    ],
+    "c": 1,
+    "why": "The check comes before each shift, and again after anything that could have weakened the scaffold."
+   },
+   {
+    "q": "What do you need on a scaffold that hangs from two ropes, 30 feet up?",
+    "a": [
+     "Rails and a harness",
+     "Rails only",
+     "A harness only"
+    ],
+    "c": 0,
+    "why": "If a rope fails, the rails go down with the platform. The harness hangs on its own line."
+   },
+   {
+    "q": "You work from the basket of a boom lift, next to a steel column. Where does your lanyard go?",
+    "a": [
+     "Around the column",
+     "Nowhere. The basket has rails.",
+     "To the boom or the basket"
+    ],
+    "c": 2,
+    "why": "If the lift moves while you are hooked to the column, it pulls you out. The boom and the basket move with you."
+   }
+  ],
+  "src": [
+   [
+    "otp-con-2024",
+    "on the 30-hour topics"
+   ],
+   [
+    "cfr29-1926-451",
+    "paragraphs (a) to (g)"
+   ],
+   [
+    "cfr29-1926-452",
+    "paragraph (w)"
+   ],
+   [
+    "cfr29-1926-453",
+    "paragraph (b)(2)"
+   ],
+   [
+    "cfr29-1926-450",
+    "paragraph (b), on the competent person"
+   ]
+  ]
+ }
+}

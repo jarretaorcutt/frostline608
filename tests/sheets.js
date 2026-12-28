@@ -66,6 +66,6 @@ for(const [t,want] of [['1,200',1200],['−4.5°F',-4.5],['.5',.5],[' 42 F',42],
 ok(L.near(10,10.2,0)&&!L.near(10,12,0)&&L.near(1.05,1.0,1)&&!L.near(5,-5,0),'sheets.js','how close an answer has to be');ok(L.show(-3.04,1)==='−3.0'&&L.show(1234.5,0)==='1,235'&&L.show(-.2,0)==='0','sheets.js','how a number is shown');
 
 /* every hands-on skill that has a lesson has a line to sign */
-const on=new Set(every.flatMap(s=>s.skills)),open=skills.filter(s=>s.hands&&!s.gap&&!on.has(s.id)).map(s=>s.id),late=lessons.filter(l=>!every.some(s=>(s.lesson||s.slug)===l));
+const on=new Set(every.flatMap(s=>s.skills)),open=skills.filter(s=>s.hands&&!s.gap&&!on.has(s.id)).map(s=>s.id),late=lessons.filter(l=>!fs.existsSync(path.join(root,'safety',l+'.json'))&&!every.some(s=>(s.lesson||s.slug)===l));
 if(!soFar&&!only.length){ok(!open.length,'src/sheets','no sheet has a line for '+open.join(', '));ok(!late.length,'src/sheets','no sheet yet for '+late.join(', '))}
 wrong.forEach(w=>console.log('WRONG',w));console.log(`lab sheets: ${every.length} sheets, ${checks} checks${wrong.length?`, ${wrong.length} wrong`:' passed'}.${soFar&&(open.length||late.length)?` Still open: skills ${open.join(' ')||'none'}; lessons ${late.join(' ')||'none'}`:''}`);process.exit(wrong.length?1:0);

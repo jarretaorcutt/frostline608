@@ -4,6 +4,12 @@
 
 **Found something?** [Fill in the form](https://github.com/jarretaorcutt/frostline608/issues/new?template=mistake.yml). Say where it is, what is right, and where you saw it. If somebody could get hurt by following what we wrote, say that first. If you want credit, add your name.
 
+## December 28, 2026: questions that came before the teaching
+
+1. **Steps that asked too early.** Many steps asked something the lesson had not taught yet, so a beginner had to guess. 392 steps now start with a short card, “Learn this first”, and ask after that. You can read the card again at any time.
+2. **The class page.** On very wide screens the text was squeezed into narrow columns. It uses the room it has now.
+3. **The menu.** Some places took three or four clicks. Six menus across the top now open every page, lesson and step.
+
 ## December 27, 2026: old numbers after going back a step
 
 1. **Superheat.** If you went back a step, the label on the coil could keep the temperature of the step before. It follows the machine now.

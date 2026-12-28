@@ -1,0 +1,1125 @@
+{
+ "sources": {
+  "cfr29-1910-132": {
+   "title": "29 CFR 1910.132: General requirements",
+   "short": "29 CFR 1910.132",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-I/section-1910.132",
+   "opened": "2026-12-27",
+   "note": "The hazard check, damaged gear, training and who pays"
+  },
+  "cfr29-1910-133": {
+   "title": "29 CFR 1910.133: Eye and face protection",
+   "short": "29 CFR 1910.133",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-I/section-1910.133",
+   "opened": "2026-12-27",
+   "note": "Glasses, goggles and face shields"
+  },
+  "cfr29-1910-134": {
+   "title": "29 CFR 1910.134: Respiratory protection",
+   "short": "29 CFR 1910.134",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-I/section-1910.134",
+   "opened": "2026-12-27",
+   "note": "The doctor, the fit test, the seal and the training"
+  },
+  "cfr29-1910-135": {
+   "title": "29 CFR 1910.135: Head protection",
+   "short": "29 CFR 1910.135",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-I/section-1910.135",
+   "opened": "2026-12-27",
+   "note": "When a hard hat is needed"
+  },
+  "cfr29-1910-136": {
+   "title": "29 CFR 1910.136: Foot protection",
+   "short": "29 CFR 1910.136",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-I/section-1910.136",
+   "opened": "2026-12-27",
+   "note": "When safety shoes are needed"
+  },
+  "cfr29-1910-138": {
+   "title": "29 CFR 1910.138: Hand protection",
+   "short": "29 CFR 1910.138",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-I/section-1910.138",
+   "opened": "2026-12-27",
+   "note": "How a glove is chosen"
+  },
+  "cfr29-1910-i-app-b": {
+   "title": "29 CFR Part 1910, Subpart I, Appendix B: Nonmandatory guidelines for hazard assessment and PPE selection",
+   "short": "Subpart I, Appendix B",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-I/appendix-Appendix%20B%20to%20Subpart%20I%20of%20Part%201910",
+   "opened": "2026-12-27",
+   "note": "How to look for hazards and match the gear. Advice, not a rule"
+  },
+  "cfr29-1910-95": {
+   "title": "29 CFR 1910.95: Occupational noise exposure",
+   "short": "29 CFR 1910.95",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-G/section-1910.95",
+   "opened": "2026-12-27",
+   "note": "Noise limits, hearing tests and ear protection"
+  },
+  "cfr29-1910-151": {
+   "title": "29 CFR 1910.151: Medical services and first aid",
+   "short": "29 CFR 1910.151",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-K/section-1910.151",
+   "opened": "2026-12-27",
+   "note": "Water to rinse eyes and skin"
+  },
+  "cfr29-1910-215": {
+   "title": "29 CFR 1910.215: Abrasive wheel machinery",
+   "short": "29 CFR 1910.215",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-O/section-1910.215",
+   "opened": "2026-12-27",
+   "note": "Guards and gaps on a bench grinder"
+  },
+  "cfr29-1910-1200": {
+   "title": "29 CFR 1910.1200: Hazard communication",
+   "short": "29 CFR 1910.1200",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Z/section-1910.1200",
+   "opened": "2026-12-27",
+   "note": "What section 8 of a data sheet holds"
+  },
+  "niosh-hierarchy": {
+   "title": "Hierarchy of Controls",
+   "short": "NIOSH hierarchy of controls",
+   "by": "National Institute for Occupational Safety and Health",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html",
+   "opened": "2026-12-27",
+   "note": "Why protective gear comes last"
+  },
+  "niosh-earplugs": {
+   "title": "How to Wear Soft Foam Earplugs",
+   "short": "NIOSH on foam earplugs",
+   "by": "National Institute for Occupational Safety and Health",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/niosh/mining/tools/earplugs.html",
+   "opened": "2026-12-27",
+   "note": "Roll, pull, hold"
+  },
+  "otp-gi-2024": {
+   "title": "Outreach Training Program: General Industry Procedures",
+   "short": "OSHA general industry procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_General_Industry_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 10-hour class"
+  }
+ },
+ "stops": {
+  "Look before you dress": {
+   "first": "<p>A <b>hazard</b> is something that can hurt you. A grinder has a spinning wheel that throws bits. A compressor is a loud machine, here inside a box. A drum is a big barrel. It may hold a harsh liquid.</p>",
+   "src": [
+    [
+     "cfr29-1910-132",
+     "paragraphs (d)(1) and (d)(2)"
+    ]
+   ],
+   "deep": {
+    "title": "Eight things to look for",
+    "say": "<p>A good walk has a list in its pocket. What moves? What is hot? What could fall, roll or tip over? What is sharp? What makes dust? Which chemicals are here? Is there strong light, as from welding? Is anything electric open?</p><p>Then ask who else is close. The person sweeping behind the grinder is in the path of the same chips.</p>",
+    "view": {
+     "at": [
+      5.3,
+      3.8,
+      -2.8
+     ],
+     "yaw": -10,
+     "pitch": 9,
+     "dist": 23
+    },
+    "tags": {
+     "oszGrinder": "It moves",
+     "oszDrum": "A chemical"
+    },
+    "job": "Walk the job at the time when the work is really going on. A shop that is quiet at 6 in the morning tells you nothing about the noise at 10.",
+    "rule": "OSHA: the paper names the place that was checked, the person who checked it and the date, and it says that it is a hazard assessment. The gear that is picked has to fit each person. Then everyone is told what was picked.",
+    "src": [
+     [
+      "cfr29-1910-132",
+      "paragraphs (d)(1) and (d)(2)"
+     ],
+     [
+      "cfr29-1910-i-app-b",
+      "section 3, on the walk-through"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The shop buys a new saw. The hazard check on paper is from two years ago. What should happen?",
+     "a": [
+      "Nothing. The check was done.",
+      "The boss looks again at what the saw could do to people",
+      "Everybody gets thicker gloves"
+     ],
+     "c": 1,
+     "not": [
+      "It was done for a shop without that saw.",
+      "",
+      "That is a guess. Near a saw blade, thick gloves can be a hazard of their own."
+     ],
+     "why": "New machine, new hazards. The advice that comes with the rule says it plainly: look again when equipment or work changes, and see if the old gear still fits the job.",
+     "src": [
+      [
+       "cfr29-1910-i-app-b",
+       "section 7, on looking again"
+      ],
+      [
+       "cfr29-1910-132",
+       "paragraph (d)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Fix it first": {
+   "first": "<p>A <b>compressor</b> is a machine that squeezes air. It is very loud. First try to block or remove a danger. Ear gear comes last. Picture a loud TV behind a bedroom door. The door only helps when it is closed.</p>",
+   "src": [
+    [
+     "niosh-hierarchy",
+     "on the five levels"
+    ],
+    [
+     "cfr29-1910-95",
+     "paragraph (b)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "Five steps, best one first",
+    "say": "<p>Safety people use a ladder of five steps. <b>Remove</b> the hazard. <b>Swap</b> it for something safer. <b>Separate</b> it from people, with a guard, a box or a fan. <b>Change the way you work</b>, such as less time near it. Then comes <b>gear</b>.</p><p>The first three work even when people are tired or in a hurry. Gear works only if everyone wears it right, all day.</p>",
+    "sum": {
+     "title": "What did two doors do?",
+     "rows": [
+      [
+       "Doors open",
+       100,
+       "dBA",
+       "a"
+      ],
+      [
+       "Doors shut",
+       88,
+       "dBA",
+       "b"
+      ]
+     ],
+     "eq": "a-b",
+     "out": [
+      "Quieter by",
+      "dBA",
+      0
+     ],
+     "note": "At 100, OSHA’s limit is 2 hours a day. At 88, a full 8-hour shift stays under it."
+    },
+    "tags": {
+     "oszDoors": "Shut, and it works"
+    },
+    "job": "Earplugs on the hook, a guard in the corner, a box with its doors open: when you see one of those, somebody skipped a step. Say so.",
+    "rule": "OSHA, for noise over the limit: first quieter machines or less time near them, as far as that can be done. Gear covers what is left. For bad air it is the same: keep it out of the air first. Respirators come after that.",
+    "src": [
+     [
+      "niosh-hierarchy",
+      "on the five levels"
+     ],
+     [
+      "cfr29-1910-95",
+      "paragraph (b)(1)"
+     ],
+     [
+      "cfr29-1910-134",
+      "paragraph (a)(1)"
+     ],
+     [
+      "cfr29-1910-i-app-b",
+      "section 1"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Grinding makes fine dust that hangs in the air. What should the shop try first?",
+     "a": [
+      "A fan with a hood that pulls the dust away at the wheel",
+      "A dust mask for the person who grinds",
+      "A sign that says “Dust”"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "That helps one person, and only if it fits. Everyone else breathes the dust.",
+      "Reading a sign does not clean the air."
+     ],
+     "why": "Catch it where it starts, and nobody breathes it. Respirators are for the time until the fan works, or for what the fan cannot catch.",
+     "src": [
+      [
+       "cfr29-1910-134",
+       "paragraph (a)(1)"
+      ],
+      [
+       "niosh-hierarchy",
+       "on engineering controls"
+      ]
+     ]
+    }
+   ]
+  },
+  "Chips come from the side": {
+   "first": "<p>Grinding throws small hot bits. They bounce, so they can come at your eyes from the side. For flying things, eye <b>protection</b> must cover the sides too.</p>",
+   "src": [
+    [
+     "cfr29-1910-133",
+     "paragraphs (a)(1), (a)(2) and (a)(3)"
+    ]
+   ],
+   "deep": {
+    "title": "How fast is a wheel?",
+    "say": "<p>The edge of a grinding wheel moves faster than a car on the highway. What comes off it starts at about that speed. Nobody can blink that fast.</p><p>So the machine gets checked, too, before you turn it on. The gap between the wheel and the rest stays tiny. If the work gets pulled into a wide gap, the wheel can break. <b>No gloves here</b>: a turning wheel can grab one and pull your hand in. That last part is good shop practice.</p>",
+    "view": {
+     "at": [
+      -0.3,
+      4.1,
+      -2.2
+     ],
+     "yaw": -14,
+     "pitch": 8,
+     "dist": 7.6
+    },
+    "sum": {
+     "title": "The edge of an 8 inch wheel",
+     "rows": [
+      [
+       "Wheel, across",
+       8,
+       "in",
+       "dia"
+      ],
+      [
+       "Speed of the motor",
+       3450,
+       "rpm",
+       "rpm"
+      ]
+     ],
+     "eq": "3.14*dia/12*rpm/60*0.68",
+     "out": [
+      "at the edge of the wheel",
+      "mph",
+      0
+     ],
+     "note": "0.68 turns feet per second into miles per hour. The label on the wheel gives its top speed."
+    },
+    "tags": {
+     "oszOnGlasses": "Closed at the side"
+    },
+    "job": "Stand to the side when you switch it on and let it run for a minute. Sleeves buttoned, long hair tied back, nothing hanging down. Set the rest only when the wheel stands still. For heavy grinding, wear a face shield over the glasses.",
+    "rule": "OSHA: the rest sits no more than 1/8 inch from the wheel, and the tongue at the top of the guard no more than 1/4 inch. Eye protection for flying things has side protection, and the maker’s mark is on it.",
+    "src": [
+     [
+      "cfr29-1910-215",
+      "paragraphs (a)(4) and (b)(9)"
+     ],
+     [
+      "cfr29-1910-133",
+      "paragraphs (a)(2) and (a)(4)"
+     ],
+     [
+      "cfr29-1910-i-app-b",
+      "section 8, on impact"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You wear prescription glasses. Safety glasses do not sit right on top of them. What do you ask for?",
+     "a": [
+      "Permission to grind with just your own glasses",
+      "Safety glasses with your prescription in them, or a pair made to fit over yours",
+      "A face shield with nothing under it"
+     ],
+     "c": 1,
+     "not": [
+      "Your own glasses are not made for this, and the sides are open.",
+      "",
+      "A shield goes over eye protection, not in its place."
+     ],
+     "why": "Both ways are fine, as long as you can see well and nothing gets pushed out of place.",
+     "src": [
+      [
+       "cfr29-1910-133",
+       "paragraph (a)(3)"
+      ],
+      [
+       "cfr29-1910-i-app-b",
+       "section 8, notes 3 and 5"
+      ]
+     ]
+    }
+   ]
+  },
+  "Splash is different": {
+   "first": "<p><b>Goggles</b> fit snug all around your eyes and keep splashes out. A <b>face shield</b> is a clear plate that hangs over your face. A shield is never worn alone. It goes on top of eye gear.</p>",
+   "src": [
+    [
+     "cfr29-1910-133",
+     "paragraph (a)(1)"
+    ],
+    [
+     "cfr29-1910-i-app-b",
+     "section 8, on chemicals and note 3"
+    ],
+    [
+     "cfr29-1910-151",
+     "paragraph (c)"
+    ]
+   ],
+   "deep": {
+    "title": "If it gets in your eye anyway",
+    "say": "<p>A caustic does not stop at the surface. It keeps on working its way in for as long as it is there. So the first thing is <b>water, right away</b>. Not the phone, not the first aid box, not the boss.</p><p>Hold your eyes open in the water with your fingers and keep them there. The data sheet says for how long. Somebody else makes the call. You may not see much, so learn the way to the eyewash while you can.</p>",
+    "tags": {
+     "oszEyewash": "Know the way"
+    },
+    "job": "Walk from the drum to the eyewash once with your eyes closed and somebody next to you. Whatever you bump into has to move. Push the handle, too, and see that clean water comes.",
+    "rule": "OSHA: where something could badly burn eyes or skin, there has to be a way to rinse eyes and body quickly, inside the work area, ready for use at once. The advice for splash is goggles, with a face shield on top when it could be severe.",
+    "src": [
+     [
+      "cfr29-1910-151",
+      "paragraph (c)"
+     ],
+     [
+      "cfr29-1910-i-app-b",
+      "section 8, on chemicals"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You wear goggles, and they fog up while you pump. What do you do?",
+     "a": [
+      "Lift them for a moment to let them clear",
+      "Stop, close the drum, step away, then clean them",
+      "Take them off and use only the shield"
+     ],
+     "c": 1,
+     "not": [
+      "That moment is when the drop comes.",
+      "",
+      "A shield is open at the bottom. It does not seal."
+     ],
+     "why": "Never open the seal next to the drum. Then ask for goggles with vents that let air through and keep splash out.",
+     "src": [
+      [
+       "cfr29-1910-i-app-b",
+       "section 8, notes 3, 8 and 11"
+      ]
+     ]
+    }
+   ]
+  },
+  "Which glove?": {
+   "first": "<p>A <b>data sheet</b> is a fact paper about one chemical. It is split into numbered parts called sections. One section tells what gear to wear, such as which glove material. Match the words there to the gloves.</p>",
+   "src": [
+    [
+     "cfr29-1910-138",
+     "paragraphs (a) and (b)"
+    ],
+    [
+     "cfr29-1910-1200",
+     "paragraph (g)(2)(viii)"
+    ]
+   ],
+   "deep": {
+    "title": "A glove has a clock in it",
+    "say": "<p>Chemicals can go through a glove that has no hole in it. They creep through the rubber, slowly, and you feel nothing until they reach your skin. The time that takes is called the <b>breakthrough time</b>.</p><p>It is different for every glove and every chemical. So the clock starts with the first splash, not when the glove looks bad.</p>",
+    "sum": {
+     "title": "How many pairs for a shift?",
+     "rows": [
+      [
+       "Work with the cleaner",
+       8,
+       "h",
+       "work"
+      ],
+      [
+       "One pair is good for",
+       4,
+       "h",
+       "good"
+      ]
+     ],
+     "eq": "work/good",
+     "out": [
+      "for the shift",
+      "pairs",
+      0
+     ],
+     "note": "The 4 hours are from the sample sheet in this lesson. Your sheet has its own number."
+    },
+    "view": {
+     "at": [
+      10.6,
+      3.2,
+      -2.5
+     ],
+     "yaw": -18,
+     "pitch": 10,
+     "dist": 10
+    },
+    "tags": {
+     "oszPail": "Has a label, too",
+     "oszDrum": "What is in it?"
+    },
+    "job": "Look for holes and cracks before you put them on. Take them off inside out, so your bare fingers never touch the wet side. Then wash your hands.",
+    "rule": "OSHA: the employer looks at how the glove performs, what the job is, how long it takes and what the hazards are. Gloves are not only for chemicals. They are for cuts, scrapes, punctures, heat and cold, too.",
+    "src": [
+     [
+      "cfr29-1910-138",
+      "paragraphs (a) and (b)"
+     ],
+     [
+      "cfr29-1910-i-app-b",
+      "section 11"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your hands are in thick rubber gloves. Now you need to grind one small part. What do you do about the gloves?",
+     "a": [
+      "Keep them on, two kinds of protection are better",
+      "Change to leather gloves",
+      "Take them off, and keep your hands back from the wheel"
+     ],
+     "c": 2,
+     "not": [
+      "The wheel can grab the glove, and your hand goes with it.",
+      "Leather gets grabbed, too.",
+      ""
+     ],
+     "why": "Near something that turns, a glove can pull your hand in. That is good shop practice, not a line in the glove rule. Hold small parts with locking pliers.",
+     "src": [
+      [
+       "cfr29-1910-138",
+       "paragraph (b), on the task"
+      ]
+     ]
+    }
+   ]
+  },
+  "How long in the noise?": {
+   "src": [
+    [
+     "cfr29-1910-95",
+     "Table G-16 and paragraphs (c), (g), (i) and (k)"
+    ]
+   ],
+   "deep": {
+    "title": "Two noises in one day",
+    "say": "<p>Your ears add it all up. Half of the limit in the morning and half of the limit in the afternoon make one full day.</p><p>No sound meter at hand? Here is a rough test, and it is only good practice: if you have to raise your voice to talk to someone an arm’s length away, treat it as too loud and have it measured. Do not wait for ringing ears.</p>",
+    "chart": {
+     "title": "The louder, the shorter",
+     "x": [
+      "Sound",
+      "dBA",
+      85,
+      115
+     ],
+     "y": [
+      "Hours a day",
+      "h",
+      0,
+      8
+     ],
+     "lines": [
+      {
+       "name": "OSHA limit",
+       "pts": [
+        [
+         90,
+         8
+        ],
+        [
+         92,
+         6
+        ],
+        [
+         95,
+         4
+        ],
+        [
+         97,
+         3
+        ],
+        [
+         100,
+         2
+        ],
+        [
+         102,
+         1.5
+        ],
+        [
+         105,
+         1
+        ],
+        [
+         110,
+         0.5
+        ],
+        [
+         115,
+         0.25
+        ]
+       ]
+      }
+     ],
+     "note": "The nine steps of OSHA’s Table G-16."
+    },
+    "sum": {
+     "title": "Four hours at 90, then one hour at 100",
+     "rows": [
+      [
+       "At 90 dBA, limit 8 h",
+       4,
+       "h",
+       "a"
+      ],
+      [
+       "At 100 dBA, limit 2 h",
+       1,
+       "h",
+       "b"
+      ]
+     ],
+     "eq": "100*(a/8+b/2)",
+     "out": [
+      "Of the daily limit",
+      "%",
+      0
+     ],
+     "note": "The day is full. Anything more goes over."
+    },
+    "try": false,
+    "job": "Put the plugs in before you walk into the noise, not after. Taking them out “just for a minute” every hour adds up.",
+    "rule": "OSHA: over the limit, the noise has to come down, and gear covers what is left. From an average of 85 over 8 hours, there are hearing tests every year. Everybody at that level gets ear protection for free, with a choice.",
+    "src": [
+     [
+      "cfr29-1910-95",
+      "paragraphs (b)(1), (c)(1), (g) and (i), and Table G-16"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your day averages 87. The boss says: “The limit is 90, so you get nothing.” Is that right?",
+     "a": [
+      "Yes. Under 90, nothing is owed.",
+      "No. From 85 on, you are owed ear protection, hearing tests and training.",
+      "Only if you already hear badly"
+     ],
+     "c": 1,
+     "not": [
+      "90 is where the noise itself has to come down. Help starts at 85.",
+      "",
+      "The tests are there to find a loss early, before you notice it."
+     ],
+     "why": "87 is above 85, the action level. Ear protection to choose from, a hearing test every year, and yearly training. The ear protection and the tests are free for you.",
+     "src": [
+      [
+       "cfr29-1910-95",
+       "paragraphs (c)(1), (g)(1), (g)(2), (i)(1) and (k)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Get the plug in": {
+   "first": "<p>The <b>ear canal</b> is the little tunnel that goes into your ear. It has a bend. Pulling on the outer ear changes its shape. Watch the picture while you slide, until the tunnel looks straight.</p>",
+   "src": [
+    [
+     "niosh-earplugs",
+     "on roll, pull and hold"
+    ],
+    [
+     "cfr29-1910-95",
+     "paragraphs (i)(4) and (i)(5)"
+    ]
+   ],
+   "deep": {
+    "title": "What the number on the box is worth",
+    "say": "<p>Every box of plugs has a number called the <b>NRR</b>, the noise reduction rating. It comes from a laboratory. In a shop, with a common dBA meter, you do not get to use all of it.</p><p>OSHA’s way to work it out: take 7 off the number first. What is left comes off your noise level. And that only counts if the plug sits right.</p>",
+    "sum": {
+     "title": "What reaches your ear?",
+     "rows": [
+      [
+       "Average noise, 8 hours",
+       100,
+       "dBA",
+       "noise"
+      ],
+      [
+       "NRR on the box",
+       29,
+       "dB",
+       "nrr"
+      ]
+     ],
+     "eq": "noise-(nrr-7)",
+     "out": [
+      "Under the plug",
+      "dBA",
+      0
+     ],
+     "note": "A plug that hangs half out does not give you this number."
+    },
+    "tags": {
+     "oszPlug": "Most of it is inside"
+    },
+    "job": "Dirty hands put dirt in your ear. Roll with clean ones. If plugs never sit right for you, ask for another size or for earmuffs.",
+    "rule": "OSHA: you get to choose from different kinds that suit the job. The employer shows you how to use them, sees to it that they fit at the start, and checks that they are worn right.",
+    "src": [
+     [
+      "cfr29-1910-95",
+      "Appendix B, and paragraphs (i)(3), (i)(4), (i)(5) and (j)"
+     ],
+     [
+      "niosh-earplugs",
+      "on clean hands and checking the fit"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your plugs are in. You cup your hands tight over your ears, and suddenly it is much quieter. What does that tell you?",
+     "a": [
+      "The plugs work very well",
+      "The plugs do not seal. Take them out and start again.",
+      "You need to turn up the radio"
+     ],
+     "c": 1,
+     "not": [
+      "If they did, your hands would hardly change a thing.",
+      "",
+      "More sound is the opposite of what your ears need."
+     ],
+     "why": "Your hands did the job that the plugs should have done. With a good seal, cupping your ears makes little difference.",
+     "src": [
+      [
+       "niosh-earplugs",
+       "on checking the fit"
+      ]
+     ]
+    }
+   ]
+  },
+  "Before the respirator": {
+   "first": "<p>A <b>respirator</b> makes your heart and lungs work harder. So a health worker must first say your body is ready. Next, a <b>fit test</b> checks that your mask seals tight. Work in the mask comes after both.</p>",
+   "src": [
+    [
+     "cfr29-1910-134",
+     "paragraphs (e)(1), (f)(1), (f)(2), (k)(3) and (k)(5)"
+    ]
+   ],
+   "deep": {
+    "title": "What a half mask can do",
+    "say": "<p>This kind of mask covers nose and mouth. With good filters, a passed fit test and a good program behind it, OSHA counts on it to cut what you breathe to <b>one tenth</b>. That is all.</p><p>It does not make air. Where there is too little oxygen, or where the air could kill you quickly, a filter mask is useless. A dust filter does not stop gas or vapor, either.</p>",
+    "sum": {
+     "title": "What still gets through?",
+     "rows": [
+      [
+       "Dust in the air",
+       8,
+       "mg/m³",
+       "out"
+      ],
+      [
+       "Protection of a half mask",
+       10,
+       "times",
+       "apf"
+      ]
+     ],
+     "eq": "out/apf",
+     "out": [
+      "Inside the mask, at most",
+      "mg/m³",
+      1
+     ],
+     "note": "8 is only an example. Your employer has the air measured and picks the mask by it."
+    },
+    "tags": {
+     "oszOnHood": "Taste it? It leaks."
+    },
+    "job": "Read the label on the filter and match it to the hazard. If you smell or taste something, if breathing gets hard or if the mask leaks, leave the area first. Then fix it.",
+    "rule": "OSHA: a new fit test comes at least once a year, with every different mask, and when your face changes. Your answers to the health questions stay private. All of it is part of a written program.",
+    "src": [
+     [
+      "cfr29-1910-134",
+      "paragraphs (a)(2), (c), (d)(3)(i)(A), (e)(4), (f)(2), (f)(3) and (g)(2)"
+     ],
+     [
+      "cfr29-1910-134",
+      "Appendix D, on what a dust filter cannot do"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your fit test was with a medium. Today only a large is left on the shelf, same maker. What do you do?",
+     "a": [
+      "Wear it and pull the straps tighter",
+      "Wear it for a short job only",
+      "Do not wear it. Get your size, or a fit test with this one."
+     ],
+     "c": 2,
+     "not": [
+      "Tight straps can bend the mask and open a gap.",
+      "A leak does not wait for a long job.",
+      ""
+     ],
+     "why": "The test counts for one make, one model, one style and one size. Another size is another mask.",
+     "src": [
+      [
+       "cfr29-1910-134",
+       "paragraphs (f) and (f)(2)"
+      ]
+     ]
+    }
+   ]
+  },
+  "What breaks the seal?": {
+   "first": "<p>A tight mask needs a <b>seal</b>. That means its edge touches bare skin all the way around. Air sneaks in through any opening. Anything under the edge makes a gap. Even something thin can do it.</p>",
+   "src": [
+    [
+     "cfr29-1910-134",
+     "paragraphs (g)(1)(i)(A) and (g)(1)(iii)"
+    ]
+   ],
+   "deep": {
+    "title": "Two quick checks",
+    "say": "<p><b>Out:</b> cover the valve with your palm and breathe out gently. The mask should puff up a little and stay that way.</p><p><b>In:</b> cover both filters with your palms, breathe in gently and hold it for ten seconds. The mask should suck in a little and stay there.</p><p>If you feel air at the edges, move the mask, fix the straps and start over. If it still leaks, do not go in.</p>",
+    "tags": {
+     "oszOnMask": "Skin all around the edge"
+    },
+    "job": "A short stubble is hair, too. So shave before the shift, not on the weekend. A mustache is fine if it stays inside the mask and away from the valve.",
+    "rule": "OSHA: no hair where the mask seals, and none that gets in the way of the valve. The arms of your glasses may not run under the edge, either. For somebody who keeps a beard, ask about a hood or helmet with a blower that does not need a tight seal.",
+    "src": [
+     [
+      "cfr29-1910-134",
+      "paragraphs (g)(1)(i) to (g)(1)(iii)"
+     ],
+     [
+      "cfr29-1910-134",
+      "Appendix B-1"
+     ],
+     [
+      "cfr29-1910-134",
+      "paragraph (b), on loose-fitting facepieces"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You passed your fit test last week. Do you still have to check the seal today?",
+     "a": [
+      "No, the test is good for a year",
+      "Yes, every time you put the mask on",
+      "Only if the mask is new"
+     ],
+     "c": 1,
+     "not": [
+      "The test shows that this mask can fit you. It does not show how it sits today.",
+      "",
+      "An old mask can sit crooked, too."
+     ],
+     "why": "The fit test finds the right mask. The seal check tells you if it is on right, this time. You need both.",
+     "src": [
+      [
+       "cfr29-1910-134",
+       "paragraph (g)(1)(iii) and Appendix B-1"
+      ]
+     ]
+    }
+   ]
+  },
+  "Look it over": {
+   "src": [
+    [
+     "cfr29-1910-135",
+     "paragraph (a)(1)"
+    ],
+    [
+     "cfr29-1910-136",
+     "paragraph (a)"
+    ],
+    [
+     "cfr29-1910-132",
+     "paragraph (e)"
+    ]
+   ],
+   "deep": {
+    "title": "Which hat, which shoe?",
+    "say": "<p>Hard hats come in classes. <b>G</b> is tested for lower voltage and <b>E</b> for higher. <b>C</b> does not protect you from electricity at all. <b>Type I</b> is made for a hit on the top of the head. <b>Type II</b> is for the top and the sides.</p><p>Shoes differ, too. A toe cap does not stop a nail from below. For that you need a sole that cannot be pierced.</p>",
+    "sum": {
+     "title": "A small part from up high",
+     "rows": [
+      [
+       "Pipe fitting",
+       2,
+       "lb",
+       "w"
+      ],
+      [
+       "It falls",
+       9,
+       "ft",
+       "h"
+      ]
+     ],
+     "eq": "w*h",
+     "out": [
+      "dropped from 1 foot has the same energy",
+      "lb",
+      0
+     ],
+     "note": "Weight times height. That is why small things count."
+    },
+    "tags": {
+     "oszOnHat": "No cracks",
+     "oszOnShoes": "Hard cap inside"
+    },
+    "job": "Turn the hat over. Shell, straps and band, no cracks, no soft spots. Then the shoes: look at the sole. If a hat took a hard hit, hand it in, even if you see nothing. That last one is good practice.",
+    "rule": "OSHA: a hard hat where things could fall on your head, and one that helps against shock where your head could touch live parts. Damaged gear may not be used.",
+    "src": [
+     [
+      "cfr29-1910-135",
+      "paragraphs (a)(1) and (a)(2)"
+     ],
+     [
+      "cfr29-1910-136",
+      "paragraph (a)"
+     ],
+     [
+      "cfr29-1910-132",
+      "paragraph (e)"
+     ],
+     [
+      "cfr29-1910-i-app-b",
+      "sections 9 and 10"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You step on a nail. It goes into the sole of your safety shoe but does not reach your foot. Can you keep on using the shoe?",
+     "a": [
+      "Yes, nothing happened",
+      "Yes, once the nail is out",
+      "No. It is damaged. Ask for another pair."
+     ],
+     "c": 2,
+     "not": [
+      "The shoe took the damage for you. Now there is a hole in it.",
+      "The hole stays when the nail is gone.",
+      ""
+     ],
+     "why": "Damaged gear may not be used. And find out where the nail came from: a clean floor protects more feet than a shoe does.",
+     "src": [
+      [
+       "cfr29-1910-132",
+       "paragraph (e)"
+      ],
+      [
+       "cfr29-1910-136",
+       "paragraph (a)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Who pays?": {
+   "first": "<p><b>OSHA</b> makes work safety rules. Gear that OSHA asks for is free, with few exceptions. Main exceptions: plain kinds you may also wear outside work.</p>",
+   "src": [
+    [
+     "cfr29-1910-132",
+     "paragraphs (h)(1) and (h)(2)"
+    ]
+   ],
+   "deep": {
+    "title": "Lost, broken or your own",
+    "say": "<p>Gear wears out. When it does, the new one is on the employer as well. That changes only if you <b>lost</b> it or broke it <b>on purpose</b>.</p><p>You may bring your own gear if the boss agrees. But nobody can make you. And if you do, the boss still has to make sure that it is good enough, clean and in repair.</p>",
+    "tags": {
+     "oszShoes": "Fine to wear home"
+    },
+    "job": "Before you buy shoes, ask what the hazard check calls for, and whether the company pays part of it. Buy the wrong kind and you pay twice.",
+    "rule": "OSHA: everyday clothes and things you wear only against the weather are up to you. So are plain safety-toe shoes and plain prescription safety glasses, if you may wear them off the job. Special kinds that only the job calls for are on the boss.",
+    "src": [
+     [
+      "cfr29-1910-132",
+      "paragraphs (b) and (h)(1) to (h)(6)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your goggles are scratched after months of work. The boss says new ones come out of your pay. Is that allowed?",
+     "a": [
+      "Yes, you used them up",
+      "No. Worn-out gear is replaced for free.",
+      "Yes, if it is in the shop rules"
+     ],
+     "c": 1,
+     "not": [
+      "Using them up is what they are for.",
+      "",
+      "A shop rule cannot undo the law."
+     ],
+     "why": "You pay for new gear only if you lost the old one or broke it on purpose. Scratches from work are neither.",
+     "src": [
+      [
+       "cfr29-1910-132",
+       "paragraph (h)(5)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The last piece": {
+   "src": [
+    [
+     "cfr29-1910-132",
+     "paragraphs (f)(1) and (f)(2)"
+    ],
+    [
+     "cfr29-1910-i-app-b",
+     "section 8, note 3"
+    ]
+   ],
+   "deep": {
+    "title": "Taking it off is the risky part",
+    "say": "<p>Now the cleaner is on the outside of everything you wear. So you take it off in an order that keeps it away from your skin. A common way: rinse the gloves while you still have them on. Then boots and apron, then the shield, held at the back.</p><p>Goggles come off near the end, once nothing can drip anymore. Clean hands touch your face, never wet gloves. Your shop may have its own order. Learn that one.</p>",
+    "tags": {
+     "oszTrainer": "Show it first",
+     "oszOnApron": "Wet on the outside"
+    },
+    "job": "Hang it up clean, dry and in its place. Put a tag on anything that is torn, and tell somebody. The next person will trust that hook.",
+    "rule": "OSHA: the training covers when you need gear, which kind, how to put it on, adjust it and take it off, its limits, and how to clean, keep and throw it away. You show that you can do it before you do the job.",
+    "src": [
+     [
+      "cfr29-1910-132",
+      "paragraphs (a), (e), (f)(1) and (f)(2)"
+     ],
+     [
+      "cfr29-1910-i-app-b",
+      "section 11, on taking gloves off"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The shop changes to a new kind of goggles. You were trained on the old ones. What do you say?",
+     "a": [
+      "“Goggles are goggles.”",
+      "“Show me the new ones first.”",
+      "“I will read the box at lunch.”"
+     ],
+     "c": 1,
+     "not": [
+      "Straps, vents and seals can all be different.",
+      "",
+      "You need it before you work with them, and somebody has to see that you can do it."
+     ],
+     "why": "When the gear changes and the old training no longer fits, you get trained again. The same goes when the job changes.",
+     "src": [
+      [
+       "cfr29-1910-132",
+       "paragraph (f)(3)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "skill": [
+   "osha-05",
+   "Pick, check and wear the right protective gear for the job"
+  ],
+  "goal": "spot what could hurt you in a shop, pick the gear that matches it, check it, and wear it right.",
+  "own": "Before you work in protective gear, somebody has to train you on that gear and see that you can use it.",
+  "src": [
+   [
+    "otp-gi-2024",
+    "on the 10-hour topics"
+   ]
+  ],
+  "body": "<p class=\"lede\">Gear is the last thing between you and the hazard. So the first question is never “What do I put on?” It is “What could hurt me, and can we fix it?”</p><h2>First look, then fix, then dress</h2><ul class=\"plain\"><li>Your employer walks the job, looks for hazards and puts it in writing.</li><li>What can be fixed, guarded or boxed in comes first.</li><li>For the rest you get gear that fits the hazard and fits you.</li><li>You get trained, and you show that you can use it, before the work starts.</li><li>Damaged gear is out. No tape, no “just for today.”</li></ul><h2>Match the gear to the hazard</h2><table><thead><tr><th>The hazard</th><th>What you wear</th><th>Watch out for</th></tr></thead><tbody><tr><td>Flying chips</td><td>Safety glasses with side protection</td><td>Everyday glasses are open at the side</td></tr><tr><td>Splash</td><td>Goggles, and a face shield over them if it could be severe</td><td>A shield is never worn alone</td></tr><tr><td>Chemicals on the hands</td><td>The glove that the data sheet names</td><td>It only lasts so long</td></tr><tr><td>Noise</td><td>Plugs or muffs</td><td>Most of the foam goes inside the ear</td></tr><tr><td>Bad air</td><td>A respirator, after the doctor, the fit test and training</td><td>No hair under the seal</td></tr><tr><td>Falling or rolling things</td><td>Hard hat, safety shoes</td><td>Cracks</td></tr></tbody></table><h2>Who pays</h2><p>Your employer pays for the gear that OSHA asks for, and for new gear when it wears out. The main exceptions are plain safety-toe shoes and plain prescription safety glasses that you may wear outside of work, and everyday clothes.</p><aside class=\"worked\"><h3>Worked example: a loud morning</h3><p>You work 2 hours at 95 dBA and then 4 hours at 90 dBA. Is that still inside the daily limit?</p><ol><li>At 95 the limit is 4 hours. 2 ÷ 4 = one half of the day’s limit</li><li>At 90 the limit is 8 hours. 4 ÷ 8 = the other half</li><li>One half and one half make a full day’s limit</li></ol><p>You are <b>right at the limit</b>. Any more noise that day, and you are over it. And because you are well above an average of 85, you are owed ear protection and a hearing test every year.</p></aside><h2>Where this fits in the OSHA 10</h2><p>Protective gear is one of the six required topics of the 10-hour general industry class. All the rules on this page are from the general industry book, 29 CFR part 1910.</p>",
+  "quiz": [
+   {
+    "q": "You pour a caustic cleaner. What goes on your face?",
+    "a": [
+     "Safety glasses",
+     "A face shield alone",
+     "Goggles, with a face shield over them"
+    ],
+    "c": 2,
+    "why": "Goggles seal around the eyes. The shield covers the rest and always goes over them."
+   },
+   {
+    "q": "It is 95 dBA where you work. How many hours a day does OSHA’s limit give you?",
+    "a": [
+     "2",
+     "4",
+     "8"
+    ],
+    "c": 1,
+    "why": "8 hours at 90, and half of that for every 5 more. So 4 hours at 95."
+   },
+   {
+    "q": "When do you check the seal of a tight respirator?",
+    "a": [
+     "Once a year",
+     "Every time you put it on",
+     "When the filter is new"
+    ],
+    "c": 1,
+    "why": "The fit test comes once a year. The seal check comes every time."
+   }
+  ]
+ }
+}

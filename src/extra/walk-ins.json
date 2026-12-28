@@ -3,6 +3,7 @@
  "title": "Refrigerators, freezers and walk-ins",
  "stops": {
   "A box that cannot take a night off": {
+   "first": "<p>Heat gets into a cold box in many ways. Warm things bring heat along, like hot soup in a fridge. Each time a door opens, warm air gets in. Thick foam walls slow heat down a lot.</p>",
    "skill": "crf-01",
    "src": [
     [
@@ -281,6 +282,7 @@
    ]
   },
   "Find the cold part": {
+   "first": "<p>A <b>coil</b> is a long tube bent back and forth. It has metal strips. Very cold fluid runs inside. Air blowing across it gives up heat. In a walk-in, it sits up high with fans.</p>",
    "skill": "cyc-01",
    "src": [
     [
@@ -613,6 +615,7 @@
    ]
   },
   "What grows on a 26 degree coil": {
+   "first": "<p><b>Fins</b> are the thin metal strips on a coil. Water turns to ice at 32°F or colder. Think of an ice tray left in a freezer.</p>",
    "skill": "crf-02",
    "src": [
     [
@@ -743,6 +746,7 @@
    ]
   },
   "When box air stops working": {
+   "first": "<p>Frost is ice on the cold coil. Ice melts at 32°F. Air has to be a little warmer than that to melt it. A walk-in <b>freezer</b> is kept near 0°F. There the frost stays.</p>",
    "skill": "crf-02",
    "src": [
     [
@@ -1063,6 +1067,7 @@
    ]
   },
   "Run a defrost yourself": {
+   "first": "<p>A <b>solenoid valve</b> is a valve worked by electricity. It sits on the thin liquid pipe. A wire coil tops it. The heaters are metal rods. Cold vapor, which is gas, leaves the coil through the suction pipe.</p>",
    "skill": "crf-02",
    "src": [
     [
@@ -1429,6 +1434,7 @@
    ]
   },
   "The way out": {
+   "first": "<p>A walk-in freezer door has a <b>release</b> on the inside. It is a part you work by hand to open the door. It glows, so you can find it in the dark. Look on the door itself.</p>",
    "skill": "saf-05",
    "src": [
     [

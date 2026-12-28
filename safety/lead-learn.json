@@ -1,0 +1,1229 @@
+{
+ "sources": {
+  "cfr29-1904-39": {
+   "title": "29 CFR 1904.39: Reporting fatalities, hospitalizations, amputations, and losses of an eye as a result of work-related incidents to OSHA",
+   "short": "29 CFR 1904.39",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1904.39",
+   "opened": "2026-12-27",
+   "note": "What has to be reported to OSHA, how fast, and what to say"
+  },
+  "cfr29-1904-35": {
+   "title": "29 CFR 1904.35: Employee involvement",
+   "short": "29 CFR 1904.35",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1904.35",
+   "opened": "2026-12-27",
+   "note": "A fair way to report, and no payback"
+  },
+  "cfr29-1904-4": {
+   "title": "29 CFR 1904.4: Recording criteria",
+   "short": "29 CFR 1904.4",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1904.4",
+   "opened": "2026-12-27",
+   "note": "The three questions for the log"
+  },
+  "cfr29-1904-5": {
+   "title": "29 CFR 1904.5: Determination of work-relatedness",
+   "short": "29 CFR 1904.5",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1904.5",
+   "opened": "2026-12-27",
+   "note": "What counts as a work injury"
+  },
+  "cfr29-1904-7": {
+   "title": "29 CFR 1904.7: General recording criteria",
+   "short": "29 CFR 1904.7",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1904.7",
+   "opened": "2026-12-27",
+   "note": "First aid, medical treatment, and how to count days"
+  },
+  "cfr29-1904-29": {
+   "title": "29 CFR 1904.29: Forms",
+   "short": "29 CFR 1904.29",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1904.29",
+   "opened": "2026-12-27",
+   "note": "How fast a case goes on the log"
+  },
+  "cfr29-1904-32": {
+   "title": "29 CFR 1904.32: Annual summary",
+   "short": "29 CFR 1904.32",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1904.32",
+   "opened": "2026-12-27",
+   "note": "Where the hours worked are written down"
+  },
+  "cfr29-1910-119": {
+   "title": "29 CFR 1910.119: Process safety management of highly hazardous chemicals",
+   "short": "29 CFR 1910.119",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.119",
+   "opened": "2026-12-27",
+   "note": "Plants with very dangerous chemicals: a near miss must be looked into"
+  },
+  "cfr29-1910-176": {
+   "title": "29 CFR 1910.176: Handling materials, general",
+   "short": "29 CFR 1910.176",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.176",
+   "opened": "2026-12-27",
+   "note": "Safe storage in general industry"
+  },
+  "cfr29-1910-178": {
+   "title": "29 CFR 1910.178: Powered industrial trucks",
+   "short": "29 CFR 1910.178",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.178",
+   "opened": "2026-12-27",
+   "note": "New training for a driver after a near miss"
+  },
+  "cfr29-1926-250": {
+   "title": "29 CFR 1926.250: General requirements for storage",
+   "short": "29 CFR 1926.250",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.250",
+   "opened": "2026-12-27",
+   "note": "Safe storage in construction, with pipe"
+  },
+  "cfr29-1926-602": {
+   "title": "29 CFR 1926.602: Material handling equipment",
+   "short": "29 CFR 1926.602",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.602",
+   "opened": "2026-12-27",
+   "note": "The same driver training in construction"
+  },
+  "cfr29-1926-21": {
+   "title": "29 CFR 1926.21: Safety training and education",
+   "short": "29 CFR 1926.21",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.21",
+   "opened": "2026-12-27",
+   "note": "What each worker has to be taught"
+  },
+  "nrs-618-378": {
+   "title": "NRS 618.378: Employer required to report certain accidents and motor vehicle crashes",
+   "short": "NRS 618.378",
+   "by": "State of Nevada",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.leg.state.nv.us/nrs/nrs-618.html#NRS618Sec378",
+   "opened": "2026-12-27",
+   "note": "Nevada: the call goes to the state"
+  },
+  "nrs-618-379": {
+   "title": "NRS 618.379: Dismantling or removal of equipment causing certain accidents or motor vehicle crashes",
+   "short": "NRS 618.379",
+   "by": "State of Nevada",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.leg.state.nv.us/nrs/nrs-618.html#NRS618Sec379",
+   "opened": "2026-12-27",
+   "note": "Nevada: when the machine may not be moved"
+  },
+  "nac-618-538": {
+   "title": "NAC 618.538 to 618.542: Written safety program",
+   "short": "NAC 618.538 to 618.542",
+   "by": "State of Nevada",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.leg.state.nv.us/nac/nac-618.html#NAC618Sec538",
+   "opened": "2026-12-27",
+   "note": "Nevada: the written program says how you look into an accident"
+  },
+  "niosh-hierarchy": {
+   "title": "Hierarchy of Controls",
+   "short": "NIOSH hierarchy of controls",
+   "by": "National Institute for Occupational Safety and Health",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html",
+   "opened": "2026-12-27",
+   "note": "Why a sign is weaker than a part that works by itself"
+  },
+  "ccohs-investigation": {
+   "title": "Incident Investigation (OSH Answers)",
+   "short": "CCOHS incident investigation",
+   "by": "Canadian Centre for Occupational Health and Safety",
+   "year": 2025,
+   "kind": "guide",
+   "url": "https://www.ccohs.ca/oshanswers/hsprograms/investig.html",
+   "opened": "2026-12-27",
+   "note": "How to look into an incident or a near miss. Advice from Canada, not a U.S. rule"
+  },
+  "bls-rate": {
+   "title": "How To Compute Your Firm’s Incidence Rate for Safety Management",
+   "short": "BLS incidence rate",
+   "by": "U.S. Bureau of Labor Statistics",
+   "year": 2025,
+   "kind": "guide",
+   "url": "https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm",
+   "opened": "2026-12-27",
+   "note": "The sum behind the injury rate"
+  },
+  "otp-gi-2024": {
+   "title": "Outreach Training Program: General Industry Procedures",
+   "short": "OSHA general industry procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_General_Industry_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 30-hour general industry class"
+  },
+  "otp-con-2024": {
+   "title": "OSHA Outreach Training Program, Construction Industry Procedures",
+   "short": "OSHA construction procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_Construction_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 30-hour construction class"
+  }
+ },
+ "page": {
+  "skill": [
+   "osha-21",
+   "Look into a near miss and fix the cause"
+  ],
+  "goal": "make a near miss safe, find the cause, fix it so it stays fixed, and know who has to be told.",
+  "own": "After a near miss, the first danger is the next one. Keep people out before you look for the reason.",
+  "body": "<p class=\"lede\">A near miss is something that could have hurt a person and did not. It costs nothing, and it shows you where the next injury will come from. You only have to look before the floor is swept.</p><h2>What to do, in this order</h2><ol><li><b>People.</b> Get them out. Ask each one if they are hurt.</li><li><b>The next fall.</b> What is still loose, hot, live or moving?</li><li><b>Tape.</b> Nobody goes in, and nobody cleans up.</li><li><b>Photos.</b> First what dries or gets moved.</li><li><b>Questions.</b> “Walk me through it.” One person at a time.</li><li><b>Why, and why again.</b> Until you reach something that you can change.</li><li><b>Fix it and tell the crew.</b> With a name, a date and a second look.</li></ol><h2>Who has to be told?</h2><table><thead><tr><th>What happened</th><th>Tell OSHA</th></tr></thead><tbody><tr><td>Near miss, nobody hurt</td><td>No</td></tr><tr><td>First aid only</td><td>No, and not on the log</td></tr><tr><td>More than first aid, days off or lighter work</td><td>No call, but it goes on the log if your company has to keep one</td></tr><tr><td>Hospital stay for treatment, amputation, lost eye</td><td>Within 24 hours</td></tr><tr><td>A death</td><td>Within 8 hours</td></tr></tbody></table><p>This is the same in construction and in general industry. In <b>Nevada</b> you call the state’s own office, by voice, and its law also names motor vehicle crashes on the job.</p><h2>Fix the thing, not only the person</h2><ul class=\"plain\"><li>“Be more careful” does not change the rack, the pipe or the next day.</li><li>The best fix works when nobody thinks of it.</li><li>Until it is there, keep people or the load away.</li></ul><aside class=\"worked\"><h3>Worked example: a ladder slides</h3><p>A ladder slid sideways. The painter jumped off and was fine. Why?</p><ol><li>The ladder slid. <b>Why?</b> One foot stood on a drop cloth.</li><li><b>Why?</b> The cloth covered the whole floor.</li><li><b>Why?</b> Paint drips, and there was only that one big cloth.</li><li><b>Why?</b> Nobody ordered small ones, because nobody asked the painters.</li></ol><p>“Watch where you put the ladder” ends at step 1. Small cloths that leave the ladder on bare floor end at step 4. <b>That one stays fixed.</b></p></aside><h2>Where this fits in the OSHA 30</h2><p>Managing safety and health is a topic of the 30-hour classes. The first half was about finding dangers before work starts. This is the second half: learning from what almost went wrong.</p>",
+  "quiz": [
+   {
+    "q": "A load falls and hits nobody. What do you do first?",
+    "a": [
+     "Clean up, so work can go on",
+     "Get people out and look for what could fall next",
+     "Find out who did it"
+    ],
+    "c": 1,
+    "why": "People first, and then the next danger. Photos and questions come after that."
+   },
+   {
+    "q": "A worker falls and has to stay in the hospital for surgery. How long does the company have to tell OSHA?",
+    "a": [
+     "24 hours",
+     "7 days",
+     "Until the end of the month"
+    ],
+    "c": 0,
+    "why": "24 hours after the company hears about it. For a death it is 8 hours."
+   },
+   {
+    "q": "Which fix lasts the longest?",
+    "a": [
+     "A sign that says “Be careful”",
+     "A talk with the driver",
+     "A part that stops the pipe by itself"
+    ],
+    "c": 2,
+    "why": "It works on a bad day, too, when everybody is tired or in a hurry."
+   }
+  ],
+  "src": [
+   [
+    "otp-gi-2024",
+    "on the topics for general industry"
+   ],
+   [
+    "otp-con-2024",
+    "on the topics for construction"
+   ]
+  ]
+ },
+ "stops": {
+  "It missed everybody": {
+   "src": [
+    [
+     "ccohs-investigation",
+     "on first steps and a safe scene"
+    ],
+    [
+     "cfr29-1910-176",
+     "paragraph (b)"
+    ],
+    [
+     "cfr29-1926-250",
+     "paragraph (a)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "Give everybody a job",
+    "say": "<p>People who stand around will start to help, and helping means moving things. So give out jobs, by name. <b>One</b> keeps people behind the tape. <b>One</b> makes the call, to 911 or to your boss. <b>One</b> stays with the person who was closest. That person may shake or go pale a few minutes later.</p><p>If somebody is hurt, they come before every photo. Move whatever you must to help them, as long as it is safe for you. Then write down what you moved.</p>",
+    "view": {
+     "at": [
+      1.67,
+      4.0,
+      -4.67
+     ],
+     "yaw": 18,
+     "pitch": 9,
+     "dist": 24
+    },
+    "tags": {
+     "llHang": "Still loose"
+    },
+    "sum": {
+     "title": "How long does a pipe take to come down?",
+     "rows": [
+      [
+       "Height of the top arm",
+       7.3,
+       "ft",
+       "h"
+      ],
+      [
+       "What gravity adds, cut in half",
+       16.1,
+       "ft/s²",
+       "g"
+      ]
+     ],
+     "eq": "sqrt(h/g)",
+     "out": [
+      "Time to the floor",
+      "s",
+      1
+     ],
+     "note": "Plain physics for something that drops freely. Nobody jumps out of the way in that time. Amina was lucky."
+    },
+    "job": "Save three numbers in your phone today: your boss, the site address for 911, and the one who can shut off power and gas.",
+    "rule": "OSHA, general industry: stored things must be stable and safe from sliding or falling. OSHA, construction: anything stacked or racked has to be secured so it cannot slide, fall or collapse.",
+    "src": [
+     [
+      "cfr29-1910-176",
+      "paragraph (b)"
+     ],
+     [
+      "cfr29-1926-250",
+      "paragraph (a)(1)"
+     ],
+     [
+      "ccohs-investigation",
+      "on first steps"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The tape has been up for an hour. A truck driver is waiting and wants to come through, “just for a minute”. What do you say?",
+     "a": [
+      "“Go ahead, but be quick.”",
+      "“No. One pipe up there is still loose.”",
+      "“Ask Tomasz.”"
+     ],
+     "c": 1,
+     "not": [
+      "A pipe needs less than a second.",
+      "",
+      "You are the lead. The tape is yours."
+     ],
+     "why": "The tape stays until the loose pipe is down and the photos are done. Send the truck another way, or let it wait.",
+     "src": [
+      [
+       "cfr29-1910-176",
+       "paragraph (b)"
+      ],
+      [
+       "cfr29-1926-250",
+       "paragraph (a)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Who has to be told?": {
+   "src": [
+    [
+     "cfr29-1904-39",
+     "paragraphs (a)(1), (a)(2), (b)(5) and (b)(10)"
+    ]
+   ],
+   "deep": {
+    "title": "In Nevada, you call the state",
+    "say": "<p>Nevada runs its own safety office, so the call goes there. The clocks are the same, 8 and 24 hours. But the state wants it <b>by voice</b>, at its nearest office.</p><p>One thing is different. The federal rule leaves out a crash on a public road, unless it was in a construction work zone. Nevada’s law <b>names motor vehicle crashes</b> on the job. So a crash between two jobs can need a call.</p><p>Have this ready: company, place, time, how many people, their names, what happened, and whom to call back.</p>",
+    "view": {
+     "at": [
+      -16.67,
+      5.58,
+      -13.0
+     ],
+     "yaw": 0,
+     "pitch": 3,
+     "dist": 15
+    },
+    "sum": {
+     "title": "Your boss hears about it Friday at 5 PM",
+     "rows": [
+      [
+       "Hours for a hospital stay",
+       24,
+       "hours",
+       "h"
+      ],
+      [
+       "Hours left on Friday after 5 PM",
+       7,
+       "hours",
+       "f"
+      ]
+     ],
+     "eq": "h-f",
+     "out": [
+      "Hours into Saturday, so 5 PM",
+      "",
+      0
+     ],
+     "note": "Weekends count. The next shift may be too late."
+    },
+    "job": "Put the number of your OSHA office next to 911 on the board. Nobody wants to look for it on that day.",
+    "rule": "Federal OSHA: by phone, in person or with the form on its website. If the local office is closed, a voicemail, a fax or an email does not count. Nevada’s law does not say anything about “only to be watched”. If you are not sure, call.",
+    "src": [
+     [
+      "nrs-618-378",
+      "subsections 1, 2 and 3"
+     ],
+     [
+      "cfr29-1904-39",
+      "paragraphs (a)(3), (b)(1), (b)(2) and (b)(3)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "In Nevada, your electrician crashes on the way from one job to the next and goes to the hospital for surgery. Who has to be told?",
+     "a": [
+      "Nobody. It was on a public road.",
+      "Only the car insurance",
+      "The state’s safety office, by voice, within 24 hours"
+     ],
+     "c": 2,
+     "not": [
+      "The federal rule leaves many of those out. But this is Nevada.",
+      "They want to know, too. But they are not the safety office.",
+      ""
+     ],
+     "why": "Nevada’s law names motor vehicle crashes on the job. A hospital stay means a call within 24 hours after anybody at the company hears about it.",
+     "src": [
+      [
+       "nrs-618-378",
+       "subsection 2"
+      ]
+     ]
+    }
+   ]
+  },
+  "Gone in ten minutes": {
+   "src": [
+    [
+     "ccohs-investigation",
+     "on physical evidence and photographs"
+    ]
+   ],
+   "deep": {
+    "title": "When the law says: do not touch",
+    "say": "<p>After a near miss you decide when to clean up. After the worst days, you may not.</p><p>In <b>Nevada</b>, if somebody dies, or three or more workers go to the hospital, and a machine was part of it, nobody may take apart or move that machine. It stays until the state has looked at it and says yes.</p><p>There is one way out: you may move it to <b>free a person</b> or to keep others from getting hurt. Then only as much as you need. Other states may have their own rule. Ask before that day comes.</p>",
+    "view": {
+     "at": [
+      0.0,
+      3.33,
+      -4.5
+     ],
+     "yaw": 20,
+     "pitch": 14,
+     "dist": 16
+    },
+    "tags": {
+     "llBucket": "Two loose stops",
+     "llPipes": "Where they came to rest"
+    },
+    "job": "Draw a quick sketch, too, with distances. A photo shows what. A sketch shows how far.",
+    "rule": "Nevada law on machines after a deadly accident. For photos and sketches there is no OSHA rule that covers every near miss. It is good practice.",
+    "src": [
+     [
+      "nrs-618-379",
+      "subsections 1 and 2"
+     ],
+     [
+      "ccohs-investigation",
+      "on photographs and sketches"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "In Nevada, a worker was killed at a conveyor this morning. The state has not come yet. The night shift wants to push the conveyor aside and use another one. What do you say?",
+     "a": [
+      "“Fine, but take a photo first.”",
+      "“No. It stays as it is until the state says so.”",
+      "“Fine, if the owner agrees.”"
+     ],
+     "c": 1,
+     "not": [
+      "A photo is not enough here. The law wants the machine left alone.",
+      "",
+      "The owner cannot allow this. Only the state can."
+     ],
+     "why": "The machine was part of a death, so nobody may move it until the state has looked into it and said yes. Freeing a person or keeping people safe is the only exception.",
+     "src": [
+      [
+       "nrs-618-379",
+       "subsections 1 and 2"
+      ]
+     ]
+    }
+   ]
+  },
+  "Ask, do not blame": {
+   "src": [
+    [
+     "ccohs-investigation",
+     "on talking with witnesses"
+    ]
+   ],
+   "deep": {
+    "title": "Five questions that work",
+    "say": "<p>1. What were you doing just before?<br>2. What did you see and hear?<br>3. What was <b>different</b> today?<br>4. How do we <b>usually</b> do it?<br>5. What would you change?</p><p>Number 4 is the one that finds the truth. The book says one thing, the shift does another, and there is mostly a reason. Say it back in your own words: “So the stop is always off up there?” Then thank them, even if you do not like the answer.</p>",
+    "view": {
+     "at": [
+      14.67,
+      4.67,
+      -0.67
+     ],
+     "yaw": -10,
+     "pitch": 5,
+     "dist": 13
+    },
+    "job": "Go to the spot to talk, not to your office. People remember more when they can point at it.",
+    "rule": "OSHA: a forklift driver who was in an accident or a near miss gets new training on what went wrong, and somebody checks that it worked. Construction has the same rule. That is not a punishment. Say so when you tell the driver.",
+    "src": [
+     [
+      "cfr29-1910-178",
+      "paragraph (l)(4)"
+     ],
+     [
+      "cfr29-1926-602",
+      "paragraph (d)"
+     ],
+     [
+      "ccohs-investigation",
+      "on talking with witnesses"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Amina says: “Tomasz always drives too fast.” What do you ask next?",
+     "a": [
+      "“What did you see on Tuesday?”",
+      "“Should we fire him?”",
+      "“So it was the speed?”"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "You asked for help, not for a judge.",
+      "Now you put the answer in Amina’s mouth."
+     ],
+     "why": "“Always” is an opinion. What somebody saw is a fact. Bring the talk back to that day and that spot.",
+     "src": [
+      [
+       "ccohs-investigation",
+       "on talking with witnesses"
+      ]
+     ]
+    }
+   ]
+  },
+  "Keep asking why": {
+   "src": [
+    [
+     "ccohs-investigation",
+     "on looking for the deeper causes"
+    ]
+   ],
+   "deep": {
+    "title": "There is a second chain",
+    "say": "<p>You asked why the pipe fell. Now ask the other question: <b>why was somebody standing there?</b></p><p>The walkway runs right past the rack. Why? The lines were painted before the rack came. Why did nobody move them? Nobody looks at the floor plan when something new comes in.</p><p>That makes two causes to fix, and look: both end at the same place. Something changed, and <b>nobody checked</b>. When two chains meet like that, you have found something big.</p>",
+    "view": {
+     "at": [
+      -16.67,
+      5.58,
+      -13.0
+     ],
+     "yaw": 0,
+     "pitch": 3,
+     "dist": 15
+    },
+    "job": "Do it with the crew, at the board, with paper cards. The person who loads the rack knows card 4. You do not.",
+    "rule": "OSHA has no rule for every near miss. Plants with large amounts of very dangerous chemicals do have one: they must start to look into a serious near miss within 48 hours. Nevada: a written safety program has to say how you look into an accident, and how you fix what you find.",
+    "src": [
+     [
+      "cfr29-1910-119",
+      "paragraph (m)"
+     ],
+     [
+      "nac-618-538",
+      "NAC 618.540, on looking into accidents"
+     ],
+     [
+      "ccohs-investigation",
+      "on looking for the deeper causes"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Somebody slipped on oil. You ask why. Which answer can you fix for good?",
+     "a": [
+      "“They did not look where they walked.”",
+      "“There was oil on the floor.”",
+      "“The pump has leaked for a month, and nobody has it on a repair list.”"
+     ],
+     "c": 2,
+     "not": [
+      "You can tell them to look. The next one slips anyway.",
+      "You can wipe it up. Tomorrow it is back.",
+      ""
+     ],
+     "why": "Go back until you reach something a person can change and check. Fix the pump, and find out why nobody wrote it down.",
+     "src": [
+      [
+       "ccohs-investigation",
+       "on looking for the deeper causes"
+      ]
+     ]
+    }
+   ]
+  },
+  "“Be more careful”": {
+   "first": "<p>A rack <b>stop</b> is a part that keeps pipes from rolling off. A good fix changes the thing, not only the person. It works even when nobody remembers to think about it.</p>",
+   "src": [
+    [
+     "niosh-hierarchy",
+     "on fixes that need no effort from workers"
+    ],
+    [
+     "cfr29-1910-176",
+     "paragraph (b)"
+    ],
+    [
+     "cfr29-1926-250",
+     "paragraphs (a)(1) and (b)(9)"
+    ]
+   ],
+   "deep": {
+    "title": "What do you do until Friday?",
+    "say": "<p>Say the new stops come on Friday. Today is Wednesday. A plan for Friday does not hold a pipe on Thursday.</p><p>So write down two fixes. <b>For now:</b> nothing goes on the top arms, and the pipes lie on the lower ones. <b>For good:</b> the folding stops, with a name and a date.</p><p>Then look at the other racks. If this arm had no stop, which one has the same problem? One near miss can fix five places.</p>",
+    "view": {
+     "at": [
+      -2.17,
+      6.17,
+      -5.17
+     ],
+     "yaw": 26,
+     "pitch": 5,
+     "dist": 14
+    },
+    "tags": {
+     "llFoldTop": "It stays on the arm"
+    },
+    "sum": {
+     "title": "A stop that somebody has to put back",
+     "rows": [
+      [
+       "Loads on the top arms in a day",
+       6,
+       "",
+       "l"
+      ],
+      [
+       "Stops for each load",
+       2,
+       "",
+       "s"
+      ],
+      [
+       "Work days in a week",
+       5,
+       "days",
+       "d"
+      ]
+     ],
+     "eq": "l*s*d",
+     "out": [
+      "Times a week somebody must remember",
+      "",
+      0
+     ],
+     "note": "Made-up numbers. With the folding stop it is zero."
+    },
+    "job": "Check the fix after a week, with the people who use it. A new stop that is in the way will be tied down with a strap.",
+    "rule": "General industry: what is stored in tiers has to be stable and secure. Construction says the same, and names pipe: what is round goes in a rack, or it is stacked and blocked so it cannot spread. Neither rule tells you which stop to buy.",
+    "src": [
+     [
+      "cfr29-1910-176",
+      "paragraph (b)"
+     ],
+     [
+      "cfr29-1926-250",
+      "paragraphs (a)(1) and (b)(9)"
+     ],
+     [
+      "niosh-hierarchy",
+      "on the order of the fixes"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The folding stops come on Friday. It is Wednesday, and a truck with pipe is here. What do you do?",
+     "a": [
+      "Load the top arms, but slowly",
+      "Use only the arms that have a stop",
+      "Put somebody next to the rack to watch"
+     ],
+     "c": 1,
+     "not": [
+      "Slow is not a stop.",
+      "",
+      "Then somebody stands right where the pipe comes down."
+     ],
+     "why": "Until the fix is there, keep the danger away. If there is no room on the lower arms, the load waits on the floor, blocked so it cannot roll.",
+     "src": [
+      [
+       "cfr29-1910-176",
+       "paragraph (b)"
+      ],
+      [
+       "cfr29-1926-250",
+       "paragraph (b)(9)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Is it a work injury?": {
+   "first": "<p>A hurt is a <b>work injury</b> if work caused it. It counts if work was part of it. It also counts if work made it clearly worse. This is true even if the hurt began somewhere else.</p>",
+   "src": [
+    [
+     "cfr29-1904-5",
+     "paragraphs (a), (b)(2) and (b)(4)"
+    ]
+   ],
+   "deep": {
+    "title": "On the road and at home",
+    "say": "<p>Work is not only the shop. On a <b>work trip</b>, what people do for the job counts. Once they are in the hotel for the night, it works like being at home.</p><p>And people who <b>work at home</b>? It counts if it comes from the work itself. A box of work papers falls on a foot: yes. Tripping over the dog on the way to the phone: no.</p><p>“It counts” does not mean that the company did something wrong. It only means that the case goes to the next question: how bad was it?</p>",
+    "view": {
+     "at": [
+      -16.67,
+      5.58,
+      -13.0
+     ],
+     "yaw": 0,
+     "pitch": 3,
+     "dist": 15
+    },
+    "sum": {
+     "title": "How many days go on the log?",
+     "rows": [
+      [
+       "Back at work: day 4 of the week",
+       4,
+       "",
+       "b"
+      ],
+      [
+       "Hurt: day 1 of the week",
+       1,
+       "",
+       "h"
+      ]
+     ],
+     "eq": "b-h-1",
+     "out": [
+      "Days away",
+      "days",
+      0
+     ],
+     "note": "Hurt on Monday, back on Thursday. The day it happened does not count."
+    },
+    "job": "Do not decide alone and in a hurry. Write down what the person did, where and when. Then look at the list.",
+    "rule": "OSHA asks three things before a case goes on the log. Did it come from work? Is it a new case? And was it bad enough: a death, days off, lighter work, more than first aid, passing out, or a serious finding?",
+    "src": [
+     [
+      "cfr29-1904-4",
+      "paragraph (a)"
+     ],
+     [
+      "cfr29-1904-5",
+      "paragraphs (b)(6) and (b)(7)"
+     ],
+     [
+      "cfr29-1904-7",
+      "paragraph (a)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Ana works in a hardware store. On a day off, Ana comes in to buy paint and slips. Is that a work injury?",
+     "a": [
+      "No. Ana was there as a customer.",
+      "Yes. It is the place where Ana works.",
+      "Yes, but only half"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "The place is right. But what was Ana doing there?",
+      "There is no half on the log."
+     ],
+     "why": "One of the exceptions is for people who are there as part of the public, not as a worker. The floor still has to be fixed.",
+     "src": [
+      [
+       "cfr29-1904-5",
+       "paragraph (b)(2)(i)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The wrist": {
+   "first": "<p><b>First aid</b> is small care on an official list. Soft wraps are on it. Care that is not on the list is medical treatment. A stiff wrist support that stops movement is not on it.</p>",
+   "src": [
+    [
+     "cfr29-1904-7",
+     "paragraph (b)(5)(ii)"
+    ]
+   ],
+   "deep": {
+    "title": "Small things that change the answer",
+    "say": "<p>The list has traps. A <b>butterfly strip</b> on a cut is first aid. Stitches or staples are not. A <b>splint</b> only for the ride to the doctor is first aid. A stiff brace after that is not.</p><p>Pain pills from the store are first aid. But if a doctor says to take the same pills at <b>prescription strength</b>, it is medical treatment.</p><p>An X-ray alone does not count at all. It only looks. But if it shows a broken bone, the case goes on the log, even with no treatment.</p>",
+    "view": {
+     "at": [
+      -16.33,
+      2.83,
+      -6.5
+     ],
+     "yaw": 0,
+     "pitch": 34,
+     "dist": 10.5
+    },
+    "tags": {
+     "llBrace": "Medical treatment"
+    },
+    "sum": {
+     "title": "You hear about the wrist on March 3",
+     "rows": [
+      [
+       "You hear about it on March",
+       3,
+       "",
+       "d"
+      ],
+      [
+       "Calendar days to write it down",
+       7,
+       "days",
+       "n"
+      ]
+     ],
+     "eq": "d+n",
+     "out": [
+      "On the log by March",
+      "",
+      0
+     ],
+     "note": "Weekends count."
+    },
+    "job": "Never ask a clinic to “keep it first aid”. Ask what the person needs. Then write down what was done.",
+    "rule": "OSHA: the list of first aid is complete. What is not on it is medical treatment, no matter who gives it. A case goes on the log within 7 calendar days after you hear about it.",
+    "src": [
+     [
+      "cfr29-1904-7",
+      "paragraphs (b)(5)(i) to (iv) and (b)(7)"
+     ],
+     [
+      "cfr29-1904-29",
+      "paragraph (b)(3)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Same wrist, no brace. The doctor says: no lifting for three days. Lifting is part of Amina’s job every day. Does it go on the log?",
+     "a": [
+      "No. There was no treatment.",
+      "Yes. Amina cannot do all of the normal job.",
+      "Only if Amina stays home"
+     ],
+     "c": 1,
+     "not": [
+      "Treatment is one reason. There are others.",
+      "",
+      "Lighter work counts, too, not only days at home."
+     ],
+     "why": "If a doctor says that somebody must not do a part of their regular job, it is restricted work. That goes on the log, even without any treatment. Only the day of the injury itself does not count.",
+     "src": [
+      [
+       "cfr29-1904-7",
+       "paragraphs (b)(4)(i) to (iii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "A prize for silence": {
+   "src": [
+    [
+     "cfr29-1904-35",
+     "paragraphs (b)(1)(i) and (b)(1)(iv)"
+    ]
+   ],
+   "deep": {
+    "title": "Pay for what people do",
+    "say": "<p>A prize for “no injuries” pays for luck, or for silence. You cannot tell which. A better prize pays for something a person can <b>do</b>: tell you about a danger, bring an idea, fix something, teach a new worker.</p><p>Small and soon works well. Coffee on the same day beats a jacket in December.</p><p>Maybe you cannot stop the zero prize, because the office wants it. Then say in writing what it does, and give your crew another way to tell you things.</p>",
+    "view": {
+     "at": [
+      -16.67,
+      5.58,
+      -13.0
+     ],
+     "yaw": 0,
+     "pitch": 3,
+     "dist": 15
+    },
+    "sum": {
+     "title": "What hangs on one cut finger?",
+     "rows": [
+      [
+       "People in the shop",
+       40,
+       "",
+       "p"
+      ],
+      [
+       "Prize for each one",
+       50,
+       "$",
+       "m"
+      ]
+     ],
+     "eq": "p*m",
+     "out": [
+      "Lost for the crew, in dollars",
+      "",
+      0
+     ],
+     "note": "That is a lot of weight on one person with a bandage."
+    },
+    "job": "Look at the old numbers. If reports stop in the last week of each month, look at the prize.",
+    "rule": "OSHA: the way to report has to be reasonable. It is not, if it would keep a normal worker from telling the truth. No punishment for reporting. The rule does not list prizes, so it depends on how each one works.",
+    "src": [
+     [
+      "cfr29-1904-35",
+      "paragraphs (b)(1)(i) and (b)(1)(iv)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your boss has an idea: everybody who reports an injury has to come in on Saturday for a class about paying attention. What do you say?",
+     "a": [
+      "“Good. They will learn something.”",
+      "“Make it two Saturdays.”",
+      "“Then people stop reporting. Let us fix what hurt them.”"
+     ],
+     "c": 2,
+     "not": [
+      "They will learn one thing: do not report.",
+      "That makes it worse.",
+      ""
+     ],
+     "why": "It works like a punishment for reporting. A normal worker would think twice, and that is what the rule is about. Training is fine when it fits the cause and nobody loses a day off for speaking up.",
+     "src": [
+      [
+       "cfr29-1904-35",
+       "paragraphs (b)(1)(i) and (b)(1)(iv)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Two out of forty": {
+   "first": "<p>Your shop has 40 people, and 2 got hurt. One hundred people is two shops of 40, plus half a shop. Count 2 hurt for each full shop. Count half as many for the half shop. Then add them up.</p>",
+   "src": [
+    [
+     "bls-rate",
+     "on the sum and on 100 full-time workers"
+    ]
+   ],
+   "deep": {
+    "title": "The sum with real hours",
+    "say": "<p>Not everybody works full time. So the real sum uses <b>hours</b>: cases times 200,000, divided by all the hours that people worked.</p><p>Why 200,000? That is 100 people, 40 hours a week, 50 weeks a year.</p><p>Be careful with a small shop. With 1 case more, your rate jumps from 5 to 7.5. That does not mean the shop got so much worse. Look at a few years together, and never at one month.</p>",
+    "view": {
+     "at": [
+      -16.67,
+      5.58,
+      -13.0
+     ],
+     "yaw": 0,
+     "pitch": 3,
+     "dist": 15
+    },
+    "sum": {
+     "title": "Your shop last year",
+     "rows": [
+      [
+       "Cases on the log",
+       2,
+       "",
+       "c"
+      ],
+      [
+       "Hours that 40 people worked",
+       80000,
+       "hours",
+       "h"
+      ],
+      [
+       "Hours of 100 full-time people",
+       200000,
+       "hours",
+       "k"
+      ]
+     ],
+     "eq": "c*k/h",
+     "out": [
+      "For every 100 people",
+      "",
+      1
+     ],
+     "note": "40 people, 40 hours, 50 weeks: 80,000 hours."
+    },
+    "job": "Find last year’s summary. It has both numbers, the cases and the hours. Do the sum once yourself.",
+    "rule": "OSHA: the yearly summary has to show the hours that everybody on the log worked. The rate itself is not on it. It is a tool to compare, and it leaves out paid time off.",
+    "src": [
+     [
+      "cfr29-1904-32",
+      "paragraph (b)(2)(ii)"
+     ],
+     [
+      "bls-rate",
+      "on the sum and the hours"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Shop A had 1 case in 40,000 hours. Shop B had 3 cases in 200,000 hours. Which one has the higher rate?",
+     "a": [
+      "Shop B, with 3 cases",
+      "Shop A, with 5 for every 100 people",
+      "They are the same"
+     ],
+     "c": 1,
+     "not": [
+      "It has more cases, but also a lot more people.",
+      "",
+      "Do the sum for each one: cases times 200,000, divided by the hours."
+     ],
+     "why": "Shop A: 1 times 200,000, divided by 40,000, is 5. Shop B: 3 times 200,000, divided by 200,000, is 3. More cases does not mean a worse shop.",
+     "src": [
+      [
+       "bls-rate",
+       "on the sum"
+      ]
+     ]
+    }
+   ]
+  },
+  "Tell the crew": {
+   "first": "<p>A good note tells the crew what happened and why. Then it says what is new. Last, it says what each person does now. It does not need to say who did it.</p>",
+   "src": [
+    [
+     "ccohs-investigation",
+     "on facts, not fault"
+    ],
+    [
+     "cfr29-1926-21",
+     "paragraph (b)(2)"
+    ]
+   ],
+   "deep": {
+    "title": "Then say it out loud, at the rack",
+    "say": "<p>A sheet on a board is for people who read boards. So take five minutes at the <b>rack</b>. Show the old stop. Let somebody fold the new one down and up. Ask: “What do you do if one is stuck?”</p><p>Say it in the language each person knows best. And think of who is <b>not</b> there: the night shift, the temp who starts on Monday, the truck driver who comes twice a week.</p><p>One more thing. Say what you do not know yet. People trust that.</p>",
+    "view": {
+     "at": [
+      -16.5,
+      5.33,
+      -12.17
+     ],
+     "yaw": 0,
+     "pitch": 4,
+     "dist": 16
+    },
+    "job": "Leave the sheet up for a month. Then take it down. A board full of old paper is a wall.",
+    "rule": "No OSHA rule says that you must post a near miss. It is good practice. Construction: the employer teaches each worker to see and avoid the dangers of the job. For forklifts: if the workplace changes so that it affects safe driving, drivers get new training.",
+    "src": [
+     [
+      "cfr29-1926-21",
+      "paragraph (b)(2)"
+     ],
+     [
+      "cfr29-1910-178",
+      "paragraph (l)(4)(ii)"
+     ],
+     [
+      "ccohs-investigation",
+      "on facts, not fault"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The night shift loads the same rack, and they have not heard about the new stops. What is the best way?",
+     "a": [
+      "Send a text to everybody",
+      "Talk to them at the rack before they load it",
+      "They will see the sheet"
+     ],
+     "c": 1,
+     "not": [
+      "A text does not show how the stop folds. And who reads it while driving?",
+      "",
+      "Maybe next week. They load it tonight."
+     ],
+     "why": "Show it at the place, before the job. Let one of them try the stop. That takes five minutes, and you see at once who did not get it.",
+     "src": [
+      [
+       "cfr29-1926-21",
+       "paragraph (b)(2)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Make it easy": {
+   "first": "<p>People tell about problems when it is quick and safe. Pick a spot workers pass every day. It should not take a trip to the boss. A time clock is where workers check in and out.</p>",
+   "src": [
+    [
+     "ccohs-investigation",
+     "on near misses"
+    ],
+    [
+     "cfr29-1904-35",
+     "paragraph (b)(1)(i)"
+    ]
+   ],
+   "deep": {
+    "title": "What you do with the first card",
+    "say": "<p>The first card decides if there will be a second. So do four things <b>on the same day</b>.</p><p>Say thanks. Go and look, with the person who wrote it. Fix it, or block it off. Then say what happens next.</p><p>And if you cannot fix it? Say that, too: “The part costs $900. I asked for it today. I will tell you on Friday.” An honest “not yet” is far better than silence. Keep a list with a name and a date for each card.</p>",
+    "view": {
+     "at": [
+      -19.67,
+      4.67,
+      -10.5
+     ],
+     "yaw": 6,
+     "pitch": 6,
+     "dist": 16
+    },
+    "tags": {
+     "llClock": "Everybody passes here"
+    },
+    "sum": {
+     "title": "What does the box cost you?",
+     "rows": [
+      [
+       "Cards in a week",
+       3,
+       "",
+       "c"
+      ],
+      [
+       "Time for each one",
+       10,
+       "min",
+       "m"
+      ]
+     ],
+     "eq": "c*m",
+     "out": [
+      "Your time in a week",
+      "min",
+      0
+     ],
+     "note": "Made-up numbers. Compare that with one Tuesday morning like this one."
+    },
+    "job": "Write the first card yourself, about something that you did. It shows that nobody gets in trouble.",
+    "rule": "No OSHA rule asks for a near miss box. For injuries there is one: the employer sets up a fair way to report and tells everybody how it works. Nevada: a written safety program has to say how the company finds dangers and gets them under control.",
+    "src": [
+     [
+      "cfr29-1904-35",
+      "paragraphs (a)(1) and (b)(1)"
+     ],
+     [
+      "nac-618-538",
+      "NAC 618.540, on finding dangers"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "In the first week you get 11 cards. Your boss says: “All of a sudden we have 11 problems?” What do you say?",
+     "a": [
+      "“We had them before. Now we know about them.”",
+      "“I will tell the crew to write less.”",
+      "“Most of them are not important.”"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Then you are back to zero cards and 11 problems.",
+      "Maybe. Did you look at each one?"
+     ],
+     "why": "More cards is good news at the start. It means that people trust you. Watch how many get fixed on time, not how few come in. This is good practice, not a rule.",
+     "src": [
+      [
+       "ccohs-investigation",
+       "on near misses"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

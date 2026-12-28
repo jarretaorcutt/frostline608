@@ -1,8 +1,8 @@
-"""Browser test of the menu: the bar on every kind of page, the panel, the path and what it knows, keys, a phone, no scripts, another language, the search and the town in it, a press that comes too early, and that nothing is drawn behind it.
+"""Browser test of the menu: the bar on every kind of page, the six drop-downs and everything in them, the marks, keys, a phone, no scripts, another language, the search and the town in it, a press that comes too early, and that nothing is drawn behind it.
 
 Serve the site folder, then run:  python tests/menu.py http://127.0.0.1:8111/
 Only some parts:                  python tests/menu.py http://127.0.0.1:8111/ keys phone
-Parts: bar open same path go own keys names phone plain words calm exact seams town early rest typing lost large given picks walked
+Parts: bar open all same marks go own keys names phone plain words calm exact seams town early rest typing lost large given picks walked
 Needs Playwright for Python and Chrome.
 """
 import json
@@ -17,17 +17,22 @@ ROOT = Path(__file__).resolve().parents[1]
 STILL = '?rigq=-2&rush'   # The 3D pages draw nothing here.
 FLAT = ['index.html', 'course.html', 'practice.html', 'build.html', 'inside.html', 'library.html', 'instructor.html', 'class.html', 'paper.html', 'report.html', 'data-center.html', 'map.html', '404.html']
 FULL = ['course/cycle.html', 'bench.html', 'exam.html', 'faults.html', 'simulator.html', 'system.html', 'design.html']
-VIEWS = ['learn', 'pass', 'teach', 'build', 'site']
+VIEWS = ['learn', 'pass', 'teach', 'design', 'build', 'safety']
 SIZES = [(1366, 768), (768, 1024), (390, 844)]
 text = (ROOT / 'menu.data.js').read_text('utf8')
 DATA = json.JSONDecoder().raw_decode(text[text.index('{'):])[0]
-PATH = [h for g in DATA['groups'] for h in g['l']]   # The 25 lessons in order.
+WAYS = {w['id']: w for w in DATA['ways']}
+PATH = [h for s in WAYS['learn']['sec'] for h in s['l'] if h.startswith('course/')]   # The 25 lessons in order.
 SLUG = {h: h[7:-5] for h in PATH}
 
 # A made-up student. Each try: what it is about, how many questions, which were wrong, and where they stopped if they did not finish.
 MAKE = r'''tries=>{localStorage.clear();for(const t of tries){const a=Record.begin({kind:t.kind||'lesson',ref:t.ref,title:t.title||t.ref,of:t.of||13});for(let i=0;i<(t.did??t.of??13);i++)a.answer({id:(t.id||t.ref)+'/s'+i,ok:!(t.bad||[]).includes(i),tries:1});if(t.place)a.place(t.place);if(!t.open)a.end()}
  const o={};for(let i=0;i<localStorage.length;i++)o[localStorage.key(i)]=localStorage.getItem(localStorage.key(i));return o}'''
 LEARNED = [{'ref': 'heat', 'of': 14, 'bad': [3]}, {'ref': 'cycle'}, {'ref': 'superheat', 'of': 11}, {'ref': 'recovery', 'bad': [8, 9, 10, 11, 12]}, {'ref': 'charging', 'did': 4, 'place': {'step': 4}, 'open': True}]
+
+
+def dash(t):
+    return re.sub(r'[^a-z0-9]+', '-', re.sub(r"<[^>]+>|['’]", '', t.lower()).replace('&amp;', 'and')).strip('-')
 
 
 class Test:
@@ -103,21 +108,19 @@ def bar(t):
 
 
 def open_(t):
-    """The mouse. Each of the five views opens from each kind of page, everything behind it is out of reach, and it all comes back."""
-    for name in ['index.html', 'report.html', *FULL]:
+    """The mouse. Each of the six drop-downs opens under its name on each kind of page, inside the window. The page behind stays where it is, and all the ways out work."""
+    for name in ['index.html', 'report.html', 'safety.html', 'course/con-falls.html', *FULL]:
         q = t.page(tries=LEARNED)
         t.go(q, name)
         if name == 'design.html':   # The first visit starts in a dialog. The dialog steps aside for the menu and comes back.
-            link = q.locator('#choose .mnDock')
-            link.click()
-            t.shown(q, 'build')
-            assert not q.evaluate("document.querySelector('#choose').open")
+            q.locator('#choose .mnDock').click()
+            t.shown(q, 'design')
+            assert not q.evaluate("document.querySelector('#choose').open") and q.locator('.mn').is_visible()
             q.keyboard.press('Escape')
             assert q.evaluate("Menu.view===''&&document.querySelector('#choose').open&&document.activeElement.matches('#choose .mnDock')")
             q.click('#closeChoose')
             q.locator('.mnDock:visible').first.click()
-            t.shown(q, 'site')
-            assert q.locator('.mn').is_visible() and q.locator('.mnTown').is_visible()
+            t.shown(q, 'design')
             q.locator('.mn nav a').first.click()
             t.shown(q, 'learn')
             q.keyboard.press('Escape')
@@ -125,55 +128,99 @@ def open_(t):
             q.context.close()
             continue
         q.wait_for_load_state('load')
+        q.evaluate('scrollTo(0,420)' if name != 'simulator.html' else 'scrollTo(0,0)')
+        q.wait_for_timeout(80)
+        top = q.evaluate('scrollY')
         for view in VIEWS:
-            opener = q.locator(f'.mn [data-view={view}]')
-            q.evaluate('scrollTo(0,420)')   # Not every page is that long, and the bar of the simulator scrolls away.
-            if name == 'simulator.html':
-                q.evaluate('scrollTo(0,0)')
-            q.wait_for_timeout(50)
-            top = q.evaluate('scrollY')
+            opener = q.locator(f'.mn nav [data-view={view}]').first
             t.press(q, opener)
             t.shown(q, view)
             assert opener.get_attribute('aria-expanded') == 'true' and opener.get_attribute('role') == 'button', (name, view)
-            assert q.locator('.mn').is_visible() and q.locator('.mnName').is_visible(), (name, view, 'the bar stays')
-            behind = q.evaluate("[...document.body.children].filter(e=>!e.inert&&!e.matches('[data-menu],#mn-panel,script,style,link,template')).map(e=>e.tagName+'.'+e.className)")
-            assert not behind, (name, view, 'still in reach', behind)
-            assert q.evaluate("[...document.querySelectorAll('canvas')].filter(c=>!c.closest('[data-town]')&&c.getClientRects().length).every(c=>c.getBoundingClientRect().right<=0)"), (name, view, 'a 3D picture out of sight rests')   # The part "rest" counts it.
-            assert q.evaluate("(s=>s.scrollWidth-s.clientWidth)(Menu.panel.querySelector('.mnScroll'))") <= 0, (name, view, 'sideways')
+            box, bar_, at = (q.evaluate(f"(b=>[b.left,b.top,b.right,b.bottom])({e}.getBoundingClientRect())") for e in ("Menu.panel.querySelector('.mnDrop')", "document.querySelector('.mn')", f"document.querySelector('.mn nav [data-view={view}]')"))
+            assert box[0] >= 0 and box[2] <= 1366 and box[3] <= 768 and abs(box[1] - bar_[3]) < 2, (name, view, 'inside the window, right under the bar', box, bar_)
+            assert box[0] <= at[0] and box[2] >= at[2] - 1, (name, view, 'under its own name', box, at)
+            assert q.locator('.mnHome').get_attribute('href').split('/')[-1] == WAYS[view]['h'], (name, view)
+            assert not q.evaluate("[...document.body.children].some(e=>e.classList.contains('mnGone'))"), (name, view, 'the page stays')
             q.keyboard.press('Escape')
             assert q.evaluate("Menu.view===''&&Menu.panel.hidden"), (name, view)
             assert opener.get_attribute('aria-expanded') == 'false' and opener.evaluate('e=>e===document.activeElement'), (name, view, 'the focus goes back')
-            assert not q.evaluate("[...document.body.children].some(e=>e.inert||e.classList.contains('mnGone'))"), (name, view, 'everything is back')
             assert q.evaluate('scrollY') == top, (name, view, 'the page did not move')
-        if name == 'index.html':   # The other ways out, and from one view to the next.
-            learn, site = q.locator('.mn [data-view=learn]'), q.locator('.mn [data-view=site]')
+        if name == 'index.html':   # The other ways out, and from one name to the next.
+            learn, build = q.locator('.mn nav [data-view=learn]'), q.locator('.mn nav [data-view=build]')
             learn.click()
             t.shown(q, 'learn')
             learn.click()
             assert q.evaluate("Menu.view") == '', 'pressed again, it closes'
+            learn.hover()
+            q.wait_for_timeout(300)
+            assert q.evaluate("Menu.view") == '', 'a pointer alone opens nothing'
             learn.click()
             t.shown(q, 'learn')
-            site.click()
-            t.shown(q, 'site')
-            q.locator('.mnName button').click()
-            assert q.evaluate("Menu.view===''") and site.evaluate('e=>e===document.activeElement'), 'the button that opened the last view has the focus'
+            build.hover()
+            t.shown(q, 'build')
+            q.mouse.click(30, 700)
+            assert q.evaluate("Menu.view") == '', 'a press on the page closes it'
         q.context.close()
     # The simulator: the bar is on the title screen, and in the lab there is a Menu link.
     q = t.page()
     t.go(q, 'simulator.html')
-    q.locator('.mn [data-view=learn]').click()
+    q.locator('.mn nav [data-view=learn]').first.click()
     t.shown(q, 'learn')
-    assert q.evaluate("document.querySelector('.mn').parentNode===document.body")
     q.keyboard.press('Escape')
     assert q.evaluate("!!document.querySelector('.mn').closest('#startScreen,#opening')"), 'the bar is back on the title screen'
     q.get_by_role('button', name='Start service call').click()
     q.locator('.mnDock:visible').first.click()
-    t.shown(q, 'site')
+    t.shown(q, 'learn')
     assert q.locator('.mn').is_visible()
     q.keyboard.press('Escape')
     assert q.evaluate("document.activeElement.className").startswith('mnDock')
     q.context.close()
-    return f'five views open and close on {len(FULL) + 2} kinds of pages'
+    return f'six drop-downs open and close on {len(FULL) + 4} kinds of pages'
+
+
+def all_(t):
+    """Everything is in the menu, one press away: each section shows its pages, each page what is under it, and pointing is enough. The same on a phone, by pressing."""
+    q = t.page()
+    t.go(q, 'library.html')
+    seen, deep = set(), 0
+    links = lambda col: [h.removeprefix(BASE) for h in q.evaluate("c=>[...Menu.panel.querySelectorAll(`[data-col=\"${c}\"] a`)].filter(a=>a.getClientRects().length).map(a=>a.href)", col)]
+    for view, w in WAYS.items():
+        t.open(q, view)
+        tabs = q.locator('.mnSec').count()
+        assert tabs in (0, len(w['sec']))
+        for i, s in enumerate(w['sec']):
+            if tabs:
+                q.locator('.mnSec').nth(i).click()
+            here = links('1' if tabs else '0')
+            assert [h for h in here if h in s['l']] == s['l'], (view, s['t'], here)
+            seen |= set(s['l'])
+            for h in s['l']:
+                p = DATA['pages'][h]
+                n = len(p.get('st') or p.get('k') or [])
+                b = q.locator(f'[data-do=kids][data-for="{h}"]')
+                assert b.count() == bool(n), (view, h, 'an arrow when there is more under it')
+                if n:
+                    q.evaluate("h=>Menu.panel.querySelector(`[data-do=kids][data-for=\"${CSS.escape(h)}\"]`).click()", h)
+                    under = links('2')
+                    assert len(under) == n and len(set(under)) == n, (view, h, len(under), n)
+                    if p.get('st'):
+                        assert all(u.startswith(h + '#') for u in under), (h, under[:3])
+                    deep += n
+    assert seen == set(DATA['pages']), set(DATA['pages']) - seen
+    # Pointing at a section and at a page opens the list beside it.
+    t.open(q, 'learn')
+    q.locator('.mnSec').nth(2).hover()
+    q.wait_for_function("t=>Menu.panel.querySelector('[data-col=\"1\"] h3').textContent===t", arg=WAYS['learn']['sec'][2]['t'])
+    third = WAYS['learn']['sec'][2]['l'][2]
+    q.locator(f'.mnRow[data-row="{third}"] a').hover()
+    q.wait_for_function("h=>Menu.panel.querySelector('[data-col=\"2\"]').dataset.of===h", arg=third)
+    step = q.locator('[data-col="2"] a').nth(4)
+    to = step.evaluate('a=>a.href').removeprefix(BASE)
+    step.click()
+    q.wait_for_url('**/' + to)
+    q.wait_for_function('window.Menu?.here().step===5', timeout=60_000)
+    q.context.close()
+    return f'{len(seen)} pages and {deep} steps, rooms, calls, topics and lessons under them'
 
 
 SAME = r'''()=>{const P=['display','position','width','height','marginTop','marginLeft','marginRight','paddingLeft','paddingRight','fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','color','backgroundColor','textDecorationLine','textTransform','opacity','visibility','borderRadius','boxShadow'];
@@ -185,26 +232,13 @@ SEARCH = r'''()=>{const P=['display','position','marginTop','marginBottom','marg
  const k=e=>e.tagName+'.'+(e.className.baseVal??e.className);for(const e of document.querySelectorAll('.fdBox,.fdBox *')){const c=getComputedStyle(e);(out[k(e.parentElement)+' > '+k(e)]??=[]).push(P.map(p=>p+':'+c[p]).join('; '))}return out}'''
 
 
-TOWN = r'''()=>{const P=['display','position','width','height','marginTop','marginBottom','marginLeft','marginRight','paddingTop','paddingBottom','paddingLeft','paddingRight','fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','textAlign','color','backgroundColor','textDecorationLine','textTransform','opacity','borderRadius','boxShadow','borderTopWidth','listStyleType','overflowX'],
- L=['.city-lay','.city-lead','.city-list','.city-top','.city-tag[title="Hospital"]','.city-tag[title="Hospital"] *','.city-card'].flatMap(s=>[...document.querySelectorAll('[data-town] '+s)]).concat([...document.querySelector('[data-town] .city-card').shadowRoot.querySelectorAll('*:not(style)')]),out={};
- L.forEach((e,i)=>{const c=getComputedStyle(e);out[i+' '+e.tagName+'.'+(e.className.baseVal??e.className)]=P.map(p=>p+':'+c[p])});return out}'''
-
-
 def same(t):
-    """The bar, the town and the search look the same on every page: no page's own rules reach into them. The panel has a shadow root for that."""
-    first = found = None
+    """The bar and the search look the same on every page: no page's own rules reach into them. The panel has a shadow root for that."""
+    found = None
     for name in ['report.html', *[p for p in FLAT if p != 'report.html'], *FULL]:
         q = t.page(1366, 800, reduced_motion='reduce')
         t.go(q, name)
-        t.open(q, 'site')
-        q.wait_for_function('Menu.city')
         q.wait_for_function("document.fonts.status==='loaded'")
-        q.evaluate("Menu.city.open('hospital')")
-        got = q.evaluate(TOWN)
-        first = first or got
-        assert got.keys() == first.keys(), (name, 'the town has other parts', set(got) ^ set(first))
-        bad = [(k, f'{a} -> {b}') for k in first for a, b in zip(first[k], got[k]) if a != b]
-        assert not bad, (name, 'a rule of the page reaches into the town', bad[:6])
         q.evaluate("Menu.find(document.querySelector('.mnFind')||document.querySelector('.mnDock'),'txv')")
         q.wait_for_function("window.Find?.on&&Find.list&&document.querySelector('.fdPane h2')?.textContent.startsWith('Thermostatic')&&[...document.querySelectorAll('.fdBox img')].every(i=>i.complete)")
         q.wait_for_timeout(250)   # the end of the list is drawn a moment later
@@ -231,82 +265,72 @@ def same(t):
                     assert not bad, (name, w, k, bad)
             n += 1
             q.context.close()
-    return f'the bar looks the same on {n // 3} pages at 3 sizes, and the town and the search on {len(FLAT) + len(FULL)}'
+    return f'the bar looks the same on {n // 3} pages at 3 sizes, and the search on {len(FLAT) + len(FULL)}'
 
 
-STOPS = r'''()=>[...Menu.panel.querySelectorAll('.mnStop')].map(e=>[e.className.replace(/mnStop\s*/,'').trim(),e.textContent.replace(/\s+/g,' ').trim(),e.querySelector('a').getAttribute('href').split('/').slice(-2).join('/')])'''
-
-
-def path(t):
-    """What the path says: nothing done, half way, a weak spot, all done, and you are here."""
-    # A first visit is honest: 25 empty glasses, one of them says start here, and no weak spots.
+def marks(t):
+    """What the menu knows about a student: a tick on what is done, half a ring on what is open, and it opens where they are."""
     q = t.page()
     t.go(q, 'index.html')
     assert q.locator('.mnGo').inner_text().split('\n')[0] == 'Start here' and q.locator('.mnGo').get_attribute('href').endswith('course/heat.html')
     t.open(q, 'learn')
-    stops = q.evaluate(STOPS)
-    assert [s[2] for s in stops] == PATH and len(stops) == 25, 'the 25 lessons in order'
-    assert [s[0] for s in stops] == ['nx'] + [''] * 24 and 'Start here' in stops[0][1], stops[:2]
-    assert q.locator('.mnCard.weak').count() == 0 and 'nothing locked' in q.locator('.mnName').inner_text()
-    assert q.locator('.mnMain .mnT').inner_text() == DATA['pages'][PATH[0]]['t']
-    t.open(q, 'pass')
-    assert q.locator('.mnGauge.new').count() == 4 and q.locator('.mnGauge').first.inner_text().count('Not started') == 1
+    q.wait_for_function('window.Tally&&window.Catalog')
+    q.wait_for_timeout(150)
+    assert q.locator('.mnDone,.mnHalf').count() == 0, 'a first visit has no marks'
     q.context.close()
-
-    # Half way: four done, one open at step 5, one weak.
-    q = t.page(tries=LEARNED)
+    q = t.page(tries=[*LEARNED, {'ref': 'con-falls', 'of': 12}])
     t.go(q, 'index.html')
     t.open(q, 'learn')
-    stops = {s[2]: s for s in q.evaluate(STOPS)}
-    assert [h for h, s in stops.items() if 'done' in s[0]] == ['course/heat.html', 'course/cycle.html', 'course/superheat.html', 'course/recovery.html']
-    assert 'here' in stops['course/charging.html'][0] and 'You stopped at step 5' in stops['course/charging.html'][1]
-    assert 'weak' in stops['course/recovery.html'][0] and 'Weak spot: 8 of 13 right' in stops['course/recovery.html'][1]
-    assert 'weak' not in stops['course/heat.html'][0], 'one wrong answer is not a weak spot'
-    after = PATH[PATH.index('course/charging.html') + 1]
-    assert [h for h, s in stops.items() if 'nx' in s[0]] == [after] and q.locator('.mnThen').get_attribute('href').endswith(after), 'next is the one after the lesson they are in'
-    assert '4 of 25 lessons done' in q.locator('.mnName').inner_text()
-    card = q.locator('.mnCard.weak')
-    assert 'Recovery' in card.inner_text() and card.locator('a').first.get_attribute('href').split('/')[-1].startswith('recovery.html')
-    assert q.locator('.mnMain .mnT').inner_text() == DATA['pages']['course/charging.html']['t'] and 'Step 5 of 13' in q.locator('.mnMain').inner_text()
+    q.wait_for_selector('.mnDone', state='attached')
+    ok = "s=>[...Menu.panel.querySelectorAll('.mnRow')].filter(r=>r.querySelector(s)).map(r=>r.dataset.row)"
+    assert q.evaluate(ok, '.mnDone') == ['course/heat.html', 'course/cycle.html', 'course/superheat.html'], q.evaluate(ok, '.mnDone')
+    q.locator('.mnSec').nth(2).click()
+    assert q.evaluate(ok, '.mnDone') == ['course/recovery.html'] and q.evaluate(ok, '.mnHalf') == ['course/charging.html']
+    t.open(q, 'safety')
+    assert q.locator('[data-col="2"] .mnDone').count() == 1, 'the safety lessons have marks too'
     q.context.close()
-
     # You are here, down to the step, and it moves while they work.
-    q = t.page(tries=LEARNED)
-    t.go(q, 'course/airflow.html')
-    of = DATA['pages']['course/airflow.html']['n']
-    q.evaluate("document.dispatchEvent(new CustomEvent('play:step',{detail:{step:6,id:'x'}}))")
-    t.open(q, 'learn')
-    here = [s for s in q.evaluate(STOPS) if 'here' in s[0]]
-    assert len(here) == 1 and here[0][2] == 'course/airflow.html' and 'You are here, step 7' in here[0][1], here
-    assert q.locator('.mnStop [aria-current=page]').count() == 1 and f'Step 7 of {of}' in q.locator('.mnMain').inner_text()
-    assert q.evaluate("(h=>[h.h,h.way,h.n,h.all,h.step])(Menu.here())") == ['course/airflow.html', 'learn', PATH.index('course/airflow.html') + 1, 25, 7]
-    q.set_viewport_size({'width': 390, 'height': 800})
-    assert q.locator('.mnAt small').inner_text() == f"Lesson {PATH.index('course/airflow.html') + 1} of 25, step 7 of {of}"
+    for h, view in (('course/airflow.html', 'learn'), ('course/con-dig.html', 'safety')):
+        q = t.page(tries=LEARNED)
+        t.go(q, h)
+        q.evaluate("document.dispatchEvent(new CustomEvent('play:step',{detail:{step:6,id:'x'}}))")
+        t.open(q, view)
+        here = q.evaluate("[...Menu.panel.querySelectorAll('[aria-current=page]')].map(a=>a.href)")
+        here = [h.removeprefix(BASE) for h in here]
+        assert len(here) == 2 and here[0] == h and here[1].startswith(h + '#'), here
+        assert q.evaluate("[...Menu.panel.querySelectorAll('.mnKids a')].findIndex(a=>a.matches('[aria-current]'))") == 6
+        assert q.locator(f'.mn nav a[aria-current]').get_attribute('data-view') == view
+        q.set_viewport_size({'width': 390, 'height': 800})
+        assert f'step 7 of {DATA["pages"][h]["n"]}' in q.locator('.mnAt small').inner_text(), q.locator('.mnAt small').inner_text()
+        q.context.close()
+    # After a lesson of a course comes the next one of the same course.
+    q = t.page()
+    c = DATA['pages']['safety.html#gi10']['k']
+    t.go(q, 'course/%s.html' % c[1])
+    q.goto(BASE + f'course/{c[1]}.html?for=gi10&rush&rigq=-2')
+    q.wait_for_function("window.Menu&&window.MenuData")
+    assert q.evaluate('Menu.go().h') == f'course/{c[2]}.html?for=gi10', q.evaluate('Menu.go()')
     q.context.close()
-
     # All done: the mock exam is next, and nothing says start here.
     q = t.page(tries=[{'ref': SLUG[h], 'of': 5} for h in PATH])
     t.go(q, 'index.html')
     assert 'All lessons done' in q.locator('.mnGo').inner_text() and q.locator('.mnGo').get_attribute('href').endswith('exam.html#exam')
-    t.open(q, 'learn')
-    assert all('done' in s[0] for s in q.evaluate(STOPS)) and 'mock exam' in q.locator('.mnMain').inner_text()
     q.context.close()
-
     # A broken or old record never breaks the menu.
     q = t.page()
-    q.add_init_script("localStorage.setItem('frostline-try-x','{');localStorage.setItem('frostline-try-y',JSON.stringify({id:'y',kind:'lesson',ref:'gone',of:9,items:[{id:'gone/a',ok:true}],start:1}));localStorage.setItem('frostline-try-z',JSON.stringify({id:'z',kind:'walk',ref:'x',items:[{id:'walk/<b>/x'}],start:2,place:{step:'a'}}))")
+    q.add_init_script("localStorage.setItem('frostline-try-x','{');localStorage.setItem('frostline-try-y',JSON.stringify({id:'y',kind:'lesson',ref:'gone',of:9,items:[{id:'gone/a',ok:true}],start:1}))")
     t.go(q, 'course.html')
     for view in VIEWS:
         t.open(q, view)
-        assert q.locator('.mnPanel a').count() > 8
+        assert q.locator('.mnPanel a').count() > 5
     q.context.close()
-    return 'a first visit, half way, a weak spot, here, all done and a broken record'
+    return 'a first visit, half way, here, the next lesson of a course, all done and a broken record'
 
 
 def go(t):
     """Keep going opens the exact place where they stopped, whatever it was."""
     for one, want in [
-        ({'ref': 'superheat', 'of': 11, 'did': 4, 'place': {'step': 4}}, 'course/superheat.html#' + DATA['pages']['course/superheat.html']['s'][4]),
+        ({'ref': 'superheat', 'of': 11, 'did': 4, 'place': {'step': 4}}, 'course/superheat.html#' + dash(DATA['pages']['course/superheat.html']['st'][4])),
         ({'kind': 'bench', 'ref': 'bench-evacuate', 'of': 12, 'did': 3}, 'bench.html#evacuate'),
         ({'kind': 'fault', 'ref': 'call', 'title': 'Service call 103', 'of': 3, 'did': 0, 'place': {'call': 103, 'checks': 2}}, 'faults.html?call=103'),
         ({'kind': 'lab', 'ref': 'inspect', 'of': 5, 'did': 1}, 'design.html#inspect'),
@@ -363,88 +387,78 @@ def own(t):
 def keys(t):
     """No mouse at all."""
     q = t.page(tries=LEARNED)
-    t.go(q, 'course.html')
+    t.go(q, 'library.html')
     at = lambda: q.evaluate(AT)
-    q.locator('.mn [data-view=learn]').focus()
+    q.locator('.mn nav [data-view=learn]').focus()
     q.keyboard.press('ArrowRight')
-    assert at() == ['Pass the 608608', 'bar'], at()
+    assert at()[0].startswith('608 Practice') and at()[1] == 'bar', at()
     q.keyboard.press('ArrowLeft')
     q.keyboard.press('ArrowLeft')
-    assert at()[0].startswith('See how buildings work'), 'around the end'
+    assert at()[0].startswith('Safety Center'), 'around the end'
     q.keyboard.press('ArrowRight')
     q.keyboard.press('Space')
     t.shown(q, 'learn')
-    title = lambda name: at()[1] == 'panel' and at()[0].startswith(name) and q.evaluate("document.activeElement.shadowRoot.activeElement.matches('.mnName h2')")
-    assert title('Learn the trade'), ('the name of the panel has the focus, so a reader says it', at())
-    q.keyboard.press('Shift+Tab')
-    assert at() == ['Learn the tradeLearn', 'bar'], ('back to the button it came from', at())
+    assert at()[1] == 'bar', 'the name keeps the focus, and a reader says that it is open'
     q.keyboard.press('ArrowDown')
-    assert title('Learn the trade'), at()
+    assert at() == ['All 25 lessons', 'panel'], at()
+    q.keyboard.press('Shift+Tab')
+    assert at()[0].startswith('Learn') and at()[1] == 'bar', at()
+    q.keyboard.press('Tab')
+    q.keyboard.press('ArrowDown')
+    q.keyboard.press('ArrowDown')
+    assert at()[0] == WAYS['learn']['sec'][1]['t'] or at()[0] == WAYS['learn']['sec'][0]['t'], at()
+    name = at()[0]
+    q.keyboard.press('ArrowRight')
+    sec = next(s for s in WAYS['learn']['sec'] if s['t'] == name)
+    assert at()[0] == DATA['pages'][sec['l'][0]]['t'], ('into the pages of ' + name, at())
+    q.keyboard.press('ArrowDown')
+    q.keyboard.press('ArrowRight')
+    assert at()[0].endswith(DATA['pages'][sec['l'][1]]['st'][0]), ('into the steps', at())
+    q.keyboard.press('End')
+    seen = "(()=>{const a=document.activeElement.shadowRoot.activeElement,b=a.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight+.5&&getComputedStyle(a).outlineStyle!=='none'})()"
+    assert at()[0].endswith(DATA['pages'][sec['l'][1]]['st'][-1]) and q.evaluate(seen), 'what has the focus is on the screen, with a ring around it'
+    q.keyboard.press('ArrowLeft')
+    assert at()[0] == DATA['pages'][sec['l'][1]]['t'], at()
+    q.keyboard.press('ArrowLeft')
+    assert at()[0] == name, at()
+    q.keyboard.press('ArrowLeft')
+    assert at()[1] == 'bar' and q.evaluate('Menu.view') == 'learn', at()
     q.keyboard.press('ArrowRight')
     t.shown(q, 'pass')
-    q.wait_for_timeout(60)
-    assert title('Pass the 608'), at()
-    q.keyboard.press('ArrowLeft')
-    t.shown(q, 'learn')
-    q.wait_for_timeout(60)
-    q.keyboard.press('Tab')
-    assert at()[1] == 'panel' and at()[0].startswith('My record'), at()
-    # Arrows go where they point. From the first stop, down is the second, right is a stop in the next group.
-    q.locator('.mnStop a').first.focus()
-    q.keyboard.press('ArrowDown')
-    assert at()[0].startswith('Lesson 2'), at()
-    q.keyboard.press('ArrowRight')
-    first, second = (len(g['l']) for g in DATA['groups'][:2])
-    number = lambda: int(re.match(r'Lesson (\d+):', at()[0])[1])
-    assert first < number() <= first + second, at()
-    q.keyboard.press('ArrowLeft')
-    assert number() <= first, at()
-    # Home and End are the first and the last thing. Nothing else on the page hears these keys.
-    q.keyboard.press('End')
-    last = at()
-    seen = "(()=>{const a=document.activeElement.shadowRoot.activeElement,b=a.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight+.5&&getComputedStyle(a).outlineStyle!=='none'})()"
-    assert q.evaluate(seen), 'what has the focus is on the screen, with a ring around it'
-    q.keyboard.press('Home')
-    assert at()[1] == 'panel' and at() != last and q.evaluate(seen)
-    for _ in range(12):
-        q.keyboard.press('ArrowUp')
-    assert at()[1] == 'bar', 'up and out of the panel is the bar'
-    # Tab goes through the bar, then through all of the panel, then out to the browser. It never lands on the page behind.
-    has = q.evaluate("[...Menu.panel.querySelectorAll('a[href],button,select')].filter(e=>e.getClientRects().length).length")
-    q.locator('.mnLogo').focus()
-    seen = []
-    for _ in range(140):
+    # Tab goes through all of the list, then on to the next name, and the list closes.
+    has = q.evaluate("[...Menu.panel.querySelectorAll('a[href],button')].filter(e=>e.getClientRects().length).length")
+    n = 0
+    for _ in range(120):
         q.keyboard.press('Tab')
-        seen.append(at())
-        if seen[-1][1] == 'body':
+        if at()[1] != 'panel':
             break
-    where = [w for _, w in seen]
-    assert 'page' not in where and where[-1] == 'body', Counter(where)
-    assert where.index('panel') == where.count('bar') and where.count('panel') == has, (has, Counter(where))
-    assert len({n for n, w in seen if w == 'panel' and n.startswith('Lesson ')}) >= 25
-    q.locator('.mnStop a').last.focus()
+        n += 1
+    assert n == has and at()[0].startswith('Teach') and q.evaluate("Menu.view") == '', (n, has, at())
+    q.keyboard.press('ArrowDown')
+    t.shown(q, 'teach')
     q.keyboard.press('Escape')
-    assert q.evaluate("Menu.view") == '' and at()[1] == 'bar', at()
-    # Enter on a stop goes there.
-    q.locator('.mn [data-view=learn]').focus()
-    q.keyboard.press('Enter')
+    assert q.evaluate("Menu.view") == '' and at()[0].startswith('Teach'), at()
+    # Enter goes there.
+    q.locator('.mn nav [data-view=learn]').focus()
+    q.keyboard.press('ArrowDown')
     t.shown(q, 'learn')
-    q.locator('.mnStop a').nth(2).focus()
+    q.locator('.mnSec').first.click()
+    q.locator('[data-col="1"] a').nth(2).focus()
     q.keyboard.press('Enter')
     q.wait_for_url(BASE + PATH[2] + '*')
     q.context.close()
 
-    # A lesson listens to the arrows too. Not while the menu is open.
+    # A lesson listens to the arrows too. Not while they are in the menu.
     q = t.page()
     t.go(q, 'course/cycle.html')
     q.evaluate("window.heard=0;document.addEventListener('keydown',()=>heard++)")
     t.open(q, 'learn')
-    q.locator('.mnStop a').first.focus()
+    q.locator('.mnRow a').first.focus()
     for k in ('ArrowDown', 'ArrowRight', 'Escape'):
         q.keyboard.press(k)
     assert q.evaluate('heard') == 0
     q.context.close()
-    return 'arrows, Home, End, Tab, Space, Enter and Escape'
+    return 'arrows, End, Tab, Space, Enter and Escape'
 
 
 def names(t):
@@ -462,10 +476,11 @@ def names(t):
             assert not bad, (w, view, bad)
             if view:
                 regions = [say(n, 'name') for n in nodes if say(n, 'role') == 'region']
-                assert regions[0] == q.evaluate("Menu.panel.querySelector('.mnName b').textContent"), regions
-                assert not [n for n in nodes if say(n, 'role') == 'main'], 'the page behind is out of the way'
+                assert WAYS[view]['t'] in regions, regions
+                if w == 390:
+                    assert not [n for n in nodes if say(n, 'role') == 'main'], 'the page behind is out of the way'
                 levels = q.evaluate("[...Menu.panel.querySelectorAll('h2,h3,h4')].filter(h=>!h.closest('[aria-hidden]')).map(h=>+h.tagName[1])")
-                assert levels and (view == 'site' or levels[0] == 2) and all(b - a <= 1 for a, b in zip(levels, levels[1:])), levels
+                assert levels and all(b - a <= 1 for a, b in zip(levels, levels[1:])), levels
         q.context.close()
     return 'every link and button has a name in every view'
 
@@ -474,7 +489,7 @@ SHIFT = "window.moved=[];new PerformanceObserver(l=>{for(const e of l.getEntries
 
 
 def phone(t):
-    """A phone: one button, five tabs, groups that fold, and a page that never moves under a finger."""
+    """A phone: one button, six names that open in place, and a page that never moves under a finger."""
     for w, h in ((390, 844), (320, 568)):
         q = t.page(w, h, tries=LEARNED)
         t.go(q, 'course/heat.html')
@@ -492,25 +507,30 @@ def phone(t):
         assert q.evaluate('scrollY') == y - 60
         menu = q.locator('.mnSite')
         t.press(q, menu, True)
-        t.shown(q, 'site')
+        t.shown(q, 'learn')   # it opens where they are
         assert 'Close' in menu.inner_text() if w > 339 else menu.is_visible()
-        tabs = q.locator('.mnTabs a')
-        assert tabs.count() == 5 and tabs.evaluate_all("l=>l.every(a=>{const b=a.getBoundingClientRect();return b.height>=44&&b.width>=44&&b.bottom<=innerHeight+.5&&b.left>=0&&b.right<=innerWidth+.5})")
-        for view in VIEWS:
-            t.press(q, q.locator(f'.mnTabs [data-view={view}]'), True)
-            t.shown(q, view)
-            assert q.locator('.mnTabs [aria-current]').get_attribute('data-view') == view
-            wide = q.evaluate("(p=>[...p.querySelectorAll('.mnScroll *')].filter(e=>e.getClientRects().length&&!e.closest('.mnScene,.mnTown,.sr,svg,select')&&!/^(I|IMG)$/.test(e.tagName)&&(e.getBoundingClientRect().right>innerWidth+1||e.getBoundingClientRect().left<-1)).map(e=>e.className+' '+e.textContent.slice(0,30)))(Menu.panel)")
+        assert q.locator('.mnWay').count() == 6 and [x == 'true' for x in q.locator('.mnWay').evaluate_all("l=>l.map(b=>b.getAttribute('aria-expanded'))")] == [True] + [False] * 5
+        behind = q.evaluate("[...document.body.children].filter(e=>!e.inert&&!e.matches('[data-menu],#mn-panel,script,style,link,template')).map(e=>e.tagName+'.'+e.className)")
+        assert not behind, ('still in reach', behind)
+        for i, view in enumerate(VIEWS):
+            b = q.locator('.mnWay').nth(i)
+            if b.get_attribute('aria-expanded') == 'false':
+                b.tap()
+            q.wait_for_timeout(120)
+            assert q.locator('.mnWay[aria-expanded=true]').count() == 1, 'one at a time'
+            for s in q.locator('.mnSec:visible').all()[:3]:
+                if s.get_attribute('aria-expanded') == 'false':
+                    s.tap()
+            kid = q.locator('[data-do=kids][aria-expanded=false]:visible')
+            if kid.count():
+                kid.first.tap()
+                q.wait_for_timeout(80)
+                assert q.locator('.mnKids:visible a').count() > 1, view
+            wide = q.evaluate("(p=>[...p.querySelectorAll('.mnTree *')].filter(e=>e.getClientRects().length&&!e.closest('.sr,svg')&&(e.getBoundingClientRect().right>innerWidth+.5||e.getBoundingClientRect().left<-.5)).map(e=>e.className+':'+e.textContent.slice(0,30)))(Menu.panel)")
             assert not wide, (w, view, wide[:4])
-            small = q.evaluate("(p=>[...p.querySelectorAll('a,button,summary,select')].filter(e=>e.getClientRects().length&&!e.closest('p,.mnCard li')&&(e.getBoundingClientRect().height<43.5||e.getBoundingClientRect().width<43.5)).map(e=>e.textContent.slice(0,30)+' '+Math.round(e.getBoundingClientRect().height)))(Menu.panel)")
+            small = q.evaluate("(p=>[...p.querySelectorAll('a,button')].filter(e=>e.getClientRects().length&&!e.closest('p')&&(e.getBoundingClientRect().height<43.5||e.getBoundingClientRect().width<43.5)).map(e=>e.className+':'+e.textContent.slice(0,30)))(Menu.panel)")
             assert not small, (w, view, small[:5])
-        # Groups fold.
-        t.press(q, q.locator('.mnTabs [data-view=learn]'), True)
-        t.shown(q, 'learn')
-        fold = q.locator('.mnFold')
-        assert fold.count() == 6 and [x == 'true' for x in fold.evaluate_all("l=>l.map(b=>b.getAttribute('aria-expanded'))")].count(True) == 1, 'only the group they are in is open'
-        fold.nth(3).tap()
-        assert fold.nth(3).get_attribute('aria-expanded') == 'true' and q.locator('.mnStop').nth(13).is_visible()
+        q.evaluate('Menu.panel.scrollTo(0,0)')
         t.press(q, menu, True)
         q.wait_for_function("Menu.view===''")
         q.wait_for_timeout(300)
@@ -525,13 +545,13 @@ def phone(t):
     link = q.locator('.in-head .mnDock')
     link.wait_for(timeout=60_000)
     link.tap()
-    t.shown(q, 'site')
-    assert q.locator('.mnTabs').is_visible() and q.evaluate("document.elementFromPoint(195,30).closest('.mn')!==null"), 'the bar is on top of the walk'
+    t.shown(q, 'all')
+    assert q.locator('.mnTree').is_visible() and q.evaluate("document.elementFromPoint(195,30).closest('.mn')!==null"), 'the bar is on top of the walk'
     t.press(q, q.locator('.mnSite'), True)
     q.wait_for_function("Menu.view===''")
     assert link.is_visible() and q.evaluate("document.querySelector('.mn').inert&&!document.querySelector('.inside').closest('[inert]')"), 'back in the walk, as it was'
     q.context.close()
-    return 'two phones, the tabs, the folds, a walk, and nothing moved'
+    return 'two phones, the six names and what is in them, a walk, and nothing moved'
 
 
 def plain(t):
@@ -566,7 +586,7 @@ def words(t):
             assert not raw, (w, view, 'not through T', raw[:6])
             cut = q.evaluate(r'''()=>[...Menu.panel.querySelectorAll('b,small,h2,h3,p,a,button,em')].filter(e=>e.getClientRects().length&&!e.closest('.mnPeek,.sr')&&!e.querySelector('.mnDial')&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline'&&getComputedStyle(e).textOverflow!=='ellipsis'&&getComputedStyle(e).clipPath==='none').map(e=>e.className+' '+e.textContent.slice(0,40)+' '+e.scrollWidth+'>'+e.clientWidth)''')
             assert not cut, (w, view, 'does not fit', cut[:6])
-            assert q.evaluate("(s=>s.scrollWidth-s.clientWidth)(Menu.panel.querySelector('.mnScroll'))") <= 0, (w, view)
+            assert q.evaluate("(l=>l.every(s=>s.scrollWidth<=s.clientWidth))([...Menu.panel.querySelectorAll('.mnCol'),Menu.panel])"), (w, view)
         q.context.close()
     return 'every word goes through T, and words a third longer fit'
 
@@ -585,86 +605,43 @@ def calm(t):
 
 
 def exact(t):
-    """You are here: the building, the walk, the job on the bench, the part of the exam. And one press closes the menu and leaves them there."""
-    for at, view, name in (('system.html#mine', 'build', 'Gold mine'), ('system.html#data?climate=reno&grid=local&inside=1', 'build', 'The data center'), ('exam.html#section=type2', 'pass', 'Type II: high pressure'), ('class.html', 'teach', 'Give out work')):
+    """You are here: the building, the walk, the part of the exam, the page of a class."""
+    for at, view, name in (('system.html#mine', 'build', 'Gold mine'), ('system.html#data?climate=reno&grid=local&inside=1', 'build', 'The data center'), ('exam.html#section=type2', 'pass', 'Type II: high pressure'), ('class.html', 'teach', DATA['pages']['class.html']['t']), ('design.html#build', 'design', 'Build the lab')):
         q = t.page(tries=LEARNED)
         t.go(q, at)
         q.wait_for_function('window.MenuData')
         t.open(q, view)
-        here = q.locator('.mnIn [aria-current=page]')
-        assert here.count() == 1 and name in here.inner_text() and 'You are here' in q.locator('.mnIn').inner_text(), (at, here.all_inner_texts())
-        if view != 'teach':
-            assert q.locator('.mnMain .mnT').inner_text() == name and q.locator('.mnMain .mnK').inner_text().startswith('You are here'), at
-            was = q.url
-            q.locator('.mnMain .mnBtn').first.click()
-            q.wait_for_function("Menu.view===''")
-            assert q.url == was and q.evaluate("document.activeElement!==document.body&&!document.querySelector('.mn').contains(document.activeElement)"), (was, q.url, 'back in the page')
+        here = q.locator('.mnRow a[aria-current=page]')
+        assert here.count() == 1 and name in here.inner_text(), (at, here.all_inner_texts())
         q.context.close()
-    return 'the menu knows the building, the walk, the part of the exam and the page of a class'
+    return 'the menu knows the building, the walk, the lab, the part of the exam and the page of a class'
 
 
 def seams(t):
     """The places where the search, the town and another language plug in."""
     q = t.page(tries=LEARNED)
-    if DATA['has'].get('city'):   # The real town: a card closes before the menu does.
-        t.go(q, 'index.html')
-        t.open(q, 'site')
-        q.wait_for_selector('[data-town] .city-list button', state='attached')
-        q.evaluate("document.querySelector('[data-town] .city-list button[tabindex=\"0\"]').focus()")
-        q.keyboard.press('Enter')
-        assert q.locator('.city-card a').count() and q.evaluate("Menu.view") == 'site'
-        q.keyboard.press('Escape')
-        assert not q.locator('.city-card').is_visible() and q.evaluate("Menu.view") == 'site'
-        q.keyboard.press('Escape')
-        assert q.evaluate("Menu.view") == ''
-    else:   # Until city.js is there, a picture and the list.
-        t.go(q, 'index.html')
-        t.open(q, 'site')
-        assert q.locator('.mnTown img').evaluate('i=>i.complete&&i.naturalWidth>600') and q.locator('.mnShelf').count() >= 9
-        q.keyboard.press('Escape')
-    # What the menu hands to the town, whoever draws it.
-    t.go(q, 'course.html')   # The front page has a town of its own.
-    q.evaluate("""window.T0=window.T;window.T=(s,v)=>'~'+T0(s,v);window.City={show(box,o){window.town=o;window.got={size:[box.clientWidth,box.clientHeight],n:o.places.length,one:o.places.find(p=>p.h==='course/heat.html'),
-      half:o.places.find(p=>p.h==='course/charging.html').state,here:o.here,next:o.next,go:typeof o.go,calm:o.calm,still:o.still.tagName,words:o.words};
-      box.innerHTML='<button id=inTown>Shop</button>';window.card=1;return{stop(){window.stopped=1},back(){const was=card;window.card=0;return!!was}}}}""")
-    t.open(q, 'site')
+    q.route('**/city.js', lambda r: r.fulfill(content_type='text/javascript', body="""window.City={show(box,o){window.town=o;window.got={n:o.places.length,one:o.places.find(p=>p.h==='course/heat.html'),half:o.places.find(p=>p.h==='course/charging.html').state,here:o.here,next:o.next,go:typeof o.go,words:o.words};
+      box.innerHTML='<button id=inTown>Shop</button>';return{stop(){window.stopped=1},back(){return false}}}}"""))
+    q.route('**/words.js', lambda r: r.continue_())
+    t.go(q, 'index.html')
+    q.locator('.townPic').scroll_into_view_if_needed()
+    q.wait_for_function('window.got')
     got = q.evaluate('got')
-    assert got['size'][0] == 1366 and got['size'][1] > 400 and got['n'] == len(DATA['pages']) and got['go'] == 'function' and got['still'] == 'IMG', got
-    assert got['one']['state'] == 'done' and got['one']['part'] == 1 and got['half'] == 'open' and got['here'] == 'course.html' and got['next'] == 'course/charging.html', got
-    said = []
-
-    def each(x):
-        for y in x.values() if isinstance(x, dict) else x:
-            said.append(y) if isinstance(y, str) else each(y)
-    each(got['words'])
-    assert len(said) > 25 and all(w.startswith('~') for w in said) and got['words']['here'] == '~You are here', said
-    assert q.evaluate("(b=>document.elementFromPoint(b.left+4,b.top+4)?.id)(document.querySelector('#inTown').getBoundingClientRect())") == 'inTown', 'what the town draws can be pressed'
-    q.keyboard.press('Escape')
-    assert q.evaluate('[card,Menu.view]') == [0, 'site'], 'a card on the town closes before the menu does'
-    q.keyboard.press('Escape')
-    assert q.evaluate('stopped') == 1 and not q.locator('#inTown').count() and q.evaluate('Menu.view') == ''
+    assert got['n'] == len(DATA['pages']) - sum(len(s['l']) for s in WAYS['safety']['sec']) and got['go'] == 'function' and got['one']['state'] == 'done' and got['half'] == 'open' and got['next'] == 'course/charging.html', got
+    assert got['words']['here'] == 'You are here'
     q.evaluate("town.go('course/charging.html')")   # The town only knows the page. The menu knows the step.
     q.wait_for_url('**/course/charging.html#*')
     q.context.close()
 
     q = t.page()
     t.go(q, 'index.html')
-    if not DATA['has'].get('find'):   # Until find.js is there, the search button opens the list of everything.
-        q.locator('.mnFind').click()
-        t.shown(q, 'site')
-        q.keyboard.press('Escape')
-        q.evaluate("window.Find={open(o,s){window.asked=[o.className,s];document.dispatchEvent(new CustomEvent('find:open'))},close(){}}")
-        t.open(q, 'learn')
-        q.locator('.mnFind').click()
-        q.wait_for_function('window.asked')
-        assert q.evaluate('asked') == ['mnFind', ''] and q.evaluate("Menu.view===''"), 'the menu makes room for the search'
-    else:
-        q.locator('.mnFind').click()
-        q.wait_for_function('window.Find&&Find.on')
-        q.keyboard.press('Escape')
-        assert q.evaluate("document.activeElement.className") == 'mnFind'
-        q.keyboard.press('/')
-        q.wait_for_function('Find.on')
+    q.locator('.mnFind').click()
+    q.wait_for_function('window.Find&&Find.on')
+    q.keyboard.press('Escape')
+    assert q.evaluate("document.activeElement.className") == 'mnFind'
+    t.open(q, 'learn')
+    q.keyboard.press('/')   # the menu makes room for the search
+    q.wait_for_function("Find.on&&Menu.view===''")
     q.context.close()
 
     q = t.page()
@@ -680,7 +657,7 @@ def seams(t):
     return 'the town, the search and the language switch have their places'
 
 
-IN_TOWN = "document.querySelector('[data-town] .city-card:not([hidden])')?.shadowRoot.querySelector('h3').textContent||''"
+IN_TOWN = "document.querySelector('.townPic .city-card:not([hidden])')?.shadowRoot.querySelector('h3').textContent||''"
 
 
 def town(t):
@@ -688,9 +665,10 @@ def town(t):
     names = {'hospital': 'Hospital', 'mine': 'Gold mine', 'trade': DATA['town']['places']['trade']}
     for w, h in SIZES:
         q = t.page(w, h, tries=LEARNED, reduced_motion='reduce')
-        t.go(q, 'course/cycle.html')
-        t.open(q, 'site')
-        q.wait_for_selector('[data-town] .city-tag', state='attached')
+        t.go(q, 'index.html')
+        q.locator('.townPic').scroll_into_view_if_needed()
+        q.wait_for_selector('.townPic .city-tag', state='attached')
+        q.evaluate("document.querySelector('.townPic').scrollIntoView({block:'center'})")
         q.wait_for_timeout(300)
         finger = w < 700
         for name in names.values():
@@ -701,15 +679,11 @@ def town(t):
             assert box['x'] >= 0 and box['x'] + box['width'] <= w and box['y'] >= 0 and box['y'] + box['height'] <= h, (w, name, box)
             assert card.locator('a').count() and q.evaluate("(b=>document.elementFromPoint(b.left+b.width/2,b.top+b.height/2)?.closest('.city-card')!=null)(document.querySelector('.city-card').shadowRoot.querySelector('a').getBoundingClientRect())"), (w, name, 'the first link can be pressed')
             t.press(q, card.locator('.city-shut'), finger)
-            assert not card.is_visible() and q.evaluate('Menu.view') == 'site', (w, name)
+            assert not card.is_visible(), (w, name)
         # Keys only: Tab into the town, arrows from place to place, Enter goes in, Escape comes back.
-        q.locator('.mnName button' if not finger else '.mnSite').focus()
-        for _ in range(8):
-            q.keyboard.press('Tab')
-            if q.evaluate("!!document.activeElement.closest('.city-list')"):
-                break
+        q.locator('.townPic .city-list button[tabindex="0"]').first.focus()
         assert q.evaluate("!!document.activeElement.closest('.city-list')"), (w, 'the Tab key finds the town', q.evaluate(AT))
-        names_all, ways = q.evaluate("""()=>{const L=[...document.querySelectorAll('[data-town] .city-list button')],from=document.activeElement,out=L.map(b=>['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].map(key=>{b.focus();b.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));return L.indexOf(document.activeElement)}));from.focus();return[L.map(b=>b.textContent.split('.')[0]),out]}""")
+        names_all, ways = q.evaluate("""()=>{const L=[...document.querySelectorAll('.townPic .city-list button')],from=document.activeElement,out=L.map(b=>['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].map(key=>{b.focus();b.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));return L.indexOf(document.activeElement)}));from.focus();return[L.map(b=>b.textContent.split('.')[0]),out]}""")
         for name in names.values():
             at, goal = names_all.index(q.evaluate("document.activeElement.textContent.split('.')[0]")), names_all.index(name)
             before, todo = {at: None}, [at]
@@ -731,36 +705,23 @@ def town(t):
             q.keyboard.press('Tab')
             assert q.evaluate("!!document.activeElement.closest('.city-card')"), (w, name, 'Tab goes into the card')
             q.keyboard.press('Escape')
-            assert q.evaluate('Menu.view') == 'site' and q.evaluate("document.activeElement.textContent.split('.')[0]") == name, (w, name, 'Escape goes back to the place')
-        # Nothing of the town is left when the menu closes.
-        q.keyboard.press('Escape')
-        assert q.evaluate("Menu.view===''&&!Menu.city&&!document.querySelector('[data-town] .city-lay')"), w
-        # A page out of the town: the hospital opens, and the menu is gone.
-        t.open(q, 'site')
-        q.wait_for_function('Menu.city')
+            assert q.evaluate("document.activeElement.textContent.split('.')[0]") == name, (w, name, 'Escape goes back to the place', q.evaluate("document.activeElement.outerHTML.slice(0,200)"))
+        # A page out of the town: the hospital opens.
         q.evaluate("Menu.city.open('hospital')")
         t.press(q, q.locator('.city-card a').first, finger)
         q.wait_for_url('**/system.html#hospital*')
         q.context.close()
-    # The trade school shows doors to the long lists, not the lists. A door opens that way of the menu, not another page.
+    # A door in the trade school leads to the page it names.
     q = t.page(tries=LEARNED, reduced_motion='reduce')
-    t.go(q, 'library.html')
-    t.open(q, 'site')
+    t.go(q, 'index.html')
+    q.locator('.townPic').scroll_into_view_if_needed()
     q.wait_for_function('Menu.city')
     q.evaluate("Menu.city.open('trade')")
     assert q.locator('.city-card li').count() < 9, q.locator('.city-card li').all_inner_texts()
     q.locator('.city-card a[data-h="course.html"]').click()
-    t.shown(q, 'learn')
-    # One town for the front page and the menu: the menu takes it and gives it back.
-    t.go(q, 'index.html')
-    q.locator('.townPic').scroll_into_view_if_needed()
-    q.wait_for_function("Menu.city&&document.querySelector('.townPic .city-tag')")
-    t.open(q, 'site')
-    q.wait_for_function("document.querySelectorAll('.city-lay').length===1&&!!document.querySelector('[data-town] .city-tag')")
-    q.keyboard.press('Escape')
-    q.wait_for_function("document.querySelectorAll('.city-lay').length===1&&!!document.querySelector('.townPic .city-tag')")
+    q.wait_for_url('**/course.html')
     q.context.close()
-    return 'the hospital, the mine and the trade school and back at 3 sizes, and one town for the menu and the front page'
+    return 'the hospital, the mine and the trade school and back at 3 sizes'
 
 
 def early(t):
@@ -771,10 +732,10 @@ def early(t):
             hold = []
             q.route('**/menu.js', lambda r: hold.append(r))
             q.goto(BASE + name + STILL, wait_until='commit')
-            q.locator('.mn [data-view=learn]').wait_for()
+            q.locator('.mn nav [data-view=learn]').wait_for()
             q.wait_for_function('document.documentElement.classList.contains("mnWait")')
             if what == 'view':
-                t.press(q, q.locator('.mn [data-view=learn]'))
+                t.press(q, q.locator('.mn nav [data-view=learn]'))
             else:
                 q.keyboard.press(what)
             assert q.locator('.mnSoon').count() == 1 and name in q.url, (name, what, 'the press shows')
@@ -790,7 +751,7 @@ def early(t):
     q = t.page()
     q.route('**/menu.js', lambda r: r.abort())
     q.goto(BASE + 'course/heat.html' + STILL, wait_until='commit')
-    q.locator('.mn [data-view=learn]').click()
+    q.locator('.mn nav [data-view=learn]').click()
     q.wait_for_url('**/course.html')
     q.context.close()
     t.errors = [e for e in t.errors if 'ERR_FAILED' not in e]
@@ -802,7 +763,7 @@ DRAWS = """(()=>{window.draws=0;for(const C of [window.WebGL2RenderingContext,wi
 
 
 def rest(t):
-    """Nothing is drawn behind the menu or the search, and the page's own picture goes on afterwards. Slow without a graphics chip."""
+    """Nothing is drawn behind the search, and the page's own picture goes on afterwards. Slow without a graphics chip."""
     for name in ('index.html', 'course/cycle.html', 'system.html#hospital?inside=1', 'faults.html'):
         q = t.page(tries=LEARNED)
         q.set_default_timeout(120_000)
@@ -816,7 +777,7 @@ def rest(t):
             q.wait_for_timeout(1500)
             return q.evaluate('draws') - a
         moving = drawn()
-        for start, done, stop in (("Menu.open('learn')", "Menu.view==='learn'", 'Menu.close()'), ("Menu.find(document.querySelector('.mnFind'),'')", 'window.Find?.on', 'Find.close()')):
+        for start, done, stop in (("Menu.find(document.querySelector('.mnFind'),'')", 'window.Find?.on', 'Find.close()'),):
             q.evaluate(start)
             q.wait_for_function(done)
             q.wait_for_timeout(1500)
@@ -827,7 +788,7 @@ def rest(t):
                 a = q.evaluate('draws')
                 q.wait_for_function('a=>draws>a', arg=a)
         q.context.close()
-    return 'nothing is drawn behind the menu and the search on 4 kinds of pages'
+    return 'nothing is drawn behind the search on 4 kinds of pages'
 
 
 def typing(t):
@@ -865,7 +826,7 @@ def typing(t):
     t.go(q, 'library.html')
     q.keyboard.press('/')
     q.keyboard.press('Escape')
-    q.locator('.mn [data-view=learn]').click()
+    q.locator('.mn nav [data-view=learn]').click()
     q.keyboard.press('Escape')
     q.wait_for_timeout(1800)
     assert q.evaluate("[Menu.view,window.Find?.on||false]") == ['', False], q.evaluate("[Menu.view,window.Find?.on||false]")
@@ -911,33 +872,22 @@ def lost(t):
             assert q.evaluate("document.querySelector('.fdBox input').value") == 'ada'
         else:
             q.locator('#choose .mnDock').click()
-            t.shown(q, 'build')
+            t.shown(q, 'design')
         assert not q.evaluate("document.querySelector('#choose').open")
         q.keyboard.press(stop)
         q.wait_for_function("document.querySelector('#choose').open&&!document.documentElement.classList.contains('mnOpen')")
     q.context.close()
-    # A page with a Menu link of its own: the panel has the focus, not nothing.
+    # A page with a Menu link of its own: the bar comes, and has the focus.
     q = t.page()
     t.go(q, 'simulator.html#calls')
     dock = q.locator('.mnDock:visible').first
     dock.focus()
     q.keyboard.press('Enter')
-    t.shown(q, 'site')
+    t.shown(q, 'learn')
     q.wait_for_timeout(80)
-    assert at()[1] == 'panel', at()
+    assert at()[1] == 'bar', at()   # the name on the bar has it, and the list is one key away
     q.keyboard.press('Escape')
     assert q.evaluate("document.activeElement.matches('.mnDock')")
-    q.context.close()
-    # "Keep going" on the page they are on goes back to where they were, or to the step of the lesson.
-    q = t.page()
-    t.go(q, 'course/cycle.html')
-    q.wait_for_selector('.play h2')
-    q.locator('.mn [data-view=learn]').focus()
-    q.keyboard.press('Enter')
-    t.shown(q, 'learn')
-    q.locator('[data-do=stay]').focus()
-    q.keyboard.press('Enter')
-    assert q.evaluate("Menu.view===''&&!!document.activeElement.closest('.play')&&scrollY<200"), q.evaluate("[document.activeElement.outerHTML.slice(0,200),scrollY]")
     q.context.close()
     # On a phone: back from a hit is on the row it came from, and the Back button closes one thing at a time and stays on the page.
     q = t.page(390, 844)
@@ -955,31 +905,24 @@ def lost(t):
     assert not q.evaluate('Find.on')
     q.wait_for_timeout(300)
     t.press(q, q.locator('.mnSite'), True)
-    t.shown(q, 'site')
+    t.shown(q, 'learn')
     q.go_back()
     q.wait_for_function("Menu.view===''")
     assert q.url == BASE + 'library.html', q.url
     t.press(q, q.locator('.mnSite'), True)
-    t.shown(q, 'site')
-    q.locator('.mnTabs [data-view=learn]').tap()
     t.shown(q, 'learn')
-    q.locator('.mnMain .mnBtn').first.tap()
-    q.wait_for_url(re.compile('course/'))
+    q.locator('.mnHome:visible').first.tap()
+    q.wait_for_url(re.compile('course.html'))
     q.go_back()
     q.wait_for_function("window.Menu&&Menu.view===''")
     assert q.url == BASE + 'library.html', q.url
-    # Turning it keeps the focus, the open groups and the place.
+    # Turning it from tall to wide leaves the menu open.
     t.press(q, q.locator('.mnSite'), True)
-    t.shown(q, 'site')
-    q.locator('.mnTabs [data-view=learn]').tap()
     t.shown(q, 'learn')
-    q.locator('.mnFold').nth(3).click()
     q.set_viewport_size({'width': 844, 'height': 390})
-    q.wait_for_timeout(200)
-    assert at()[1] == 'panel', at()
+    q.wait_for_function("Menu.view==='learn'&&!!Menu.panel.querySelector('.mnDrop')")
     q.set_viewport_size({'width': 390, 'height': 844})
-    q.wait_for_timeout(200)
-    assert at()[1] == 'panel', at()
+    q.wait_for_function("Menu.view==='learn'&&!!Menu.panel.querySelector('.mnTree')")
     q.context.close()
     return 'the search, the menu and their dialogs never lose the focus, on a desk and on a phone'
 
@@ -999,13 +942,11 @@ def large(t):
             assert q.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)") == px
             over = q.evaluate(wide)
             assert over[1] <= .5, (px, w, 'the bar is wider than the window', over)
-            assert q.evaluate("['.mnFind','.mnSite'].every(s=>document.querySelector(s).getBoundingClientRect().width>20)"), (px, w)
+            assert q.evaluate("document.querySelector('.mnFind').getBoundingClientRect().width>20&&['.mnSite','.mn nav'].some(s=>document.querySelector(s).getBoundingClientRect().width>20)"), (px, w)
             for v in VIEWS:
                 q.evaluate('v=>Menu.open(v)', v)
                 t.shown(q, v)
-                bad = q.evaluate("""(()=>{const s=Menu.panel.querySelector('.mnScroll'),W=innerWidth,out=[];
- for(const e of s.querySelectorAll('.mnIn a,.mnIn button,.mnIn h2,.mnIn h3')){if(e.closest('.sr,[data-town],.mnTown')||e.matches('.sr')||!e.getClientRects().length)continue;const r=e.getBoundingClientRect();if(r.right>W+1||r.left<-1)out.push([e.textContent.slice(0,30),Math.round(r.left),Math.round(r.right)])}
- const t=[...Menu.panel.querySelectorAll('.mnTabs b')].filter(e=>e.getClientRects().length).map(e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()});for(let i=0;i<t.length;i++)if(t[i].right>W||i&&t[i].left-t[i-1].right<2)out.push(['tab '+i,Math.round(t[i].left),Math.round(t[i].right)]);return out})()""")
+                bad = q.evaluate("""[...Menu.panel.querySelectorAll('a,button,h3')].filter(e=>e.getClientRects().length&&!e.closest('.sr')).filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+1||r.left<-1||e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline'}).map(e=>e.textContent.slice(0,40))""")
                 assert not bad, (px, w, v, bad[:4])
                 n += 1
             c.close()
@@ -1024,10 +965,6 @@ def given(t):
         q.wait_for_function("window.Tally&&window.Catalog&&document.querySelector('.mnGo small').textContent.startsWith('Due')")
         assert q.evaluate("document.querySelector('.mnGo small').textContent") == 'Due ' + soon[1]
         assert 'Core' in q.evaluate("document.querySelector('.mnGo b').textContent")
-    for v in ('learn', 'pass'):
-        t.open(q, v)
-        card = q.evaluate("Menu.panel.querySelector('.given').textContent")
-        assert 'HVAC 101' in card and '1 of 2 done' in card and 'Core' in card, card
     q.context.close()
     # Three questions of Core: the bar names the test and the question, and the first press opens that question, from any page.
     q = t.page(tries=[{'kind': 'exam', 'ref': 'core', 'id': 'exam/core', 'of': 78, 'did': 3, 'open': True}])
@@ -1038,18 +975,7 @@ def given(t):
     t.go(q, 'course.html')
     q.wait_for_function("document.querySelector('.mnGo small').textContent.includes('question 4')&&document.querySelector('.mnGo b').textContent==='Practice exam: Core'")
     q.context.close()
-    # Core comes first until most of it was asked. Then the student picks a type, and Type II is the first one offered.
-    first = "(()=>{const m=Menu.panel.querySelector('.mnMain');return[m.querySelector('.mnT').textContent,m.querySelector('.mnBtn').getAttribute('href').split('#')[1]]})()"
-    for did, bad, want in ((20, [1, 2, 3, 4], 'section=core'), (60, [1, 2, 3], 'section=type2')):
-        q = t.page(tries=[{'kind': 'exam', 'ref': 'core', 'id': 'exam/core', 'of': did, 'bad': bad}])
-        t.go(q, 'course.html')
-        # The ids of a made-up try are not real questions, so they get real ones here.
-        q.evaluate("n=>{const k=Object.keys(localStorage).find(k=>k.startsWith('frostline-try-')),d=JSON.parse(localStorage[k]);d.items.forEach((x,i)=>x.id='exam/core-'+String(i+1).padStart(2,'0'));localStorage[k]=JSON.stringify(d)}", did)
-        t.go(q, 'course.html')
-        t.open(q, 'pass')
-        assert q.evaluate(first)[1] == want, (did, q.evaluate(first))
-        q.context.close()
-    return 'a due date and the next thing on a list, the exact question of an exam, and Core before the types'
+    return 'a due date and the next thing on a list, and the exact question of an exam'
 
 
 def picks(t):
@@ -1094,7 +1020,7 @@ def walked(t):
     return 'the way back opens the room they were in'
 
 
-PARTS = {'bar': bar, 'open': open_, 'same': same, 'path': path, 'go': go, 'own': own, 'keys': keys, 'names': names, 'phone': phone, 'plain': plain, 'words': words, 'calm': calm, 'exact': exact, 'seams': seams, 'town': town, 'early': early, 'rest': rest, 'typing': typing, 'lost': lost, 'large': large, 'given': given, 'picks': picks, 'walked': walked}
+PARTS = {'bar': bar, 'open': open_, 'all': all_, 'same': same, 'marks': marks, 'go': go, 'own': own, 'keys': keys, 'names': names, 'phone': phone, 'plain': plain, 'words': words, 'calm': calm, 'exact': exact, 'seams': seams, 'town': town, 'early': early, 'rest': rest, 'typing': typing, 'lost': lost, 'large': large, 'given': given, 'picks': picks, 'walked': walked}
 if __name__ == '__main__':
     wanted = sys.argv[2:] or list(PARTS)
     with sync_playwright() as p:

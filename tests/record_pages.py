@@ -1096,7 +1096,7 @@ def desk(b):
     g.wait_for_selector('.clsT')
     g.click('[data-do=summary]')
     heads = g.evaluate("[...document.querySelectorAll('#paper .mini thead th')].map(e=>e.textContent)")
-    check(len(heads) == 6 and 'Not done' in heads, 'a list of 25 prints the numbers of what is not done, not 25 columns: ' + ', '.join(heads))
+    check(len(heads) == 6 and 'Not done' in heads, 'a long list prints the numbers of what is not done, not a column for each: ' + ', '.join(heads))
     g.evaluate("dispatchEvent(new Event('afterprint'))")
     g.evaluate("localStorage.removeItem('frostline-class-1')")
     go(g, 'class.html')
@@ -1117,7 +1117,7 @@ def desk(b):
     print('On a phone')
     g.set_viewport_size({'width': 360, 'height': 780})
     size = g.evaluate("(r=>[r.width,document.documentElement.scrollWidth,getComputedStyle(document.querySelector('.clsT thead')).display])(document.querySelector('.clsT tbody tr').getBoundingClientRect())")
-    check(size[0] <= 340 and size[1] <= 360 and size[2] == 'none' and g.locator('.heads li').count() == 25 and g.locator('.heads').is_visible(), 'each student is a card, and the numbers on it stand for the list over the table')
+    check(size[0] <= 340 and size[1] <= 360 and size[2] == 'none' and g.locator('.heads li').count() == len(many) and g.locator('.heads').is_visible(), 'each student is a card, and the numbers on it stand for the list over the table')
     g.context.close()
 
 

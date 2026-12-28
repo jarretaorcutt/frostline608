@@ -3,6 +3,7 @@
  "title": "Heating and cooling loads",
  "stops": {
   "Where does it come in?": {
+   "first": "<p>Heat gets into a house through walls, ceiling, windows and gaps. Sunlight goes through glass and turns into heat. Think of parked cars. In the late afternoon, the sun is in the <b>west</b>. Look where it shines in.</p>",
    "skill": "des-01",
    "src": [
     [
@@ -1461,6 +1462,7 @@
    ]
   },
   "Pick the unit": {
+   "first": "<p>A cooling machine, called a <b>unit</b>, is sized in tons. The load is the heat coming into the house. A unit must handle that load on hot days. A much too big one causes trouble. Think of shoes that fit.</p>",
    "skill": "des-03",
    "src": [
     [
@@ -1604,6 +1606,7 @@
    ]
   },
   "Twice the size": {
+   "first": "<p>A cooling <b>coil</b> pulls water from air, like a cold glass does. It must run a while before that water drips away. A unit that is too big stops early. Water left on the coil goes back into the air.</p>",
    "skill": "des-03",
    "src": [
     [

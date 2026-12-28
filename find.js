@@ -228,7 +228,7 @@ const poses=h=>{const m=h.k==='part'&&!pictured(h)&&/pic:(\d+)/.exec(h.more);ret
 const thumb=o=>{const h=poses(o);return pictured(h)?`<img class="fdThumb" src="${HERE}assets/find/small/${plainDash(h.n)}.webp" alt="" width="96" height="96" loading="lazy">`:ring(o)};
 /** The round glass at the start of a row. A step carries its number, a lesson its place on the path, or a tick when it is done. */
 const FACE=[[/^exam/,'question'],[/^faults|calls$/,'fault'],[/^bench|#pt$/,'bench'],[/^system|^inside|^data-center/,'building'],[/^library|^sources/,'library'],[/^course|^instructor|^class/,'lesson']];
-function ring(h){const d=done(),n=h.k==='step'?h.no:h.k==='lesson'?h.i-L.first.lesson+1:0,ok=h.k==='lesson'&&d.has(h.id);return`<span class="fdRing${ok?' fdOk':''} k-${h.k}">${ok?ic('skill'):n?n:ic(h.k==='page'&&FACE.find(f=>f[0].test(h.h))?.[1]||h.k)}</span>`}
+function ring(h){const d=done(),n=h.k==='step'?h.no:h.k==='lesson'&&h.i-L.first.lesson<L.D.hvac?h.i-L.first.lesson+1:0,ok=h.k==='lesson'&&d.has(h.id);return`<span class="fdRing${ok?' fdOk':''} k-${h.k}">${ok?ic('skill'):n?n:ic(h.k==='page'&&FACE.find(f=>f[0].test(h.h))?.[1]||h.k)}</span>`}
 let had=null;const done=()=>had||(had=new Set((()=>{try{return R()?R().tries():[]}catch{return[]}})().filter(t=>/^(lesson|check)$/.test(t.kind)&&!t.open&&!t.left).map(t=>t.ref)));
 const away=h=>/^https?:/.test(h.h||''),link=h=>away(h)?h.h:HERE+(h.h||''),out=h=>away(h)?' target="_blank" rel="noopener"':'';
 const PIC={data:'play/data-first',hospital:'play/hospital',mine:'play/mine',kitchen:'play/kitchen',cold:'play/cold',shop:'play/shop',house:'system-house',school:'system-school',all:'system-all',park:'system-all'};
@@ -236,7 +236,7 @@ const PIC={data:'play/data-first',hospital:'play/hospital',mine:'play/mine',kitc
 function picture(h){
  if(pictured(h))return{src:`find/${plainDash(h.n)}`,alt:T('{part}, lit up on its machine',{part:T(h.n)}),lit:1};
  const seen=/pic:(\d+)/.exec(h.more);if(seen){const p=hit(+seen[1]);if(pictured(p))return{...picture(p)}}
- const s=h.k==='lesson'?h.id:h.k==='step'?L.slug[h.l]:h.at?L.slug[L.lesson[h.at-L.first.step]]:/^course\/([\w-]+)\.html/.exec(h.h||'')?.[1];if(s)return{src:'play/'+s,alt:''};
+ const s=h.k==='lesson'?h.id:h.k==='step'?L.slug[h.l]:h.at?L.slug[L.lesson[h.at-L.first.step]]:/^course\/([\w-]+)\.html/.exec(h.h||'')?.[1];if(s)return{src:(L.slug.indexOf(s)>=L.D.hvac?'../safety/':'play/')+s,alt:''};
  const b=/^system\.html#([a-z]+)/.exec(h.h||''),i=/inside=(\w+)/.exec(h.h||'');if(b)return{src:i&&/data|hospital|mine/.test(b[1])?`play/inside-${b[1]}`:PIC[b[1]]||PIC.all,alt:''};
  return/^bench/.test(h.h||'')?{src:'machine',alt:''}:/^design/.test(h.h||'')?{src:'lab-hero',alt:''}:/^data-center/.test(h.h||'')?{src:'play/data-first',alt:''}:/^inside/.test(h.h||'')?{src:'play/inside-mine',alt:''}:null}
 

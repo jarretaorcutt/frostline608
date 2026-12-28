@@ -164,7 +164,9 @@ def play(browser, slug):
         page.wait_for_timeout(300)
         assert page.evaluate('document.documentElement.scrollWidth-innerWidth') <= 0, (slug, width)
         tall = page.evaluate('Rig.current.rig.size()')
-        assert tall[1] >= 240 and page.locator('.play-card h2').is_visible(), (slug, width, tall)
+        # After the answer the title may give way to the reason (rig/play.js, seat): then the reason has to be there, and the warning too.
+        gave_way = page.locator('.play-card.bare .why').count() and page.locator('.play-card.bare .realWarn').is_visible()
+        assert tall[1] >= 240 and (gave_way or page.locator('.play-card h2').is_visible()), (slug, width, tall)
         if dug:   # There the deeper page is a sheet from the bottom.
             page.evaluate(f'Rig.current.api.go({dug - 1})')
             page.wait_for_function('!Rig.current.rig.flying')

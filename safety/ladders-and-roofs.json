@@ -1,0 +1,1040 @@
+{
+ "sources": {
+  "cfr29-1910-21": {
+   "title": "29 CFR 1910.21: Scope and definitions",
+   "short": "29 CFR 1910.21",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-D/section-1910.21",
+   "opened": "2026-12-27",
+   "note": "What OSHA means by a hole, a designated area and travel restraint"
+  },
+  "cfr29-1910-22": {
+   "title": "29 CFR 1910.22: General requirements",
+   "short": "29 CFR 1910.22",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-D/section-1910.22",
+   "opened": "2026-12-27",
+   "note": "Safe surfaces and safe ways up"
+  },
+  "cfr29-1910-23": {
+   "title": "29 CFR 1910.23: Ladders",
+   "short": "29 CFR 1910.23",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-D/section-1910.23",
+   "opened": "2026-12-27",
+   "note": "Checking, setting and climbing a ladder"
+  },
+  "cfr29-1910-28": {
+   "title": "29 CFR 1910.28: Duty to have fall protection and falling object protection",
+   "short": "29 CFR 1910.28",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-D/section-1910.28",
+   "opened": "2026-12-27",
+   "note": "Edges, holes, flat roofs and falling tools"
+  },
+  "cfr29-1910-29": {
+   "title": "29 CFR 1910.29: Fall protection systems and falling object protection: criteria and practices",
+   "short": "29 CFR 1910.29",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-D/section-1910.29",
+   "opened": "2026-12-27",
+   "note": "How a guardrail, a cover and a warning line have to be made"
+  },
+  "cfr29-1910-30": {
+   "title": "29 CFR 1910.30: Training requirements",
+   "short": "29 CFR 1910.30",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-D/section-1910.30",
+   "opened": "2026-12-27",
+   "note": "Training before anybody is near a fall"
+  },
+  "cfr29-1910-140": {
+   "title": "29 CFR 1910.140: Personal fall protection systems",
+   "short": "29 CFR 1910.140",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-I/section-1910.140",
+   "opened": "2026-12-27",
+   "note": "Harness, rope and anchor"
+  },
+  "cfr29-1910-333": {
+   "title": "29 CFR 1910.333: Selection and use of electrical work practices",
+   "short": "29 CFR 1910.333",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-S/section-1910.333",
+   "opened": "2026-12-27",
+   "note": "Distance from overhead lines"
+  },
+  "cfr29-1926-1053": {
+   "title": "29 CFR 1926.1053: Ladders (construction)",
+   "short": "29 CFR 1926.1053",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-X/section-1926.1053",
+   "opened": "2026-12-27",
+   "note": "One out for every four up"
+  },
+  "osha-3246": {
+   "title": "OSHA QuickCard: Portable ladder safety tips (OSHA 3246)",
+   "short": "OSHA QuickCard 3246",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2005,
+   "kind": "guide",
+   "url": "https://www.safety.duke.edu/sites/default/files/portableladderqc.pdf",
+   "opened": "2026-12-27",
+   "note": "Three points of contact"
+  },
+  "otp-gi-2024": {
+   "title": "Outreach Training Program: General Industry Procedures",
+   "short": "OSHA general industry procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_General_Industry_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 10-hour class"
+  }
+ },
+ "stops": {
+  "Look up first": {
+   "src": [
+    [
+     "cfr29-1910-333",
+     "paragraph (c)(3)(i)(A)"
+    ]
+   ],
+   "deep": {
+    "title": "The wire you never touch",
+    "say": "<p>Most lines on a pole have no rubber on them. Air is what keeps the current in, and air only works if there is enough of it. Get close and the current can jump the gap. That is an <b>arc</b>.</p><p>The ladder counts as part of you. So does a length of pipe on your shoulder. A 24 foot ladder that tips while you walk it moves its top a long way in one second.</p>",
+    "view": {
+     "at": [
+      -7,
+      11.5,
+      1.5
+     ],
+     "yaw": -24,
+     "pitch": 4,
+     "dist": 27
+    },
+    "tags": {
+     "powerLine": "Bare, and always on"
+    },
+    "sum": {
+     "title": "How far from a bigger line?",
+     "rows": [
+      [
+       "Line voltage",
+       138,
+       "thousand volts",
+       "kv"
+      ],
+      [
+       "Distance up to 50",
+       10,
+       "ft",
+       "base"
+      ]
+     ],
+     "eq": "base+(kv-50)/10*4/12",
+     "out": [
+      "Stay back at least",
+      "ft",
+      1
+     ],
+     "note": "4 inches for every 10,000 volts over 50,000."
+    },
+    "job": "Carry a long ladder flat, with somebody on the other end. Look up again before you stand it up, and again before you slide it out. That is when it reaches highest.",
+    "rule": "OSHA, for people who are not trained on live parts: you and the longest thing you hold stay 10 feet from a line of up to 50,000 volts. Above that, add 4 inches for every 10,000 volts more.",
+    "src": [
+     [
+      "cfr29-1910-333",
+      "paragraph (c)(3)(i)(A)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The only spot where the ladder can stand is 6 feet from the wire. You have a fiberglass ladder. What now?",
+     "a": [
+      "Fiberglass does not carry current, so go ahead",
+      "Have the power company shut the line off, or find another way up",
+      "Go up quickly and stay on the far side"
+     ],
+     "c": 1,
+     "not": [
+      "The rule is about distance. Wet or dirty fiberglass can carry current, and you do not stay on the ladder.",
+      "",
+      "The wire does not care how fast you are."
+     ],
+     "why": "Distance is the protection. If there is no room for it, the line gets shut off by the people who own it, or you use another way onto the roof.",
+     "src": [
+      [
+       "cfr29-1910-333",
+       "paragraphs (c)(3) and (c)(3)(i)(A)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Read the ladder": {
+   "first": "<p><b>Rungs</b> are the steps of a ladder. <b>Rails</b> are its long sides. <b>Out of service</b> means nobody may use it. Check that every part is straight and whole.</p>",
+   "src": [
+    [
+     "cfr29-1910-23",
+     "paragraphs (b)(9) and (b)(10)"
+    ]
+   ],
+   "deep": {
+    "title": "Read the label too",
+    "say": "<p>Every ladder has a <b>load rating</b> on its side. It covers everything on the ladder at once: you, your boots, your belt and what you carry.</p><p>People forget the last three. Someone who weighs 215 pounds can be well over 240 by the time the tools are on.</p>",
+    "sum": {
+     "title": "What the ladder really carries",
+     "rows": [
+      [
+       "You",
+       215,
+       "lb",
+       "you"
+      ],
+      [
+       "Boots, belt and hand tools",
+       22,
+       "lb",
+       "belt"
+      ],
+      [
+       "A motor in a sling",
+       20,
+       "lb",
+       "part"
+      ]
+     ],
+     "eq": "you+belt+part",
+     "out": [
+      "On the ladder",
+      "lb",
+      0
+     ],
+     "note": "This is too much for a ladder rated for 250 pounds."
+    },
+    "job": "Start at the feet and go up. Rubber there? Rails free of cracks? Every rung tight, straight and free of oil? Locks hook over the rung? Rope not frayed? It takes a minute.",
+    "rule": "OSHA: look the ladder over before the first use of each shift, and again if something happened to it. A bad one is tagged at once and stays out of service until it is properly repaired or replaced.",
+    "src": [
+     [
+      "cfr29-1910-23",
+      "paragraphs (b)(9), (b)(10) and (c)(3)"
+     ],
+     [
+      "cfr29-1910-21",
+      "on maximum intended load"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The ladder was fine this morning. At lunch a truck backed into it. It looks the same. What do you do?",
+     "a": [
+      "Look it over again before anyone climbs",
+      "Use it. It passed this morning.",
+      "Let the lightest person go first"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "That check was for the ladder as it was before the truck.",
+      "That is a person, not a test."
+     ],
+     "why": "One check a shift is the least. Anything that could have damaged it means a new check, and if you are not sure, it gets the tag.",
+     "src": [
+      [
+       "cfr29-1910-23",
+       "paragraph (b)(9)"
+      ]
+     ]
+    }
+   ]
+  },
+  "What is it standing on?": {
+   "src": [
+    [
+     "cfr29-1910-23",
+     "paragraphs (c)(4) and (c)(13)"
+    ]
+   ],
+   "deep": {
+    "title": "Small at the bottom, big at the top",
+    "say": "<p>A ladder makes a small mistake bigger. Say one foot sits just half an inch low. The feet are about 17 inches apart, but the top is 12 feet up. So the top leans more than 4 inches to the side.</p><p>Your weight goes with it, and pushes even harder on the low foot. If the ground is soft, that foot sinks more.</p>",
+    "tags": {
+     "ladderFeet": "17 inches apart"
+    },
+    "sum": {
+     "title": "How far the top leans",
+     "rows": [
+      [
+       "One foot low by",
+       0.5,
+       "in",
+       "low"
+      ],
+      [
+       "Between the feet",
+       17,
+       "in",
+       "wide"
+      ],
+      [
+       "Height of the ladder",
+       144,
+       "in",
+       "tall"
+      ]
+     ],
+     "eq": "low/wide*tall",
+     "out": [
+      "The top goes sideways",
+      "in",
+      1
+     ]
+    },
+    "job": "On a slope, use a leveler made for that ladder, or dig out under the high foot. Never build up the low one. On a wet or slick floor, tie the ladder so it cannot slide.",
+    "rule": "OSHA: a firm, level base, unless the ladder is secured. No boxes, no barrels. In a doorway or a driveway it gets secured, or blocked off with cones.",
+    "src": [
+     [
+      "cfr29-1910-23",
+      "paragraphs (c)(4), (c)(7), (c)(9) and (c)(13)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The ladder has to stand right in front of a door that people use. The door opens toward you. What is the best plan?",
+     "a": [
+      "Hang a sign on the ladder",
+      "Ask a helper to shout when somebody comes",
+      "Lock or block the door, and set cones around the ladder"
+     ],
+     "c": 2,
+     "not": [
+      "Nobody can read your sign from inside.",
+      "A shout comes after the door has moved.",
+      ""
+     ],
+     "why": "Keep people and doors from ever touching the ladder. Leave a different way out for everybody inside, and tell them which one.",
+     "src": [
+      [
+       "cfr29-1910-23",
+       "paragraph (c)(7)"
+      ]
+     ]
+    }
+   ]
+  },
+  "One out, four up": {
+   "src": [
+    [
+     "cfr29-1926-1053",
+     "paragraph (b)(5)(i)"
+    ],
+    [
+     "cfr29-1910-23",
+     "paragraph (b)(2)"
+    ]
+   ],
+   "deep": {
+    "title": "Why not steeper, why not flatter?",
+    "say": "<p>Stand the ladder nearly straight up and your weight hangs behind its feet. Lean back a little and the top comes off the wall.</p><p>Set it flat and it pushes outward at the bottom. Only the grip of the rubber holds it. One in four sits between the two, at about 76 degrees.</p>",
+    "tags": {
+     "ladderFeet": "3 feet out"
+    },
+    "sum": {
+     "title": "Where do the feet go?",
+     "rows": [
+      [
+       "Up to the edge",
+       12,
+       "ft",
+       "up"
+      ]
+     ],
+     "eq": "up/4",
+     "out": [
+      "Feet from the wall",
+      "ft",
+      1
+     ],
+     "note": "Try it for a 20 foot roof: 5 feet."
+    },
+    "job": "Count rungs. They are about a foot apart. If the ladder touches the edge at the 12th rung, the feet go about 3 feet out. Many ladders also have a drawing on the side that lines up with the wall when the angle is right.",
+    "rule": "The number is in OSHA’s construction rules: the feet stand out about a quarter of the working length. The general industry rule for ladders does not give a number. It wants the ladder stable.",
+    "src": [
+     [
+      "cfr29-1926-1053",
+      "paragraph (b)(5)(i)"
+     ],
+     [
+      "cfr29-1910-23",
+      "paragraphs (b)(2) and (c)(4)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A flower bed keeps you from standing the feet closer than 6 feet from this 12 foot wall. What do you do?",
+     "a": [
+      "Set it at 6 feet and have somebody stand on the bottom rung",
+      "Set it somewhere else along the wall",
+      "Set it at 6 feet and climb close to the rails"
+     ],
+     "c": 1,
+     "not": [
+      "Then your helper is on a sliding ladder too.",
+      "",
+      "Staying close to the rails does not give the feet more grip."
+     ],
+     "why": "6 feet out for 12 feet up is one in two. That is far too flat. Move along the wall to a spot where 3 feet out is clear.",
+     "src": [
+      [
+       "cfr29-1926-1053",
+       "paragraph (b)(5)(i)"
+      ],
+      [
+       "cfr29-1910-23",
+       "paragraph (c)(4)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Three feet past": {
+   "first": "<p>A ladder's long sides are <b>rails</b>. They should rise above the roof. They go at least <b>3 feet</b> past the edge you step onto. That gives your hands something to hold.</p>",
+   "src": [
+    [
+     "cfr29-1910-23",
+     "paragraphs (c)(10) and (c)(11)"
+    ]
+   ],
+   "deep": {
+    "title": "The worst step on the ladder",
+    "say": "<p>Halfway up, both hands and both feet are busy with the ladder. At the top, you have to let go of it. For a moment you are half on a ladder and half on a roof.</p><p>Rails that go past the edge give your hands something at waist height while your feet change over. The strap matters just then, since you push the ladder sideways when you step off.</p>",
+    "tags": {
+     "ladderRails": "Hold here",
+     "ladderTie": "First on, last off"
+    },
+    "sum": {
+     "title": "How long a ladder?",
+     "rows": [
+      [
+       "Up to the edge",
+       12,
+       "ft",
+       "up"
+      ],
+      [
+       "Past the edge",
+       3,
+       "ft",
+       "past"
+      ]
+     ],
+     "eq": "sqrt((up+past)^2+((up+past)/4)^2)",
+     "out": [
+      "Rail from ground to top",
+      "ft",
+      1
+     ],
+     "note": "Two sections must overlap, so buy longer than this. The label says how much."
+    },
+    "job": "The first climb is the one with no strap yet. Have somebody hold the ladder at the bottom. Tie the top before anything else, and untie it last.",
+    "rule": "OSHA: the side rails go at least 3 feet above the surface you step onto, and both rails rest against something solid.",
+    "src": [
+     [
+      "cfr29-1910-23",
+      "paragraphs (c)(10) and (c)(11)"
+     ],
+     [
+      "cfr29-1910-22",
+      "paragraph (c)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your ladder reaches the edge of the roof and not one rung more. The job takes two minutes. What do you do?",
+     "a": [
+      "Get a longer ladder",
+      "Climb up and pull yourself over with your arms",
+      "Stand it a little steeper to win a foot"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "You would be coming back down that way, feet first and backward.",
+      "Now it is too short and too steep."
+     ],
+     "why": "The way down is worse than the way up: you would be feeling for a rung you cannot see. Get the ladder that fits.",
+     "src": [
+      [
+       "cfr29-1910-23",
+       "paragraph (c)(11)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Both hands free": {
+   "first": "<p>Climbing takes your hands. Face the ladder and keep hold the whole way. A load in your hand can pull you off balance. Heavy things can travel up separately.</p>",
+   "src": [
+    [
+     "cfr29-1910-23",
+     "paragraphs (b)(11) to (b)(13)"
+    ],
+    [
+     "osha-3246",
+     "on three points of contact"
+    ]
+   ],
+   "deep": {
+    "title": "Belt buckle between the rails",
+    "say": "<p>A ladder is only about a foot and a half wide. Lean out to reach something and your weight goes past the rail. The ladder starts to turn, and your foot on the other side comes up.</p><p>An easy way to remember it: keep your belt buckle between the rails. If you cannot reach, climb down and move the ladder.</p>",
+    "tags": {
+     "toolBag": "Goes up on a rope"
+    },
+    "job": "Clean your boots before you climb. Mud and oil on a rung feel like ice. Put the phone away, too.",
+    "rule": "OSHA: face the ladder, keep at least one hand holding it, and carry nothing that could make you lose your balance. OSHA’s ladder card goes further: three points touching all the time.",
+    "src": [
+     [
+      "cfr29-1910-23",
+      "paragraphs (b)(11), (b)(12) and (b)(13)"
+     ],
+     [
+      "osha-3246",
+      "on three points of contact"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You are 10 feet up. The bolt you need is one foot past your fingertips. What do you do?",
+     "a": [
+      "Hook a knee around the rail and lean out",
+      "Hop the ladder over while you are on it",
+      "Climb down and move the ladder"
+     ],
+     "c": 2,
+     "not": [
+      "One knee, one hand and a tilting ladder.",
+      "OSHA says it outright: no moving a ladder with a person on it.",
+      ""
+     ],
+     "why": "Two minutes down and up. No ladder gets moved, shifted or slid out while somebody stands on it.",
+     "src": [
+      [
+       "cfr29-1910-23",
+       "paragraph (c)(6)"
+      ],
+      [
+       "osha-3246",
+       "on moving a ladder"
+      ]
+     ]
+    }
+   ]
+  },
+  "The floor that is not a floor": {
+   "first": "<p>A <b>skylight</b> is a window set in a roof. It lets daylight into the room below. It may not hold a person, so it counts as a <b>hole</b>. Look for a window or dome.</p>",
+   "src": [
+    [
+     "cfr29-1910-28",
+     "paragraph (b)(3)(i)"
+    ]
+   ],
+   "deep": {
+    "title": "How a skylight fools you",
+    "say": "<p>Plastic gets brittle in the sun. After years outside, a dome can look the same and hold much less. Dust makes it gray, like the roof around it. Snow hides it completely.</p><p>People do not usually walk onto one. They sit down for a minute, step back to look at the unit, or trip over a hose.</p>",
+    "view": {
+     "at": [
+      -4.33,
+      12.6,
+      -6.5
+     ],
+     "yaw": -28,
+     "pitch": 24,
+     "dist": 10.5
+    },
+    "tags": {
+     "skylight": "12 feet down to the ovens"
+    },
+    "sum": {
+     "title": "How strong must a cover be?",
+     "rows": [
+      [
+       "A person with tools",
+       250,
+       "lb",
+       "man"
+      ],
+      [
+       "A second one comes to help",
+       250,
+       "lb",
+       "two"
+      ]
+     ],
+     "eq": "2*(man+two)",
+     "out": [
+      "It has to hold",
+      "lb",
+      0
+     ],
+     "note": "Twice the most that could be on it at one time."
+    },
+    "job": "When you get up there, stop and find every skylight, hatch and soft spot before you pick up a tool. Say them out loud to your partner. Then do the work.",
+    "rule": "OSHA: a hole 4 feet or more above the floor below needs a cover, a guardrail or a person tied off, and skylights are named. A cover carries at least twice the most it could ever have on it, and it is fixed so it cannot slide.",
+    "src": [
+     [
+      "cfr29-1910-28",
+      "paragraph (b)(3)(i)"
+     ],
+     [
+      "cfr29-1910-29",
+      "paragraph (e)"
+     ],
+     [
+      "cfr29-1910-21",
+      "on what a hole is"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A sheet of plywood lies loose over a hole in the roof. Nothing is written on it. What is wrong with that?",
+     "a": [
+      "Nothing, plywood is strong",
+      "It can slide, and nobody knows that there is a hole",
+      "Plywood has to be painted first"
+     ],
+     "c": 1,
+     "not": [
+      "It may be. But somebody will pick it up and walk forward.",
+      "",
+      "Paint does not keep it from moving."
+     ],
+     "why": "Picture it: you pick up the sheet, carry it in front of you, and step into the hole it was covering. Fix it down. Marking it “HOLE” is a good habit.",
+     "src": [
+      [
+       "cfr29-1910-29",
+       "paragraph (e)(2)"
+      ]
+     ]
+    }
+   ]
+  },
+  "How close is too close?": {
+   "first": "<p>OSHA makes work safety rules. One is for work 6 to 15 feet from the edge of a flat roof. If the job is short and rare, a <b>warning line</b> is enough. That is a rope with flags. Stronger protection is fine too.</p>",
+   "src": [
+    [
+     "cfr29-1910-28",
+     "paragraph (b)(13)"
+    ]
+   ],
+   "deep": {
+    "title": "Three zones on a flat roof",
+    "say": "<p>Think of the roof as three stripes along the edge. The closest one is 6 feet wide. There, something has to stop you: a rail, a net or a rope.</p><p>The next one goes out to 15 feet. For a short job that comes up once in a while, a line you can see is enough. Past 15 feet, for that same kind of job, a rule that nobody goes closer will do.</p>",
+    "sum": {
+     "title": "Where do your feet end up?",
+     "rows": [
+      [
+       "Unit to the edge",
+       10,
+       "ft",
+       "unit"
+      ],
+      [
+       "Room to kneel and step back",
+       3,
+       "ft",
+       "kneel"
+      ]
+     ],
+     "eq": "unit-kneel",
+     "out": [
+      "You to the edge",
+      "ft",
+      0
+     ],
+     "note": "6 or more, so a warning line can do it."
+    },
+    "job": "Ask yourself where your feet will be, not where the unit is. A unit 7 feet from the edge with its door on the edge side puts you in the first stripe.",
+    "rule": "OSHA calls a job temporary and infrequent if it is short and does not come up often. If you are on the same roof every week, the warning line is not enough this close to the edge.",
+    "src": [
+     [
+      "cfr29-1910-28",
+      "paragraph (b)(13)"
+     ],
+     [
+      "cfr29-1910-21",
+      "on temporary and infrequent work"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Same roof, another unit. Its door faces the edge, and the edge is 7 feet away. You need 3 feet to work. What do you need?",
+     "a": [
+      "A warning line at 6 feet",
+      "A rail, a net or a rope on you",
+      "Nothing, if you are careful"
+     ],
+     "c": 1,
+     "not": [
+      "That leaves you 1 foot to kneel in. You would work on the wrong side of the line.",
+      "",
+      "Everybody who fell was going to be careful."
+     ],
+     "why": "7 minus 3 is 4 feet. That is under 6, so you need something that physically stops you.",
+     "src": [
+      [
+       "cfr29-1910-28",
+       "paragraph (b)(13)(i)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Draw the line": {
+   "src": [
+    [
+     "cfr29-1910-29",
+     "paragraph (d)(2)"
+    ]
+   ],
+   "deep": {
+    "title": "A line for your legs",
+    "say": "<p>You are looking at a belt, not at the edge. You take one step back, then another. The rope touches the back of your legs, and you stop.</p><p>That is all a warning line does. So it has to be where your legs will find it: not on the ground, not at your chest, and not hanging down to your knees between two posts.</p>",
+    "sum": {
+     "title": "Does the middle hang too low?",
+     "rows": [
+      [
+       "Rope at the post",
+       37.6,
+       "in",
+       "post"
+      ],
+      [
+       "It sags",
+       1.9,
+       "in",
+       "sag"
+      ]
+     ],
+     "eq": "post-sag",
+     "out": [
+      "Lowest point",
+      "in",
+      1
+     ],
+     "note": "34 is the least. Pull it tight if it drops below."
+    },
+    "job": "Put it up on the way in, from the middle of the roof outward, and take it down last. Close it on all sides. A line with a gap in it is a doorway to the edge.",
+    "rule": "OSHA: rope, wire, tape or chain. The lowest point is 34 to 39 inches up, sag included. It holds 200 pounds, and you can see it from 25 feet. For short, rare work it stands at least 6 feet from the edge, otherwise at least 15.",
+    "src": [
+     [
+      "cfr29-1910-29",
+      "paragraph (d)(2)"
+     ],
+     [
+      "cfr29-1910-21",
+      "on designated areas"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The wind blew a wrench bag outside the line. It lies 4 feet from the edge. What do you do?",
+     "a": [
+      "Get a rope and harness on first, or bring it back from inside with a pole",
+      "Step over the line, it will only take a second",
+      "Move the line out to 3 feet, then get it"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "A second is all it takes. Inside is the only safe place.",
+      "A line that close is not allowed, and it would not stop you."
+     ],
+     "why": "Outside the line you are back to the first rule: under 6 feet, something has to stop you from falling.",
+     "src": [
+      [
+       "cfr29-1910-29",
+       "paragraph (d)(1)(i)"
+      ],
+      [
+       "cfr29-1910-28",
+       "paragraph (b)(13)(i)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Three feet from the edge": {
+   "first": "<p>An <b>anchor</b> is a strong point your rope ties to. A <b>harness</b> is a set of straps you wear. Keep the rope shorter than the way to the edge.</p>",
+   "src": [
+    [
+     "cfr29-1910-21",
+     "on travel restraint"
+    ],
+    [
+     "cfr29-1910-140",
+     "paragraphs (c)(13), (c)(14) and (c)(18)"
+    ]
+   ],
+   "deep": {
+    "title": "Stop you, or catch you?",
+    "say": "<p>There are two ways to be on a rope. <b>Travel restraint</b> keeps you from ever getting to the edge. <b>Fall arrest</b> lets you fall and then catches you.</p><p>Catching is harder. You drop, the rope pulls tight, a shock absorber stretches, and you need clear air under you for all of it. On a 12 foot roof there may not be enough. And then somebody has to get you down, fast. A person hanging in a harness can pass out.</p>",
+    "tags": {
+     "anchor": "Made to hold a person"
+    },
+    "sum": {
+     "title": "How much edge is left?",
+     "rows": [
+      [
+       "Anchor to edge",
+       "edge",
+       "ft",
+       "edge"
+      ],
+      [
+       "Rope",
+       "rope",
+       "ft",
+       "rope"
+      ]
+     ],
+     "eq": "edge-rope",
+     "out": [
+      "You stop short of the edge by",
+      "ft",
+      1
+     ],
+     "note": "You can lean and stretch, so do not cut it close."
+    },
+    "job": "Set the rope at the anchor, before you walk toward the edge. Then walk out slowly until it goes tight, and see where you are. Work with the hook on your back, between the shoulder blades.",
+    "rule": "OSHA: a travel restraint rope holds 5,000 pounds. So does the anchor, for each person on it, unless a qualified person designed it another way. Look over the whole set before the first use of each shift. Anyone who might fall and hang needs a rescue plan.",
+    "src": [
+     [
+      "cfr29-1910-21",
+      "on travel restraint"
+     ],
+     [
+      "cfr29-1910-140",
+      "paragraphs (c)(13), (c)(14), (c)(18), (c)(21) and (c)(22)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "There is no anchor on this roof. A thick gas pipe runs right where you need one. Can you hook on to it?",
+     "a": [
+      "Yes, if it is steel",
+      "Yes, for travel restraint only",
+      "No. Find a real anchor or do the job another way."
+     ],
+     "c": 2,
+     "not": [
+      "Steel or not, nobody ever tested that pipe with a person on it.",
+      "The strength rule is there for travel restraint, too.",
+      ""
+     ],
+     "why": "An anchor is something that somebody has worked out or tested for holding a person. If there is none, bring in a rail, a lift or a portable anchor made for that roof.",
+     "src": [
+      [
+       "cfr29-1910-140",
+       "paragraph (c)(13)"
+      ]
+     ]
+    }
+   ]
+  },
+  "What could land on somebody?": {
+   "src": [
+    [
+     "cfr29-1910-28",
+     "paragraph (c)"
+    ]
+   ],
+   "deep": {
+    "title": "A wrench has no brakes",
+    "say": "<p>From 12 feet up, a wrench needs less than one second to reach the ground. By then it is going about 19 miles an hour. No one looks up in time.</p><p>It also does not have to be a wrench. Panel screws, a cut piece of metal and a sheet of cardboard in the wind all go the same way.</p>",
+    "tags": {
+     "toolBag": "One kick away"
+    },
+    "sum": {
+     "title": "How fast is it when it lands?",
+     "rows": [
+      [
+       "It falls",
+       12,
+       "ft",
+       "h"
+      ]
+     ],
+     "eq": "sqrt(2*32.2*h)*0.68",
+     "out": [
+      "At the ground",
+      "mph",
+      0
+     ],
+     "note": "Worked out without air drag. 0.68 turns feet per second into miles per hour."
+    },
+    "job": "Panel off? Lay it flat, away from the edge, with something heavy on it. Screws go in a cup or on a magnet. In wind, tie small tools to your belt.",
+    "rule": "OSHA: where something could fall on people, they wear hard hats. On top of that you stop it at the edge, put a roof over the walk, or block off the ground below. And you keep things away from the edge.",
+    "src": [
+     [
+      "cfr29-1910-28",
+      "paragraph (c)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Next visit, a heavy panel has to come off right above the front door. The bakery wants to keep that door open. What now?",
+     "a": [
+      "Put a “Watch out” sign on the door",
+      "Work fast while nobody is coming",
+      "Use another door for the customers, and block off the walk below you"
+     ],
+     "c": 2,
+     "not": [
+      "People read signs after they walk under them.",
+      "You cannot watch the panel and the door.",
+      ""
+     ],
+     "why": "Move the people, not the risk. A helper on the ground can hold them back for the few minutes when the panel is loose.",
+     "src": [
+      [
+       "cfr29-1910-28",
+       "paragraph (c)(3)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The way down": {
+   "src": [
+    [
+     "cfr29-1910-23",
+     "paragraph (b)(11)"
+    ],
+    [
+     "cfr29-1910-30",
+     "paragraph (a)"
+    ]
+   ],
+   "deep": {
+    "title": "Before you leave a roof",
+    "say": "<p>Going down is the last thing you do, and you are tired. So make it the easy part. Everything that has to come down goes on the rope first, so your hands are free.</p><p>Then look back once. Panels on, screws in, no tools left, drain clear, hatch shut, guard on the skylight. The next person up here may not know this roof.</p>",
+    "tags": {
+     "ladderRails": "Hold both sides"
+    },
+    "job": "Untie the strap last, with somebody holding the ladder at the bottom. Lay the ladder down as soon as you are off it. A ladder left standing gets climbed by a child or blown over.",
+    "rule": "OSHA: face the ladder on the way down, too. And before anyone works near a fall like this, a qualified person has to train them on that job, with that gear. This page is not that training.",
+    "src": [
+     [
+      "cfr29-1910-23",
+      "paragraph (b)(11)"
+     ],
+     [
+      "cfr29-1910-30",
+      "paragraphs (a)(1) to (a)(3)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You finished this whole lesson. On Monday your boss hands you a harness you have never worn. What do you say?",
+     "a": [
+      "“Show me how, and check me before I go up.”",
+      "“I know how, I did it on the computer.”",
+      "“I will watch the others and copy them.”"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "You know what to look for. You have not put on this harness.",
+      "They may be doing it wrong, too."
+     ],
+     "why": "A qualified person has to train you on that gear before you are near the edge: putting it on, hooking it up, checking it. Asking for it is your right.",
+     "src": [
+      [
+       "cfr29-1910-30",
+       "paragraph (a)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "goal": "get up to a flat roof, work near its edge and its skylights, and get back down, with the right protection at every step.",
+  "own": "Before you work near an edge, a qualified person has to train you on that roof and that gear.",
+  "src": [
+   [
+    "otp-gi-2024",
+    "on the 10-hour topics"
+   ]
+  ],
+  "body": "<p class=\"lede\">People do not fall off roofs because they forgot that roofs are high. They fall because they were looking at the job.</p><h2>Before you climb</h2><ul class=\"plain\"><li>Look up. You and your ladder stay at least 10 feet from a power line.</li><li>Look the ladder over: feet, rails, rungs, locks. Bent or cracked, it gets a tag and is gone.</li><li>Firm, level ground. Never a box.</li><li>One foot out for every four feet up.</li><li>Rails at least 3 feet past the roof, and the top strapped.</li><li>Face the ladder and hold on. Tools come up on a rope.</li></ul><h2>On a flat roof, distance decides</h2><table><thead><tr><th>You are this far from the edge</th><th>Short job, once in a while</th><th>Long or frequent job</th></tr></thead><tbody><tr><td>Under 6 feet</td><td>Rail, net or rope</td><td>Rail, net or rope</td></tr><tr><td>6 to 15 feet</td><td>The same, or a warning line at 6 feet or more</td><td>Rail, net or rope</td></tr><tr><td>15 feet or more</td><td>A firm rule: nobody goes closer</td><td>Rail, net or rope, or a warning line at 15 feet or more</td></tr></tbody></table><p>This is for roofs that are flat or nearly flat. A steep roof has its own rules.</p><h2>Holes and falling tools</h2><p>A skylight is a hole. It needs a cover, a rail, or you on a rope. Tools stay back from the edge, and nobody walks below the work.</p><aside class=\"worked\"><h3>Worked example: the exhaust fan</h3><p>The fan is 3 feet from the edge. The anchor is 12 feet from the edge.</p><ol><li>3 feet is under 6, so a warning line is not enough</li><li>The fan is 12 − 3 = 9 feet from the anchor</li><li>A 9 foot rope reaches the fan and stops 3 feet short of the edge</li></ol><p>You can work there, and you <b>cannot fall</b>.</p></aside><h2>Where this fits in the OSHA 10</h2><p>The 10-hour general industry class has six required topics. This lesson belongs to the second one. Your trainer picks at least two more from a list that has confined spaces, lockout, machine guarding, forklifts and others on it.</p>",
+  "quiz": [
+   {
+    "q": "You need to get onto a roof 16 feet up. How far from the wall do the feet of the ladder go?",
+    "a": [
+     "2 feet",
+     "4 feet",
+     "8 feet"
+    ],
+    "c": 1,
+    "why": "16 divided by 4 is 4 feet."
+   },
+   {
+    "q": "You will change one filter, 9 feet from the edge of a flat roof. It takes 20 minutes, once a year. What is the least that OSHA accepts?",
+    "a": [
+     "Nothing",
+     "A warning line around the work",
+     "A net under the whole edge"
+    ],
+    "c": 1,
+    "why": "Between 6 and 15 feet, short and rare work may be done inside a warning line."
+   },
+   {
+    "q": "Which of these is a hole in the roof?",
+    "a": [
+     "A skylight with a clear plastic dome",
+     "A steel hatch, shut and locked",
+     "A drain with a strainer, one inch wide"
+    ],
+    "c": 0,
+    "why": "A skylight counts, as OSHA says by name. A hole starts at 2 inches across."
+   }
+  ],
+  "skill": [
+   "saf-07",
+   "Climb a ladder, work on a roof, work alone and lift without getting hurt"
+  ]
+ }
+}

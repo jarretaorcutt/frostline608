@@ -3,6 +3,7 @@
  "title": "The refrigeration cycle",
  "stops": {
   "A machine that moves heat": {
+   "first": "<p>A cooling system does not destroy heat. It <b>carries</b> heat to another place, like a bucket carries water.</p><p>A special fluid called <b>refrigerant</b> picks up heat indoors. Then it flows through pipes and lets the heat go elsewhere.</p>",
    "skill": "cyc-01",
    "src": [
     [
@@ -97,6 +98,7 @@
    ]
   },
   "Find the pump": {
+   "first": "<p>The <b>compressor</b> is a pump. It squeezes the refrigerant and pushes it around the loop. It sits low inside the outdoor unit. It looks like a black steel can with pipes on it.</p>",
    "skill": "cyc-02",
    "src": [
     [
@@ -213,6 +215,7 @@
    ]
   },
   "The hottest pipe": {
+   "first": "<p><b>Vapor</b> means a gas, like steam from a pot. <b>Discharge</b> means push out.</p><p>The discharge line is the pipe where the compressor pushes refrigerant out. Think about what the compressor did to it on the way through.</p>",
    "skill": "cyc-02",
    "src": [
     [
@@ -354,6 +357,7 @@
    ]
   },
   "A hotter day": {
+   "first": "<p><b>Head pressure</b> is the high pressure the compressor pushes out. It is measured in <b>psig</b>, the unit on a pressure gauge.</p><p>The <b>condenser</b> is the outdoor coil. There the refrigerant gives off heat.</p>",
    "skill": "cyc-03",
    "src": [
     [
@@ -640,6 +644,7 @@
    ]
   },
   "The big drop": {
+   "first": "<p>The <b>metering device</b> is a tiny opening. Past it, the pressure is much lower.</p><p>Lower pressure means liquid boils at a colder temperature. So some of it boils right away. Boiling takes heat, and here it takes it from the liquid itself.</p>",
    "skill": "cyc-04",
    "src": [
     [

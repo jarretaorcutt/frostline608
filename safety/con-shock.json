@@ -1,0 +1,1076 @@
+{
+ "sources": {
+  "cfr29-1926-32": {
+   "title": "29 CFR 1926.32: Definitions",
+   "short": "29 CFR 1926.32",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.32",
+   "opened": "2026-12-27",
+   "note": "What a competent person is"
+  },
+  "cfr29-1926-404": {
+   "title": "29 CFR 1926.404: Wiring design and protection",
+   "short": "29 CFR 1926.404",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.404",
+   "opened": "2026-12-27",
+   "note": "GFCIs on building sites, or a written program of cord tests"
+  },
+  "cfr29-1926-405": {
+   "title": "29 CFR 1926.405: Wiring methods, components, and equipment for general use",
+   "short": "29 CFR 1926.405",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.405",
+   "opened": "2026-12-27",
+   "note": "Temporary wiring and extension cords"
+  },
+  "cfr29-1926-416": {
+   "title": "29 CFR 1926.416: General requirements",
+   "short": "29 CFR 1926.416",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.416",
+   "opened": "2026-12-27",
+   "note": "Finding live lines before work, warning signs, gloves, cords"
+  },
+  "cfr29-1926-417": {
+   "title": "29 CFR 1926.417: Lockout and tagging of circuits",
+   "short": "29 CFR 1926.417",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.417",
+   "opened": "2026-12-27",
+   "note": "Shut off, unable to come on, tagged"
+  },
+  "cfr29-1926-451": {
+   "title": "29 CFR 1926.451: General requirements (scaffolds)",
+   "short": "29 CFR 1926.451",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.451",
+   "opened": "2026-12-27",
+   "note": "How far a scaffold stays from a power line"
+  },
+  "cfr29-1926-651": {
+   "title": "29 CFR 1926.651: Specific excavation requirements",
+   "short": "29 CFR 1926.651",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.651",
+   "opened": "2026-12-27",
+   "note": "Finding buried lines before digging"
+  },
+  "cfr29-1926-1053": {
+   "title": "29 CFR 1926.1053: Ladders",
+   "short": "29 CFR 1926.1053",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1053",
+   "opened": "2026-12-27",
+   "note": "Side rails that do not carry current, and no thick paint on wood"
+  },
+  "cfr29-1926-1400": {
+   "title": "29 CFR 1926.1400: Scope (cranes and derricks)",
+   "short": "29 CFR 1926.1400",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1400",
+   "opened": "2026-12-27",
+   "note": "Which machines the crane rules cover"
+  },
+  "cfr29-1926-1408": {
+   "title": "29 CFR 1926.1408: Power line safety (up to 350 kV): equipment operations",
+   "short": "29 CFR 1926.1408",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1408",
+   "opened": "2026-12-27",
+   "note": "20 feet, Table A, and what to do after contact"
+  },
+  "osha-efour-2011": {
+   "title": "Construction Focus Four: Electrocution Hazards, Instructor Guide",
+   "short": "OSHA Focus Four guide: electrocution",
+   "by": "U.S. Department of Labor, OSHA, Directorate of Training and Education",
+   "year": 2011,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/electr_ig.pdf",
+   "opened": "2026-12-27",
+   "note": "Testing a GFCI, line covers, ladders, and digging by hand near a cable"
+  },
+  "osha-3433": {
+   "title": "Small Entity Compliance Guide for the Final Rule for Cranes and Derricks in Construction (OSHA 3433)",
+   "short": "OSHA 3433",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2014,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/publications/OSHA3433.pdf",
+   "opened": "2026-12-27",
+   "note": "Why the operator is safer in the seat"
+  },
+  "lohp-electrical-2018": {
+   "title": "Electrical Hazards for Non-Electricians: Train-the-Trainer Course Binder",
+   "short": "Electrical Hazards for Non-Electricians",
+   "by": "Labor Occupational Health Program, University of California, Berkeley, under an OSHA grant",
+   "year": 2018,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/2020-11/Train-the-Trainer_Electrical_binder-English.pdf",
+   "opened": "2026-12-27",
+   "note": "How far to stay back from a live machine, and how to get off one. OSHA paid for it, but it is not an OSHA rule"
+  },
+  "osha-etool-gfci": {
+   "title": "Construction eTool: Ground-Fault Circuit Interrupters",
+   "short": "OSHA Construction eTool: GFCIs",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.osha.gov/etools/construction/electrical-incidents/ground-fault-circuit-interrupters",
+   "opened": "2026-12-27",
+   "note": "What a GFCI cannot protect you from. The page shows no date"
+  },
+  "nrs-455": {
+   "title": "Nevada Revised Statutes, chapter 455: Excavations and Demolitions",
+   "short": "NRS chapter 455",
+   "by": "State of Nevada",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.leg.state.nv.us/nrs/nrs-455.html",
+   "opened": "2026-12-27",
+   "note": "Nevada’s own rules for calling before you dig. The year is the year the page was opened"
+  },
+  "usa-north-811": {
+   "title": "USA North 811: before you dig",
+   "short": "USA North 811",
+   "by": "Underground Service Alert of Northern California and Nevada",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://usanorth811.org/professional-excavator",
+   "opened": "2026-12-27",
+   "note": "The colors of the marks. The page shows no date"
+  },
+  "usa-north-diy": {
+   "title": "USA North 811: do-it-yourselfers",
+   "short": "USA North 811, home page for small jobs",
+   "by": "Underground Service Alert of Northern California and Nevada",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://usanorth811.org/diyers",
+   "opened": "2026-12-27",
+   "note": "811 is free, and hand tools near the marks. The page shows no date"
+  },
+  "otp-con-2024": {
+   "title": "OSHA Outreach Training Program, Construction Industry Procedures",
+   "short": "OSHA outreach procedures, construction",
+   "by": "U.S. Department of Labor, OSHA, Directorate of Training and Education",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://aotc.sph.rutgers.edu/documents/OTP_Construction_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "What the 10-hour class has to cover. This copy is on the site of Rutgers University"
+  }
+ },
+ "stops": {
+  "Look up, then look down": {
+   "first": "<p>Power can be above you, beside you, or under you. Look for wires on tall poles and boxes with cords. A <b>generator</b> is an engine that makes power. Paint marks on dirt can show a buried line.</p>",
+   "src": [
+    [
+     "cfr29-1926-416",
+     "paragraph (a)(3)"
+    ]
+   ],
+   "deep": {
+    "title": "What moved since yesterday?",
+    "say": "<p>The wires stay where they are. Your site does not. A pile of dirt grows, and now a truck on top of it is closer to the line. A second floor goes up, and so does the person on it.</p><p>The generator may stand in a new place every morning. A wall that was open last week is closed, and there is a live cable inside. So one look on the first day is not enough. Look again <b>when the work moves, when a machine comes in, and when a floor goes up</b>.</p>",
+    "job": "Nothing gets stored under a power line: no pipe, no lumber, no trusses. Whoever comes to pick it up will lift it, and up is where the wires are.",
+    "rule": "OSHA wants your employer to know about live lines before the work begins, to keep warning signs up, and to tell you what protects you. That goes for lines you cannot see, too.",
+    "src": [
+     [
+      "cfr29-1926-416",
+      "paragraph (a)(3)"
+     ],
+     [
+      "osha-efour-2011",
+      "page 14, on storing materials under lines"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You start at 7. Nobody has said a word about power lines, and you see wires along the back fence. What do you do?",
+     "a": [
+      "Start on the far side and stay away from the fence",
+      "Ask who checked them, before you unload",
+      "Guess the height, and work under it"
+     ],
+     "c": 1,
+     "not": [
+      "There may be a buried line on the far side. Nobody has told you.",
+      "",
+      "Wires look higher than they are, and they hang lower in the middle."
+     ],
+     "why": "Telling you is part of the job of your employer. One question before work costs a minute. It may also be the first time somebody thinks about it.",
+     "src": [
+      [
+       "cfr29-1926-416",
+       "paragraph (a)(3)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Is that line dead?": {
+   "first": "<p>A <b>live</b> wire has power in it. A <b>dead</b> one does not. Looking cannot tell you which. Only the line's owner can turn it off for sure. Then <b>ground cables</b>, thick wires to the earth, must be in sight.</p>",
+   "src": [
+    [
+     "cfr29-1926-1408",
+     "paragraphs (e), (g)(1)(ii) and (g)(1)(iii)"
+    ],
+    [
+     "osha-efour-2011",
+     "page 6, on covered lines"
+    ]
+   ],
+   "deep": {
+    "title": "Two things, not one",
+    "say": "<p>“It is off” is one half. The other half is <b>grounded</b>, and you must be able to see it. The power company clamps cables from the wires to the earth, right there at your site.</p><p>Why bother, if it is off? Because somebody far away can close a switch by mistake. Or a home generator can push power back up the line. With the ground cables on, that power goes into the earth. It does not wait on the wire for you.</p>",
+    "job": "The word has to come from the company that owns the line. Not from a neighbor, not from the driver, and not from a tester that somebody found in the truck.",
+    "rule": "This rule is written for cranes and machines that lift loads. For every other job on a site, OSHA says: do not work near enough to touch a live circuit, unless it is shut off and grounded, or covered with insulation that protects you.",
+    "src": [
+     [
+      "cfr29-1926-1408",
+      "paragraphs (a)(2)(i) and (e)"
+     ],
+     [
+      "cfr29-1926-416",
+      "paragraph (a)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The power company says the line will be shut off at 9. It is 9:20, and nobody from the company is here. Is it safe?",
+     "a": [
+      "Yes, 20 minutes is plenty",
+      "Yes, if the wires do not hum",
+      "No, not until they confirm it and it is grounded here"
+     ],
+     "c": 2,
+     "not": [
+      "Crews run late, and plans change.",
+      "A live wire can be silent.",
+      ""
+     ],
+     "why": "A plan is not proof. Wait for their word, and look for the ground cables.",
+     "src": [
+      [
+       "cfr29-1926-1408",
+       "paragraph (e)"
+      ]
+     ]
+    }
+   ]
+  },
+  "How far does the crane stay?": {
+   "first": "<p><b>Volts</b> tell how hard electricity pushes. <b>OSHA</b> makes work safety rules. Are the line's volts unknown? Plan to keep a crane <b>20 feet</b> away. That is about two floors of a building.</p>",
+   "src": [
+    [
+     "cfr29-1926-1408",
+     "paragraphs (a)(2) and (b), and Table A"
+    ]
+   ],
+   "deep": {
+    "title": "More volts, more feet",
+    "say": "<p>The more volts, the farther power can jump through air. You do not have to touch the wire. That is why the table goes up in steps.</p><p>Which machines is it for? For machines that can lift a load on a hook, lower it, and move it sideways. A boom lift that carries people is <b>not</b> on that list, and an excavator is not either. Their rules do not give you this table. The line does not know that. So 10 feet is a sound least distance for them too, and more is better.</p>",
+    "chart": {
+     "title": "Table A: how close a crane may get",
+     "x": [
+      "Line",
+      "kV",
+      0,
+      1000
+     ],
+     "y": [
+      "Stay away",
+      "ft",
+      0,
+      50
+     ],
+     "lines": [
+      {
+       "name": "Table A",
+       "pts": [
+        [
+         0,
+         10
+        ],
+        [
+         50,
+         10
+        ],
+        [
+         50,
+         15
+        ],
+        [
+         200,
+         15
+        ],
+        [
+         200,
+         20
+        ],
+        [
+         350,
+         20
+        ],
+        [
+         350,
+         25
+        ],
+        [
+         500,
+         25
+        ],
+        [
+         500,
+         35
+        ],
+        [
+         750,
+         35
+        ],
+        [
+         750,
+         45
+        ],
+        [
+         1000,
+         45
+        ]
+       ]
+      }
+     ],
+     "dot": [
+      12,
+      10
+     ],
+     "dotName": "This line, 12 kV",
+     "note": "1 kV is 1,000 volts. Above 1,000 kV, the owner of the line or an engineer sets the distance."
+    },
+    "job": "If you guide the load with a rope, that rope must not carry current. Never use wire or chain near a line.",
+    "rule": "To go by the table, the crew needs a meeting before the lift, a raised line with flags or a person who only watches, and one more thing, like an alarm or a second watcher. The power company has two working days to tell your boss the volts.",
+    "src": [
+     [
+      "cfr29-1926-1408",
+      "paragraphs (b) and (c), and Table A"
+     ],
+     [
+      "cfr29-1926-1400",
+      "paragraphs (a), (c)(2) and (c)(5)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You are in a boom lift, putting up gutters. The crane rules do not cover your lift. What does that mean for you?",
+     "a": [
+      "The 10 feet are only for cranes",
+      "I may go close if I wear gloves",
+      "I still may not work close enough to touch the line"
+     ],
+     "c": 2,
+     "not": [
+      "The rule for cranes ends there. The danger does not.",
+      "Work gloves are not made for a power line.",
+      ""
+     ],
+     "why": "A different rule covers you: nobody works where they could touch a live line, unless it is shut off and grounded, or guarded. Keep at least 10 feet, as crane crews do.",
+     "src": [
+      [
+       "cfr29-1926-416",
+       "paragraph (a)(1)"
+      ],
+      [
+       "cfr29-1926-1400",
+       "paragraph (c)(5)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Three ladders": {
+   "first": "<p>Electricity runs easily through metal. It hardly passes through <b>fiberglass</b>. That is a tough plastic, often yellow or orange. Check the <b>side rails</b>, the two long pieces that hold the steps.</p>",
+   "src": [
+    [
+     "cfr29-1926-1053",
+     "paragraphs (a)(12) and (b)(12)"
+    ]
+   ],
+   "deep": {
+    "title": "It is not only ladders",
+    "say": "<p>Think of all the long things on a site. Conduit, copper tube, gutters, a duct, a level, a concrete float on a long pole. You carry them on your shoulder, and you swing the end up to get around a corner. That is the moment.</p><p>In one case in OSHA’s training guide, two workers were moving an aluminum ladder. It touched the wires over their heads.</p><p>So look at the way before you lift. <b>Low, flat, and with a second person</b> on the other end.</p>",
+    "sum": {
+     "title": "How high does it reach?",
+     "rows": [
+      [
+       "The wire hangs at",
+       22,
+       "ft",
+       "w"
+      ],
+      [
+       "Your pipe is",
+       20,
+       "ft",
+       "p"
+      ],
+      [
+       "You hold it off the ground by",
+       3,
+       "ft",
+       "h"
+      ]
+     ],
+     "eq": "w-p-h",
+     "out": [
+      "Left to the wire",
+      "ft",
+      0
+     ],
+     "note": "Say you stand the pipe up. Less than zero means it is already in the wire."
+    },
+    "job": "Fiberglass has to be clean. Mud, wet paint and rain can carry current. Wipe the rails, and look for cracks while you do it.",
+    "rule": "OSHA: rails that do not carry current, wherever you or the ladder could touch live parts. Wood ladders may not have a coat that hides their faults, except for labels on one side of a rail.",
+    "src": [
+     [
+      "cfr29-1926-1053",
+      "paragraphs (a)(12) and (b)(12)"
+     ],
+     [
+      "osha-efour-2011",
+      "pages 4 and 14"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You have a fiberglass ladder. Now you want to set it up right under the wires. Is that all right?",
+     "a": [
+      "Yes, fiberglass does not carry current",
+      "No, you and your tools still do",
+      "Yes, if it is a dry day"
+     ],
+     "c": 1,
+     "not": [
+      "The rails may not. The person on top does.",
+      "",
+      "Dry is better, but the person on top is the problem, and the weather does not change that."
+     ],
+     "why": "The ladder keeps current from going down through its rails. It does not keep you away from the wire. Stay at least 10 feet away.",
+     "src": [
+      [
+       "cfr29-1926-416",
+       "paragraph (a)(1)"
+      ],
+      [
+       "cfr29-1926-1053",
+       "paragraph (b)(12)"
+      ]
+     ]
+    }
+   ]
+  },
+  "A place for the scaffold": {
+   "first": "<p>A <b>scaffold</b> is a raised work floor on a frame. Steel carries electricity. A <b>bare</b> wire has no cover. Bare lines under 50,000 volts need space. Keep metal scaffolds 10 feet away.</p>",
+   "src": [
+    [
+     "cfr29-1926-451",
+     "paragraph (f)(6)"
+    ]
+   ],
+   "deep": {
+    "title": "It is the whole scaffold, all day",
+    "say": "<p>Measure from the part that is nearest: the top rail, a pole that sticks out, a person’s arm with a tool. Then think about what will be on the planks later. A sheet of metal siding is 10 feet long or more, and it gets turned around up there.</p><p>And a scaffold moves. When it is rolled or built higher, the distance is new. Measure again <b>every time</b>.</p>",
+    "sum": {
+     "title": "When the line has more volts",
+     "rows": [
+      [
+       "The line carries",
+       100,
+       "kV",
+       "k"
+      ],
+      [
+       "Start with",
+       10,
+       "ft",
+       "b"
+      ]
+     ],
+     "eq": "b+0.4*(k-50)/12",
+     "out": [
+      "Stay away",
+      "ft",
+      1
+     ],
+     "note": "0.4 inch more for each 1,000 volts (1 kV) above 50,000. For lines above 50 kV only."
+    },
+    "job": "If the work has to happen closer, the power company is called first. It shuts the line off, moves it, or covers it. Only then does the scaffold go there.",
+    "rule": "OSHA: 10 feet for bare lines under 50,000 volts, and for insulated ones from 300 volts up. Insulated lines under 300 volts: 3 feet. Over 50,000 volts, it is more than 10 feet.",
+    "src": [
+     [
+      "cfr29-1926-451",
+      "paragraph (f)(6)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The scaffold stands 12 feet from a bare line. You need to turn a 10 foot piece of metal siding on the top plank. What is wrong with that?",
+     "a": [
+      "Nothing, 12 is more than 10",
+      "The siding counts, and its end can get too close",
+      "The siding is too heavy for the planks"
+     ],
+     "c": 1,
+     "not": [
+      "12 feet is where the scaffold stands. The siding goes farther.",
+      "",
+      "It may be, but that is not what the wire cares about."
+     ],
+     "why": "Whatever carries current and is handled on the scaffold has to keep the distance as well. Hand it up another way, or have the line shut off.",
+     "src": [
+      [
+       "cfr29-1926-451",
+       "paragraph (f)(6)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The boom is on the wire": {
+   "first": "<p>A <b>boom</b> is the long arm of a crane. Electricity hurts when it passes through your body to the ground. Touching a powered machine and the earth together makes that path. Only fire or deadly danger is worth leaving.</p>",
+   "src": [
+    [
+     "cfr29-1926-1408",
+     "paragraph (g)(1)(i)"
+    ],
+    [
+     "osha-3433",
+     "page 29"
+    ],
+    [
+     "lohp-electrical-2018",
+     "page 69 of the file"
+    ]
+   ],
+   "deep": {
+    "title": "If you must get out",
+    "say": "<p>Fire on the machine? Then you cannot stay. <b>Jump clear</b>. Do not climb down. Nobody may touch the machine and the ground at the same time.</p><p>Land with both feet together, and keep them together. Then shuffle, or hop, until you are far away. Why not run? The ground has more voltage near the crane and less farther out. A long step puts one foot in more and one foot in less, and current goes up one leg and down the other.</p>",
+    "sum": {
+     "title": "How far is 35 feet?",
+     "rows": [
+      [
+       "Stay away",
+       35,
+       "ft",
+       "d"
+      ],
+      [
+       "One of your steps",
+       2.5,
+       "ft",
+       "s"
+      ]
+     ],
+     "eq": "d/s",
+     "out": [
+      "Back up at least",
+      "steps",
+      0
+     ],
+     "note": "Measure your own step once. Then you can judge the distance anywhere."
+    },
+    "job": "Before a lift near a line, ask the crew: who calls 911, who calls the power company, and what is its number? It is too late to look for it when the boom is on the wire.",
+    "rule": "OSHA wants the operator and the crew trained for this before they work near a line: stay in the cab, how to leave it if you must, the live ground, and hands off the crane and the load.",
+    "src": [
+     [
+      "cfr29-1926-1408",
+      "paragraph (g)(1)(i)"
+     ],
+     [
+      "lohp-electrical-2018",
+      "page 69 of the file"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The boom has come off the wire by itself. No sparks, no sound. A helper wants to go and check on the operator. What do you say?",
+     "a": [
+      "Wait. The power company has to say it is safe",
+      "Go, but do not touch the tires",
+      "Go, it is over when the sparks stop"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "The ground around the tires can be live too.",
+      "The line can come back on, all by itself. Quiet does not mean dead."
+     ],
+     "why": "Every line counts as live until its owner says it is dead and you can see the ground cables. Talk to the operator from far away.",
+     "src": [
+      [
+       "cfr29-1926-1408",
+       "paragraphs (e) and (g)(1)"
+      ],
+      [
+       "lohp-electrical-2018",
+       "page 69 of the file"
+      ]
+     ]
+    }
+   ]
+  },
+  "Outlets on a post": {
+   "first": "<p>An <b>outlet</b> is where you plug in. A <b>GFCI</b> cuts power that leaks the wrong way. Built into an outlet, it shows two buttons: TEST and RESET.</p>",
+   "src": [
+    [
+     "cfr29-1926-404",
+     "paragraph (b)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "Bring your own",
+    "say": "<p>Sites change hands every week. The outlet that was fine on Monday may have been swapped by Thursday. So keep a <b>portable GFCI</b> with your tools: a short cord with the two buttons on it.</p><p>It goes at the outlet, first in line. Then your cord and your tool are both behind it.</p><p>And the finished outlets in a new house? If the wall outlets are there for good, this rule does not name them. A bench saw on a wet slab does not care. Use the portable one there too.</p>",
+    "job": "Your cord should have three wires inside, and be made for hard use. Look for letters like S, SO, ST, SJ or SJO printed on its jacket.",
+    "rule": "OSHA leaves out one thing: a small two-wire generator, 5,000 watts or less, whose wires are kept apart from its frame. All other 120 volt, 15 and 20 amp site outlets are in, or the cord program covers them.",
+    "src": [
+     [
+      "cfr29-1926-404",
+      "paragraph (b)(1)(ii)"
+     ],
+     [
+      "cfr29-1926-405",
+      "paragraph (a)(2)(ii)(J)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You plug a drill into the big generator on this site, 7,000 watts. Its outlet is 120 volts, 20 amps. Does it need a GFCI?",
+     "a": [
+      "No, generators never do",
+      "Only if it rains",
+      "Yes, like the outlets on the post"
+     ],
+     "c": 2,
+     "not": [
+      "Only some small ones, of 5,000 watts or less, are left out.",
+      "The rule does not ask about the weather.",
+      ""
+     ],
+     "why": "The small-generator exception stops at 5,000 watts. This one makes 7,000. So its outlet needs a GFCI, or the written cord program.",
+     "src": [
+      [
+       "cfr29-1926-404",
+       "paragraph (b)(1)(ii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Press the button first": {
+   "src": [
+    [
+     "osha-efour-2011",
+     "page 16"
+    ],
+    [
+     "cfr29-1926-404",
+     "paragraph (b)(1)(ii)"
+    ]
+   ],
+   "deep": {
+    "title": "What it cannot do",
+    "say": "<p>A GFCI compares what goes out with what comes back. It shuts off when some of it gets lost through you to the ground.</p><p>But hold one wire in each hand, the hot one and the one that goes back, and <b>nothing is missing</b>. All of it comes back, through your chest. To the GFCI you look like a lamp.</p><p>It also cannot help you at an overhead line. That power does not come through your outlet at all. So the button is one layer. Good cords and good distance are the others.</p>",
+    "job": "If a GFCI trips while you work, do not just push RESET and go on. Unplug the tool, and look at the tool and the cord. It has told you that current was leaking.",
+    "rule": "OSHA’s rule says that the GFCI has to be there. How often to press the button is in its training guide: portable ones before each use, built-in ones once a month. The maker’s sheet may ask for more.",
+    "src": [
+     [
+      "osha-etool-gfci",
+      "on what a GFCI does not protect from"
+     ],
+     [
+      "osha-efour-2011",
+      "page 16"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You press TEST. The lamp stays on. The foreman says: “It still gives power, so use it.” What do you do?",
+     "a": [
+      "Use it, but only with the drill",
+      "Press RESET a few times, then use it",
+      "Take it out of use and get another one"
+     ],
+     "c": 2,
+     "not": [
+      "A drill in your hand is just what it should protect you from.",
+      "RESET turns it on. That was never the problem.",
+      ""
+     ],
+     "why": "Power is not the question. Shutting off is. This one did not, so right now it is only an outlet.",
+     "src": [
+      [
+       "osha-efour-2011",
+       "page 16"
+      ]
+     ]
+    }
+   ]
+  },
+  "The other way: test the cords": {
+   "first": "<p>Some sites test their cords on a schedule instead of using GFCIs. Every test is written down. Tests come before first use and after repairs or possible damage. They also come at least every <b>3 months</b>.</p>",
+   "src": [
+    [
+     "cfr29-1926-404",
+     "paragraph (b)(1)(iii)"
+    ],
+    [
+     "cfr29-1926-32",
+     "paragraph (f)"
+    ]
+   ],
+   "deep": {
+    "title": "What gets tested?",
+    "say": "<p>The ground wire, twice. First: does it run <b>all the way through</b>, with no break? Second: is it on the <b>right screw</b> in the plug and in the outlet end? A simple tester answers both.</p><p>Each cord that passes gets a mark. Colored tape is one way. The colors mean what the plan on your site says, and nothing else. There is no color code from OSHA. So ask what this month’s color is.</p>",
+    "sum": {
+     "title": "A year of cord tests",
+     "rows": [
+      [
+       "Cords on the site",
+       12,
+       "cords",
+       "n"
+      ],
+      [
+       "Months between tests",
+       3,
+       "months",
+       "m"
+      ]
+     ],
+     "eq": "n*12/m",
+     "out": [
+      "In a year",
+      "tests",
+      0
+     ],
+     "note": "And one more for each repair, and for each time a cord may have been damaged."
+    },
+    "job": "Your part comes every day before you plug in. Look at the cord and both ends: missing pins, cuts, crushed spots. A bad one is not used until it is repaired and tested.",
+    "rule": "OSHA: the plan is in writing on the site, and a competent person runs it. That is somebody who can see the dangers and has the power to fix them right away. Cords that stay put and cannot get hurt may wait 6 months.",
+    "src": [
+     [
+      "cfr29-1926-404",
+      "paragraph (b)(1)(iii)"
+     ],
+     [
+      "cfr29-1926-32",
+      "paragraph (f)"
+     ],
+     [
+      "osha-efour-2011",
+      "page 23"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The site has no GFCIs. You ask to see the written cord plan. “We don’t write it down, but we are careful.” What does OSHA say?",
+     "a": [
+      "Careful is enough on a small job",
+      "Then the outlets need GFCIs",
+      "Then you test your own cord once a year"
+     ],
+     "c": 1,
+     "not": [
+      "The rule does not have a size.",
+      "",
+      "Three months is the limit for most cords, and somebody has to be in charge of it."
+     ],
+     "why": "It is one or the other. Without the written plan, the tests and the records, the company may not leave out the GFCIs.",
+     "src": [
+      [
+       "cfr29-1926-404",
+       "paragraphs (b)(1)(i) and (b)(1)(iii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Five cords, one is right": {
+   "first": "<p>A cord's cover keeps the power inside. Staples, nails, wire, and closing doors can cut or pinch it. A worn cord is not used. Where people walk, a cord is moved aside or covered.</p>",
+   "src": [
+    [
+     "cfr29-1926-416",
+     "paragraph (e)"
+    ],
+    [
+     "cfr29-1926-405",
+     "paragraph (a)(2)(ii)(I)"
+    ]
+   ],
+   "deep": {
+    "title": "Who else walks here?",
+    "say": "<p>A cord can hurt someone without any shock. OSHA wants <b>walkways and work spaces kept clear</b> of cords, so nobody trips. A person with a sheet of drywall in both arms cannot see the floor.</p><p>Run the cord along the wall, or hang it high on hooks that do not cut. Think of your route first and the shortest line second.</p><p>And when the job is done, all of it comes down. Temporary wiring is not a gift for the next crew.</p>",
+    "job": "No tape on a worn spot. No twisted wires. If a cord is bad, cut off the plug before you throw it away, so nobody takes it home and uses it.",
+    "rule": "OSHA: temporary wiring is taken out as soon as the work is done, or the reason for it is gone. Cords keep away from sharp corners, and get protection where they go through a door.",
+    "src": [
+     [
+      "cfr29-1926-416",
+      "paragraph (b)(2)"
+     ],
+     [
+      "cfr29-1926-405",
+      "paragraphs (a)(2)(i) and (a)(2)(ii)(I)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You want to hang a cord over a doorway, out of the way of feet. Which of these can you use?",
+     "a": [
+      "A piece of bare tie wire",
+      "A plastic hook made for cords",
+      "A bent nail, with the point turned down"
+     ],
+     "c": 1,
+     "not": [
+      "OSHA says no to wire by name. It is thin, it cuts in, and it carries current.",
+      "",
+      "A nail is out, and bending it does not help."
+     ],
+     "why": "High up is a good idea. The thing that holds it must be smooth and wide, and must not carry current.",
+     "src": [
+      [
+       "cfr29-1926-416",
+       "paragraph (e)(2)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Before the bucket goes in": {
+   "first": "<p>Paint marks show where a buried line runs. A digger's <b>bucket</b>, its big scoop, can break that line. Within <b>3 feet</b> of a cable, people dig by hand. That is about one big step.</p>",
+   "src": [
+    [
+     "cfr29-1926-651",
+     "paragraph (b)"
+    ],
+    [
+     "cfr29-1926-416",
+     "paragraph (a)(2)"
+    ],
+    [
+     "osha-efour-2011",
+     "page 14"
+    ],
+    [
+     "usa-north-811",
+     "the color code"
+    ],
+    [
+     "usa-north-diy",
+     "on calling 811"
+    ]
+   ],
+   "deep": {
+    "title": "What the colors tell you",
+    "say": "<p>Red is electric. Yellow is gas or oil. Orange is phone and data. Blue is drinking water, green is sewer. White is where somebody wants to dig, and you paint that one yourself.</p><p>The marks show about <b>where</b> a line runs, not how deep it lies. And 811 calls the companies that own lines. A cable that the owner of the house put in for a shed may have no mark at all.</p>",
+    "sum": {
+     "title": "How much is dug by hand?",
+     "rows": [
+      [
+       "Each side of the mark",
+       3,
+       "ft",
+       "s"
+      ],
+      [
+       "Trench is wide",
+       1.5,
+       "ft",
+       "w"
+      ],
+      [
+       "Trench is deep",
+       3,
+       "ft",
+       "d"
+      ]
+     ],
+     "eq": "2*s*w*d/27",
+     "out": [
+      "By hand",
+      "cubic yards",
+      1
+     ],
+     "note": "That is a fair amount of dirt. Plan time for it, so that nobody is in a hurry."
+    },
+    "job": "In Nevada, call at least 2 working days before you dig, and not more than 28 calendar days. The law there counts 24 inches on each side of a line as its place.",
+    "rule": "OSHA: the companies are asked, and the spot is found, before the ground is opened. If they do not answer in 24 hours, or in the longer time your state gives them, work may go on with care and with a locator.",
+    "src": [
+     [
+      "cfr29-1926-651",
+      "paragraphs (b)(1) to (b)(3)"
+     ],
+     [
+      "nrs-455",
+      "sections 455.082 and 455.110"
+     ],
+     [
+      "usa-north-811",
+      "the color code"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "It rained all week, and the red paint is gone. You remember about where it was. What now?",
+     "a": [
+      "Dig where you think it was not",
+      "Paint it again from memory",
+      "Stop, and have it marked again"
+     ],
+     "c": 2,
+     "not": [
+      "“About” is not enough for a steel bucket.",
+      "Then the next person trusts paint that is only a guess.",
+      ""
+     ],
+     "why": "You need to know where the line is before you dig. Without marks, you do not. Another call is free.",
+     "src": [
+      [
+       "cfr29-1926-651",
+       "paragraphs (b)(1) and (b)(3)"
+      ],
+      [
+       "usa-north-diy",
+       "on calling 811"
+      ]
+     ]
+    }
+   ]
+  },
+  "Off, and it stays off": {
+   "first": "<p>A <b>breaker panel</b> is a box of power switches. A <b>generator</b> is an engine that makes power. A <b>tester</b> is a small tool. It shows if wires have power. Read each label.</p>",
+   "src": [
+    [
+     "cfr29-1926-417",
+     "paragraphs (b) and (c)"
+    ],
+    [
+     "cfr29-1926-416",
+     "paragraph (a)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "What else can feed it?",
+    "say": "<p>One switch off feels like done. So ask out loud: <b>what else can put power here?</b> A generator. A battery. Solar panels on the roof. A second panel in the garage. A cord that someone plugged into an outlet, so it feeds the wall from the other side.</p><p>A drawing helps, if it is up to date. The tester has the last word. Test it on something live first, then on the wire, then on the live thing again. Now you know that the tester works.</p>",
+    "job": "Is it not your trade? Then your part is small, and it matters. Leave tags and locks alone, and never turn on a breaker to see what it does.",
+    "rule": "OSHA’s rule for building sites: whatever is shut off cannot be switched on, and has a tag at every point where it could be. The tag says which equipment or circuit is worked on. The test is good practice. It is not in this rule.",
+    "src": [
+     [
+      "cfr29-1926-417",
+      "paragraphs (a), (b) and (c)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your saw is dead. In the panel, one breaker is off, with a tag: “Do not turn on. House wiring.” Nobody is around. What do you do?",
+     "a": [
+      "Leave it, and find the person on the tag",
+      "Turn it on for one short cut",
+      "Turn it on, and hang the tag on the door"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Somebody may have both hands on that wire right now.",
+      "A tag on the door does not stop the current."
+     ],
+     "why": "The tag stands in for a person you cannot see. Use another outlet, or wait.",
+     "src": [
+      [
+       "cfr29-1926-417",
+       "paragraphs (b) and (c)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "skill": [
+   "osha-12",
+   "Keep yourself, your ladder and your machine away from the power on a building site"
+  ],
+  "goal": "find the power on a building site, keep your distance from it, and use outlets and cords that will not hurt you.",
+  "own": "Only the power company can tell you that its line is dead, and only a qualified person works on the wiring.",
+  "body": "<p class=\"lede\">Power on a building site moves around. It is over your head, under your boots, and in a cord that somebody ran last night.</p><h2>Before you unload</h2><ul class=\"plain\"><li>Look up for wires, around for panels and generators, down for paint and flags.</li><li>Ask who checked, and when. Your employer has to find the live lines and tell you.</li><li>Every overhead line is live and bare, until its owner confirms that it is dead and you can see the ground cables.</li></ul><h2>Distances to remember</h2><table><thead><tr><th>What</th><th>Stay away</th></tr></thead><tbody><tr><td>Crane, when nobody knows the volts</td><td>20 feet</td></tr><tr><td>Crane, line up to 50,000 volts, with the extra steps</td><td>10 feet</td></tr><tr><td>Scaffold, bare line under 50,000 volts</td><td>10 feet</td></tr><tr><td>Scaffold, insulated line under 300 volts</td><td>3 feet</td></tr><tr><td>People, when a machine touches a line</td><td>35 feet or more (advice, not a rule)</td></tr></tbody></table><p>More volts need more feet. Your load, your pipe and your ladder count as well.</p><h2>Cords and outlets</h2><ul class=\"plain\"><li>Site outlets with 120 volts and 15 or 20 amps need a GFCI, or a written program of cord tests.</li><li>TEST, lamp out, RESET. Do that before each use of a portable one.</li><li>No staples, no nails, no wire to hold a cord. No worn cords. Nothing pinched in a door.</li></ul><h2>Digging and shutting off</h2><p>Call 811 first, and wait for the marks. Close to a mark, dig by hand. Before anyone works on a wire, every source is off, cannot come back on, and has a tag.</p><aside class=\"worked\"><h3>Worked example: roof boards by crane</h3><p>The crane can reach 34 feet. The nearest wire is 28 feet from its center. Nobody knows the volts.</p><ol><li>34 is more than 28, so the boom can touch the wire</li><li>The volts are not known, so the distance is 20 feet</li><li>28 − 20 = 8 feet. Toward the wire, nothing may reach more than 8 feet from the center</li></ol><p>So the crane sets up <b>farther away</b>, or the power company shuts the line off and grounds it.</p></aside><h2>Where this fits in the OSHA 10</h2><p>The 10-hour construction class spends time on the Focus Four: falls, being struck, being caught, and electrocution. This lesson is for the last one.</p>",
+  "quiz": [
+   {
+    "q": "A crane is going to work near a line. Nobody knows its voltage. What distance do you plan with?",
+    "a": [
+     "6 feet",
+     "10 feet",
+     "20 feet"
+    ],
+    "c": 2,
+    "why": "10 feet is only for a line that you know has 50,000 volts or less. Until then, it is 20."
+   },
+   {
+    "q": "You press TEST on a GFCI, and the lamp stays on. What does that tell you?",
+    "a": [
+     "It does not protect you",
+     "It works well",
+     "The lamp is broken"
+    ],
+    "c": 0,
+    "why": "TEST makes a small fault. A good GFCI shuts off, and the lamp goes out."
+   },
+   {
+    "q": "A machine touches a power line. The operator is fine, and there is no fire. Where is the operator safest?",
+    "a": [
+     "On the ground beside it",
+     "In the seat",
+     "On the step, ready to jump"
+    ],
+    "c": 1,
+    "why": "The danger is touching the machine and the ground at once. In the seat, that does not happen."
+   }
+  ],
+  "src": [
+   [
+    "otp-con-2024",
+    "on the 10-hour topics"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,1041 @@
+{
+ "sources": {
+  "cfr29-1910-1030": {
+   "title": "29 CFR 1910.1030: Bloodborne pathogens",
+   "short": "29 CFR 1910.1030",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1030",
+   "opened": "2026-12-27",
+   "note": "The whole rule: who is covered, the plan, gloves, sharps, cleaning, shots and what happens after contact"
+  },
+  "cfr29-1910-151": {
+   "title": "29 CFR 1910.151: Medical services and first aid",
+   "short": "29 CFR 1910.151",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.151",
+   "opened": "2026-12-27",
+   "note": "Trained first aiders and first aid supplies"
+  },
+  "cfr29-1904-8": {
+   "title": "29 CFR 1904.8: Recording criteria for needlestick and sharps injuries",
+   "short": "29 CFR 1904.8",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1904.8",
+   "opened": "2026-12-27",
+   "note": "Which sticks and cuts go on the injury log"
+  },
+  "cdc-gloves-2024": {
+   "title": "How to Remove Gloves (poster CS 254759-A)",
+   "short": "CDC, How to Remove Gloves",
+   "by": "Centers for Disease Control and Prevention (CDC)",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/ebola/media/pdfs/2024/05/poster-how-to-remove-gloves.pdf",
+   "opened": "2026-12-27",
+   "note": "The seven steps, with pictures"
+  },
+  "cdc-pinkbook-hepb": {
+   "title": "Epidemiology and Prevention of Vaccine-Preventable Diseases, Chapter 10: Hepatitis B",
+   "short": "CDC Pink Book, hepatitis B",
+   "by": "Centers for Disease Control and Prevention (CDC)",
+   "year": 2021,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-10-hepatitis-b.html",
+   "opened": "2026-12-27",
+   "note": "How long the virus lasts on a surface, and how the shots work"
+  },
+  "cdc-pep": {
+   "title": "Preventing HIV with PEP",
+   "short": "CDC on PEP",
+   "by": "Centers for Disease Control and Prevention (CDC)",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/hiv/prevention/pep.html",
+   "opened": "2026-12-27",
+   "note": "The 72 hours after contact"
+  },
+  "cdc-mmwr-5011": {
+   "title": "Updated U.S. Public Health Service Guidelines for the Management of Occupational Exposures to HBV, HCV, and HIV. MMWR 50 (RR-11)",
+   "short": "CDC, MMWR 50 (RR-11)",
+   "by": "Centers for Disease Control and Prevention (CDC)",
+   "year": 2001,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5011a1.htm",
+   "opened": "2026-12-27",
+   "note": "How often one stick passes a virus on"
+  },
+  "niosh-bbp": {
+   "title": "Bloodborne Infectious Disease Risk Factors",
+   "short": "NIOSH on bloodborne diseases",
+   "by": "National Institute for Occupational Safety and Health (NIOSH)",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/niosh/healthcare/risk-factors/bloodborne-infectious-diseases.html",
+   "opened": "2026-12-27",
+   "note": "First aid after a stick or a splash"
+  },
+  "cdc-env": {
+   "title": "Guidelines for Environmental Infection Control in Health-Care Facilities: Environmental Services",
+   "short": "CDC on cleaning spills",
+   "by": "Centers for Disease Control and Prevention (CDC)",
+   "year": 2003,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/infection-control/hcp/environmental-control/environmental-services.html",
+   "opened": "2026-12-27",
+   "note": "Soak up, clean, disinfect"
+  },
+  "epa-disinfectants": {
+   "title": "Selected EPA-Registered Disinfectants",
+   "short": "EPA on disinfectants",
+   "by": "U.S. Environmental Protection Agency (EPA)",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.epa.gov/pesticide-registration/selected-epa-registered-disinfectants",
+   "opened": "2026-12-27",
+   "note": "List S, and how long a surface has to stay wet"
+  },
+  "cdc-bleach": {
+   "title": "Cleaning and Disinfecting with Bleach",
+   "short": "CDC, bleach",
+   "by": "Centers for Disease Control and Prevention (CDC)",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html",
+   "opened": "2026-12-27",
+   "note": "Never mix bleach with other cleaners"
+  },
+  "fda-sharps": {
+   "title": "Sharps Disposal Containers",
+   "short": "FDA on sharps containers",
+   "by": "U.S. Food and Drug Administration (FDA)",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/sharps-disposal-containers",
+   "opened": "2026-12-27",
+   "note": "What the box has to be like, and when it is full"
+  },
+  "otp-gi-2024": {
+   "title": "Outreach Training Program: General Industry Procedures",
+   "short": "OSHA general industry procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_General_Industry_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 30-hour class"
+  },
+  "osha-cpl-bbp": {
+   "title": "CPL 02-02-069: Enforcement Procedures for the Occupational Exposure to Bloodborne Pathogens",
+   "short": "OSHA instruction CPL 02-02-069",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2001,
+   "kind": "guide",
+   "url": "https://www.osha.gov/enforcement/directives/cpl-02-02-069",
+   "opened": "2026-12-27",
+   "note": "First aid as a side duty: when the shots may be offered after an incident. Read in excerpts through a web search."
+  }
+ },
+ "stops": {
+  "Does the rule cover you?": {
+   "src": [
+    [
+     "cfr29-1910-1030",
+     "paragraphs (a), (b) and (c)(2)"
+    ]
+   ],
+   "deep": {
+    "title": "It is about the job, not about luck",
+    "say": "<p>Anybody can walk into a room where somebody bleeds. That alone does not put a job on the list. The question is what you can <b>expect</b> from the job itself.</p><p>So look at the tasks, not at the titles. A mechanic who never sees blood is not on the list. A mechanic who is also the named first aider is on it. And if your crew keeps finding needles above the ceiling, you can expect the next one. Then talk to your employer about the list.</p><p>Blood is not the only thing that counts. <b>Any body fluid with blood in it</b> does, and so do some others that you would mostly meet in health care.</p>",
+    "job": "Ask each person one question: “When did you last clean up or touch something with blood on it at work?” The answers tell you more than the job titles.",
+    "rule": "OSHA: the employer writes down the jobs where everybody has this risk, the jobs where only some people do, and the tasks that bring it. Gloves and goggles do not change the list.",
+    "src": [
+     [
+      "cfr29-1910-1030",
+      "paragraphs (b) and (c)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A repair worker has been the named first aider since Monday. Does the blood rule cover this person now?",
+     "a": [
+      "No, repair work has nothing to do with blood",
+      "Only after the first real accident",
+      "Yes. Helping people who are hurt is now part of the job"
+     ],
+     "c": 2,
+     "not": [
+      "The job title did not change, but the job did.",
+      "Then the gloves, the training and the shots would come too late.",
+      ""
+     ],
+     "why": "The rule looks at what a person can expect from the job. A named first aider can expect blood, so the training and the free shots belong to the job, too.",
+     "src": [
+      [
+       "cfr29-1910-1030",
+       "paragraph (b), on occupational exposure, and paragraph (c)(2)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Whose blood is it?": {
+   "first": "<p>Germs that make people sick can live in <b>blood</b>. Some can still infect you after the blood dries. You cannot see them, and a person may not know. Treat all blood as if it could make you sick.</p>",
+   "src": [
+    [
+     "cfr29-1910-1030",
+     "paragraphs (b) and (d)(1)"
+    ],
+    [
+     "cdc-pinkbook-hepb",
+     "on how long the virus lasts on surfaces"
+    ]
+   ],
+   "deep": {
+    "title": "How it gets in, and how it does not",
+    "say": "<p>Three germs are the main worry: <b>hepatitis B, hepatitis C and HIV</b>. The first two attack the liver. HIV attacks the body’s defense against illness.</p><p>They need a way in: a stick, a cut, a scrape, or a splash in your eye, nose or mouth. <b>Skin without a break keeps them out.</b> You do not catch them from a handshake or from sitting next to somebody.</p><p>So there is no reason to be afraid of a person, and no reason to ask who has what. You use the same gloves for everybody. That protects you, and it is fair.</p>",
+    "tags": {
+     "bbCloth1": "Same rule as the others"
+    },
+    "job": "Cover your own cuts and cracked skin before you put on gloves. And never say out loud whose blood you think is “bad”. It is wrong, and it makes people careless with the rest.",
+    "rule": "OSHA calls this universal precautions: all human blood and certain body fluids are handled as if they carried HIV, hepatitis B or something else. If you cannot tell what kind of fluid it is, handle it the same way.",
+    "src": [
+     [
+      "cfr29-1910-1030",
+      "paragraphs (b) and (d)(1)"
+     ],
+     [
+      "niosh-bbp",
+      "on hepatitis B, hepatitis C and HIV"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You find a dry brown spot on a tool that came back from a rental. It could be rust or blood. What do you do?",
+     "a": [
+      "Scratch at it with your nail to find out",
+      "Treat it as blood: gloves on, clean it, disinfect it",
+      "Use the tool. It is dry anyway"
+     ],
+     "c": 1,
+     "not": [
+      "Now it is under your nail, and you still do not know.",
+      "",
+      "Hepatitis B can last on a dry surface for at least 7 days."
+     ],
+     "why": "When you cannot tell, act as if it is blood. It costs you one pair of gloves and a few minutes.",
+     "src": [
+      [
+       "cfr29-1910-1030",
+       "paragraphs (d)(1) and (d)(4)(ii)"
+      ],
+      [
+       "cdc-pinkbook-hepb",
+       "on surfaces"
+      ]
+     ]
+    }
+   ]
+  },
+  "Off without touching": {
+   "src": [
+    [
+     "cdc-gloves-2024",
+     "steps 1 to 7"
+    ],
+    [
+     "cfr29-1910-1030",
+     "paragraphs (d)(2)(v) and (d)(3)(ix)"
+    ]
+   ],
+   "deep": {
+    "title": "How many gloves are enough?",
+    "say": "<p>People keep dirty gloves on when the box is nearly empty. So count before you run out.</p><p>Change them <b>between two jobs</b>, when they are <b>torn</b>, and before you touch a clean thing: a door handle, a phone, your face. A phone that you held with a dirty glove is dirty.</p><p>No sink close by? Then your employer has to give you hand cleaner or wipes, and you wash with soap and water as soon as you can.</p>",
+    "sum": {
+     "title": "Gloves for one week",
+     "rows": [
+      [
+       "People who clean",
+       3,
+       "people",
+       "p"
+      ],
+      [
+       "Pairs each day",
+       6,
+       "pairs",
+       "d"
+      ],
+      [
+       "Work days",
+       5,
+       "days",
+       "w"
+      ],
+      [
+       "Gloves in a box",
+       100,
+       "gloves",
+       "n"
+      ]
+     ],
+     "eq": "p*d*2*w/n",
+     "out": [
+      "You need",
+      "boxes",
+      1
+     ],
+     "note": "An example. Put in the numbers of your own crew."
+    },
+    "job": "Practice it with paint. Put gloves on, rub a bit of washable paint on them and take them off. Every spot of paint on your skin would have been a germ.",
+    "rule": "OSHA: gloves for one use are replaced as soon as practical when they get dirty, and at once if they are torn. They are never washed and used again. If you are allergic to the normal ones, you get another kind.",
+    "src": [
+     [
+      "cfr29-1910-1030",
+      "paragraphs (d)(2)(iii) to (v), (d)(3)(iii) and (d)(3)(ix)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You wear dirty gloves, and your phone rings in your pocket. What do you do?",
+     "a": [
+      "Take the gloves off, wash your hands, then call back",
+      "Answer it quickly with two fingers",
+      "Wipe the gloves on your pants first"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Now the phone is dirty, and later it is on your cheek.",
+      "Now your pants are dirty, and the gloves still are."
+     ],
+     "why": "Dirty gloves touch only what is dirty already. The phone can wait for a minute.",
+     "src": [
+      [
+       "cfr29-1910-1030",
+       "paragraphs (d)(2)(v), (d)(3)(vii) and (d)(4)(ii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Above the ceiling": {
+   "src": [
+    [
+     "cfr29-1910-1030",
+     "paragraphs (d)(2)(i), (d)(2)(vii) and (d)(4)(iii)(A)"
+    ],
+    [
+     "fda-sharps",
+     "on what the box has to be like"
+    ]
+   ],
+   "deep": {
+    "title": "Before you reach where you cannot see",
+    "say": "<p>Needles turn up where people hide things: above ceiling tiles, behind toilets, in trash bags, under seats, in the lint of a laundry.</p><p>So change how you work there. <b>Lift the tile a little and look with a light and a mirror.</b> Do not sweep over the top with your hand. Do not push trash down with your hand or your foot. Carry a trash bag by the top, away from your legs. These are good habits, not words from the rule.</p><p>If you find one, look for more. Then tell the lead, so that the next crew knows.</p>",
+    "tags": {
+     "bbPort": "Shut before it moves"
+    },
+    "job": "Put a small hard box and a pair of tongs in the ceiling cart, next to the light. If they are down in the truck, somebody will use fingers.",
+    "rule": "OSHA: needles are not bent, broken or capped again by hand. They go as soon as possible into a box that closes, that a point cannot get through, that does not leak and that carries the orange label or is red.",
+    "src": [
+     [
+      "cfr29-1910-1030",
+      "paragraphs (d)(2)(vii), (d)(4)(iii)(A)(1) and (g)(1)(i)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You find a needle in a toilet room, and there is no sharps box in the building. What is the best thing to do?",
+     "a": [
+      "Wrap it in paper and drop it in the trash",
+      "Push the cap back on, then put it in your pocket",
+      "Keep people away, and have somebody trained bring a hard box and tongs"
+     ],
+     "c": 2,
+     "not": [
+      "The point goes through paper and bag, and into the person who carries it out.",
+      "Two bad ideas in one. That is how a needle finds a thumb.",
+      ""
+     ],
+     "why": "A closed door and a sign cost nothing. The needle can wait until the right box is there.",
+     "src": [
+      [
+       "cfr29-1910-1030",
+       "paragraphs (d)(2)(vii) and (d)(4)(iii)(A)"
+      ]
+     ]
+    }
+   ]
+  },
+  "How full is full?": {
+   "first": "<p>A <b>sharps box</b> holds used needles and broken glass. Never fill it to the top. Things sticking up near the opening can poke someone. When it is about three quarters full, close it.</p>",
+   "src": [
+    [
+     "cfr29-1910-1030",
+     "paragraphs (d)(4)(iii)(A)(1) to (3)"
+    ],
+    [
+     "fda-sharps",
+     "on the three-quarter mark"
+    ]
+   ],
+   "deep": {
+    "title": "The box is in the wrong place",
+    "say": "<p>A good box in the wrong room does not help. It has to be <b>as close as possible</b> to the place where needles are used or turn up. The rule even names laundries.</p><p>Think like somebody with a needle in the tongs. How many doors are on the way? Is the box at a height where you can see the opening? Does it stand upright and steady?</p><p>And know when it will be full. A box that fills up on a Friday night gets used anyway.</p>",
+    "sum": {
+     "title": "When will it reach the line?",
+     "rows": [
+      [
+       "Pieces at the line",
+       40,
+       "pieces",
+       "l"
+      ],
+      [
+       "In it now",
+       12,
+       "pieces",
+       "n"
+      ],
+      [
+       "New ones each week",
+       4,
+       "pieces",
+       "w"
+      ]
+     ],
+     "eq": "(l-n)/w",
+     "out": [
+      "Swap it in",
+      "weeks",
+      0
+     ],
+     "note": "An example. Your own box tells you the real numbers."
+    },
+    "job": "Write the date on the box when you hang it up. After two or three boxes you know how long one lasts, and you can swap it before the line.",
+    "rule": "OSHA: easy to get to, upright the whole time, replaced on a regular basis and never overfilled. Shut before it is moved. If it could leak, it goes in a second container.",
+    "src": [
+     [
+      "cfr29-1910-1030",
+      "paragraphs (d)(4)(iii)(A)(2) and (3)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The needle box is at its line, and the new one comes tomorrow. What do you do with the full one?",
+     "a": [
+      "Shake it, so that things settle",
+      "Close the lid now, and get another box from the next first aid corner",
+      "Leave it open for one more day. A few more will fit"
+     ],
+     "c": 1,
+     "not": [
+      "Shaking throws points toward the opening.",
+      "",
+      "“A few more” is how a point ends up sticking out of the top."
+     ],
+     "why": "A full box is a closed box. The place next to it needs an empty one the same day, even if you have to borrow it.",
+     "src": [
+      [
+       "cfr29-1910-1030",
+       "paragraph (d)(4)(iii)(A)(2)(iii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "A spot on the floor": {
+   "first": "<p>First, cover your own skin. Then soak up the blood. Germ spray cannot work well under a layer of blood. Spray next and give it time. Bag the dirty things. Washing comes last.</p>",
+   "src": [
+    [
+     "cfr29-1910-1030",
+     "paragraphs (d)(3)(ix), (d)(3)(x) and (d)(4)(ii)(A)"
+    ],
+    [
+     "cdc-env",
+     "on spills of blood"
+    ],
+    [
+     "epa-disinfectants",
+     "on contact time"
+    ]
+   ],
+   "deep": {
+    "title": "The spray that dries too fast",
+    "say": "<p>The label tells you two things. First, <b>what it kills</b>. EPA keeps a list, called List S, of products that work against hepatitis B, hepatitis C and HIV. Second, <b>how long</b> the surface has to stay wet.</p><p>If the floor is dry before the time is over, spray again. That is not wasted. It is the only way it works.</p><p>Use one product at a time. Bleach mixed with another cleaner can give off dangerous fumes. And if anything could splash, wear goggles <b>and</b> a mask, not only gloves.</p>",
+    "sum": {
+     "title": "How often do you spray?",
+     "rows": [
+      [
+       "Time on the label",
+       10,
+       "min",
+       "t"
+      ],
+      [
+       "The floor dries in",
+       5,
+       "min",
+       "d"
+      ]
+     ],
+     "eq": "t/d",
+     "out": [
+      "Spray it",
+      "times",
+      0
+     ],
+     "note": "An example. Warm, dry rooms dry the floor faster."
+    },
+    "job": "Set the timer on your phone before you put the gloves on. Nobody guesses 10 minutes right on their knees.",
+    "rule": "OSHA: after any spill of blood, the surface is disinfected at once or as soon as feasible, with a product that fits. The employer has a written schedule for how and when each area gets cleaned.",
+    "src": [
+     [
+      "cfr29-1910-1030",
+      "paragraphs (d)(3)(x), (d)(4)(i) and (d)(4)(ii)(A)"
+     ],
+     [
+      "epa-disinfectants",
+      "on List S and contact time"
+     ],
+     [
+      "cdc-bleach",
+      "on mixing"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The label says that the surface has to stay wet for 10 minutes. After 5 minutes the floor is dry. What now?",
+     "a": [
+      "Spray it again and keep it wet",
+      "That is fine. It smells clean",
+      "Wipe it with a dry towel and open the area"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "A smell does not kill anything. The time does.",
+      "Half the time means that you cannot count on it."
+     ],
+     "why": "The product was tested with the full time on the label. Less time, and nobody knows what is still alive.",
+     "src": [
+      [
+       "epa-disinfectants",
+       "on contact time"
+      ]
+     ]
+    }
+   ]
+  },
+  "Broken glass": {
+   "src": [
+    [
+     "cfr29-1910-1030",
+     "paragraphs (b), (d)(4)(ii)(D) and (d)(4)(iii)(A)"
+    ]
+   ],
+   "deep": {
+    "title": "What counts as sharp?",
+    "say": "<p>Most people think of needles. The rule means <b>anything with blood on it that can go through skin</b>: a knife blade, a broken cup, a torn piece of sheet metal, a screw tip.</p><p>In a shop that is a longer list than in a clinic. A blade from a utility knife that cut somebody goes in the hard box, not in the metal scrap.</p><p>And think about the brush. It has touched blood too. So disinfect it with the dust pan, or throw it out.</p>",
+    "tags": {
+     "bbHard": "Points and edges",
+     "bbRed": "Soft things only"
+    },
+    "job": "Hang one dust pan and one brush in the first aid corner and mark them. Then nobody has to run for a broom or start with their fingers.",
+    "rule": "OSHA: glass that may have blood on it is not picked up with the hands. It is done with a tool: brush and dust pan, tongs or tweezers. What is sharp and has blood on it goes in a hard, closable box.",
+    "src": [
+     [
+      "cfr29-1910-1030",
+      "paragraphs (b), on contaminated sharps, (d)(4)(ii)(D) and (d)(4)(iii)(A)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Somebody cut a hand on a sheet metal edge. The strip still has blood on it, and it is too long for the hard box. What do you do first?",
+     "a": [
+      "Bend it with your hands until it fits",
+      "Throw it on the scrap pile as it is",
+      "Keep hands off, and disinfect it where it lies, with a tool to hold it"
+     ],
+     "c": 2,
+     "not": [
+      "Your hands are on the sharp edge, and there is blood on it.",
+      "The next person grabs it there, and does not know.",
+      ""
+     ],
+     "why": "Once it has been disinfected, it is just sharp metal, and it can go to the scrap with cut-resistant gloves. This is good practice. The rule wants surfaces disinfected and hands kept off.",
+     "src": [
+      [
+       "cfr29-1910-1030",
+       "paragraphs (d)(4)(ii) and (d)(4)(ii)(D)"
+      ]
+     ]
+    }
+   ]
+  },
+  "What goes in the red bag?": {
+   "src": [
+    [
+     "cfr29-1910-1030",
+     "paragraph (b), on regulated waste, and paragraphs (d)(4)(iii)(B) and (g)(1)(i)"
+    ]
+   ],
+   "deep": {
+    "title": "The towels go to the laundry",
+    "say": "<p>Not everything gets thrown away. Towels and work clothes with blood on them can be washed. But the person in the laundry has to know what is coming.</p><p>So <b>bag it where it happened</b>. Do not shake it, do not sort it there, and do not rinse it in the nearest sink. If it is wet, use a bag that does not leak. The bag is red or has the orange label.</p><p>Your own shirt got wet with blood? Take it off as soon as you can. If the blood went through, wash the skin under it.</p>",
+    "tags": {
+     "bbRedBag": "Tied before it moves"
+    },
+    "job": "Write three lines on the wall over the bags: “Drips or flakes: red bag. Can cut: hard box. All the rest: trash.” Then nobody has to guess at 2 in the morning.",
+    "rule": "OSHA: the container closes, holds everything in, does not leak and is red or has the orange label. It is shut before it is moved. How it is picked up and destroyed is up to the rules of your state.",
+    "src": [
+     [
+      "cfr29-1910-1030",
+      "paragraphs (d)(3)(vi), (d)(4)(iii)(B) and (C), (d)(4)(iv) and (g)(1)(i)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A red bag is tied. Now you see a wet spot on the outside of it. What do you do?",
+     "a": [
+      "Put it in a second red bag and close that one too",
+      "Wipe it with your sleeve",
+      "Open it again and pack it better"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Now it is on your sleeve.",
+      "That brings your hands and face close to everything in it."
+     ],
+     "why": "If the outside gets dirty, the whole bag goes in a second container that closes, holds and has the same color or label.",
+     "src": [
+      [
+       "cfr29-1910-1030",
+       "paragraph (d)(4)(iii)(B)(2)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The free shot": {
+   "first": "<p><b>Hepatitis B</b> is a sickness carried in blood. A shot can protect you. Your boss must offer it free, after training. The offer must come within 10 working days of starting the job.</p>",
+   "src": [
+    [
+     "cfr29-1910-1030",
+     "paragraphs (f)(1)(ii) and (f)(2), and appendix A"
+    ]
+   ],
+   "deep": {
+    "title": "Two shots or three",
+    "say": "<p>It is a set. Adults get <b>three shots over six months</b>, or one kind with <b>two shots a month apart</b>. Only the whole set protects you well, so put the next dates on the calendar.</p><p>There is no shot against hepatitis C or HIV. Gloves help with all three.</p><p>Is first aid only a <b>side duty</b> for you? Then OSHA accepts another way: the shots are offered after you helped somebody and there was blood, <b>within 24 hours</b>. The written plan has to say so. It is not for people in a clinic, at a first aid station or in security. Getting the shots before is still better.</p>",
+    "chart": {
+     "title": "The shots, month by month",
+     "x": [
+      "Months after the first shot",
+      "months",
+      0,
+      8
+     ],
+     "y": [
+      "Shots so far",
+      "",
+      0,
+      4
+     ],
+     "lines": [
+      {
+       "name": "Set of three",
+       "pts": [
+        [
+         0,
+         1
+        ],
+        [
+         0.98,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         5.98,
+         2
+        ],
+        [
+         6,
+         3
+        ],
+        [
+         8,
+         3
+        ]
+       ]
+      },
+      {
+       "name": "Set of two",
+       "pts": [
+        [
+         0,
+         1
+        ],
+        [
+         0.98,
+         1
+        ],
+        [
+         1.02,
+         2
+        ],
+        [
+         8,
+         2
+        ]
+       ]
+      }
+     ],
+     "note": "Two kinds that CDC lists for adults. The clinic picks the one for you."
+    },
+    "job": "Talk about it alone with the person, not in front of the crew. A no can have a private reason, and you do not have to know it.",
+    "rule": "OSHA: offered after the training and within 10 working days, at no cost, at a reasonable time and place. Whoever says no signs the statement from the rule. Whoever changes their mind later gets the shots then.",
+    "src": [
+     [
+      "cfr29-1910-1030",
+      "paragraphs (f)(1)(ii), (f)(2)(i) to (iv) and appendix A"
+     ],
+     [
+      "cdc-pinkbook-hepb",
+      "on the sets for adults"
+     ],
+     [
+      "osha-cpl-bbp",
+      "on first aid as a collateral duty"
+     ]
+    ],
+    "try": false
+   },
+   "more": [
+    {
+     "q": "A cleaner said no to the hepatitis B shots last year and signed the paper. Now this person wants them. What does the rule say?",
+     "a": [
+      "Too late. A signed no is a no",
+      "They get the shots now, and they are still free",
+      "They can have them, but they pay"
+     ],
+     "c": 1,
+     "not": [
+      "The paper itself says that they can change their mind.",
+      "",
+      "The employer pays, also the second time you ask."
+     ],
+     "why": "As long as the person still does this work, a later yes counts just like an early one.",
+     "src": [
+      [
+       "cfr29-1910-1030",
+       "paragraph (f)(2)(iii) and appendix A"
+      ]
+     ]
+    }
+   ]
+  },
+  "It got in your eye": {
+   "src": [
+    [
+     "cfr29-1910-1030",
+     "paragraphs (d)(2)(vi) and (f)(3)"
+    ],
+    [
+     "niosh-bbp",
+     "on first aid after contact"
+    ],
+    [
+     "cdc-pep",
+     "on the 72 hours"
+    ]
+   ],
+   "deep": {
+    "title": "How bad is one stick?",
+    "say": "<p>Fear makes people hide it. So here are numbers. They come from a CDC report from 2001 about health workers. They are for one stick with blood that <b>did</b> carry the virus.</p><p>HIV: about 3 in 1,000. Hepatitis C: about 18 in 1,000. Hepatitis B is the big one: without the shots, somewhere between <b>23 and 62 in 100</b> got it.</p><p>A splash in the eye is a smaller risk than a stick, but not zero. For most people the news is good. But the medicine works only if they come forward today.</p>",
+    "sum": {
+     "title": "One stick with blood that carries HIV",
+     "rows": [
+      [
+       "People who got stuck",
+       1000,
+       "people",
+       "n"
+      ],
+      [
+       "Chance each time",
+       0.3,
+       "%",
+       "p"
+      ]
+     ],
+     "eq": "n*p/100",
+     "out": [
+      "Would get HIV",
+      "people",
+      0
+     ],
+     "note": "Health workers, before any medicine is counted. The number for hepatitis C is 1.8%."
+    },
+    "job": "Say this to the crew before it happens: “Nobody is in trouble for a stick. You are only in trouble if you do not tell me.” Then keep that promise.",
+    "rule": "OSHA: after a report, the exam is offered at once, in private and for free. The other person’s blood is tested if they agree. You get a copy of the doctor’s letter within 15 days after the exam is done. Your employer keeps your health facts private.",
+    "src": [
+     [
+      "cfr29-1910-1030",
+      "paragraphs (f)(3), (f)(5) and (h)(1)(iii)"
+     ],
+     [
+      "cdc-mmwr-5011",
+      "on the risk after one stick"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Somebody gets stuck by a used needle on a Friday at 4:30 PM. What does the lead do?",
+     "a": [
+      "Squeeze the finger, put on a bandage and call the clinic on Monday",
+      "Write it on the form and wait for an answer from the office",
+      "Soap and water now, then drive to the clinic or the emergency room today"
+     ],
+     "c": 2,
+     "not": [
+      "Monday at 4:30 PM the 72 hours for the HIV medicine are over.",
+      "The form does not stop a virus. The doctor comes before the paper.",
+      ""
+     ],
+     "why": "Wash it, tell somebody, see a doctor the same day. The medicine against HIV has to start within 72 hours, and sooner is better.",
+     "src": [
+      [
+       "cfr29-1910-1030",
+       "paragraphs (d)(2)(vi) and (f)(3)"
+      ],
+      [
+       "cdc-pep",
+       "on when to start"
+      ],
+      [
+       "niosh-bbp",
+       "on first aid after contact"
+      ]
+     ]
+    }
+   ]
+  },
+  "The plan on the shelf": {
+   "src": [
+    [
+     "cfr29-1910-1030",
+     "paragraphs (c)(1)(iii), (c)(1)(iv), (g)(2)(ii) and (g)(2)(iv)"
+    ]
+   ],
+   "deep": {
+    "title": "A video is not enough",
+    "say": "<p>A lot of places show the same film once a year. A film can be part of it. But the rule wants <b>somebody there who knows the topic and your workplace</b>, and who answers your questions while you learn. So this lesson does not count either.</p><p>The training has to be in words and a language that you understand. It is free, and it is in paid time. It also shows you where the plan is and who to call.</p><p>The names of the people, the date and the topics are written down and kept for <b>3 years</b>.</p>",
+    "sum": {
+     "title": "How old is the check?",
+     "rows": [
+      [
+       "From May to the end of that year",
+       7,
+       "months",
+       "a"
+      ],
+      [
+       "This year, up to December",
+       12,
+       "months",
+       "b"
+      ]
+     ],
+     "eq": "a+b",
+     "out": [
+      "The check is",
+      "months old",
+      0
+     ],
+     "note": "The rule wants a check at least once a year. That is 12 months."
+    },
+    "job": "Bring one real case from this year to the training. “Where was the box? Who had the number?” That starts better questions than any film.",
+    "rule": "OSHA: training when you start this work, and again within a year each time. More when a task changes. The yearly check of the plan has to look at safer tools and write down what was thought about.",
+    "src": [
+     [
+      "cfr29-1910-1030",
+      "paragraphs (c)(1)(iv), (g)(2) and (h)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your last blood safety training was 14 months ago, and nothing at work has changed. Is that all right?",
+     "a": [
+      "Yes, because nothing has changed",
+      "No. It has to be repeated within a year",
+      "Yes, if you passed the quiz"
+     ],
+     "c": 1,
+     "not": [
+      "The year counts even when nothing changes. People forget.",
+      "",
+      "The rule asks for the training every year, not for a score."
+     ],
+     "why": "It has to come again within one year of the last one. If something changes at work, it comes even sooner.",
+     "src": [
+      [
+       "cfr29-1910-1030",
+       "paragraphs (g)(2)(ii), (iv) and (v)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Ready for the next one": {
+   "src": [
+    [
+     "cfr29-1910-1030",
+     "paragraphs (d)(3)(iii), (d)(4)(iii)(A)(2) and (3)"
+    ],
+    [
+     "cfr29-1910-151",
+     "paragraph (b)"
+    ]
+   ],
+   "deep": {
+    "title": "What the last night can teach you",
+    "say": "<p>The kit was used twice in one night. Do not only fill it up. Ask why. Was it the same broken shelf both times? A floor that is slippery after the last shower?</p><p>And if a dirty needle or blade got somebody, there is more to write. It goes on the <b>injury log</b>, but <b>without the name</b>. A workplace that keeps an injury log also keeps a list of these sticks: what kind of thing it was, where it happened and how.</p><p>That list is not about blame. It shows you which tool to replace.</p>",
+    "sum": {
+     "title": "What the check costs",
+     "rows": [
+      [
+       "The check takes",
+       10,
+       "min",
+       "c"
+      ],
+      [
+       "Hours in your week",
+       40,
+       "hours",
+       "h"
+      ]
+     ],
+     "eq": "c/(h*60)*100",
+     "out": [
+      "Part of your week",
+      "%",
+      1
+     ],
+     "note": "An example. Time yourself once."
+    },
+    "job": "Pick a fixed day. “Kit on Monday, before the doors open” gets done. “When I have time” does not.",
+    "rule": "OSHA: gloves and goggles in the right sizes are at hand where people need them, for free. Where no clinic is near, somebody at work is trained in first aid, and the supplies are ready.",
+    "src": [
+     [
+      "cfr29-1910-1030",
+      "paragraphs (d)(3)(i), (d)(3)(iii) and (h)(5)"
+     ],
+     [
+      "cfr29-1904-8",
+      "paragraphs (a) and (b)"
+     ],
+     [
+      "cfr29-1910-151",
+      "paragraph (b) and appendix A"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A worker got cut on a blade with somebody else’s blood on it. It needed only a small bandage. Does it go on the injury log?",
+     "a": [
+      "Yes, but without the worker’s name",
+      "No, a small bandage is only first aid",
+      "Yes, with the name, so that everybody is careful"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "For a clean cut that is true. Another person’s blood on the blade changes it.",
+      "OSHA keeps the name off that log to protect the worker."
+     ],
+     "why": "A stick or a cut from something with another person’s blood on it is always recorded, no matter how small. It counts as a privacy case, so the name stays off.",
+     "src": [
+      [
+       "cfr29-1904-8",
+       "paragraph (a)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "skill": [
+   "osha-29",
+   "Handle blood at work without catching anything"
+  ],
+  "goal": "tell who the blood rule covers, take off gloves without touching the dirty side, get needles and glass into the right box, clean up a spill in the right order, and lead somebody through the first hour after contact.",
+  "own": "Do not clean up blood or pick up a needle at work until your employer has trained you for it, with somebody there who answers your questions.",
+  "src": [
+   [
+    "otp-gi-2024",
+    "on the 30-hour topics"
+   ],
+   [
+    "cfr29-1910-1030",
+    ""
+   ]
+  ],
+  "body": "<p class=\"lede\">You cannot see who carries a virus, and often they do not know it either. So you do not guess. You treat all blood the same way, every time, for everybody.</p><h2>Who the rule is for</h2><p>It covers people whose job can bring them in touch with blood: named first aiders, cleaners who clean up blood, people who wash the towels. They get training every year, gloves and goggles for free, and the hepatitis B shots for free. Everybody else learns one thing: do not touch it, call somebody who is trained.</p><h2>Where does it go?</h2><table><thead><tr><th>What you have</th><th>Where it goes</th><th>Why</th></tr></thead><tbody><tr><td>Needle, blade or broken glass with blood on it</td><td>Hard sharps box</td><td>It cuts through every bag</td></tr><tr><td>Soaked, would drip, or has dried blood that flakes off</td><td>Red bag, or a bag with the orange label</td><td>Everybody who carries it is warned</td></tr><tr><td>Small bandage with a dry spot</td><td>Normal trash</td><td>Nothing comes out of it</td></tr><tr><td>Towel or work clothes with blood on them</td><td>Marked bag, to the laundry</td><td>No shaking and no rinsing on the way</td></tr></tbody></table><h2>A spill, in order</h2><ul class=\"plain\"><li>Keep people out.</li><li>Gloves on. If it can splash, goggles and a mask too.</li><li>Sharp pieces first, with a tool, never with your hand.</li><li>Soak it up and clean the surface.</li><li>Disinfect, and keep it wet as long as the label says.</li><li>Bag it, take off the gloves, wash your hands.</li></ul><h2>When you are the lead</h2><ul class=\"plain\"><li>Know which of your people are on the list, and since when.</li><li>Offer the shots within 10 working days of the start. A no gets signed, and it can become a yes.</li><li>Read the written plan once a year, and try the phone number in it.</li><li>After contact: water, then the doctor, then the form. The same day.</li></ul><aside class=\"worked\"><h3>Worked example: how much time is left?</h3><p>Somebody gets stuck by a used needle on Friday at 4:30 PM. They tell you on Sunday at 10:30 AM. Medicine against HIV has to start within 72 hours.</p><ol><li>Friday 4:30 PM to Sunday 4:30 PM is 48 hours</li><li>Sunday 10:30 AM is 6 hours earlier: 48 − 6 = 42 hours are gone</li><li>72 − 42 = 30 hours are left</li></ol><p><b>There is still time, but every hour counts. Go now, not on Monday morning.</b></p></aside><h2>Where this fits in the OSHA 30</h2><p>Bloodborne pathogens, the germs that travel in blood, is one of the topics a trainer can choose for the 30-hour general industry class. The rule is 29 CFR 1910.1030. This lesson does not replace the training that the rule asks for. That training is about your own workplace, and you can ask questions while it goes on.</p>",
+  "quiz": [
+   {
+    "q": "You take off dirty gloves. What may your bare fingers touch on the second glove?",
+    "a": [
+     "The fingertips on the outside",
+     "Only the inside, under the cuff",
+     "Any part, if you are quick"
+    ],
+    "c": 1,
+    "why": "The inside has been against your clean skin the whole time. Slide a finger under the cuff and roll the glove off, inside out."
+   },
+   {
+    "q": "A sharps box on the wall is three quarters full. What do you do?",
+    "a": [
+     "Close it and put up a new one",
+     "Push the needles down to make room",
+     "Use it until nothing fits anymore"
+    ],
+    "c": 0,
+    "why": "Three quarters is the point where you stop. Close the lid before you take the box off the wall, and never press anything down."
+   },
+   {
+    "q": "A drop of blood gets in your coworker’s eye. What comes first?",
+    "a": [
+     "The report form",
+     "A call to the clinic",
+     "Flushing the eye with water"
+    ],
+    "c": 2,
+    "why": "Water right away. Then the call and a doctor the same day. The form can be filled in after that."
+   }
+  ]
+ }
+}

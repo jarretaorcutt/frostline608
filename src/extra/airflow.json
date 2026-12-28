@@ -301,6 +301,7 @@
    ]
   },
   "Pull and push": {
+   "first": "<p>A <b>duct</b> is a big pipe or box that carries air. The <b>blower</b> is the fan. It sucks air in on one side, like a vacuum cleaner. It blows air out the other side.</p>",
    "skill": "air-04",
    "src": [
     [
@@ -626,6 +627,7 @@
    ]
   },
   "Ask the table": {
+   "first": "<p>A <b>blower table</b> is a chart from the fan's maker. Pick the row or column for the fan's speed. Then find your pressure reading. Where they meet is the airflow. <b>cfm</b> means cubic feet of air each minute.</p>",
    "skill": "air-04",
    "src": [
     [
@@ -1069,6 +1071,7 @@
    ]
   },
   "Find the trouble": {
+   "first": "<p>Each part in the air's path uses up some pressure. Read the number before a part and after it. Subtract to see what it used. A big gap means something is choking it. The <b>coil</b> is the cooling part.</p>",
    "skill": "air-04",
    "src": [
     [
@@ -1599,6 +1602,7 @@
    ]
   },
   "Why not turn it up?": {
+   "first": "<p>Fans follow rules. A little more speed costs a lot more <b>power</b>. Power grows with speed times speed times speed. Call the old speed 1. Then 10% more is 1.1. Use that number three times: 1.1 × 1.1 × 1.1.</p>",
    "skill": "air-05",
    "src": [
     [
@@ -1746,6 +1750,7 @@
    ]
   },
   "The whole test": {
+   "first": "<p>Check the <b>filter</b> first, since it clogs. Next read the pull, at the hole before the blower. Then read the push, right after the blower. Last, use the blower table. Find it at the blower's door.</p>",
    "skill": "air-04",
    "src": [
     [

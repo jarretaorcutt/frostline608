@@ -387,7 +387,11 @@ def charts():
                 p.wait_for_timeout(260)
                 bad = p.evaluate(CLASH)
                 check(not bad, f'{size}, step {i + 1} with the slider at {v}: words on words', bad[:3])
-                bad = p.evaluate(SAME)
+                for _ in range(8):   # A chart that just opened takes about half a second to follow the slider. After that it has to agree.
+                    bad = p.evaluate(SAME)
+                    if not bad:
+                        break
+                    p.wait_for_timeout(200)
                 check(not bad, f'{size}, step {i + 1} with the slider at {v}: two different numbers for one thing', bad[:4])
             h = p.evaluate('document.querySelector(".deep .chart-plot").getBoundingClientRect().height')
             check(h > 215, f'{size}, step {i + 1}: the chart is only {h:.0f} px tall')

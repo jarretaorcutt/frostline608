@@ -3,6 +3,7 @@
  "title": "Superheat and subcooling",
  "stops": {
   "Which pipe?": {
+   "first": "<p>Refrigerant goes back to the compressor as <b>vapor</b>, which means gas.</p><p>Gas takes up much more room than liquid. So it needs the wider pipe of the two. A clamp thermometer clips onto a pipe. It reads the warmth.</p>",
    "skill": "cyc-05",
    "src": [
     [
@@ -142,6 +143,7 @@
    ]
   },
   "Degrees of what?": {
+   "first": "<p><b>Superheat</b> tells how far a gas warmed after all liquid boiled.</p><p>It compares two temperatures. Think of comparing your height with a friend's. One thermometer reading alone cannot tell you that.</p>",
    "skill": "cyc-05",
    "src": [
     [
@@ -252,6 +254,7 @@
    ]
   },
   "Ask the pressure": {
+   "first": "<p>A <b>port</b> is a small fitting where a hose screws on.</p><p>The coil indoors empties into the big pipe. Nothing squeezes the gas between them. So the coil and that pipe hold the same pressure.</p>",
    "skill": "cyc-05",
    "src": [
     [
@@ -952,6 +955,7 @@
    ]
   },
   "Past condensing": {
+   "first": "<p><b>Condense</b> means turn from gas into liquid. Think of drops on glass.</p><p><b>Subcooling</b> tells how many degrees the liquid has cooled below that point. It is the gap between the two temperatures.</p>",
    "skill": "cyc-07",
    "src": [
     [
@@ -1250,6 +1254,7 @@
    ]
   },
   "Same superheat, new story": {
+   "first": "<p>A <b>drier</b> is a filter that the liquid must pass through. It is a short, fat piece in the small pipe.</p><p>A clogged filter slows the flow, like a straw packed with pulp. Liquid squeezed past a clog can come out colder.</p>",
    "skill": "job-03",
    "src": [
     [
@@ -1425,6 +1430,7 @@
    ]
   },
   "One number is a clue": {
+   "first": "<p>Good superheat has a <b>target</b>, a number to aim for. It changes with the unit and the weather.</p><p>Weak <b>airflow</b> across the coil changes the reading too. A <b>fixed orifice</b> is a small feeding hole. It never adjusts.</p>",
    "skill": "vac-10",
    "src": [
     [

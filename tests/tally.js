@@ -23,7 +23,8 @@ eq(Y.span(0),'');eq(Y.span(20),'under 1 min');eq(Y.span(600),'10 min');eq(Y.span
 
 /* first and best */
 const A=[Try('lesson','cycle',[It('cycle/find-the-pump',0),It('cycle/the-big-drop',1)]),Try('lesson','cycle',[It('cycle/find-the-pump',1),It('cycle/the-big-drop',1)]),Try('lesson','heat',[It('heat/a',1)],{open:true}),Try('lesson','cycle',[It('cycle/find-the-pump',0)],{left:true}),Try('check','heat',[It('heat/check-1',1)])];
-{const r=Y.rows(A);eq(r.map(x=>x.key),['lesson/heat','check/heat','lesson/cycle'],'in the order of the course');const c=r[2];eq([c.first.score,c.best.score,c.gain,c.done,c.tries.length],[50,100,50,2,3]);ok(r[0].open&&!r[0].best);eq(Y.lessons(A).done,['lesson/heat','lesson/cycle'],'the written questions count as the lesson');eq(Y.lessons(A).all.length,25)}
+{const r=Y.rows(A);eq(r.map(x=>x.key),['lesson/heat','check/heat','lesson/cycle'],'in the order of the course');const c=r[2];eq([c.first.score,c.best.score,c.gain,c.done,c.tries.length],[50,100,50,2,3]);ok(r[0].open&&!r[0].best);eq(Y.lessons(A).done,['lesson/heat','lesson/cycle'],'the written questions count as the lesson');eq(Y.lessons(A).all.length,25);eq(Y.lessons([]).all.length,25);
+ const S=Try('lesson','con-falls',[It('con-falls/a',1)]);eq(Y.lessons([S]).all.length,33,'only safety begun: only safety counts');eq(Y.lessons([...A,S]).all.length,58,'both begun: both count')}
 eq(Y.groups(Y.rows(A)).map(g=>g.name),['The cycle']);
 
 /* the exam: what was right the first time, what is right now, and a mock exam by section */

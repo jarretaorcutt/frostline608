@@ -28,7 +28,7 @@ Rig.lesson({
  stops:[
  {title:'One truck, two cold systems',say:'<p>This truck has two cooling systems. One keeps the driver cool. The other keeps the food cold. They fall under two different parts of the Clean Air Act.</p>',
   scene:{read:[]},start:c=>shop(c,{mach:false}),
-  pick:{ask:'Tap the system that takes a <b>Section 609</b> card.',want:'hood',hint:'Section 609 is about cooling people.',hints:{unitShell:'That one cools the food. It takes a Section 608 card.',boxWall:'The box holds food. Its unit takes a Section 608 card.',grille:'Right end of the truck. Tap the hood.',cab:'It cools the cab, but the machinery is under the hood. Tap that.'},list:['hood','unitShell','rearWheels']},
+  pick:{ask:'Tap the cooling system that you need a <b>Section 609</b> card for.',want:'hood',hint:'Section 609 is about cooling people.',hints:{unitShell:'That one cools the food. It takes a Section 608 card.',boxWall:'The box holds food. Its unit takes a Section 608 card.',grille:'Right end of the truck. Tap the hood.',cab:'It cools the cab, but the machinery is under the hood. Tap that.'},list:['hood','unitShell','rearWheels']},
   async play(c){c.B.set({engine:1,clutch:1,ac:1,cargo:1});c.rig.glass(SHELL,true,900);c.rig.glass(['boxWall','unitShell','unitGrille'],true,900);c.tag('hood','Section 609');c.tag('unitShell','Section 608');c.tell('One truck. Two loops of refrigerant that never meet.');await c.wait(3400)},
   why:'<p><b>Section 609</b> covers the air conditioning that cools people in a vehicle. <b>Section 608</b> covers the unit on the box, because it cools freight. Working on both takes both cards.</p>'},
 

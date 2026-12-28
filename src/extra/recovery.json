@@ -3,6 +3,7 @@
  "title": "Recover, test and evacuate",
  "stops": {
   "Five jobs, one order": {
+   "first": "<p>The recovery tank takes out old refrigerant. Never open a full system. The <b>drier</b> is a new filter.</p><p><b>Nitrogen</b> finds leaks, and must come before vacuum. The <b>pump</b> removes air and water. Those must be gone before new refrigerant goes in.</p>",
    "skill": "vac-07",
    "src": [
     [
@@ -136,6 +137,7 @@
    ]
   },
   "Where is the liquid?": {
+   "first": "<p>Two pipes join the outdoor unit. Liquid takes up less room than vapor. So liquid runs in the <b>smaller pipe</b>, and vapor in the bigger one. Each pipe ends at a <b>service valve</b>, where a hose can hook on.</p>",
    "skill": "rec-04",
    "src": [
     [
@@ -569,6 +571,7 @@
    ]
   },
   "Know when to stop": {
+   "first": "<p>First find the most liquid allowed. Take the water weight the tank holds. Multiply by 1.06 for R-410A.</p><p>Then multiply by 0.80, which means <b>80 percent</b>. The scale weighs the tank too, so add its empty weight.</p>",
    "skill": "rec-02",
    "src": [
     [
@@ -1006,6 +1009,7 @@
    ]
   },
   "A sealed refrigerator": {
+   "first": "<p><b>Percent</b> means out of 100. So 80 percent is 80 out of every 100.</p><p>That is the same share as 8 out of every 10. An <b>ounce</b> is a small unit of weight.</p>",
    "skill": "rec-09",
    "src": [
     [
@@ -1244,6 +1248,7 @@
    ]
   },
   "Colder this morning": {
+   "first": "<p>Gas in a sealed pipe pushes less when it gets colder. A car tire does this on cold mornings.</p><p>Near 250 psig, cooling 10 degrees takes off about <b>5 psi</b>. Only a bigger drop than that means a leak.</p>",
    "skill": "vac-01",
    "src": [
     [
@@ -1389,6 +1394,7 @@
    ]
   },
   "Where the gauge goes": {
+   "first": "<p>A <b>micron gauge</b> measures how deep the vacuum is. Lower numbers mean less air.</p><p>The spot right beside the pump empties first. A reading there looks better than the rest. Measure near what you want to know about.</p>",
    "skill": "vac-04",
    "src": [
     [
@@ -1811,6 +1817,7 @@
    ]
   },
   "Shut it off right": {
+   "first": "<p>The <b>core tool</b> sits on the system and has a <b>valve</b>. Closing it cuts the system off from the hose.</p><p>Say a pump stops with that path open. Things can get pulled back.</p>",
    "skill": "vac-05",
    "src": [
     [
@@ -1927,6 +1934,7 @@
    ]
   },
   "Three systems, ten minutes": {
+   "first": "<p>The pump is off, so watch the line. A <b>flat, low</b> line is good. Water left inside turns to vapor. That makes the line rise and then level off. Air coming in through a hole never stops.</p>",
    "skill": "vac-05",
    "src": [
     [
@@ -2115,6 +2123,7 @@
    ]
   },
   "Weigh it in": {
+   "first": "<p><b>lb</b> means pounds. <b>oz</b> means ounces. It takes 16 ounces to make one pound.</p><p>So plate ounces are part of one more pound. A <b>plate</b> is the label on the unit.</p>",
    "skill": "vac-06",
    "src": [
     [

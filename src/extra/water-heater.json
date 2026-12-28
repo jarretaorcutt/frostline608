@@ -3,6 +3,7 @@
  "title": "Water heaters",
  "stops": {
   "Cold in, hot out": {
+   "first": "<p>A water heater has two water pipes on top. One brings cold water in. One takes hot water out. A <b>valve</b> is a handle that can stop the flow. On plumbing, the color blue often means cold.</p>",
    "skill": "hot-06",
    "src": [
     [
@@ -330,6 +331,7 @@
    ]
   },
   "You smell rotten eggs": {
+   "first": "<p>Natural gas can catch fire from one tiny spark. A light switch or a phone can make a spark. That rotten egg smell means gas may be filling the room. The <b>pilot</b> is a small flame that stays lit.</p>",
    "skill": "saf-03",
    "src": [
     [
@@ -437,6 +439,7 @@
    ]
   },
   "Follow the heat": {
+   "first": "<p>The <b>thermostat</b> has a copper stick in the water, called a probe. It feels how hot the water is. The gas valve lets gas in. The burner holds the flame at the bottom. The flue is the pipe that goes up.</p>",
    "skill": "hot-06",
    "src": [
     [
@@ -536,6 +539,7 @@
    ]
   },
   "Slow the gas down": {
+   "first": "<p>The <b>flue</b> is the pipe that carries hot gas up and out. Slower gas has more time to give its heat to the water. A baffle is a long, twisted strip of steel inside the flue. It makes the gas swirl.</p>",
    "skill": "hot-06",
    "src": [
     [
@@ -764,6 +768,7 @@
    ]
   },
   "What is that popping?": {
+   "first": "<p>A <b>valve</b> is a handle that opens or stops a flow. One sits on the gas pipe. One sits on the cold water pipe at the top. A faucet is a tap. The drain valve is low on the tank.</p>",
    "skill": "hot-06",
    "src": [
     [
@@ -1070,6 +1075,7 @@
    ]
   },
   "Water needs room": {
+   "first": "<p>Water grows a little when it gets hot. Water cannot be squeezed into a smaller space. <b>Pressure</b> is how hard it pushes on the tank. A gauge is a dial that shows pressure, counted in psi. A closed system gives water no way out.</p>",
    "skill": "hot-05",
    "src": [
     [
@@ -1271,6 +1277,7 @@
    ]
   },
   "A burner that will not stop": {
+   "first": "<p>A <b>relief valve</b> is a safety part on the tank. It stays shut on a normal day. When the water gets much too hot, or the pressure too high, it opens by itself and lets water out. That keeps the tank from bursting.</p>",
    "skill": "hot-05",
    "src": [
     [
@@ -1408,6 +1415,7 @@
    ]
   },
   "A customer fixed the drip": {
+   "first": "<p>The <b>relief valve</b> is a safety part. It opens when the tank gets too hot. High pressure opens it too. Its copper pipe carries that water down and out. The water must be able to get out. Look at the pipe's end.</p>",
    "skill": "hot-05",
    "src": [
     [
@@ -1550,6 +1558,7 @@
    ]
   },
   "Is it going up the chimney?": {
+   "first": "<p><b>Draft</b> is the pull that takes burned gas up the chimney. Smoke from a match goes where the air goes. The draft hood is the open spot on top of the heater. There the flue meets the chimney pipe.</p>",
    "skill": "hot-02",
    "src": [
     [

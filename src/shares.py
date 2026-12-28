@@ -38,6 +38,7 @@ PAGES = {
     'paper': ('exam', 'Run a class', 'Print an EPA 608 test', 'On paper, with an answer sheet and a key that gives the reasons.', 'A machine from the practice exam', ''),
     'demo': ('assets/city.webp', 'For schools and funders', 'Frostline in five minutes', 'Nine stops on the real site, from a first question to your grade book.', 'A small desert town at dusk, with a school, a hospital and a gold mine in the hill', ''),
     'schools': ('assets/lab-hero.webp', 'For schools and funders', 'Frostline for schools', 'What it costs, what IT will ask, and how scores reach your grade book.', 'A training lab with benches, hoods and tools', ''),
+    'safety': ('safety/con-falls.webp', 'Stay safe at work', 'OSHA 10 and OSHA 30 study', '33 safety lessons in 3D, and a practice test. ' + FREE, 'A person in a harness at the edge of a roof', '33'),
     'instructor': ('tubing', 'Run a class', 'For teachers', 'Lesson plans, printed tests, a class page. No student accounts.', 'Tubing tools on a shop bench', ''),
 }
 CARD = '''<!doctype html><meta charset="utf-8"><style>
@@ -71,7 +72,7 @@ def main():
     note = OUT / 'alt.json'
     alts = json.loads(note.read_text(encoding='utf-8')) if note.exists() else {}
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(channel='chrome')
         page = browser.new_page(viewport={'width': 1200, 'height': 630})
         work = ROOT / '.share.html'
         try:

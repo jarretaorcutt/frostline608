@@ -15,9 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PART, PARTS = map(int, (sys.argv[2] if len(sys.argv) > 2 else '1/1').split('/'))   # Each part takes a share of the pages. Part 1 also does everything after that.
 STILL = '?rigq=-2&rush'   # The 3D lessons draw nothing here. tests/play.py and tests/lesson_fit.py look after them.
 MODULES = sorted(p.stem for p in (ROOT / 'course').glob('*.html'))
+HVAC = [m for m in MODULES if not (ROOT / 'safety' / f'{m}.json').exists()]
 TOOLS = {'simulator.html', 'system.html', 'design.html'}   # These have their own part of the test below.
 PAGES = sorted(p.name for p in ROOT.glob('*.html') if p.name not in TOOLS) + [f'course/{m}.html' for m in MODULES]
-WAYS = ['Learn the trade', 'Pass the 608', 'Run a class', 'See how buildings work']
+WAYS = ['Learn', '608 Practice', 'Teach', 'Design', 'Buildings', 'Safety Center']
 SIZES = (1440, 768, 360, 320)
 
 with sync_playwright() as p:
@@ -93,7 +94,7 @@ with sync_playwright() as p:
     done = page.locator('.tile a.done')
     assert done.count() == 1 and done.get_attribute('href') == 'course/heat.html' and 'finished' in done.inner_text()
     assert page.locator('.tile .seen.done').count() == 1 and page.locator('.pipeRun .done').count() == 1
-    assert page.locator('[data-group]').first.inner_text().startswith('1 of ') and page.locator('[data-count]').inner_text().startswith(f'1 of {len(MODULES)}')
+    assert page.locator('[data-group]').first.inner_text().startswith('1 of ') and page.locator('[data-count]').inner_text().startswith(f'1 of {len(HVAC)}')
     assert page.locator('[data-continue]').get_attribute('href') == 'course/cycle.html'
     page.goto(BASE + 'index.html' + STILL)
     assert page.locator('.path a.done').count() == 1

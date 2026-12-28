@@ -3,6 +3,7 @@
  "title": "Hot water heat",
  "stops": {
   "Water carries the heat": {
+   "first": "<p>A <b>pump</b> pushes water through pipes. On a boiler it is called a circulator. It sits right on a pipe and has a motor. An arrow on its front shows which way the water goes. Copper pipe is orange-brown.</p>",
    "skill": "hot-04",
    "src": [
     [
@@ -309,6 +310,7 @@
    ]
   },
   "Where does the pump go?": {
+   "first": "<p>Water goes around a loop of pipe. The <b>expansion tank</b> gives hot water room to grow. The pump pushes water one way. Put it just past the tank. Then it pushes water away from the tank, not toward it.</p>",
    "skill": "hot-04",
    "src": [
     [
@@ -482,6 +484,7 @@
    ]
   },
   "Bubbles in the pipe": {
+   "first": "<p>Bubbles float up when water slows down. An <b>air separator</b> is a wide part that slows the water. The air rises to its top and gets out. It works best right after the boiler. Hot water drops bubbles there.</p>",
    "skill": "hot-04",
    "src": [
     [
@@ -554,6 +557,7 @@
    ]
   },
   "Cold upstairs": {
+   "first": "<p>Air floats up and gets stuck in high places. A <b>baseboard</b> is a long, low heater along a wall. A <b>coin vent</b> is a tiny brass screw. It lets trapped air out. Brass is gold colored. Look near the end of the baseboard.</p>",
    "skill": "hot-04",
    "src": [
     [
@@ -668,6 +672,7 @@
    ]
   },
   "A call for heat": {
+   "first": "<p>A <b>thermostat</b> on the wall feels how warm a room is. A zone valve is a small box on a pipe. It opens to let water go to one room. The circulator is the pump. The burner makes flame at the boiler.</p>",
    "skill": "hot-04",
    "src": [
     [
@@ -988,6 +993,7 @@
    ]
   },
   "The drip that comes and goes": {
+   "first": "<p><b>Pressure</b> is how hard water pushes on pipes and tanks. It is counted in psi. A relief valve is a safety part. It lets water out when the pressure gets too high.</p>",
    "skill": "hot-05",
    "src": [
     [
@@ -1354,6 +1360,7 @@
    ]
   },
   "Hot, and low on water": {
+   "first": "<p>Glowing metal is far too hot. Cold water on it can crack it or burst into steam. A <b>low-water cutoff</b> stops the burner when water is low. If a boiler ran dry, a trained tech checks it before refilling.</p>",
    "skill": "hot-05",
    "src": [
     [
@@ -1493,6 +1500,7 @@
    ]
   },
   "It will not stop heating": {
+   "first": "<p>The <b>aquastat</b> is the everyday control. It reads the water's heat. If it fails, a backup can stop the burner. The backup is called the high limit. It is another small control box, right beside the aquastat.</p>",
    "skill": "hot-05",
    "src": [
     [

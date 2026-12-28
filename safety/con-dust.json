@@ -1,0 +1,1376 @@
+{
+ "sources": {
+  "cfr29-1926-1153": {
+   "title": "29 CFR 1926.1153: Respirable crystalline silica",
+   "short": "29 CFR 1926.1153",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1153",
+   "opened": "2026-12-27",
+   "note": "Table 1, the limit, clean-up, the plan and the lung exam"
+  },
+  "cfr29-1926-1101": {
+   "title": "29 CFR 1926.1101: Asbestos",
+   "short": "29 CFR 1926.1101",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1101",
+   "opened": "2026-12-27",
+   "note": "What counts as asbestos in old buildings, and who has to tell you"
+  },
+  "cfr29-1926-62": {
+   "title": "29 CFR 1926.62: Lead",
+   "short": "29 CFR 1926.62",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.62",
+   "opened": "2026-12-27",
+   "note": "Old paint: protection, clothes, washing and blood tests"
+  },
+  "cfr29-1926-52": {
+   "title": "29 CFR 1926.52: Occupational noise exposure",
+   "short": "29 CFR 1926.52",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.52",
+   "opened": "2026-12-27",
+   "note": "The noise table, and how a day adds up"
+  },
+  "cfr29-1926-101": {
+   "title": "29 CFR 1926.101: Hearing protection",
+   "short": "29 CFR 1926.101",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.101",
+   "opened": "2026-12-27",
+   "note": "When ear protection is needed"
+  },
+  "cfr29-1926-55": {
+   "title": "29 CFR 1926.55: Gases, vapors, fumes, dusts, and mists",
+   "short": "29 CFR 1926.55",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.55",
+   "opened": "2026-12-27",
+   "note": "The limit for carbon monoxide"
+  },
+  "cfr29-1926-57": {
+   "title": "29 CFR 1926.57: Ventilation",
+   "short": "29 CFR 1926.57",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.57",
+   "opened": "2026-12-27",
+   "note": "Why fine dust stays in the air"
+  },
+  "cfr29-1926-21": {
+   "title": "29 CFR 1926.21: Safety training and education",
+   "short": "29 CFR 1926.21",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.21",
+   "opened": "2026-12-27",
+   "note": "Your boss has to teach you the hazards of your site"
+  },
+  "osha-silica": {
+   "title": "Silica, Crystalline",
+   "short": "OSHA on silica",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.osha.gov/silica-crystalline",
+   "opened": "2026-12-27",
+   "note": "Where the dust comes from and what it does"
+  },
+  "osha-new-heat": {
+   "title": "Heat Exposure: Protecting New Workers",
+   "short": "OSHA on new workers in the heat",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.osha.gov/heat-exposure/protecting-new-workers",
+   "opened": "2026-12-27",
+   "note": "The 20 percent rule"
+  },
+  "osha-water": {
+   "title": "Heat Exposure: Water. Rest. Shade.",
+   "short": "OSHA on water, rest and shade",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.osha.gov/heat-exposure/water-rest-shade",
+   "opened": "2026-12-27",
+   "note": "What to drink, and how to rest"
+  },
+  "osha-heat-aid": {
+   "title": "Heat Exposure: Heat-Related Illnesses and First Aid",
+   "short": "OSHA on heat illness",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.osha.gov/heat-exposure/illness-first-aid",
+   "opened": "2026-12-27",
+   "note": "The signs, and what to do"
+  },
+  "osha-heat-rule": {
+   "title": "Heat Injury and Illness Prevention in Outdoor and Indoor Work Settings Rulemaking",
+   "short": "OSHA on its heat rule",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.osha.gov/heat-exposure/rulemaking",
+   "opened": "2026-12-27",
+   "note": "A proposal, not a final rule yet"
+  },
+  "nv-heat": {
+   "title": "Heat Illness Prevention Guidance",
+   "short": "Nevada OSHA on heat",
+   "by": "Nevada Division of Industrial Relations",
+   "year": 2025,
+   "kind": "guide",
+   "url": "https://dir.nv.gov/uploadedFiles/dirnvgov/content/OSHA/Guidance/2025-01-29%20%28Heat%20Illness%20Prevention%20Guidance%29.pdf",
+   "opened": "2026-12-27",
+   "note": "Nevada’s own heat rule, R131-24AP"
+  },
+  "osha-noise": {
+   "title": "Occupational Noise Exposure",
+   "short": "OSHA on noise",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.osha.gov/noise",
+   "opened": "2026-12-27",
+   "note": "Hearing loss stays, and a test without a meter"
+  },
+  "niosh-co": {
+   "title": "Carbon Monoxide",
+   "short": "NIOSH on carbon monoxide",
+   "by": "National Institute for Occupational Safety and Health",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/niosh/carbon-monoxide/about/index.html",
+   "opened": "2026-12-27",
+   "note": "Engines, distance and the signs"
+  },
+  "niosh-hierarchy": {
+   "title": "Hierarchy of Controls",
+   "short": "NIOSH hierarchy of controls",
+   "by": "National Institute for Occupational Safety and Health",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html",
+   "opened": "2026-12-27",
+   "note": "Why protective gear comes last"
+  },
+  "otp-con-2024": {
+   "title": "OSHA Outreach Training Program, Construction Industry Procedures",
+   "short": "OSHA construction procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_Construction_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 10-hour class"
+  }
+ },
+ "stops": {
+  "The dust you cannot see": {
+   "src": [
+    [
+     "osha-silica",
+     "on where the dust comes from and what it does"
+    ],
+    [
+     "cfr29-1926-1153",
+     "paragraph (i)(1) and Appendix B"
+    ]
+   ],
+   "deep": {
+    "title": "Why it gets so deep",
+    "say": "<p>OSHA says these bits can be <b>100 times smaller</b> than a grain of beach sand. Your nose stops the big ones. The small ones go all the way down, and your lungs grow scars around them.</p><p>The big bits fall next to the tool. The fine ones can hang in still air for hours. So the plumber in the next room breathes the dust of a saw they never touched, even after the saw is off.</p>",
+    "view": {
+     "at": [
+      23.33,
+      3.83,
+      -5.0
+     ],
+     "yaw": -12,
+     "pitch": 12,
+     "dist": 16
+    },
+    "tags": {
+     "cdGrinder": "Dust starts here",
+     "cdSweep": "And here it goes up again"
+    },
+    "job": "Hold a flashlight flat through the air in a dark room. If you see sparkles, there is dust in it. But clear air is no proof. The worst part is too small to see.",
+    "rule": "OSHA: everybody who could breathe silica on the job gets trained on what it does, which jobs make it, and how the boss keeps it down.",
+    "src": [
+     [
+      "osha-silica",
+      "on the size of the dust"
+     ],
+     [
+      "cfr29-1926-57",
+      "paragraph (d)(2), on dust that hangs in the air"
+     ],
+     [
+      "cfr29-1926-1153",
+      "paragraph (i)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your coworker says: “I have cut dry for two years and I feel fine.” What is wrong with that?",
+     "a": [
+      "Nothing. Two years is long enough to know.",
+      "The scars can take ten years or more to show",
+      "It is only bad if you cough at night"
+     ],
+     "c": 1,
+     "not": [
+      "Many people feel nothing for much longer than that.",
+      "",
+      "Coughing can come late. By then the scars are there."
+     ],
+     "why": "The common kind of silicosis often takes at least ten years to show. It can even get worse after you stop breathing the dust. So you act on the dust, not on how you feel.",
+     "src": [
+      [
+       "cfr29-1926-1153",
+       "Appendix B, on the kinds of silicosis"
+      ]
+     ]
+    }
+   ]
+  },
+  "Wet or dry?": {
+   "src": [
+    [
+     "cfr29-1926-1153",
+     "paragraph (c)(1), Table 1, row (ii), handheld power saws"
+    ],
+    [
+     "cfr29-1926-1153",
+     "paragraph (c)(2)(ii)"
+    ]
+   ],
+   "deep": {
+    "title": "Four hours means all of it",
+    "say": "<p>The hours in Table 1 are for the whole shift, and all your dusty jobs count together. Two hours at the saw and three with a grinder make five hours. So you are over four.</p><p>Then the table asks for a respirator with a <b>protection factor of 10</b>. That is what a half mask gives you, if it fits and you were tested in it. A splash from a bottle is not a water system. The water has to run at the blade the whole time.</p>",
+    "view": {
+     "at": [
+      -14.17,
+      3.33,
+      -1.17
+     ],
+     "yaw": -24,
+     "pitch": 14,
+     "dist": 6.2
+    },
+    "sum": {
+     "title": "Is this shift over 4 hours?",
+     "rows": [
+      [
+       "Wet saw, outdoors",
+       2,
+       "h",
+       "a"
+      ],
+      [
+       "Hand grinder with a shroud",
+       3,
+       "h",
+       "b"
+      ]
+     ],
+     "eq": "a+b",
+     "out": [
+      "Dusty work this shift",
+      "h",
+      0
+     ],
+     "note": "Over 4 hours in all. So look at the “more than 4 hours” side of the table for both jobs."
+    },
+    "tags": {
+     "cdWaterJet": "At the blade",
+     "cdTank": "Full before you start"
+    },
+    "job": "Fill the tank before you start, not when it runs dry in the middle of a cut. In winter, ask how to keep the hose from freezing. And keep plugs and cords out of the wet.",
+    "rule": "OSHA, for a handheld saw: a built-in water system that feeds the blade all the time, and the tool run the way its maker says. The flow has to be strong enough to keep dust you can see down.",
+    "src": [
+     [
+      "cfr29-1926-1153",
+      "paragraph (c)(1), Table 1, row (ii), handheld power saws"
+     ],
+     [
+      "cfr29-1926-1153",
+      "paragraphs (c)(2)(ii) and (c)(3)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "It rains. You take the same wet saw into the garage to cut there. What changes?",
+     "a": [
+      "Nothing, the water still runs",
+      "You need a respirator too, from the first minute",
+      "You can shut the water off, it is only a few cuts"
+     ],
+     "c": 1,
+     "not": [
+      "The water is still right. But what about the air around you?",
+      "",
+      "Indoors is the worst place to cut dry."
+     ],
+     "why": "Indoors the dust has nowhere to go. For this saw the table asks for water and a respirator with a protection factor of 10, no matter how short the job is. The boss also has to move the dusty air out as needed. And a gas saw makes deadly exhaust, so it does not belong in a garage at all.",
+     "src": [
+      [
+       "cfr29-1926-1153",
+       "paragraph (c)(1), Table 1, row (ii), handheld power saws"
+      ],
+      [
+       "cfr29-1926-1153",
+       "paragraph (c)(2)(i)"
+      ],
+      [
+       "niosh-co",
+       "on engines indoors"
+      ]
+     ]
+    }
+   ]
+  },
+  "Catch it at the wheel": {
+   "src": [
+    [
+     "cfr29-1926-1153",
+     "paragraph (c)(1), Table 1, row (xii), grinders for uses other than mortar removal"
+    ],
+    [
+     "cfr29-1926-1153",
+     "Table 1, row (xi), grinders for mortar removal"
+    ]
+   ],
+   "deep": {
+    "title": "Is the vacuum strong enough?",
+    "say": "<p>A shop vacuum with a hose taped on is not what the table means. The collector has to pull enough air for the size of the wheel, and its filter has to stop at least 99 percent of the dust.</p><p>Fine dust also plugs a filter fast, and then the pull is gone. So the machine needs a way to clean its filter, or a drum in front that spins the big bits out first.</p>",
+    "view": {
+     "at": [
+      17.83,
+      2.5,
+      -6.83
+     ],
+     "yaw": -16,
+     "pitch": 10,
+     "dist": 8.4
+    },
+    "sum": {
+     "title": "Air for a 5-inch wheel",
+     "rows": [
+      [
+       "Wheel",
+       5,
+       "in",
+       "d"
+      ],
+      [
+       "Air for each inch",
+       25,
+       "cfm",
+       "q"
+      ]
+     ],
+     "eq": "d*q",
+     "out": [
+      "The collector has to pull",
+      "cfm",
+      0
+     ],
+     "note": "Cfm is cubic feet of air each minute. Look for it on the label of the collector."
+    },
+    "tags": {
+     "cdShroud": "Flat on the concrete",
+     "cdCollector": "Look for the cfm"
+    },
+    "job": "If you see dust at the edge of the shroud, stop. The filter is full, the hose has a hole, or you are tilting the grinder. Fix that first.",
+    "rule": "OSHA, for a grinder like this: a shroud and a dust collector made for it, at least 25 cubic feet of air a minute for each inch of wheel, and a filter of 99 percent or better.",
+    "src": [
+     [
+      "cfr29-1926-1153",
+      "paragraph (c)(1), Table 1, row (xii)"
+     ],
+     [
+      "cfr29-1926-1153",
+      "paragraph (c)(2)(i), on air moving out indoors"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You have to drill 40 anchor holes into a concrete ceiling. What do you ask for?",
+     "a": [
+      "A drill with a shroud or hood that is hooked to a dust collector",
+      "A long drill bit, so you stand farther away",
+      "A paper cup around the bit"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Your face is still right under the hole.",
+      "It catches some of it. The fine dust gets out."
+     ],
+     "why": "Handheld drills are in Table 1 too. With a shroud and a dust collector you need no respirator, for any length of time. When you clean out the holes, use a HEPA vacuum.",
+     "src": [
+      [
+       "cfr29-1926-1153",
+       "paragraph (c)(1), Table 1, row (vii), handheld drills"
+      ]
+     ]
+    }
+   ]
+  },
+  "How fast is the day full?": {
+   "first": "<p>An average spreads a total evenly over time. The limit is 50 across 8 hours. Think of it as a <b>budget</b> for the day: 8 times 50. One hour of cutting in dusty air of 400 uses up 400 of it.</p>",
+   "src": [
+    [
+     "cfr29-1926-1153",
+     "paragraphs (b), (c)(1) and (d)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "How little that is",
+    "say": "<p>Fifty micrograms sounds like a lot. It is almost nothing. Say one gram of silica dust goes up into the air, and nothing takes it out. How many boxes like the blue one would it bring to the limit?</p><p>That is why “I only made two cuts” does not help. And it is why catching the dust at the blade works so much better than opening a window.</p>",
+    "view": {
+     "at": [
+      -7.17,
+      4.17,
+      -2.17
+     ],
+     "yaw": -10,
+     "pitch": 8,
+     "dist": 8
+    },
+    "sum": {
+     "title": "One gram of silica dust",
+     "rows": [
+      [
+       "One gram",
+       1000000,
+       "µg",
+       "g"
+      ],
+      [
+       "The limit",
+       50,
+       "µg/m³",
+       "m"
+      ]
+     ],
+     "eq": "g/m",
+     "out": [
+      "Boxes of air at the limit",
+      "m³",
+      0
+     ],
+     "note": "The line on the chart is made up to show the idea. Real dry cutting can be lower or much higher."
+    },
+    "chart": {
+     "title": "Dry cutting at 400, then clean air",
+     "x": [
+      "Dry cutting",
+      "h",
+      0,
+      3
+     ],
+     "y": [
+      "Average of 8 hours",
+      "µg/m³",
+      0,
+      150
+     ],
+     "lines": [
+      {
+       "name": "Average",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         3,
+         150
+        ]
+       ]
+      }
+     ],
+     "limits": [
+      {
+       "y": 50,
+       "name": "Limit 50"
+      },
+      {
+       "y": 25,
+       "name": "Action level 25"
+      }
+     ],
+     "note": "400 × hours ÷ 8"
+    },
+    "tags": {
+     "cdCube": "About 3 feet 3 inches each way"
+    },
+    "job": "If somebody hangs a small pump on your belt with a tube to your collar, wear it and work as always. It measures the air you breathe.",
+    "rule": "OSHA: when the boss measures instead of using Table 1, nobody may breathe more than 50 on average over 8 hours. In construction you get to know the results within five working days.",
+    "src": [
+     [
+      "cfr29-1926-1153",
+      "paragraphs (b), (d)(1) and (d)(2)(vi)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The air was measured: 30 on average over 8 hours. Is that over the limit?",
+     "a": [
+      "Yes, it is over 25",
+      "No, but it is over the action level, so the measuring goes on",
+      "No, and so nobody has to look at it again"
+     ],
+     "c": 1,
+     "not": [
+      "25 is the action level. What is the limit?",
+      "",
+      "It is under 50. But is it under 25?"
+     ],
+     "why": "The limit is 50. From 25 up, the boss has to measure again within six months. So 30 is allowed, but it is no reason to stop looking.",
+     "src": [
+      [
+       "cfr29-1926-1153",
+       "paragraphs (b), (d)(1) and (d)(2)(iii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Clean up without a cloud": {
+   "first": "<p>Sweeping and blowing throw dust back into the air. Many plain vacuums let the finest bits slip out again. <b>HEPA</b> names a filter that traps very fine dust. Look for that word.</p>",
+   "src": [
+    [
+     "cfr29-1926-1153",
+     "paragraph (f)(1), on sweeping"
+    ],
+    [
+     "cfr29-1926-1153",
+     "paragraph (f)(2), on compressed air"
+    ],
+    [
+     "cfr29-1926-1153",
+     "paragraph (b), what HEPA means"
+    ]
+   ],
+   "deep": {
+    "title": "Dust rides home with you",
+    "say": "<p>At the end of the day the dust is on your shirt, in your hair and on the seat of your truck. Shaking your shirt out makes a small cloud right at your face.</p><p>Good practice: go over your clothes with the HEPA vacuum and a brush head. Wash your hands and face before you eat. When you empty the vacuum, do it slowly, into a bag you can close. That bag holds everything you kept out of your lungs.</p>",
+    "view": {
+     "at": [
+      26.0,
+      2.83,
+      -3.33
+     ],
+     "yaw": -12,
+     "pitch": 12,
+     "dist": 13
+    },
+    "tags": {
+     "cdHepaVac": "Look for this word"
+    },
+    "job": "Clean up in small bits all day, not once at four o’clock. Dust on the floor goes back up each time somebody walks through or rolls a cart over it.",
+    "rule": "OSHA: no dry sweeping and no dry brushing where that could put silica in the air, unless wet sweeping, a HEPA vacuum and other safe ways cannot be done there. Pressed air only together with a system that catches the cloud, or when there is no other way.",
+    "src": [
+     [
+      "cfr29-1926-1153",
+      "paragraphs (f)(1) and (f)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You have only a push broom and a garden sprayer with water. What do you do?",
+     "a": [
+      "Sweep fast, then leave the room",
+      "Wet the dust first, then sweep it up wet",
+      "Open the windows and sweep dry"
+     ],
+     "c": 1,
+     "not": [
+      "You stir it up, and the next person walks into it.",
+      "",
+      "Wind helps a little. Can you keep the dust from going up at all?"
+     ],
+     "why": "Wet dust stays down. Mist it so it does not splash, sweep it, and put it in a bag before it dries. Dried mud is dust again.",
+     "src": [
+      [
+       "cfr29-1926-1153",
+       "paragraph (f)(1), on wet sweeping"
+      ]
+     ]
+    }
+   ]
+  },
+  "What the boss owes you": {
+   "src": [
+    [
+     "cfr29-1926-1153",
+     "paragraph (g), the written plan and the competent person"
+    ],
+    [
+     "cfr29-1926-1153",
+     "paragraph (h)(1), the medical exam"
+    ],
+    [
+     "cfr29-1926-1153",
+     "paragraph (i)(2), training"
+    ]
+   ],
+   "deep": {
+    "title": "The exam, and who pays",
+    "say": "<p>If silica work under this rule puts you in a respirator <b>30 days or more in a year</b>, you may have an exam. It costs you nothing. It has a chest X-ray and a test of how well you breathe out.</p><p>The first one comes within 30 days after you start such work, and then at least every three years. What the doctor finds about your health goes to you. Your boss hears if you can wear a respirator, not what else the doctor saw, unless you agree in writing.</p>",
+    "view": {
+     "at": [
+      19.83,
+      5.17,
+      -12.17
+     ],
+     "yaw": -3,
+     "pitch": 3,
+     "dist": 5
+    },
+    "tags": {
+     "cdExam": "Free, from 30 days",
+     "cdPlan": "You may read it"
+    },
+    "job": "Write the days you wear a respirator for silica into your phone. If you change companies a lot, nobody else is counting for you.",
+    "rule": "OSHA: the plan names the dusty jobs, how the dust is kept down, how you clean up, and how other people are kept out. The boss looks at it again at least once a year.",
+    "src": [
+     [
+      "cfr29-1926-1153",
+      "paragraphs (g)(1), (g)(2) and (g)(3)"
+     ],
+     [
+      "cfr29-1926-1153",
+      "paragraphs (h)(1), (h)(2), (h)(3), (h)(5) and (h)(6)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You ask to read the dust plan. The foreman says: “That is for the office.” What is true?",
+     "a": [
+      "He is right, plans are for the boss",
+      "You have a right to look at it",
+      "Only an inspector may see it"
+     ],
+     "c": 1,
+     "not": [
+      "Who is it written to protect?",
+      "",
+      "An inspector may see it too. But they are not the only one."
+     ],
+     "why": "The boss has to make the plan available to every worker it covers, for reading and for copying. Ask again, politely, and ask who the competent person is while you are at it.",
+     "src": [
+      [
+       "cfr29-1926-1153",
+       "paragraph (g)(3)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Do not touch it yet": {
+   "first": "<p><b>Asbestos</b> fibers can cause cancer when breathed. In buildings from 1980 or before, suspect pipe wrapping and floor tiles. Treat them as asbestos until a proper test says no.</p>",
+   "src": [
+    [
+     "cfr29-1926-1101",
+     "paragraph (b), presumed asbestos in buildings from 1980 or before"
+    ],
+    [
+     "cfr29-1926-1101",
+     "paragraph (k)(1), treat it as asbestos until shown otherwise"
+    ],
+    [
+     "cfr29-1926-1101",
+     "paragraph (g)(8)(i)(I), old vinyl and asphalt floor"
+    ]
+   ],
+   "deep": {
+    "title": "What if you already hit it?",
+    "say": "<p>It happens: you pull down a ceiling, and there is an old wrapped pipe. Stop. Leave everything where it is. Get everybody out, keep them out, and call the boss.</p><p>Do not sweep it, do not vacuum it with a shop vacuum, and do not carry it to the dumpster. Each of those sends fibers up. A test is quick next to what it can save you. It has to come from somebody trained and approved for it.</p>",
+    "view": {
+     "at": [
+      4.17,
+      5.17,
+      -10.5
+     ],
+     "yaw": -10,
+     "pitch": 5,
+     "dist": 10.4
+    },
+    "tags": {
+     "cdBuilt": "Your first clue"
+    },
+    "job": "Before you open a wall, a ceiling or a floor in an old building, ask one thing: “Can I see the asbestos survey?” If nobody has one, you do not start.",
+    "rule": "OSHA: the building owner has to find out where such material is and tell the companies that work there, before work starts. Whoever finds more of it tells the owner and the other companies on site within 24 hours.",
+    "src": [
+     [
+      "cfr29-1926-1101",
+      "paragraphs (k)(2), (k)(4) and (k)(5)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Old vinyl tile has to come out. A helper wants to sand off the last bits of glue. What do you say?",
+     "a": [
+      "Fine, with a dust mask",
+      "No. Old flooring like this is never sanded",
+      "Fine, if the window is open"
+     ],
+     "c": 1,
+     "not": [
+      "A paper mask does not make sanding right.",
+      "",
+      "The fibers stay in the room and in you."
+     ],
+     "why": "The rule for old flooring says no sanding, and no dry sweeping. It comes out in one piece as far as possible, kept wet, by people trained for just this work.",
+     "src": [
+      [
+       "cfr29-1926-1101",
+       "paragraph (g)(8)(i), on taking out vinyl and asphalt floor"
+      ]
+     ]
+    }
+   ]
+  },
+  "Leave the lead at work": {
+   "first": "<p>A <b>coverall</b> is a suit worn over your clothes. <b>Lead</b> dust on it can harm people. Such work clothes stay at the job, closed up. Never shake them or blow them off.</p>",
+   "src": [
+    [
+     "cfr29-1926-62",
+     "paragraph (g)(2), on dirty clothes"
+    ],
+    [
+     "cfr29-1926-62",
+     "paragraph (c)(1), the limit"
+    ],
+    [
+     "cfr29-1926-62",
+     "paragraph (d)(2), protection before the air is measured"
+    ],
+    [
+     "cfr29-1926-62",
+     "paragraph (l)(1)(i), on the harm"
+    ],
+    [
+     "cfr29-1926-62",
+     "paragraph (i)(5), on washing"
+    ]
+   ],
+   "deep": {
+    "title": "The more you heat it, the worse it gets",
+    "say": "<p>How you take old paint off makes a huge difference. Until the air is measured, the rule expects <b>up to 10 times the limit</b> from scraping or sanding by hand. For cutting, welding or burning through lead paint it expects <b>more than 50 times</b> the limit.</p><p>So welders and demolition crews: take the paint off the spot first, in a way that keeps the dust down. And the dust travels. A dirty shirt in the family wash can bring lead to the people you live with.</p>",
+    "view": {
+     "at": [
+      24.67,
+      4.67,
+      -8.33
+     ],
+     "yaw": -14,
+     "pitch": 8,
+     "dist": 8.4
+    },
+    "sum": {
+     "title": "The limit in a long shift",
+     "rows": [
+      [
+       "The number from the rule",
+       400,
+       "",
+       "n"
+      ],
+      [
+       "Your shift",
+       10,
+       "h",
+       "t"
+      ]
+     ],
+     "eq": "n/t",
+     "out": [
+      "Limit for this shift",
+      "µg/m³",
+      0
+     ],
+     "note": "For shifts over 8 hours the limit goes down."
+    },
+    "tags": {
+     "cdOldPaint": "Ask before you cut"
+    },
+    "job": "No food, no drink, no smoke and no chew where the paint comes off. Lead on your fingers goes into your mouth, and you taste nothing.",
+    "rule": "OSHA: until the air has been measured, scraping and sanding lead paint already means a respirator, work clothes, a place to change, a place to wash, blood tests and training. The boss pays for the clothes and for washing them.",
+    "src": [
+     [
+      "cfr29-1926-62",
+      "paragraphs (c)(2), (d)(2), (g)(1) and (g)(2)"
+     ],
+     [
+      "cfr29-1926-62",
+      "paragraph (i)(1), on eating and smoking"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The boss offers you a blood test for lead. You feel fine. What do you do?",
+     "a": [
+      "Say no, you feel fine",
+      "Take it, and ask for the result",
+      "Wait until somebody gets sick"
+     ],
+     "c": 1,
+     "not": [
+      "Lead can build up long before you feel anything.",
+      "",
+      "That is too late for a test that is meant to warn you."
+     ],
+     "why": "Blood shows lead before you feel it. On such a job the first test comes early, and you have a right to know the number. If it is high, you are moved away from the lead until it goes down.",
+     "src": [
+      [
+       "cfr29-1926-62",
+       "paragraph (j)(1)(i), the first blood test"
+      ],
+      [
+       "cfr29-1926-62",
+       "paragraphs (j)(2) and (k)(1), on results and on moving you away"
+      ]
+     ]
+    }
+   ]
+  },
+  "Noise adds up": {
+   "src": [
+    [
+     "cfr29-1926-52",
+     "paragraph (d)(1), Table D-2"
+    ],
+    [
+     "cfr29-1926-52",
+     "paragraph (d)(2), on adding up the day"
+    ],
+    [
+     "cfr29-1926-52",
+     "paragraph (b), quieter first"
+    ],
+    [
+     "cfr29-1926-101",
+     "paragraph (a)"
+    ],
+    [
+     "osha-noise",
+     "on hearing loss that stays"
+    ]
+   ],
+   "deep": {
+    "title": "The sum behind the bar",
+    "say": "<p>For each loud part of the day you divide: hours you were there, by hours the table allows. Then you add it all up. If you get more than 1, the day is over the limit.</p><p>No meter around? If you have to shout to somebody an arm’s length away, OSHA says to treat noise as a likely problem. In a plant, help such as hearing tests starts at 85. This construction table starts at 90.</p>",
+    "view": {
+     "at": [
+      -13.33,
+      3.67,
+      -1.67
+     ],
+     "yaw": -14,
+     "pitch": 9,
+     "dist": 9
+    },
+    "sum": {
+     "title": "3 hours at 92, 1 hour at 100",
+     "rows": [
+      [
+       "Morning",
+       3,
+       "h",
+       "a"
+      ],
+      [
+       "Allowed at 92",
+       6,
+       "h",
+       "b"
+      ],
+      [
+       "At the saw",
+       1,
+       "h",
+       "c"
+      ],
+      [
+       "Allowed at 100",
+       2,
+       "h",
+       "d"
+      ]
+     ],
+     "eq": "a/b+c/d",
+     "out": [
+      "The day",
+      "of 1",
+      2
+     ],
+     "note": "1.00 is full. Over 1 is over the limit."
+    },
+    "chart": {
+     "title": "Hours a day in construction",
+     "x": [
+      "Noise",
+      "dBA",
+      90,
+      115
+     ],
+     "y": [
+      "Hours allowed",
+      "h",
+      0,
+      8
+     ],
+     "lines": [
+      {
+       "name": "Table D-2",
+       "pts": [
+        [
+         90,
+         8
+        ],
+        [
+         92,
+         6
+        ],
+        [
+         95,
+         4
+        ],
+        [
+         97,
+         3
+        ],
+        [
+         100,
+         2
+        ],
+        [
+         102,
+         1.5
+        ],
+        [
+         105,
+         1
+        ],
+        [
+         110,
+         0.5
+        ],
+        [
+         115,
+         0.25
+        ]
+       ]
+      }
+     ],
+     "note": "Table D-2 of 29 CFR 1926.52"
+    },
+    "tags": {
+     "cdSaw": "100 dBA in this step"
+    },
+    "job": "Move the loud thing, or move yourself. Put the saw or the compressor behind a stack of block, away from where people work.",
+    "rule": "OSHA: when the noise is over the table, first make it quieter or cut the time, as far as that can be done. Then ear protection. And the boss has to keep a hearing program going. Plain cotton in your ears does not count.",
+    "src": [
+     [
+      "cfr29-1926-52",
+      "paragraphs (b), (d)(1) and (d)(2)"
+     ],
+     [
+      "cfr29-1926-101",
+      "paragraphs (a) and (c)"
+     ],
+     [
+      "osha-noise",
+      "on the arm’s-length test"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "It is 95 dBA all day where you work. How long does the table allow?",
+     "a": [
+      "8 hours",
+      "4 hours",
+      "2 hours"
+     ],
+     "c": 1,
+     "not": [
+      "8 hours is for 90. This is 5 more.",
+      "",
+      "That is for 100."
+     ],
+     "why": "90 gives you 8 hours. Five more cuts it in half: 4 hours at 95. If the job takes longer, it has to get quieter, people swap, or everybody there wears ear protection that brings it down enough.",
+     "src": [
+      [
+       "cfr29-1926-52",
+       "paragraph (d)(1), Table D-2"
+      ]
+     ]
+    }
+   ]
+  },
+  "First day in the heat": {
+   "first": "<p>A body needs days to get used to heat. <b>OSHA</b> gives advice called the <b>20 percent rule</b>. Day one gets one fifth of the usual hot work time. More gets added slowly.</p>",
+   "src": [
+    [
+     "osha-new-heat",
+     "on the 20 percent rule"
+    ],
+    [
+     "osha-water",
+     "on water, rest and shade"
+    ],
+    [
+     "osha-heat-aid",
+     "on the signs of heat stroke"
+    ]
+   ],
+   "deep": {
+    "title": "Rules, and what is still coming",
+    "say": "<p>As of today there is <b>no final federal heat rule</b>. OSHA proposed one in 2024. But your boss has to teach you the hazards of your site, and heat is one of them.</p><p>Some states went ahead. <b>Nevada</b> has its own rule for companies with more than 10 people, indoors and outdoors. Where the check finds heat danger, it asks for a written plan: water, a break for anybody with signs, a way to cool down, and someone who watches out for people.</p>",
+    "view": {
+     "at": [
+      -16.33,
+      3.83,
+      -3.83
+     ],
+     "yaw": -10,
+     "pitch": 9,
+     "dist": 11.5
+    },
+    "sum": {
+     "title": "Day one of an 8-hour day",
+     "rows": [
+      [
+       "The usual time in the heat",
+       8,
+       "h",
+       "h"
+      ],
+      [
+       "Day one",
+       0.2,
+       "of it",
+       "p"
+      ]
+     ],
+     "eq": "h*p*60",
+     "out": [
+      "At most",
+      "minutes",
+      0
+     ],
+     "note": "OSHA rounds it to 1 hour and 40 minutes, with at least one break. The rest of the day is easier work out of the heat."
+    },
+    "chart": {
+     "title": "Somebody new, day by day",
+     "x": [
+      "Day",
+      "",
+      1,
+      5
+     ],
+     "y": [
+      "Time in the heat",
+      "%",
+      0,
+      100
+     ],
+     "lines": [
+      {
+       "name": "Of a normal day",
+       "pts": [
+        [
+         1,
+         20
+        ],
+        [
+         2,
+         40
+        ],
+        [
+         3,
+         60
+        ],
+        [
+         4,
+         80
+        ],
+        [
+         5,
+         100
+        ]
+       ]
+      }
+     ],
+     "note": "OSHA’s 20 percent rule"
+    },
+    "tags": {
+     "cdCooler": "Close to the work",
+     "cdShade": "Cooler than the sun"
+    },
+    "job": "Be the partner. Tell the new one: “We both drink now.” Many people do not want to be the first who asks for a break.",
+    "rule": "This is OSHA’s advice, not a federal rule: 20 percent on the first day, and 20 percent more each day. Watch them closely for one to two weeks. For work of two hours or more, add drinks with salts in them.",
+    "src": [
+     [
+      "osha-heat-rule",
+      "on where the federal rule stands"
+     ],
+     [
+      "cfr29-1926-21",
+      "paragraph (b)(2)"
+     ],
+     [
+      "nv-heat",
+      "on who is covered and what the plan holds"
+     ],
+     [
+      "osha-new-heat",
+      "on the first days"
+     ],
+     [
+      "osha-water",
+      "on drinks for longer jobs"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your partner stops making sense and stumbles. Their skin is hot. What first?",
+     "a": [
+      "Let them sit in the truck and check in ten minutes",
+      "Call 911 and cool them down right away",
+      "Give them a salt tablet and send them home"
+     ],
+     "c": 1,
+     "not": [
+      "Ten minutes is a long time here. And they would be alone.",
+      "",
+      "Never send them off alone. What needs to happen this minute?"
+     ],
+     "why": "Confusion in the heat is an emergency. Call 911. Get them into the shade, take off heavy clothes, and cool them with cold water or ice until help comes. Somebody stays with them.",
+     "src": [
+      [
+       "osha-heat-aid",
+       "on heat stroke and first aid"
+      ]
+     ]
+    }
+   ]
+  },
+  "Exhaust drifts in": {
+   "src": [
+    [
+     "niosh-co",
+     "on engines, openings and the signs"
+    ],
+    [
+     "cfr29-1926-55",
+     "paragraph (a) and Table 1, carbon monoxide"
+    ]
+   ],
+   "deep": {
+    "title": "Your nose will not warn you",
+    "say": "<p>Smoke makes you leave. Carbon monoxide does not, because you notice nothing. You have a headache, feel tired, dizzy or sick to your stomach, and you blame the heat or lunch. And it makes you confused, so you may not think of leaving.</p><p>It is not only generators. Pressure washers, forklifts and small gasoline tools make it too. If two people in the same room get a headache, think of the air first.</p>",
+    "view": {
+     "at": [
+      -4.33,
+      3.83,
+      -5.17
+     ],
+     "yaw": -50,
+     "pitch": 13,
+     "dist": 19
+    },
+    "tags": {
+     "cdDoorway": "An open door is not enough"
+    },
+    "job": "Use tools with a cord, a battery or air inside, and keep every engine outside. Good practice: carry a small carbon monoxide alarm that beeps.",
+    "rule": "OSHA: no more than 50 parts in a million parts of air, on average over 8 hours. First the boss changes the setup so the gas stays out. A dust mask does nothing against it.",
+    "src": [
+     [
+      "cfr29-1926-55",
+      "paragraphs (a) and (b), and Table 1"
+     ],
+     [
+      "niosh-co",
+      "on what it does and which tools make it"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You have to cut one block in a basement. You have a gas saw. What do you do?",
+     "a": [
+      "Cut it fast, it takes one minute",
+      "Bring the block outside, or use a saw with a cord and water",
+      "Wear a dust mask"
+     ],
+     "c": 1,
+     "not": [
+      "In a closed room the gas builds up faster than you think.",
+      "",
+      "A dust mask stops dust, not gas."
+     ],
+     "why": "NIOSH says it flatly: do not run gasoline engines inside a building or in a place that is partly closed. Carry the block out. If you take a saw with a cord instead, use one that is made for wet cutting. Good practice: plug it into a GFCI, which shuts off when current leaks.",
+     "src": [
+      [
+       "niosh-co",
+       "on engines inside buildings"
+      ]
+     ]
+    }
+   ]
+  },
+  "Best fix first": {
+   "first": "<p>A <b>hazard</b> is something that can hurt you. The strongest fix gets rid of it. Next best traps it where it starts. Then comes less time near it for people. Gear you wear comes last.</p>",
+   "src": [
+    [
+     "niosh-hierarchy",
+     "on the five levels"
+    ],
+    [
+     "cfr29-1926-1153",
+     "paragraph (g)(1)(iv), on keeping other people out"
+    ]
+   ],
+   "deep": {
+    "title": "What it looks like in real life",
+    "say": "<p>You will not always get the best fix. So go down the ladder one step at a time, and stop at the first one that works. Then see if a second one helps too.</p><p>Pavers cut at the shop? If not, a wet saw. Wet saw? Then put it far from the electricians, and cut while they are at lunch. Then muffs, and a respirator if the hours or the place call for it. Often the good answer is two or three steps together.</p>",
+    "view": {
+     "at": [
+      17.67,
+      5.17,
+      -12.17
+     ],
+     "yaw": 3,
+     "pitch": 3,
+     "dist": 8.4
+    },
+    "tags": {
+     "cdCard1": "Helps everybody",
+     "cdCard4": "Helps one person"
+    },
+    "job": "Ask it as a question, not as a complaint: “Can we get these cut to size?” It costs nothing, and the boss may like it. It saves hours too.",
+    "rule": "OSHA wants the dust, the noise and the bad air dealt with first, at the source, as far as that can be done. Gear is for what is left. Your boss also has to teach you to know the hazards of your own site.",
+    "src": [
+     [
+      "niosh-hierarchy",
+      "on why the order matters"
+     ],
+     [
+      "cfr29-1926-52",
+      "paragraph (b)"
+     ],
+     [
+      "cfr29-1926-55",
+      "paragraph (b)"
+     ],
+     [
+      "cfr29-1926-21",
+      "paragraph (b)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You are the electrician next to the saw, not the one who cuts. Whose dust is it?",
+     "a": [
+      "The cutter’s. It is not my job",
+      "Mine too. I breathe the same air",
+      "Nobody’s, we are outdoors"
+     ],
+     "c": 1,
+     "not": [
+      "Your lungs do not know whose job it is.",
+      "",
+      "Outdoors helps. But next to the saw you still breathe it."
+     ],
+     "why": "The dust plan has to say how other people are kept away from the dusty job. So you may ask for the water, for more distance, or for another time of day.",
+     "src": [
+      [
+       "cfr29-1926-1153",
+       "paragraph (g)(1)(iv)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "skill": [
+   "osha-16",
+   "Spot the site hazards that hurt you slowly, and turn them down"
+  ],
+  "goal": "spot dust, old insulation, old paint, noise, heat and exhaust on a site, and pick the fix that works at the source.",
+  "own": "Never cut, sand or pull out old material to find out what it is. Stop and ask for the test.",
+  "body": "<p class=\"lede\">A fall hurts you in a second. Dust, noise and lead take years. That is why people let them slide. On this page you learn to see them, and to turn them down before they get to you.</p><h2>What it is, and where it hides</h2><table><thead><tr><th>Hazard</th><th>Where you meet it</th><th>First thing to do</th></tr></thead><tbody><tr><td>Silica dust</td><td>Cutting, grinding, drilling or sweeping concrete, block, brick, mortar</td><td>Water at the blade, or a shroud with a dust collector</td></tr><tr><td>Asbestos</td><td>Pipe insulation, sprayed coatings and vinyl floor in buildings from 1980 or before</td><td>Hands off until it is tested</td></tr><tr><td>Lead</td><td>Old paint on steel, doors, walls</td><td>Ask before you sand, cut or burn it</td></tr><tr><td>Noise</td><td>Saws, hammers, compressors</td><td>Quieter tool, more distance, less time</td></tr><tr><td>Heat</td><td>The first days of a hot week, roofs, attics</td><td>Water, rest, shade, and a slow start</td></tr><tr><td>Carbon monoxide</td><td>Any gasoline engine in or near a building</td><td>Engine outside, 20 feet or more from openings</td></tr></tbody></table><h2>Numbers to know</h2><ul class=\"plain\"><li>Silica: 50 micrograms in each cubic meter of air, on average over 8 hours. At 25 the rule starts to count.</li><li>Lead in the air: 50 micrograms too. The action level is 30.</li><li>Noise: 8 hours at 90 dBA, and half the time for every 5 more.</li><li>Carbon monoxide: 50 parts in a million, on average over 8 hours.</li><li>New in the heat: 20 percent of the usual time on day one. That is advice from OSHA, not a rule.</li></ul><h2>What your boss owes you</h2><p>For silica: a written plan that you may read, a competent person who walks the site, training, and a free exam if the work puts you in a respirator 30 days a year or more. For old buildings: an answer about asbestos before you start. For lead: work clothes that stay at work, and a place to wash.</p><aside class=\"worked\"><h3>Worked example: a noisy day</h3><p>You run a chop saw at 105 dBA for half an hour. Then you work 3 hours next to a compressor at 95 dBA. Are you still inside the limit?</p><ol><li>At 105 the table allows 1 hour. ½ ÷ 1 = 0.50</li><li>At 95 it allows 4 hours. 3 ÷ 4 = 0.75</li><li>0.50 + 0.75 = 1.25</li></ol><p>That is <b>more than 1, so you are over the limit</b>. Move the compressor away, share the time with somebody, and wear ear protection for what is left.</p></aside><h2>Where this fits in the OSHA 10</h2><p>Health hazards in construction is a required topic of the 10-hour construction class. The rules on this page are from the construction book, 29 CFR part 1926. Heat and engine distance are advice from OSHA and NIOSH.</p>",
+  "quiz": [
+   {
+    "q": "You cut block outdoors with a wet saw for 3 hours. That is all your dusty work today. Does Table 1 ask for a respirator?",
+    "a": [
+     "Yes, always",
+     "No, as long as the water runs at the blade",
+     "Only if you see dust the next day"
+    ],
+    "c": 1,
+    "why": "Outdoors, with water at the blade and up to 4 hours a shift, no. Over 4 hours or indoors, yes."
+   },
+   {
+    "q": "The building is from 1965. You find wrapped pipe insulation. What is it, until a test says something else?",
+    "a": [
+     "Asbestos",
+     "Fiberglass",
+     "Nothing to worry about"
+    ],
+    "c": 0,
+    "why": "Pipe insulation in a building from 1980 or before counts as asbestos until a proper test says no."
+   },
+   {
+    "q": "How far from doors, windows and air intakes does a gasoline generator go?",
+    "a": [
+     "Just outside the door",
+     "5 feet",
+     "20 feet or more"
+    ],
+    "c": 2,
+    "why": "NIOSH says at least 20 feet. Carbon monoxide drifts back in, and you cannot see or smell it."
+   }
+  ],
+  "src": [
+   [
+    "otp-con-2024",
+    "on the 10-hour topics"
+   ]
+  ]
+ }
+}

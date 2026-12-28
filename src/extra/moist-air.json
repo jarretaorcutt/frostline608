@@ -3,6 +3,7 @@
  "title": "Moist air and comfort",
  "stops": {
   "Water out of thin air": {
+   "first": "<p>A <b>cooling coil</b> is metal tubes with many thin plates. It gets cold inside. The plates are called <b>fins</b>. It looks a bit like a car radiator. Air passes right through it.</p>",
    "skill": "air-01",
    "src": [
     [
@@ -522,6 +523,7 @@
    ]
   },
   "Warm it up": {
+   "first": "<p><b>Warm air</b> can hold more water than cool air. <b>Relative humidity</b> tells how full the air is. Think of a cup. Keep the same water and get a bigger cup. Now look at how full it is.</p>",
    "skill": "air-02",
    "src": [
     [
@@ -1243,6 +1245,7 @@
    ]
   },
   "First hot day": {
+   "first": "<p>A <b>trap</b> is the dip in the drain pipe. Water sitting in the dip blocks air, like a plug. If it dries out, someone must refill it. Look for a small cap. Water can go in there.</p>",
    "skill": "air-03",
    "src": [
     [

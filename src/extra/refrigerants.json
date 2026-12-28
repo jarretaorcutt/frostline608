@@ -303,6 +303,7 @@
    ]
   },
   "Look inside R-22": {
+   "first": "<p>Everything is made of tiny bits called <b>atoms</b>. Atoms stuck together make a molecule, shown here as balls. Ozone is a gas high in the sky that blocks harmful sunlight. <b>Chlorine</b> atoms break ozone apart. Here, chlorine is the biggest ball.</p>",
    "skill": "ref-01",
    "src": [
     [
@@ -740,6 +741,7 @@
    ]
   },
   "How big is one leak?": {
+   "first": "<p>One pound of leaked R-410A warms like <b>2,088 pounds</b> of carbon dioxide.</p><p>In a year, an average car gives off <b>10,100 pounds</b>. That is carbon dioxide too. Each leaked pound adds another 2,088.</p>",
    "skill": "ref-01",
    "src": [
     [
@@ -1934,6 +1936,7 @@
    ]
   },
   "Who can buy it?": {
+   "first": "<p><b>EPA certification</b> is a card. It shows someone passed a refrigerant test.</p><p>Without it, you may buy one kind. It is a car can. It holds 2 pounds or less. Its valve seals itself.</p>",
    "skill": "law-04",
    "src": [
     [
@@ -2039,6 +2042,7 @@
    ]
   },
   "Something is wrong on this deck": {
+   "first": "<p>A <b>disposable</b> cylinder is made to be used once. Federal law forbids hauling one that was refilled.</p><p>A hand-filled tank may lack the factory sticker naming the gas.</p>",
    "skill": "ref-06",
    "src": [
     [

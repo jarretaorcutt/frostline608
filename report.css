@@ -1,6 +1,6 @@
 /* My record and the class page on screen, and the score report on paper. The rest of the look comes from site.css. */
 .rec,#paper,.recAsk{--strong:#22a6c3;--fair:#c3d0d8;--weak:#e2734f;--none:#5c7889;--on:#06121b;--first:#2796b5;--more:#6fd3ea;--track:#17313f}
-.rec{padding:46px var(--side) 80px;max-width:1500px;margin:0 auto;overflow-wrap:break-word}.recRow .nm,.rec h2{min-width:0}
+.rec{padding:46px var(--side) 80px;overflow-wrap:break-word}.recRow .nm,.rec h2{min-width:0}
 .rec .recSay{margin-top:14px;font-size:1.16rem;color:#d5e4ed;max-width:60ch}
 .rec section{margin-top:64px}.rec section>h2{margin-bottom:18px}
 .rec h3{font-size:1.16rem;font-weight:740;line-height:1.25}

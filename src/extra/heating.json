@@ -3,6 +3,7 @@
  "title": "Heating and heat pumps",
  "stops": {
   "Start it by hand": {
+   "first": "<p>A thermostat on the wall asks for heat. A small fan, the inducer, clears old gas. A pressure switch checks that fan. An igniter glows hot. Then the gas valve lets gas in, and it lights. A flame sensor checks for fire. Last, the big blower sends warmed air.</p>",
    "skill": "hot-01",
    "src": [
     [
@@ -119,6 +120,7 @@
    ]
   },
   "Why pull before you burn?": {
+   "first": "<p>Gas that did not burn can sit inside a furnace. If a flame reaches it, it can light all at once. A <b>vent</b> is the pipe that takes fumes outside. A furnace needs to know that pipe is open.</p>",
    "skill": "hot-01",
    "src": [
     [
@@ -196,6 +198,7 @@
    ]
   },
   "It will not light": {
+   "first": "<p>A <b>pressure switch</b> checks that the inducer fan is pulling air. It feels that pull through a thin rubber tube, called a hose. No pull means no gas. Follow the hose from one end to the other.</p>",
    "skill": "hot-01",
    "src": [
     [
@@ -286,6 +289,7 @@
    ]
   },
   "How warm should the air get?": {
+   "first": "<p>The <b>rise</b> is how much warmer air gets inside the furnace. Take the air coming out, and subtract the air going in. The blower is the big fan. Faster air picks up less heat per bit, so it rises less.</p>",
    "skill": "hot-01",
    "src": [
     [
@@ -878,6 +882,7 @@
    ]
   },
   "The one that turns around": {
+   "first": "<p>A heat pump has two coils of tubing. One is inside, one outside. A pump called the compressor sends out hot gas. A <b>reversing valve</b> steers that gas, like a fork in a road. It is a short, fat tube with several pipes.</p>",
    "skill": "hot-03",
    "src": [
     [
@@ -1018,6 +1023,7 @@
    ]
   },
   "Heat from cold air?": {
+   "first": "<p>Heat always moves from a warmer thing to a cooler thing. Even cold air holds some heat. <b>Refrigerant</b> is a special fluid that can boil while very cold. Hold a cold can, and your hand's heat goes into it.</p>",
    "skill": "hot-03",
    "src": [
     [
@@ -1348,6 +1354,7 @@
    ]
   },
   "Melt it": {
+   "first": "<p>To melt ice outside, the <b>reversing valve</b> sends hot gas out there. A fan blowing cold air would carry that heat away. Meanwhile the inside coil turns cold. <b>Auxiliary heat</b> is backup wires that glow and warm the air.</p>",
    "skill": "hot-03",
    "src": [
     [

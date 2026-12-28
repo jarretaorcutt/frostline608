@@ -1,0 +1,1130 @@
+{
+ "sources": {
+  "usc29-654": {
+   "title": "29 U.S.C. 654: Duties of employers and employees",
+   "short": "29 U.S.C. 654",
+   "by": "U.S. Congress, Occupational Safety and Health Act",
+   "year": 1970,
+   "kind": "law",
+   "url": "https://www.law.cornell.edu/uscode/text/29/654",
+   "opened": "2026-12-27",
+   "note": "Who has to do what"
+  },
+  "usc29-657": {
+   "title": "29 U.S.C. 657: Inspections, investigations, and recordkeeping",
+   "short": "29 U.S.C. 657",
+   "by": "U.S. Congress, Occupational Safety and Health Act",
+   "year": 1970,
+   "kind": "law",
+   "url": "https://www.law.cornell.edu/uscode/text/29/657",
+   "opened": "2026-12-27",
+   "note": "Asking for an inspection, and talking to the inspector"
+  },
+  "usc29-660": {
+   "title": "29 U.S.C. 660: Judicial review",
+   "short": "29 U.S.C. 660",
+   "by": "U.S. Congress, Occupational Safety and Health Act",
+   "year": 1970,
+   "kind": "law",
+   "url": "https://www.law.cornell.edu/uscode/text/29/660",
+   "opened": "2026-12-27",
+   "note": "No punishment for speaking up, in paragraph (c)"
+  },
+  "cfr29-1903-2": {
+   "title": "29 CFR 1903.2: Posting of notice; availability of the Act, regulations and applicable standards",
+   "short": "29 CFR 1903.2",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1903/section-1903.2",
+   "opened": "2026-12-27",
+   "note": "The notice on the wall"
+  },
+  "cfr29-1903-8": {
+   "title": "29 CFR 1903.8: Representatives of employers and employees",
+   "short": "29 CFR 1903.8",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1903/section-1903.8",
+   "opened": "2026-12-27",
+   "note": "Who walks along with the inspector"
+  },
+  "cfr29-1903-11": {
+   "title": "29 CFR 1903.11: Complaints by employees",
+   "short": "29 CFR 1903.11",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1903/section-1903.11",
+   "opened": "2026-12-27",
+   "note": "How to ask for an inspection"
+  },
+  "cfr29-1904-1": {
+   "title": "29 CFR 1904.1: Partial exemption for employers with 10 or fewer employees",
+   "short": "29 CFR 1904.1",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1904/subpart-B/section-1904.1",
+   "opened": "2026-12-27",
+   "note": "Who does not have to keep a log"
+  },
+  "cfr29-1904-2": {
+   "title": "29 CFR 1904.2: Partial exemption for establishments in certain industries",
+   "short": "29 CFR 1904.2",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1904/subpart-B/section-1904.2",
+   "opened": "2026-12-27",
+   "note": "Kinds of business that do not have to keep a log"
+  },
+  "cfr29-1904-7": {
+   "title": "29 CFR 1904.7: General recording criteria",
+   "short": "29 CFR 1904.7",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1904/subpart-C/section-1904.7",
+   "opened": "2026-12-27",
+   "note": "What goes on the log, and what is first aid"
+  },
+  "cfr29-1904-29": {
+   "title": "29 CFR 1904.29: Forms",
+   "short": "29 CFR 1904.29",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1904/subpart-C/section-1904.29",
+   "opened": "2026-12-27",
+   "note": "The log, the summary and the report"
+  },
+  "cfr29-1904-32": {
+   "title": "29 CFR 1904.32: Annual summary",
+   "short": "29 CFR 1904.32",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1904/subpart-D/section-1904.32",
+   "opened": "2026-12-27",
+   "note": "The page that hangs from February to April"
+  },
+  "cfr29-1904-35": {
+   "title": "29 CFR 1904.35: Employee involvement",
+   "short": "29 CFR 1904.35",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1904/subpart-D/section-1904.35",
+   "opened": "2026-12-27",
+   "note": "Your right to report an injury and to see the log"
+  },
+  "cfr29-1904-39": {
+   "title": "29 CFR 1904.39: Reporting fatalities, hospitalizations, amputations, and losses of an eye as a result of work-related incidents to OSHA",
+   "short": "29 CFR 1904.39",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1904/subpart-E/section-1904.39",
+   "opened": "2026-12-27",
+   "note": "8 hours and 24 hours"
+  },
+  "cfr29-1910-30": {
+   "title": "29 CFR 1910.30: Training requirements",
+   "short": "29 CFR 1910.30",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-D/section-1910.30",
+   "opened": "2026-12-27",
+   "note": "Training in a way that you understand"
+  },
+  "cfr29-1910-132": {
+   "title": "29 CFR 1910.132: General requirements (personal protective equipment)",
+   "short": "29 CFR 1910.132",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-I/section-1910.132",
+   "opened": "2026-12-27",
+   "note": "Training and pay for safety gear"
+  },
+  "cfr29-1910-147": {
+   "title": "29 CFR 1910.147: The control of hazardous energy (lockout/tagout)",
+   "short": "29 CFR 1910.147",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-J/section-1910.147",
+   "opened": "2026-12-27",
+   "note": "Power off and locked before a guard is worked on"
+  },
+  "cfr29-1910-212": {
+   "title": "29 CFR 1910.212: General requirements for all machines",
+   "short": "29 CFR 1910.212",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-O/section-1910.212",
+   "opened": "2026-12-27",
+   "note": "Guards on machines"
+  },
+  "cfr29-1910-219": {
+   "title": "29 CFR 1910.219: Mechanical power-transmission apparatus",
+   "short": "29 CFR 1910.219",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-O/section-1910.219",
+   "opened": "2026-12-27",
+   "note": "Covers for belts and pulleys"
+  },
+  "cfr29-1910-1020": {
+   "title": "29 CFR 1910.1020: Access to employee exposure and medical records",
+   "short": "29 CFR 1910.1020",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Z/section-1910.1020",
+   "opened": "2026-12-27",
+   "note": "Your own file"
+  },
+  "cfr29-1910-1200": {
+   "title": "29 CFR 1910.1200: Hazard communication",
+   "short": "29 CFR 1910.1200",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Z/section-1910.1200",
+   "opened": "2026-12-27",
+   "note": "Training about chemicals"
+  },
+  "cfr29-1977-12": {
+   "title": "29 CFR 1977.12: Exercise of any right afforded by the Act",
+   "short": "29 CFR 1977.12",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1977/section-1977.12",
+   "opened": "2026-12-27",
+   "note": "When you may refuse a dangerous job"
+  },
+  "cfr29-1977-15": {
+   "title": "29 CFR 1977.15: Filing of complaint for discrimination",
+   "short": "29 CFR 1977.15",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1977/section-1977.15",
+   "opened": "2026-12-27",
+   "note": "How and when to file"
+  },
+  "nv-osha-about": {
+   "title": "Nevada OSHA: About us",
+   "short": "Nevada OSHA, About us",
+   "by": "Nevada Division of Industrial Relations",
+   "year": 2026,
+   "kind": "guide",
+   "url": "https://www.dir.nv.gov/osha/about-us/",
+   "opened": "2026-12-27",
+   "note": "Nevada runs its own OSHA program"
+  },
+  "nrs-618-445": {
+   "title": "NRS 618.445: Discrimination against an employee for filing a complaint, testifying or exercising a right",
+   "short": "NRS 618.445",
+   "by": "State of Nevada",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.leg.state.nv.us/nrs/nrs-618.html",
+   "opened": "2026-12-27",
+   "note": "Nevada’s own rule against punishing you"
+  },
+  "otp-gi-2024": {
+   "title": "Outreach Training Program: General Industry Procedures",
+   "short": "OSHA general industry procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_General_Industry_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 10-hour class"
+  },
+  "cfr29-1910-95": {
+   "title": "29 CFR 1910.95: Occupational noise exposure",
+   "short": "29 CFR 1910.95",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-G/section-1910.95",
+   "opened": "2026-12-27",
+   "note": "Noise limits, hearing tests and ear protection"
+  }
+ },
+ "stops": {
+  "Find the notice": {
+   "first": "<p>Your boss has to put up a <b>notice</b>. That is a poster about your rights as a worker. Read the top of each paper. Find the one that talks to workers. Part may be covered.</p>",
+   "src": [
+    [
+     "cfr29-1903-2",
+     "paragraph (a)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "What if you never see that wall?",
+    "say": "<p>Some people work out of a van, and see the shop twice a month. The notice still has to reach them. It hangs at the place they work out of.</p><p>The notice is short. The <b>rules</b> behind it are long, and you may ask to see those, too. If your employer has a copy, you get to look at it the same day, or as soon as both of you can.</p><p>A state with its own OSHA program can have its own notice. If yours looks different from one in another state, that can be fine.</p>",
+    "job": "New place, first hour: find the board. See who hangs things on it, and where you would report a danger.",
+    "rule": "OSHA: the notice hangs where notices usually go. The employer has to see that nobody changes it, damages it or covers it.",
+    "src": [
+     [
+      "cfr29-1903-2",
+      "paragraphs (a)(1), (a)(2), (b) and (c)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Somebody spilled coffee on the notice, and half of it cannot be read. Who has to take care of that?",
+     "a": [
+      "Whoever spilled it",
+      "Your employer",
+      "OSHA sends a new one every year"
+     ],
+     "c": 1,
+     "not": [
+      "That would be nice of them. But the duty is not theirs.",
+      "",
+      "Nobody comes by to check your wall every year."
+     ],
+     "why": "Your employer has to keep it up and in good shape. Tell somebody in the office. It takes them five minutes.",
+     "src": [
+      [
+       "cfr29-1903-2",
+       "paragraph (a)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Whose job is it?": {
+   "first": "<p><b>OSHA</b> is a government office that makes work safety rules. Your <b>employer</b> is whoever runs the business and pays you. Ask who controls the workplace. The law gives them the duty.</p>",
+   "src": [
+    [
+     "usc29-654",
+     "paragraphs (a) and (b)"
+    ]
+   ],
+   "deep": {
+    "title": "When there is no rule for it",
+    "say": "<p>OSHA has rules for ladders, belts, chemicals and a lot more. But nobody can write a rule for everything.</p><p>So the law has a catch-all. The workplace has to be free of a danger that is <b>known</b> and that is likely to kill somebody or hurt them badly. People call it the <b>general duty clause</b>.</p><p>That is why “there is no rule against it” is not a good answer. If the danger is known and serious, it has to go.</p>",
+    "tags": {
+     "yrBoss": "Has to keep this place safe",
+     "yrYou": "Has to follow the safety rules"
+    },
+    "job": "Follow the safety rules even when nobody looks. Wear the glasses. Leave the guards on. And if a rule cannot be followed on a job, say so before you start.",
+    "rule": "The law: the employer keeps the workplace free of known dangers that are likely to kill or badly hurt, and follows OSHA’s rules. Each worker follows the rules that apply to what they do.",
+    "src": [
+     [
+      "usc29-654",
+      "paragraphs (a)(1), (a)(2) and (b)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A coworker takes a guard off to work faster. The boss walks by and says nothing. Who has a duty here?",
+     "a": [
+      "Only the coworker",
+      "Only the boss",
+      "Both of them"
+     ],
+     "c": 2,
+     "not": [
+      "The boss saw it. A safe shop is the boss’s duty.",
+      "The coworker has to follow the rules, too.",
+      ""
+     ],
+     "why": "The coworker has to follow the safety rules. And the boss has to keep the place safe. A boss who sees it and walks on is not doing that.",
+     "src": [
+      [
+       "usc29-654",
+       "paragraphs (a) and (b)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Something is wrong": {
+   "first": "<p>Many machines use a <b>belt</b>. It is a loop of rubber that runs around wheels. When the wheels spin, the belt moves fast. Cloth that touches it can get dragged in. Look for the wheels.</p>",
+   "src": [
+    [
+     "usc29-657",
+     "paragraph (f)(1)"
+    ],
+    [
+     "cfr29-1910-212",
+     "paragraph (a)(1)"
+    ],
+    [
+     "cfr29-1910-219",
+     "paragraphs (d) and (e)"
+    ],
+    [
+     "cfr29-1910-147",
+     "paragraph (a)(2)(ii)(A)"
+    ]
+   ],
+   "deep": {
+    "title": "You cannot pull back in time",
+    "say": "<p>People think they would feel it and pull away. Look at the numbers. A small wheel on a motor moves its belt many feet in one second. By the time you feel a tug on your sleeve, your sleeve is around the wheel.</p><p>The worst spot is where the belt runs <b>onto</b> the wheel. It pulls things in, and it does not let go. A cover works because you cannot get there at all.</p>",
+    "tags": {
+     "yrCover": "Back on, and bolted"
+    },
+    "sum": {
+     "title": "How fast is that belt?",
+     "rows": [
+      [
+       "Around the small wheel",
+       2.1,
+       "ft",
+       "c"
+      ],
+      [
+       "Turns in a minute",
+       1150,
+       "",
+       "n"
+      ]
+     ],
+     "eq": "c*n/60",
+     "out": [
+      "In one second",
+      "ft",
+      0
+     ],
+     "note": "An example for a wheel 8 inches across."
+    },
+    "job": "Say what you saw, where, and when: “The belt cover on the shear is off. It is on the floor by the wall.” Then write down the day and who you told.",
+    "rule": "OSHA: machines need guards against parts that turn or pull you in. Belts and pulleys within reach have to be guarded. If a guard has to come off for a repair, the power is off and locked first.",
+    "src": [
+     [
+      "cfr29-1910-212",
+      "paragraph (a)(1)"
+     ],
+     [
+      "cfr29-1910-219",
+      "paragraphs (d) and (e)"
+     ],
+     [
+      "cfr29-1910-147",
+      "paragraph (a)(2)(ii)(A)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your boss says: “We need 20 more cuts. The cover goes on after lunch.” What do you do?",
+     "a": [
+      "Make the cuts, but keep your sleeves short",
+      "Say that you will not run it without the cover, and ask for other work until it is on",
+      "Put the cover on yourself while it runs"
+     ],
+     "c": 1,
+     "not": [
+      "Short sleeves do not help a finger, a glove or hair.",
+      "",
+      "Now your hands are at the belt while it turns."
+     ],
+     "why": "Say it calmly, and offer to do something else. If nothing changes, you can call OSHA. You do not need your boss’s permission for that.",
+     "src": [
+      [
+       "cfr29-1910-212",
+       "paragraph (a)(1)"
+      ],
+      [
+       "usc29-657",
+       "paragraph (f)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Words you understand": {
+   "first": "<p><b>Training</b> means teaching you how to work safely. Teaching only works when the words make sense to the listener. The safety rules care about that. Sitting in a room is not the same as learning.</p>",
+   "src": [
+    [
+     "cfr29-1910-30",
+     "paragraph (d)"
+    ],
+    [
+     "cfr29-1910-132",
+     "paragraph (f)(2)"
+    ]
+   ],
+   "deep": {
+    "title": "Before the job, not after",
+    "say": "<p>When you are trained matters as much as how. Training about chemicals comes when you <b>start</b> in a work area, and again when a new danger shows up there. Training about falls comes before you go near one.</p><p>Training can also run out. If the shop changes, or you get new gear, or somebody sees that you do not know how to use it, you get trained again.</p><p>And safety gear? Your employer pays for most of it. A few things are left out, such as normal work boots and everyday clothes.</p>",
+    "job": "Say it back in your own words: “So I lock this first, then I test it. Right?” If you got it wrong, now is the time to find out.",
+    "rule": "OSHA: fall training has to be given in a way the worker understands. For safety gear, you show that you understand it and can use it before you do the work. Chemical training has to work, too.",
+    "src": [
+     [
+      "cfr29-1910-30",
+      "paragraphs (a)(1) and (d)"
+     ],
+     [
+      "cfr29-1910-132",
+      "paragraphs (f)(2), (f)(3) and (h)"
+     ],
+     [
+      "cfr29-1910-1200",
+      "paragraph (h)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You sat through the training. You signed the sheet. But you did not get the part about the lock. What now?",
+     "a": [
+      "Ask before you work on that machine",
+      "You signed, so it is too late to ask",
+      "Watch the others and copy them"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "A signature does not teach you anything. It is never too late to ask.",
+      "They may be doing it wrong, too."
+     ],
+     "why": "The point is that you know it, not that you signed. Ask to see it again, on the real machine.",
+     "src": [
+      [
+       "cfr29-1910-132",
+       "paragraphs (f)(2) and (f)(3)"
+      ]
+     ]
+    }
+   ]
+  },
+  "You got hurt": {
+   "src": [
+    [
+     "cfr29-1904-35",
+     "paragraphs (a) and (b)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "When a prize keeps people quiet",
+    "say": "<p>Think about a shop that buys pizza for everybody after 100 days without an injury. It sounds nice. Now you cut your hand on day 99. Do you speak up, and take the pizza from all your friends?</p><p>OSHA says that the way to report has to be <b>reasonable</b>. If it would scare off a normal worker, it is not. That goes for long forms, too, or a rule that punishes you for being a few hours late because you did not know yet that you were hurt.</p>",
+    "tags": {
+     "yrSign": "Not a reason to hide it"
+    },
+    "job": "Report it the same day. Write down what happened, where, when, and who you told. Keep a copy or take a photo of it.",
+    "rule": "OSHA: your employer has to tell you how to report an injury, and that you have the right to do it. Nobody may fire you or treat you worse because you reported.",
+    "src": [
+     [
+      "cfr29-1904-35",
+      "paragraphs (a)(1) and (b)(1)(i) to (iv)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your back hurts on Tuesday night. You lifted a heavy sheet on Monday. Is it too late to report it?",
+     "a": [
+      "Yes, it had to be on Monday",
+      "No. Report it now, and say when you think it started",
+      "Wait a week and see"
+     ],
+     "c": 1,
+     "not": [
+      "Some injuries show up later. You report when you know.",
+      "",
+      "If it gets worse, nobody will know where it came from."
+     ],
+     "why": "Tell them as soon as you know that you are hurt. The way to report has to be reasonable, and that includes injuries that show up slowly.",
+     "src": [
+      [
+       "cfr29-1904-35",
+       "paragraph (b)(1)(i)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Does it go on the log?": {
+   "first": "<p>A <b>log</b> is a list where a business writes down work injuries. <b>First aid</b> is small care given on the spot, like a bandage. Some cuts need a doctor to do more than that.</p>",
+   "src": [
+    [
+     "cfr29-1904-7",
+     "paragraphs (a) and (b)(5)(ii)"
+    ]
+   ],
+   "deep": {
+    "title": "How to count the days",
+    "say": "<p>If you cannot work, the log also says for how many days. It is easy to count wrong.</p><p>The day you got hurt does not count. After that, <b>every</b> day on the calendar counts, weekends and holidays too, even if you would have been off. The count may stop at 180.</p><p>Not every employer keeps a log. A company that had 10 workers or fewer all last year does not have to, and some kinds of business do not either. But everybody has to call OSHA about the worst cases.</p>",
+    "sum": {
+     "title": "Hurt on March 3, back on March 12",
+     "rows": [
+      [
+       "Back at work on March",
+       12,
+       "",
+       "b"
+      ],
+      [
+       "Hurt on March",
+       3,
+       "",
+       "h"
+      ]
+     ],
+     "eq": "b-h-1",
+     "out": [
+      "Days on the log",
+      "days",
+      0
+     ],
+     "note": "March 4 to March 11, with the weekend."
+    },
+    "job": "It does not matter who treats you. A bandage from a doctor is still first aid. Stitches are still medical treatment, wherever you got them.",
+    "rule": "OSHA: a work injury goes on the log if it leads to death, days off, lighter work or another job, passing out, or more than first aid. Some serious findings count, too, such as a broken bone.",
+    "src": [
+     [
+      "cfr29-1904-7",
+      "paragraphs (a), (b)(1), (b)(3), (b)(5) and (b)(7)"
+     ],
+     [
+      "cfr29-1904-1",
+      "paragraph (a)"
+     ],
+     [
+      "cfr29-1904-2",
+      "paragraph (a)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A coworker passed out from the heat. Ten minutes later they feel fine and go back to work. No doctor. Does it go on the log?",
+     "a": [
+      "No, they are fine",
+      "No, nobody treated them",
+      "Yes"
+     ],
+     "c": 2,
+     "not": [
+      "They are now. But something serious happened.",
+      "Treatment is only one of the reasons.",
+      ""
+     ],
+     "why": "Passing out from something at work always goes on the log, no matter how short it was.",
+     "src": [
+      [
+       "cfr29-1904-7",
+       "paragraph (b)(6)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Last year on one page": {
+   "first": "<p>The yearly page is called a <b>summary</b>. It counts how many people got hurt. It is meant for the workers to read. Think about where a business puts papers that everybody should see.</p>",
+   "src": [
+    [
+     "cfr29-1904-32",
+     "paragraphs (a) and (b)"
+    ],
+    [
+     "cfr29-1904-35",
+     "paragraph (b)(2)"
+    ]
+   ],
+   "deep": {
+    "title": "Ask for the whole log",
+    "say": "<p>The page on the wall has only totals. The log behind it has a line for each case: what happened, where, and how bad it was. You may ask to see it, and so may somebody who used to work there.</p><p>You get a copy by the <b>end of the next business day</b>. The first one is free. Your own injury report comes just as fast.</p><p>Names stay on the log, so people can see what is going on. There is an exception for private matters. Then no name is written down.</p>",
+    "tags": {
+     "yrTotal": "Totals only, no names"
+    },
+    "sum": {
+     "title": "How long does it hang?",
+     "rows": [
+      [
+       "February",
+       28,
+       "days",
+       "f"
+      ],
+      [
+       "March",
+       31,
+       "days",
+       "m"
+      ],
+      [
+       "April",
+       30,
+       "days",
+       "a"
+      ]
+     ],
+     "eq": "f+m+a",
+     "out": [
+      "On the wall",
+      "days",
+      0
+     ],
+     "note": "One more day in a leap year."
+    },
+    "job": "Read the page. If you know that three people got hurt and it says zero, ask why.",
+    "rule": "OSHA: an employer who keeps the log hangs up the summary by February 1 and leaves it until April 30, where notices usually go. If nobody got hurt, it still hangs, with zeros. A top manager has to sign it.",
+    "src": [
+     [
+      "cfr29-1904-32",
+      "paragraphs (a), (b)(2), (b)(3), (b)(5) and (b)(6)"
+     ],
+     [
+      "cfr29-1904-35",
+      "paragraph (b)(2)"
+     ],
+     [
+      "cfr29-1904-29",
+      "paragraph (b)(6)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "It is March 10. The summary is gone from the board, and a menu hangs there. Is that all right?",
+     "a": [
+      "Yes, it was up in February",
+      "No. It has to stay up until April 30",
+      "Yes, it only has to be in the office"
+     ],
+     "c": 1,
+     "not": [
+      "February alone is not enough.",
+      "",
+      "It has to hang where people see it."
+     ],
+     "why": "It stays up from February 1 to April 30, and nothing may cover it. Tell the office.",
+     "src": [
+      [
+       "cfr29-1904-32",
+       "paragraphs (b)(5) and (b)(6)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The clock is running": {
+   "first": "<p>Being <b>admitted</b> means a hospital takes you in as a patient. An <b>amputation</b> means a body part is cut off. Count the hours from when the boss hears. One full day is 24 hours.</p>",
+   "src": [
+    [
+     "cfr29-1904-39",
+     "paragraph (a)"
+    ],
+    [
+     "cfr29-1904-1",
+     "paragraph (a)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "When does the clock start?",
+    "say": "<p>It does not start when the accident happens. It starts when the boss, or somebody who acts for the boss, <b>hears about it</b>. So a shift leader who knows and says nothing can make the report late.</p><p>There is a second limit. A death is reported only if it comes within 30 days of the accident. A hospital stay, an amputation or a lost eye is reported only if it comes within 24 hours of the accident.</p><p>Nights and weekends count. If the office is closed, there is a free phone line and a form online.</p>",
+    "sum": {
+     "title": "A worker died. The boss hears at 11 PM",
+     "rows": [
+      [
+       "11 PM on a 24-hour clock",
+       23,
+       "",
+       "t"
+      ],
+      [
+       "Hours to report",
+       8,
+       "hours",
+       "h"
+      ]
+     ],
+     "eq": "t+h-24",
+     "out": [
+      "Report by",
+      "AM",
+      0
+     ],
+     "note": "Take away 24, because it is the next day."
+    },
+    "job": "If somebody is badly hurt, call 911 first. Then tell your boss right away and say what you know. The report to OSHA is your boss’s job.",
+    "rule": "OSHA: every employer reports. 8 hours for a death. 24 hours when somebody is admitted to a hospital for treatment, loses an eye, or loses part of the body. A fingertip counts.",
+    "src": [
+     [
+      "cfr29-1904-39",
+      "paragraphs (a), (b)(1), (b)(6), (b)(7), (b)(9) and (b)(11)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A press cuts off a coworker’s fingertip. They are home the same evening. Does OSHA have to be told?",
+     "a": [
+      "No, they did not stay in the hospital",
+      "Yes, within 24 hours",
+      "Yes, within 30 days"
+     ],
+     "c": 1,
+     "not": [
+      "The hospital stay is one reason. There are others.",
+      "",
+      "That is far too long. Think of one day."
+     ],
+     "why": "Losing a fingertip counts as an amputation, with or without a night in the hospital. That gives the boss 24 hours.",
+     "src": [
+      [
+       "cfr29-1904-39",
+       "paragraphs (a)(2) and (b)(11)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Your own records": {
+   "first": "<p><b>Working days</b> are the days a business is usually open. Here that means Monday through Friday. Saturdays and Sundays are skipped. The day after you ask is day one. A full work week holds five.</p>",
+   "src": [
+    [
+     "cfr29-1910-1020",
+     "paragraph (e)"
+    ]
+   ],
+   "deep": {
+    "title": "How long do they keep it?",
+    "say": "<p>Some harm shows up late. Some dusts hurt your lungs long after you breathed them in. So most medical records are kept for as long as you work there, <b>plus 30 years</b>. Records of what was in the air are kept for at least 30 years.</p><p>Noise is different. Your hearing tests are kept while you work there, and the noise measurements for <b>two years</b>. So get a copy of your hearing tests <b>before you leave</b>.</p><p>People who left can still ask for what is there.</p>",
+    "tags": {
+     "yrFile": "Records are kept here"
+    },
+    "sum": {
+     "title": "A chest X-ray for dust, and 6 years there",
+     "rows": [
+      [
+       "While you work there",
+       6,
+       "years",
+       "y"
+      ],
+      [
+       "After you leave",
+       30,
+       "years",
+       "k"
+      ]
+     ],
+     "eq": "y+k",
+     "out": [
+      "The X-ray is kept",
+      "years",
+      0
+     ],
+     "note": "For anybody who worked there a year or more."
+    },
+    "job": "Ask in writing, put the date on it, and keep a copy. You can also let somebody else get your records, such as your doctor. For that you sign a paper.",
+    "rule": "OSHA: this is for workers who are around harmful things, such as chemicals, dust or loud noise. When you start, and then every year, your employer tells you that these records exist and who has them.",
+    "src": [
+     [
+      "cfr29-1910-1020",
+      "paragraphs (b)(1), (c)(3), (d)(1), (e) and (g)(1)"
+     ],
+     [
+      "cfr29-1910-95",
+      "paragraphs (m)(3) and (m)(4)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You left a dusty shop two years ago. Now you cough. Can you still ask what was in the air?",
+     "a": [
+      "No, only people who work there can",
+      "Yes, former workers can ask, too",
+      "Only with a letter from a judge"
+     ],
+     "c": 1,
+     "not": [
+      "The right does not end with the job.",
+      "",
+      "You do not need a court for that."
+     ],
+     "why": "The rule counts people who used to work there. Records of what was in the air are kept for at least 30 years.",
+     "src": [
+      [
+       "cfr29-1910-1020",
+       "paragraphs (c)(4), (d)(1) and (e)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Write to OSHA": {
+   "src": [
+    [
+     "usc29-657",
+     "paragraph (f)(1)"
+    ],
+    [
+     "cfr29-1903-11",
+     "paragraph (a)"
+    ]
+   ],
+   "deep": {
+    "title": "Do you work in Nevada?",
+    "say": "<p>Some states run their own OSHA. <b>Nevada does.</b> It is called Nevada OSHA, and its rules have to protect you at least as well as the federal ones. So in Nevada, a complaint about a workplace goes to Nevada OSHA.</p><p>Nevada law also forbids punishing you for it. As in the federal law, you have 30 days to file about that.</p><p>If you are not sure which office is yours, ask either one.</p>",
+    "tags": {
+     "yrNoName": "Ticked: your name stays off",
+     "yrCopy": "What your boss gets"
+    },
+    "job": "Write what anybody could check: which machine, which part, since when, who works there. Add a photo if you can take it safely.",
+    "rule": "The law: a worker, or somebody who speaks for workers, may ask for an inspection in writing, with a signature. The employer gets a copy. Your name is left out if you ask.",
+    "src": [
+     [
+      "usc29-657",
+      "paragraph (f)(1)"
+     ],
+     [
+      "cfr29-1903-11",
+      "paragraph (a)"
+     ],
+     [
+      "nv-osha-about",
+      "on the state plan"
+     ],
+     [
+      "nrs-618-445",
+      "on the 30 days"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Which note helps an inspector most?",
+     "a": [
+      "“This place is dangerous. Somebody should do something.”",
+      "“My boss does not care about us.”",
+      "“No cover on the belt of the shear, back wall. Off since May 3.”"
+     ],
+     "c": 2,
+     "not": [
+      "Which place, which danger? Nobody can find that.",
+      "That may be true. But what should the inspector look at?",
+      ""
+     ],
+     "why": "What, where and since when. The inspector can walk straight to it.",
+     "src": [
+      [
+       "cfr29-1903-11",
+       "paragraph (a)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The inspector is here": {
+   "first": "<p>An <b>inspector</b> from OSHA checks workplaces for danger. Talking with one is your right. You have some say in how that talk happens. Your boss does not have to hear it all.</p>",
+   "src": [
+    [
+     "usc29-657",
+     "paragraphs (a)(2) and (e)"
+    ],
+    [
+     "cfr29-1903-8",
+     "paragraphs (a) to (c)"
+    ]
+   ],
+   "deep": {
+    "title": "Speak up during the walk",
+    "say": "<p>You do not have to wait for a question. If you see something wrong while the inspector is there, you may write it down and hand it over, before or during the visit.</p><p>And if nothing happens after your complaint? When OSHA finds that there is no good reason for a visit, it has to <b>tell you so in writing</b>.</p><p>The person who walks along for the workers is mostly one of them. It can also be somebody from outside, if the inspector finds that this helps.</p>",
+    "tags": {
+     "yrInsp": "May talk with you in private",
+     "yrMate": "Speaks for the workers"
+    },
+    "job": "Say what you saw yourself. If you do not know, say that. Do not guess, and do not make it bigger than it is.",
+    "rule": "The law: an inspector may question workers in private. Somebody the workers chose gets the chance to walk along. If there is nobody, the inspector talks with a reasonable number of workers.",
+    "src": [
+     [
+      "usc29-657",
+      "paragraphs (a)(2), (e) and (f)"
+     ],
+     [
+      "cfr29-1903-8",
+      "paragraphs (a) to (d)"
+     ],
+     [
+      "cfr29-1903-11",
+      "paragraph (c)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Your boss says: “If the inspector asks, that cover was never off.” What do you say to the inspector?",
+     "a": [
+      "What your boss told you to say",
+      "What you saw",
+      "Nothing, and hope for the best"
+     ],
+     "c": 1,
+     "not": [
+      "Then nobody fixes it, and you have not told the truth.",
+      "",
+      "Then the inspector hears only one side."
+     ],
+     "why": "Tell the truth, and ask to say it in private. Your boss may not punish you for talking to an inspector.",
+     "src": [
+      [
+       "usc29-657",
+       "paragraph (a)(2)"
+      ],
+      [
+       "cfr29-1977-12",
+       "paragraph (a)"
+      ]
+     ]
+    }
+   ]
+  },
+  "They cut your hours": {
+   "first": "<p>To <b>file</b> means sending your complaint to the right office. To find the last day, count forward on the calendar. June has 30 days. After June 30 comes July 1.</p>",
+   "src": [
+    [
+     "usc29-660",
+     "paragraph (c)"
+    ],
+    [
+     "cfr29-1977-15",
+     "paragraph (d)"
+    ]
+   ],
+   "deep": {
+    "title": "May you say no to a job?",
+    "say": "<p>Mostly, a danger does not give you the right to walk off. There is a narrow exception. You are protected when <b>all</b> of this is true:</p><p><b>1.</b> You really believe that it could kill you or hurt you badly, and any sensible person would, too.<br><b>2.</b> There is no other reasonable way for you.<br><b>3.</b> There is no time to get OSHA to come first.<br><b>4.</b> If you could, you asked your boss to fix it, and it was not fixed.</p><p>So say it out loud. Ask for other work, and stay there until you are told to leave.</p>",
+    "tags": {
+     "yrCal": "Every day counts, weekends too"
+    },
+    "sum": {
+     "title": "What back pay can mean",
+     "rows": [
+      [
+       "Hours lost each week",
+       20,
+       "hours",
+       "h"
+      ],
+      [
+       "Pay for one hour",
+       22,
+       "dollars",
+       "p"
+      ],
+      [
+       "Weeks",
+       4,
+       "",
+       "w"
+      ]
+     ],
+     "eq": "h*p*w",
+     "out": [
+      "Pay to get back",
+      "dollars",
+      0
+     ],
+     "note": "An example. A court decides what you get."
+    },
+    "job": "Write down the day, who said what, and who heard it. Keep your schedules and pay stubs. File first, and sort out the rest later.",
+    "rule": "The law: nobody may fire you or treat you worse for a complaint to OSHA or for using your rights. You file within 30 days. There are few exceptions, so do not count on one.",
+    "src": [
+     [
+      "usc29-660",
+      "paragraph (c)"
+     ],
+     [
+      "cfr29-1977-12",
+      "paragraph (b)"
+     ],
+     [
+      "cfr29-1977-15",
+      "paragraphs (a) to (d)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You are told to go into a deep pit. It smells bad and nobody has tested the air. You ask for a test, and the boss says “Just go.” What do you do?",
+     "a": [
+      "Go in, but only for a minute",
+      "Say no, say why, ask for other work, and call OSHA",
+      "Go home and say nothing"
+     ],
+     "c": 1,
+     "not": [
+      "Bad air can knock you out in less than that.",
+      "",
+      "If you leave without a word, nobody knows why, and it is harder to protect you."
+     ],
+     "why": "This could kill you, there is no time to wait, and you asked first. Say why you refuse and stay on site. That is what the exception is for.",
+     "src": [
+      [
+       "cfr29-1977-12",
+       "paragraph (b)(2)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "goal": "say what your employer has to give you, report a danger or an injury, get your records, and reach OSHA without losing your job for it.",
+  "own": "If somebody is in danger right now, get them away from it and call 911. The paperwork can wait.",
+  "src": [
+   [
+    "otp-gi-2024",
+    "on the 10-hour topics"
+   ]
+  ],
+  "body": "<p class=\"lede\">A right that you do not know about does not help you. Most of these take one sentence to use: “Please show me.” “I got hurt.” “I want a copy.”</p><h2>What your employer owes you</h2><ul class=\"plain\"><li>A workplace free of known dangers that can kill you or hurt you badly.</li><li>Training that you understand, before you need it.</li><li>Guards on machines, and most safety gear paid for.</li><li>A notice about your rights, up on the wall.</li><li>A way to report injuries that does not scare you off.</li></ul><p>You owe something, too: follow the safety rules that apply to your work.</p><h2>Time limits to remember</h2><table><thead><tr><th>What</th><th>Who has to act</th><th>How long</th></tr></thead><tbody><tr><td>Tell OSHA about a death</td><td>Employer</td><td>8 hours</td></tr><tr><td>Tell OSHA about a hospital stay, an amputation or a lost eye</td><td>Employer</td><td>24 hours</td></tr><tr><td>Give you a copy of the injury log</td><td>Employer</td><td>End of the next business day</td></tr><tr><td>Give you your medical and exposure records, or say why not yet</td><td>Employer</td><td>15 working days</td></tr><tr><td>Keep the summary of the year on the wall</td><td>Employer</td><td>February 1 to April 30</td></tr><tr><td>File when you are punished for speaking up</td><td><b>You</b></td><td>30 days</td></tr></tbody></table><h2>If something is wrong</h2><p>Stay away from the danger and tell your boss. If that does not help, or you do not want to, go to OSHA. You can ask that your name stays off the copy your boss gets. Some states, such as Nevada, have their own OSHA.</p><p>Can you refuse a job? Only in a few cases: it could kill you or hurt you badly, there is no time for OSHA to come, no other way out, and you asked for a fix if you could.</p><aside class=\"worked\"><h3>Worked example: the cut hand</h3><p>You cut your hand on Wednesday, March 3. The doctor closes it with 4 stitches. You are back at work on Friday, March 12.</p><ol><li>You tell your boss on March 3. That is your report.</li><li>Stitches are more than first aid, so it goes on the log.</li><li>March 4 to March 11 is 12 − 3 − 1 = 8 days away. The weekend counts.</li><li>You went home the same day, so nobody has to call OSHA within 24 hours.</li></ol><p>One line on the log, with <b>8 days</b> behind it.</p></aside><h2>Where this fits in the OSHA 10</h2><p>The 10-hour general industry class has six required topics. This lesson belongs to the first one, Introduction to OSHA. Your trainer spends an hour on it and uses OSHA’s own handouts.</p>",
+  "quiz": [
+   {
+    "q": "Your boss hears at 9 PM that a worker died in an accident at work today. What is the latest time to tell OSHA?",
+    "a": [
+     "5 AM the next day",
+     "9 PM the next day",
+     "The next business day"
+    ],
+    "c": 0,
+    "why": "A death has to be reported within 8 hours. Nights and weekends count."
+   },
+   {
+    "q": "Which of these goes on the injury log?",
+    "a": [
+     "A splinter pulled out with tweezers",
+     "A cut closed with stitches",
+     "Dust rinsed out of an eye"
+    ],
+    "c": 1,
+    "why": "Stitches are medical treatment. The other two are on OSHA’s list of first aid."
+   },
+   {
+    "q": "You called OSHA, and a week later you are fired for it. How long do you have to file about that?",
+    "a": [
+     "30 days",
+     "6 months",
+     "One year"
+    ],
+    "c": 0,
+    "why": "30 days from the day it happened. Do it soon, and keep your notes."
+   }
+  ],
+  "skill": [
+   "osha-01",
+   "Say what your employer owes you, and act when it is missing"
+  ]
+ }
+}

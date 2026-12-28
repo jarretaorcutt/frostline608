@@ -326,6 +326,15 @@ def lessons(M, hand, add):
                 elif score < 1 and name not in hand['parts']:
                     continue
                 p['steps'].append(((was[0] if was else 0) + score, id, was[2] if was else '', was[3] if was else ''))
+    # The Safety Center: its lessons and their steps. The words for the search are in safety/course.json.
+    S = M.make_safety
+    for slug in S.ready:
+        x, (title, names) = S.LESSONS[slug], S.named(slug)[:2]
+        own = json.loads((ROOT / f'safety/{slug}.json').read_text(encoding='utf-8'))
+        add('lesson', slug, x['topic'], x['short'], f'course/{slug}.html', 'Safety Center', also=[title], hears=x.get('words'), text=own['page']['goal'])
+        for n, name in enumerate(names, 1):
+            stop = own['stops'].get(name, {})
+            add('step', f'{slug}#{dash(name)}', name, '', '', x['topic'], n=n, text=' '.join(texts([re.sub('<[^>]+>', ' ', stop.get('first', '')), stop.get('deep', {}).get('title')])))
     return parts
 
 
@@ -482,6 +491,29 @@ def collect(M):
     return hand, hits
 
 
+def under(M):
+    """What stands under a page in the menu: {address: (what those are called, [[name, address], ...])}. Rooms of a walk, calls in a building, jobs on the bench, topics of the exam, lab sheets."""
+    hits, out = collect(M)[1], {}
+
+    def put(h, kind, l):
+        if l:
+            out[h] = kind, [[x.name, x.addr] for x in l]
+    rooms, calls = [h for h in hits if h.kind == 'room'], [h for h in hits if h.kind == 'call']
+    for line in M.MENU['pages']:
+        h = line['h']
+        k = re.match(r'system\.html#(\w+)', h)
+        if k and 'inside=' in h:
+            put(h, '{n} rooms', [r for r in rooms if r.id.startswith(k[1] + '/')])
+        elif k:
+            put(h, '{n} service calls', [c for c in calls if c.addr.startswith(f'system.html#{k[1]}?')])
+    put('bench.html', '{n} jobs', [h for h in hits if h.kind == 'bench' and '/' not in h.id])
+    put('lab-sheets.html', '{n} sheets', [h for h in hits if h.kind == 'page' and h.addr.startswith('lab-sheets.html#')])
+    put('data-center.html', '{n} questions', [h for h in hits if h.kind == 'dc'])
+    for s in json.loads((ROOT / 'src/exam/bank.json').read_text(encoding='utf-8'))['sections']:
+        put(f'exam.html#section={s["key"]}', '{n} topics', [h for h in hits if h.kind == 'topic' and h.id.startswith(s['key'] + '.')])
+    return out
+
+
 # ---------- the list itself ----------
 DIGITS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 
@@ -584,7 +616,7 @@ def pack(hits):
     return rows, places, out, marks
 
 
-LIMIT = 330_000   # bytes. The search has to open fast on a slow phone, so the list may not grow past this.
+LIMIT = 420_000   # bytes. The search has to open fast on a slow phone, so the list may not grow past this.
 
 
 def write_index(M):
@@ -593,7 +625,7 @@ def write_index(M):
         for h in hits:
             if h.kind == 'step' and len(h.say) > room:
                 h['say'] = sentences(h.say, room) if room else ''
-        size = _write(hand, hits)
+        size = _write(M, hand, hits)
         if size['bytes'] < LIMIT - 5000:
             return size
         print(f"The search list is {size['bytes']:,} bytes and may be {LIMIT:,}. Leaving the steps {room} letters did not do it.")
@@ -621,13 +653,13 @@ def charts(hand, at):
     return {'t': usual, 'gas': dict(sorted(gas.items(), key=lambda x: (int(re.search(r'\d+', x[0])[0]), x[0]))), 'said': hand['gas']['said'], **{k: [at[{'s:': 'symptom', 'p:': 'page'}.get(x[:2], 'step'), re.sub('^[sp]:', '', x)] for x in hand['gas'][k]] for k in ('learn', 'super', 'sub')}}
 
 
-def _write(hand, hits):
+def _write(M, hand, hits):
     rows, places, vocabulary, marks = pack(hits)
     count = Counter(h.kind for h in hits)
     steps = Counter(h.id.split('#')[0] for h in hits if h.kind == 'step')
     at = {(h.kind, h.id): i for i, h in enumerate(hits)}
     data = {**({'sources': 1} if (ROOT / 'sources.html').exists() else {}), 'kinds': [[k, count[k]] for k in KINDS if count[k]], 'show': [at['part', n] for n in hand['show'] if ('part', n) in at], 'want': [at['page', n] for n in hand['want'] if ('page', n) in at],
-            'pics': ''.join('x' if (ROOT / f'assets/find/small/{dash(h.name)}.webp').exists() else '-' for h in hits if h.kind == 'part'), 'steps': [[h.id, steps[h.id]] for h in hits if h.kind == 'lesson'],
+            'pics': ''.join('x' if (ROOT / f'assets/find/small/{dash(h.name)}.webp').exists() else '-' for h in hits if h.kind == 'part'), 'steps': [[h.id, steps[h.id]] for h in hits if h.kind == 'lesson'], 'hvac': len(M.MODULES),
             'ask': [h.id for h in hits if h.kind == 'question'], 'places': places, 'starts': STARTS, 'says': hand['says'], 'es': hand['es'], 'charts': charts(hand, at), 'rows': '\n'.join(rows), 'marks': marks, 'words': ' '.join(vocabulary)}
     text = '/* Made by make_index.py from the site itself and src/slang.json. Do not edit. */\nwindow.FindIndex=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'
     (ROOT / 'index.data.js').write_text(text, encoding='utf-8')

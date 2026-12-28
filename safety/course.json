@@ -1,0 +1,204 @@
+{
+ "title": "Frostline Safety Training Center",
+ "lessons": [
+  {"slug": "your-rights", "topic": "Your rights at work", "short": "What your employer owes you, and what to do when it is missing", "kind": "both", "trades": {"labor": 1, "shop": 1, "crew-lead": 3}, "words": "complaint report injury log records inspector retaliation fired boss notice poster training language whistleblower call osha"},
+  {"slug": "lead-plan", "topic": "Find hazards before work starts", "short": "Walk the job, rank the hazards, pick the best fix", "kind": "both", "trades": {"crew-lead": 1}, "words": "supervisor foreman lead plan inspection hazard control jha toolbox talk competent person committee program"},
+  {"slug": "lead-learn", "topic": "Learn from a near miss", "short": "Near misses, causes, and who has to be told", "kind": "both", "trades": {"crew-lead": 2}, "words": "supervisor foreman lead accident investigation cause report incident log first aid"},
+  {"slug": "con-falls", "topic": "Falls on a site", "short": "Edges, holes, scaffolds and the harness that holds you", "kind": "construction", "trades": {"hvac-install": 1, "electrical": 4, "labor": 3, "crew-lead": 4}, "words": "fall roof edge hole harness lanyard anchor guardrail net scaffold ladder leading edge skylight"},
+  {"slug": "con-shock", "topic": "Power on a site", "short": "Power lines, temporary power and the button to press first", "kind": "construction", "trades": {"hvac-install": 3, "electrical": 1, "labor": 6}, "words": "electric electrocution shock power line gfci generator cord ladder crane buried digging breaker"},
+  {"slug": "con-struck", "topic": "Struck by a load or a truck", "short": "Loads overhead, trucks backing up, things that fly", "kind": "construction", "trades": {"hvac-install": 8, "labor": 4}, "words": "crane load sling rigging backing truck vest nail gun compressed air toeboard falling objects"},
+  {"slug": "con-caught", "topic": "Trenches and pinch points", "short": "Trenches, swinging machines and moving parts", "kind": "construction", "trades": {"labor": 5, "crew-lead": 5}, "words": "trench cave-in excavation shield mixer wall crushed"},
+  {"slug": "con-gear", "topic": "Safety gear on a site", "short": "Dress for the site, and make sure it fits", "kind": "construction", "trades": {"hvac-install": 4, "electrical": 6, "labor": 2}, "words": "ppe hard hat glasses gloves boots vest respirator mask ear plugs harness fit"},
+  {"slug": "con-dust", "topic": "Dust, noise and heat", "short": "Silica dust, noise, lead, asbestos and heat", "kind": "construction", "trades": {"labor": 7}, "words": "silica asbestos lead hearing ear respirator lungs exhaust carbon monoxide summer water"},
+  {"slug": "ladders-and-roofs", "topic": "Ladders and roofs", "short": "Up to a rooftop unit and back down", "kind": "general", "trades": {"hvac-service": 1}, "words": "fall ladder rooftop unit harness warning line skylight hatch step"},
+  {"slug": "get-out", "topic": "Fire and the way out", "short": "Alarm, exit, extinguisher, meeting point", "kind": "general", "trades": {"shop": 2}, "words": "exit alarm extinguisher evacuation emergency plan door meeting point"},
+  {"slug": "live-parts", "topic": "Electricity in a building", "short": "Damaged cords, wet floors, locked-out panels", "kind": "general", "trades": {"hvac-service": 2, "welding": 7, "electrical": 2, "shop": 6}, "words": "electric shock cord panel breaker gfci lockout arc wet floor outlet plug"},
+  {"slug": "suit-up", "topic": "Safety gear in the shop", "short": "The right gear for the job in front of you", "kind": "general", "trades": {"hvac-service": 4, "welding": 2}, "words": "ppe glasses goggles gloves shoes respirator mask ear plugs noise face shield"},
+  {"slug": "whats-in-the-bottle", "topic": "Chemicals and labels", "short": "Labels, pictograms and safety data sheets", "kind": "both", "trades": {"hvac-service": 5, "welding": 8, "shop": 7}, "words": "hazcom sds data sheet pictogram bleach acid cleaner spill solvent label ghs"},
+  {"slug": "move-it", "topic": "Stack, lift and move loads", "short": "Stacks, slings, floor loads and the lift", "kind": "both", "trades": {"hvac-install": 7, "shop": 9}, "words": "rigging sling chain hoist rack pallet drywall pipe storage warehouse"},
+  {"slug": "body-work", "topic": "Strain on back and hands", "short": "Change the job before it wears you out", "kind": "both", "trades": {"hvac-service": 8}, "words": "ergonomics back pain lifting hands vibration posture sore"},
+  {"slug": "tight-space", "topic": "Tight spaces", "short": "Test, blow air, stand guard, stay out", "kind": "both", "trades": {"hvac-service": 7, "welding": 6}, "words": "confined space permit manhole tank crawlspace attic air test oxygen rescue attendant"},
+  {"slug": "hot-work", "topic": "Welding, cutting and brazing", "short": "Sparks, fire watch, cylinders and fumes", "kind": "both", "trades": {"hvac-service": 6, "hvac-install": 6, "welding": 1}, "words": "weld torch braze fire watch spark cylinder oxygen acetylene fumes grinder"},
+  {"slug": "forklift", "topic": "Forklifts", "short": "Tip-overs, docks, and people on foot", "kind": "both", "trades": {"shop": 5}, "words": "powered industrial truck lift truck pallet dock tip over charging propane"},
+  {"slug": "lockout", "topic": "Lockout and tagout", "short": "Every energy, every lock, every shift", "kind": "general", "trades": {"hvac-service": 3, "electrical": 3, "shop": 4}, "words": "loto lock tag energy machine stored energy key"},
+  {"slug": "guards", "topic": "Machine guards", "short": "Belts, blades and the guard somebody took off", "kind": "general", "trades": {"shop": 3}, "words": "belt blade saw press grinder pinch shear conveyor"},
+  {"slug": "hazmat", "topic": "Fuel, gas and acid", "short": "Fuel, gas and acid, apart and in place", "kind": "general", "trades": {"welding": 4}, "words": "flammable gasoline propane cylinder oxygen storage cabinet acid spill battery"},
+  {"slug": "air-and-noise", "topic": "Bad air and noise", "short": "Read the number, pick the control", "kind": "general", "trades": {"welding": 5, "shop": 8}, "words": "industrial hygiene fumes dust exposure limit sampling hearing decibel ventilation"},
+  {"slug": "blood", "topic": "Blood at work", "short": "Needles, spills and the free shot", "kind": "general", "trades": {}, "words": "bloodborne pathogens needle hepatitis hiv first aid cleanup glove sharps"},
+  {"slug": "con-stairs", "topic": "Stairs and ladders on a site", "short": "Every way up on a site that changes", "kind": "construction", "trades": {"hvac-install": 2, "electrical": 5}, "words": "ladder stair rail stepladder extension ladder climb step job-made"},
+  {"slug": "con-scaffold", "topic": "Scaffolds", "short": "Who built it, who checked it, who may climb", "kind": "construction", "trades": {"hvac-install": 9, "crew-lead": 6}, "words": "scaffold plank platform guardrail tag tie aerial lift scissor lift climb"},
+  {"slug": "con-dig", "topic": "Digging and soil", "short": "Read the soil and choose the protection", "kind": "construction", "trades": {"labor": 8}, "words": "trench excavation soil slope shoring trench box utility locate 811 dirt"},
+  {"slug": "con-crane", "topic": "Cranes and lifting", "short": "Ground, chart, rigging, signals", "kind": "construction", "trades": {"crew-lead": 7}, "words": "crane rigging signal hoist load chart elevator conveyor swing"},
+  {"slug": "con-tools", "topic": "Hand and power tools", "short": "Check it, guard it, tag it out", "kind": "construction", "trades": {"hvac-install": 5, "electrical": 7}, "words": "drill saw grinder nail gun air hose cord guard tool battery"},
+  {"slug": "con-concrete", "topic": "Concrete and block walls", "short": "Rebar, forms, shores and walls", "kind": "construction", "trades": {}, "words": "rebar form shore masonry wall brace pour silica cap"},
+  {"slug": "con-steel", "topic": "Steel going up", "short": "Bolts, beams, deck and the trades below", "kind": "construction", "trades": {}, "words": "ironworker beam column bolt deck joist connector"},
+  {"slug": "con-road", "topic": "Trucks, cones and signals", "short": "Moving machines and the people around them", "kind": "construction", "trades": {"labor": 9}, "words": "flagger traffic work zone rollover seat belt backing sign barricade dump truck"},
+  {"slug": "con-fire", "topic": "Fire on a site", "short": "Water, fuel, heaters and the way out", "kind": "construction", "trades": {"welding": 3, "crew-lead": 8}, "words": "extinguisher heater propane fuel can temporary heat flammable exit"}
+ ],
+ "paths": [
+  {
+   "id": "con10",
+   "name": "OSHA 10 construction",
+   "test": 20,
+   "lead": "For people who build, add on, change or tear down: HVAC installers, welders, electricians, plumbers, framers and laborers.",
+   "rule": "These are the topics that are required in every 10-hour construction class. Your trainer adds at least two elective topics, such as scaffolds, ladders, tools or welding.",
+   "required": [
+    {"slug": "your-rights", "topic": "Introduction to OSHA"},
+    {"slug": "con-falls", "topic": "Focus Four: falls"},
+    {"slug": "con-shock", "topic": "Focus Four: electrocution"},
+    {"slug": "con-struck", "topic": "Focus Four: struck-by"},
+    {"slug": "con-caught", "topic": "Focus Four: caught-in or between"},
+    {"slug": "con-gear", "topic": "Personal protective equipment"},
+    {"slug": "con-dust", "topic": "Health hazards in construction"},
+    {"slug": "whats-in-the-bottle", "topic": "Health hazards: hazard communication", "note": "Construction uses this same rule: 29 CFR 1926.59 sends you to 1910.1200."}
+   ],
+   "elective": []
+  },
+  {
+   "id": "gi10",
+   "name": "OSHA 10 general industry",
+   "test": 20,
+   "lead": "For people who work in plants, shops, warehouses, schools and hospitals, and who keep up finished buildings.",
+   "rule": "These are the topics that are required in every 10-hour general industry class. Your trainer adds at least two more topics.",
+   "required": [
+    {"slug": "your-rights", "topic": "Introduction to OSHA"},
+    {"slug": "ladders-and-roofs", "topic": "Walking and working surfaces, with fall protection"},
+    {"slug": "get-out", "topic": "Exit routes, emergency plans and fire protection"},
+    {"slug": "live-parts", "topic": "Electrical"},
+    {"slug": "suit-up", "topic": "Personal protective equipment"},
+    {"slug": "whats-in-the-bottle", "topic": "Hazard communication"}
+   ],
+   "elective": []
+  },
+  {
+   "id": "con30",
+   "name": "OSHA 30 construction",
+   "test": 40,
+   "lead": "For people who lead on a building site: a foreman, a supervisor, a crew lead or a safety contact.",
+   "rule": "The class has 14 required hours, 12 elective hours with at least 6 topics, and 4 hours that the trainer picks. Those are the hours of the class with a trainer. They are not the hours of these lessons.",
+   "electives": "Elective. A class covers at least 6.",
+   "required": [
+    {"slug": "your-rights", "topic": "Introduction to OSHA"},
+    {"slug": "lead-plan", "topic": "Managing safety and health: find and fix"},
+    {"slug": "lead-learn", "topic": "Managing safety and health: learn from it"},
+    {"slug": "con-falls", "topic": "Focus Four: falls"},
+    {"slug": "con-shock", "topic": "Focus Four: electrocution"},
+    {"slug": "con-struck", "topic": "Focus Four: struck-by"},
+    {"slug": "con-caught", "topic": "Focus Four: caught-in or between"},
+    {"slug": "con-gear", "topic": "Personal protective equipment"},
+    {"slug": "con-dust", "topic": "Health hazards in construction"},
+    {"slug": "whats-in-the-bottle", "topic": "Health hazards: hazard communication", "note": "Construction uses this same rule: 29 CFR 1926.59 sends you to 1910.1200."},
+    {"slug": "con-stairs", "topic": "Stairways and ladders"}
+   ],
+   "elective": [
+    {"slug": "con-scaffold", "topic": "Scaffolds"},
+    {"slug": "con-dig", "topic": "Excavations"},
+    {"slug": "con-crane", "topic": "Cranes, derricks, hoists, elevators and conveyors"},
+    {"slug": "con-tools", "topic": "Tools, hand and power"},
+    {"slug": "con-concrete", "topic": "Concrete and masonry construction"},
+    {"slug": "con-steel", "topic": "Steel erection"},
+    {"slug": "con-road", "topic": "Motor vehicles, signs and barricades"},
+    {"slug": "con-fire", "topic": "Fire protection and prevention"},
+    {"slug": "tight-space", "topic": "Permit-required confined spaces"},
+    {"slug": "hot-work", "topic": "Welding and cutting"},
+    {"slug": "forklift", "topic": "Powered industrial vehicles"},
+    {"slug": "body-work", "topic": "Ergonomics"},
+    {"slug": "move-it", "topic": "Materials handling, storage, use and disposal"}
+   ]
+  },
+  {
+   "id": "gi30",
+   "name": "OSHA 30 general industry",
+   "test": 40,
+   "lead": "For people who lead in a plant, a shop or a warehouse, or who look after safety there.",
+   "rule": "The class has 12 required hours, 10 elective hours with at least 5 topics, and 8 hours that the trainer picks. Those are the hours of the class with a trainer. They are not the hours of these lessons.",
+   "electives": "Elective. A class covers at least 5.",
+   "required": [
+    {"slug": "your-rights", "topic": "Introduction to OSHA"},
+    {"slug": "lead-plan", "topic": "Managing safety and health: find and fix"},
+    {"slug": "lead-learn", "topic": "Managing safety and health: learn from it"},
+    {"slug": "ladders-and-roofs", "topic": "Walking and working surfaces, with fall protection"},
+    {"slug": "get-out", "topic": "Exit routes, emergency plans and fire protection"},
+    {"slug": "live-parts", "topic": "Electrical"},
+    {"slug": "suit-up", "topic": "Personal protective equipment"},
+    {"slug": "move-it", "topic": "Materials handling"},
+    {"slug": "whats-in-the-bottle", "topic": "Hazard communication"}
+   ],
+   "elective": [
+    {"slug": "hazmat", "topic": "Hazardous materials"},
+    {"slug": "tight-space", "topic": "Permit-required confined spaces"},
+    {"slug": "lockout", "topic": "Lockout and tagout"},
+    {"slug": "guards", "topic": "Machine guarding"},
+    {"slug": "hot-work", "topic": "Welding, cutting and brazing"},
+    {"slug": "air-and-noise", "topic": "Introduction to industrial hygiene"},
+    {"slug": "blood", "topic": "Bloodborne pathogens"},
+    {"slug": "body-work", "topic": "Ergonomics"},
+    {"slug": "forklift", "topic": "Powered industrial vehicles"}
+   ]
+  }
+ ],
+ "trades": [
+  {
+   "id": "hvac-service",
+   "name": "HVAC service",
+   "lead": "Rooftop units, live panels, torches and chemicals."
+  },
+  {
+   "id": "hvac-install",
+   "name": "HVAC install",
+   "lead": "New units and duct on a building site."
+  },
+  {
+   "id": "welding",
+   "name": "Welding",
+   "lead": "Sparks, fumes, cylinders and the right gear."
+  },
+  {
+   "id": "electrical",
+   "name": "Electrical",
+   "lead": "Dead before you touch it, and a safe way up."
+  },
+  {
+   "id": "labor",
+   "name": "Construction labor",
+   "lead": "Falls, power, trucks, trenches and dust."
+  },
+  {
+   "id": "shop",
+   "name": "Shop or plant",
+   "lead": "Machines, forklifts, chemicals and the way out."
+  },
+  {
+   "id": "crew-lead",
+   "name": "Crew lead",
+   "lead": "You plan the work and you can stop it."
+  }
+ ],
+ "not_in_test": [
+  "live-parts/read-the-cord",
+  "ladders-and-roofs/the-way-down",
+  "ladders-and-roofs/how-close-is-too-close",
+  "con-dust/how-fast-is-the-day-full",
+  "con-gear/dress-for-the-roof",
+  "lead-learn/be-more-careful",
+  "lead-learn/the-wrist",
+  "lead-learn/tell-the-crew",
+  "con-road/where-the-flagger-stands",
+  "con-road/stay-off-the-edge",
+  "con-dig/mark-it-before-you-dig",
+  "forklift/she-wants-a-lift",
+  "forklift/the-blind-corner",
+  "guards/nine-feet-up-or-five",
+  "guards/which-guard-fits",
+  "guards/a-gap-for-a-finger",
+  "guards/can-a-finger-reach-it",
+  "con-tools/whose-drill-is-it",
+  "con-steel/same-floor-other-number",
+  "con-fire/if-it-burns-on-monday",
+  "con-crane/somebody-else-says-stop",
+  "con-crane/before-it-leaves-the-ground",
+  "hazmat/where-the-vapor-goes",
+  "hazmat/bad-neighbors",
+  "hazmat/upwind-and-uphill"
+ ]
+}

@@ -3,13 +3,13 @@ cff-version: 1.2.0
 message: Frostline 608 is the work of Jarret A. Orcutt. Cite the author whenever you teach with it, print it, show it or quote it.
 type: software
 title: Frostline 608
-abstract: Free EPA 608 practice test and 3D HVAC/R training in the browser. 25 interactive lessons, 210 exam questions, a refrigerant recovery bench, and buildings to design and walk through.
+abstract: Free EPA 608 practice test and 3D HVAC/R training in the browser. 25 interactive HVAC lessons, 33 safety lessons, 210 exam questions, a refrigerant recovery bench, and buildings to design and walk through.
 authors:
   - family-names: Orcutt
     given-names: Jarret A.
     website: https://jarretaorcutt.github.io/
-version: 4.0.0
-date-released: 2026-12-26
+version: 4.1.0
+date-released: 2026-12-28
 url: https://jarretaorcutt.github.io/frostline608/
 license-url: https://github.com/jarretaorcutt/frostline608/blob/main/LICENSE
 keywords:

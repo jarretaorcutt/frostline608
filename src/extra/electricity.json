@@ -3,6 +3,7 @@
  "title": "Electricity and 24 volt controls",
  "stops": {
   "Nothing is running": {
+   "first": "<p><b>240 volts</b> is strong electric power. A <b>disconnect</b> is the shutoff for it. It is a small box close to the outdoor unit. Thick power wires go into it first. Then they carry on into the machine.</p>",
    "skill": "saf-01",
    "src": [
     [
@@ -96,6 +97,7 @@
    ]
   },
   "Test the tester": {
+   "first": "<p><b>Live</b> means a spot has power on it now. A <b>probe</b> is the pointed metal tip on a meter wire. A wall outlet has two flat slots. The longer one is the neutral side. The shorter one carries the power.</p>",
    "skill": "saf-01",
    "src": [
     [
@@ -185,6 +187,7 @@
    ]
   },
   "Zero. Is that enough?": {
+   "first": "<p>The two <b>hot legs</b> are the two power wires, L1 and L2. <b>Ground</b> is the safety path into the earth. It has no push of its own. A live leg checked against ground still shows its power.</p>",
    "skill": "saf-01",
    "src": [
     [
@@ -296,6 +299,7 @@
    ]
   },
   "Power off: ohms": {
+   "first": "<p>A <b>contactor</b> is a switch worked by a coil. The <b>coil</b> is one long wire wound up tight. Its two ends come out to two small screws. The ends are often marked <b>A1</b> and <b>A2</b>.</p>",
    "skill": "ele-02",
    "src": [
     [
@@ -560,6 +564,7 @@
    ]
   },
   "How much can it carry?": {
+   "first": "<p>A transformer can only feed so much. Its label gives the most, in <b>VA</b>. It already feeds a few small parts here. Each damper you turn on adds more. Watch the number for volts × amps. It must stay at 40 or less.</p>",
    "skill": "ele-02",
    "src": [
     [
@@ -875,6 +880,7 @@
    ]
   },
   "Across the open switch": {
+   "first": "<p>A meter shows the <b>difference</b> in push between its two probes. Same push on both sides reads about zero. An <b>open switch</b> is a gap in the path. One side can have push while the other has none.</p>",
    "skill": "ele-04",
    "src": [
     [
@@ -973,6 +979,7 @@
    ]
   },
   "Why did it open?": {
+   "first": "<p>A <b>float switch</b> has a small float that water can lift. It sits by the <b>drain pan</b>. That is the tray under the indoor coil that catches dripping water. When water rises, the float rises too.</p>",
    "skill": "ele-03",
    "src": [
     [
@@ -1089,6 +1096,7 @@
    ]
   },
   "Amps: the flow": {
+   "first": "<p>The <b>compressor</b> is the big pump, shaped like a fat can. A <b>clamp meter</b> has jaws that close around one wire. Put two wires in and they cancel out. Follow a wire that feeds only the pump.</p>",
    "skill": "ele-02",
    "src": [
     [

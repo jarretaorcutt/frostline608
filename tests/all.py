@@ -49,6 +49,8 @@ BROWSER = {
     'lesson_fit': (LESSONS, 420),
     'again': (LESSONS, 300),
     'jump': (LESSONS, 420),
+    'learn': (LESSONS, 300),
+    'safety/center': (None, 600),
     'deep': (parts_of_deep, 420),
     'rig_stop': (None, 300),
     'rig_lost': (None, 300),

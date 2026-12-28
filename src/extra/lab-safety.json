@@ -3,6 +3,7 @@
  "title": "Brazing safely",
  "stops": {
   "Are you ready to light it?": {
+   "first": "<p>A <b>gauge</b> is a round dial with a needle. It shows the pressure inside a pipe.</p><p>If it reads above zero, something is still in there. Cooling pipes hold <b>refrigerant</b>. It must come out before any flame.</p>",
    "skill": "saf-04",
    "src": [
     [
@@ -126,6 +127,7 @@
    ]
   },
   "Too close to the flame": {
+   "first": "<p>Some liquids give off <b>vapor</b>, a gas you may not see. It can drift to a flame and catch.</p><p>A <b>solvent</b> is a strong liquid cleaner that does this. It often comes in a can or jug.</p>",
    "skill": "saf-04",
    "src": [
     [
@@ -307,6 +309,7 @@
    ]
   },
   "The nut that turns backward": {
+   "first": "<p>Most nuts tighten when turned <b>clockwise</b>. Clock hands move that way.</p><p>Fuel gas fittings have a <b>left-hand thread</b>. It works backward from most nuts. Notches cut into a nut are the warning sign.</p>",
    "skill": "shp-03",
    "src": [
     [
@@ -633,6 +636,7 @@
    ]
   },
   "Tune the flame": {
+   "first": "<p>Look at the middle of the flame. The <b>cone</b> is the small, bright point at the torch tip.</p><p>The <b>feather</b> is softer, wispy flame reaching past the cone.</p>",
    "skill": "shp-03",
    "src": [
     [
@@ -722,6 +726,7 @@
    ]
   },
   "What happens inside": {
+   "first": "<p><b>Nitrogen</b> is a gas that does not burn. A gentle flow through a tube pushes the air out.</p><p>It comes in its own tall tank. Read the labels to find it. Look for the word <b>NITROGEN</b>.</p>",
    "skill": "shp-03",
    "src": [
     [
@@ -952,6 +957,7 @@
    ]
   },
   "Something smells sharp": {
+   "first": "<p><b>R-22</b> is a kind of refrigerant, the fluid inside cooling pipes. Flame breaks refrigerant into gas that is <b>toxic</b>, which means poison.</p><p>Poison gas can hurt you even in tiny amounts.</p>",
    "skill": "saf-04",
    "src": [
     [
@@ -1050,6 +1056,7 @@
    ]
   },
   "Shut it down": {
+   "first": "<p>Start at the flame and work back to the tank. First close the valves on the torch. Next close the valve on the <b>cylinder</b>, the tall gas tank. Last, back out the screw on the <b>regulator</b>, the part that sets the pressure.</p>",
    "skill": "shp-03",
    "src": [
     [
@@ -1159,6 +1166,7 @@
    ]
   },
   "The fire watch": {
+   "first": "<p>A <b>fire watch</b> means staying after the flame to look for fire.</p><p>The national standard for hot work asks for one full hour. The legal minimum is lower. If a shop or permit asks for longer, stay longer.</p>",
    "skill": "saf-04",
    "src": [
     [

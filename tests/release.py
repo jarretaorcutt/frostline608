@@ -68,9 +68,9 @@ BENCH = {f'{f.stem[6:]}/{dash(t)}' for f in (root / 'src/extra').glob('bench-*.j
 DEEP = {f'course/{f.stem}.html': {f'{dash(t)}/deeper' for t in json.loads(f.read_text('utf8'))['stops']} for f in (root / 'src/extra').glob('*.json') if not f.stem.startswith('bench-')}
 text = (root / 'menu.data.js').read_text('utf8')
 listing = json.JSONDecoder().raw_decode(text[text.index('{'):])[0]
-offered = [*listing['pages'], *(p[k] for p in listing['pages'].values() for k in 'pw' if p.get(k))]
+offered = [*listing['pages'], *(k[1] for p in listing['pages'].values() for k in p.get('k', []) if isinstance(k, list)), *(f'course/{k}.html?for={p["for"]}' for p in listing['pages'].values() for k in p.get('k', []) if isinstance(k, str))]
 assert len(listing['pages']) > 60, 'The menu lists the whole site'
-STEPS = {h: set(p['s']) for h, p in listing['pages'].items() if p.get('s')}   # the steps of each 3D lesson, by their address
+STEPS = {h: {dash(s) for s in p['st']} for h, p in listing['pages'].items() if p.get('st')}   # the steps of each 3D lesson, by their address
 for name, refs in [(n, d.links + [d.meta.get('og:image') or '', d.meta.get('twitter:image') or '']) for n, d in docs.items()] + [('index.html', offered)]:
     for ref in refs:
         if ref.startswith(site):
@@ -134,15 +134,19 @@ for page in root.rglob('*.html'):
 # What the README and the teacher's notes count is what is there.
 load = lambda f: json.loads((root / f).read_text('utf8'))
 catalog = json.JSONDecoder().raw_decode((root / 'catalog.data.js').read_text('utf8').split('window.Catalog=', 1)[1])[0]
-lessons, bank, skills = [k for k in catalog if k.startswith('lesson/')], load('src/exam/bank.json')['questions'], load('src/skills.json')['skills']
+safety = [x['slug'] for x in load('safety/course.json')['lessons']]
+lessons, bank, skills = [k for k in catalog if k.startswith('lesson/') and k[7:] not in safety], load('src/exam/bank.json')['questions'], load('src/skills.json')['skills']
 page_of = lambda f: (root / f).read_text('utf8')
 named = re.search(r'<p class="say">(\d+) sources stand right under a question, a step or a skill\. We have read (\d+) of them', page_of('sources.html'))[1]
 per = [sum(q['section'] == k for q in bank) for k in ('core', 'type1', 'type2', 'type3')]
 deep = sum(any(t.get('deep') for t in load(f'src/extra/{k.split("/")[1]}.json')['stops'].values()) for k in lessons)
+hvac = sum(len(s) for h, s in STEPS.items() if h[7:-5] not in safety)
+asked_safe = len(re.findall(r'"id":', page_of('safety/test.data.js')))
+first = sum(bool(s.get('first')) for f in [*(root / 'src/extra').glob('*.json'), *(root / 'safety').glob('*.json')] for s in load(f.relative_to(root)).get('stops', {}).values())
 sheets = len(list((root / 'src/sheets').glob('*.json')))
 calls = [k for k in catalog if k.startswith('fault/system-')]
 says = {
-    'README.md': [f'**{len(lessons)} lessons in 3D**, {sum(map(len, STEPS.values()))} steps in all', f'{"All" if deep == len(lessons) else deep} of them go a page deeper', f'**{len(bank)} exam questions**: {per[0]} for Core, {per[1]} for Type I, {per[2]} for Type II and {per[3]} for Type III, with every topic on EPA\'s list. The machine shows why each answer is right, and each one has one more question behind it.',
+    'README.md': [f'**{len(lessons)} lessons in 3D**, {hvac} steps in all', f'| **{len(lessons) + len(safety)}** ({len(lessons)} for HVAC, {len(safety)} for safety) |', f'{len(safety)} lessons in 3D, {sum(map(len, STEPS.values())) - hvac} steps:', f'has {asked_safe} questions to draw from', f'{first} steps do that.', f'{"All" if deep == len(lessons) else deep} of them go a page deeper', f'**{len(bank)} exam questions**: {per[0]} for Core, {per[1]} for Type I, {per[2]} for Type II and {per[3]} for Type III, with every topic on EPA\'s list. The machine shows why each answer is right, and each one has one more question behind it.',
                   f'**{len({k.split("-")[1] for k in calls})} buildings to design**', f'take {len(calls)} service calls', f'**{sheets} lab sheets for the shop.**', f'**{len(skills)} skills.**', f'**{named} sources right under a question, a step or a skill.**', f'| Sources cited right where you need them | **{named}** |', f'| EPA 608 practice questions, each with a follow-up | **{len(bank)}** |'],
     'INSTRUCTOR.md': [f'There are {len(lessons)}, about', f'{len(bank)} questions', f'lab-sheets.html), {sheets} of them.', f'names {len(skills)} skills', f'of the {len(lessons)} lessons end with a task'],
 }

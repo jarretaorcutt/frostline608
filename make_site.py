@@ -13,6 +13,7 @@ import subprocess
 import sys
 
 import make_index
+import make_safety
 import make_lists
 import make_sheets
 
@@ -274,7 +275,7 @@ def graph(kind, url, title, desc, image, extra):
          'creditText': 'Frostline 608 by Jarret A. Orcutt', 'license': REPO + '/blob/main/LICENSE', 'acquireLicensePage': BASE + 'instructor.html#cite'}, page]}
 
 
-CARDS = {'home': ('icons/share/index.jpg', 'An air conditioner with glass covers, its refrigerant moving in the pipes'), 'system': ('icons/share/system.jpg', 'A hospital opened up to show its ducts and pipes'), 'sim': ('icons/share/simulator.jpg', 'An outdoor unit with a recovery machine, a vacuum pump and refrigerant cylinders')}
+CARDS = {'safety': ('icons/share/safety.jpg', 'A building site and a shop, with people in hard hats at work'), 'home': ('icons/share/index.jpg', 'An air conditioner with glass covers, its refrigerant moving in the pipes'), 'system': ('icons/share/system.jpg', 'A hospital opened up to show its ducts and pipes'), 'sim': ('icons/share/simulator.jpg', 'An outdoor unit with a recovery machine, a vacuum pump and refrigerant cylinders')}
 
 
 SHARES = ROOT / 'icons' / 'share'
@@ -388,6 +389,8 @@ def data(name):
 
 LABS = {c['id']: c for c in data('studio/data/challenges.json')['challenges']}
 FACTS = {
+    'safety': len(make_safety.ready),
+    'safetysteps': sum(len(make_safety.named(s)[1]) for s in make_safety.ready),
     'lessons': len(MODULES),
     'three': sum(1 for m in MODULES if steps(m['slug'])),
     'hours': round(sum(map(minutes, MODULES)) / 60),
@@ -447,9 +450,9 @@ def blueprint(tone):
             '<path d="M524 133h66v66M590 263v64h-66M196 327h-66v-72M130 205v-72h66"/><circle cx="590" cy="231" r="32"/><path d="M574 217l32 14-32 14zM110 205l40 50h-40l40-50z"/></g></svg>')
 
 
-# ---------- the menu: one bar and one panel for every page ----------
+# ---------- the menu: one bar with six drop-downs, the same on every page ----------
 # src/menu.json says what is in it, menu.js what it does, menu.css and menu.panel.css how it looks.
-# The bar is plain links, so it works before a script runs and without one. menu.data.js holds what the panel shows. map.html is the same list as a page.
+# The bar is plain links, so it works before a script runs and without one. menu.data.js holds what the drop-downs show. map.html is the same list as a page.
 MENU = json.loads(fill(read('menu.json')))
 WAYS = {w['id']: w for w in MENU['ways']}
 WAY_OF = {f: w['id'] for w in MENU['ways'] for f in w['files']}
@@ -480,14 +483,14 @@ def bar(current, sound=None, main='main', dock=False):
     """The bar at the top of a page. `current` is the page, for example 'exam.html' or 'course/heat.html'. A page with its own sound switch passes that in.
     dock: the page has a bar of its own. This one stays out of sight until the page's own Menu link opens it."""
     skip = f'<a class="skip" href="#{main}">Skip to the page</a>' if main else ''   # the simulator has its own
-    lesson = next((m for m in MODULES if current == f'course/{m["slug"]}.html'), None)
-    way = 'learn' if lesson else WAY_OF.get(current, '')
+    lesson, safe = next((m for m in MODULES if current == f'course/{m["slug"]}.html'), None), next((x for s, x in make_safety.LESSONS.items() if current == f'course/{s}.html'), None)
+    way = 'learn' if lesson else 'safety' if safe else WAY_OF.get(current, '')
     order = [m['slug'] for m in MODULES]
     small = f'Lesson {order.index(lesson["slug"]) + 1} of {len(order)}' if lesson else WAYS[way]['name'] if way else ''
-    name = lesson['title'] if lesson else SHORT.get(current, '')
+    name = lesson['title'] if lesson else safe['topic'] if safe else SHORT.get(current, '')
     at = f'<p class="mnAt"><small>{escape(small)}</small> <b>{escape(name)}</b></p>' if name else ''
     on = lambda h: ' aria-current="page"' if current == h else ''
-    ways = ''.join(f'<a href="{{up}}{w["h"]}" data-view="{w["id"]}"' + (' aria-current="true"' if w['id'] == way else '') + f'><b class="mnWide">{escape(w["name"])}</b><b class="mnSlim">{escape(w["short"])}</b></a>' for w in MENU['ways'])
+    ways = ''.join(f'<a href="{{up}}{w["h"]}" data-view="{w["id"]}"' + (' aria-current="true"' if w['id'] == way else '') + f'><b class="mnWide">{escape(w["name"])}</b><b class="mnSlim">{escape(w["short"])}</b><i class="mnV" aria-hidden="true"></i></a>' for w in MENU['ways'])
     return (f'{skip}<header class="mn{" mnHid" if dock else ""}{"" if name else " mnBare"}" data-menu data-h="{current}" data-way="{way}" data-path="{" ".join(order)}">'
             f'<a class="mnLogo" href="{{up}}index.html" aria-label="Frostline, home page"><img src="{{up}}assets/mark.svg" alt="" width="30" height="30"><b>FROSTLINE</b></a>{at}'
             f'<nav aria-label="Frostline">{ways}</nav>'
@@ -495,43 +498,34 @@ def bar(current, sound=None, main='main', dock=False):
             f'<a class="mnGo" href="{{up}}course.html">{icon("go")}<span><small>Lessons</small> <b>Pick a lesson</b></span></a>'
             f'<a class="mnRec" href="{{up}}report.html" aria-label="My record" title="My record"{on("report.html")}>{icon("record")}<b>My record</b></a>'
             f'<a class="mnLang" hidden></a>{"" if dock else sound or SOUND}'
-            f'<a class="mnSite" href="{{up}}map.html" data-view="site"{on("map.html")}>{icon("map")}{icon("lines")}<span class="mnWide">Whole site</span><span class="mnSlim">Menu</span></a>'
+            f'<a class="mnSite" href="{{up}}map.html" data-view="{way or "all"}">{icon("lines")}<span>Menu</span></a>'
             f'<i class="mnPipe" aria-hidden="true"></i></header>{LATE}')
 
 
 def menu_pages(things):
-    """Everything the menu can open, {address: what it shows}. Words and pictures come from the lessons, src/doors.json, the labs and the exam. A line in src/menu.json wins over them."""
+    """Everything the menu can open, {address: what it shows}. Words and pictures come from the lessons, src/doors.json, the labs and the exam. A line in src/menu.json wins over them.
+    t name, say one sentence, p picture, r what a record calls it, n how many steps or questions, m minutes, f its shelf on map.html, b a short name,
+    st the titles of its steps, k what stands under it as [name, address], or slugs of safety lessons for the course `for`, and kt what those are called."""
     tiles = {t['href']: t for d in DOORS.values() for b in d['bays'] for t in b.get('tiles', [])}
     labs = {f'design.html#{k}': {'name': LABS[k]['title'], 'say': say, 'pic': [f'studio/pics/{k}.webp', 'assets/lab-plan.webp'], 'time': LABS[k]['time']} for d in DOORS.values() for b in d['bays'] for k, say in b.get('labs', {}).items()}
-    groups, shelves, out = [g[0] for g in GROUPS], [s['id'] for s in MENU['shelves']], {}
-
-    def pictures(options):
-        """The first picture there is, its wide one, and both at 24 pixels."""
-        have = next((p for p in options if (ROOT / p).exists()), '')
-        wide = have.replace('.webp', '-wide.webp')
-        wide = wide if have and (ROOT / wide).exists() else ''
-        return {'p': have, 'w': wide, 'y': TINY.get(wide or have, '')}
+    shelves, out = [s['id'] for s in MENU['shelves']], {}
+    under = make_index.under(sys.modules[__name__])
 
     def add(h, t, say, pics, **more):
-        out[h] = {k: v for k, v in {'t': t, 'say': say, **pictures(pics), **more}.items() if v}
+        out[h] = {k: v for k, v in {'t': t, 'say': say, 'p': next((p for p in pics if (ROOT / p).exists()), ''), **({'k': under[h][1], 'kt': under[h][0]} if h in under else {}), **more}.items() if v}
     for m in MODULES:
         s = m['slug']
         titles = step_titles(s)
-        add(f'course/{s}.html', m['title'], m['goal'], lesson_pics(s), b=MENU['brief'].get(s), n=len(titles), m=minutes(m), r=f'lesson/{s}', s=[step_slug(t) for t in titles])
+        add(f'course/{s}.html', m['title'], m['goal'], lesson_pics(s), b=MENU['brief'].get(s), n=len(titles), m=minutes(m), r=f'lesson/{s}', st=titles)
     bank = data('src/exam/bank.json')
     for x in bank['sections']:
         n = sum(q['section'] == x['key'] for q in bank['questions'])
         add(f'exam.html#section={x["key"]}', x['title'], MENU['exam'][x['key']], [f'assets/play/exam-{x["key"]}.webp', 'assets/play/exam.webp', 'assets/chiller.webp'], n=n, r=f'exam/{x["key"]}', f='exam')
     for line in MENU['pages']:
         h, where = line['h'], f'src/menu.json, {line["h"]}'
-        if not (ROOT / re.split(r'[#?]', h)[0]).exists():
+        if not (ROOT / re.split(r'[#?]', h)[0]).exists() and h != 'map.html':
             continue
         d = tiles.get(h) or labs.get(h) or {}
-        for on in line.get('on', []):
-            way, _, group = on.partition('/')
-            if way not in WAYS or group and group not in groups:
-                near = get_close_matches(group or way, groups if group else list(WAYS), 1)
-                sys.exit(f'{where}: there is no path "{on}".' + (f' Did you mean "{on.replace(group or way, near[0])}"?' if near else ''))
         if line['shelf'] not in shelves:
             sys.exit(f'{where}: there is no shelf "{line["shelf"]}". There are ' + ', '.join(shelves) + '.')
         t, say = line.get('t') or d.get('name'), line.get('say') or d.get('say')
@@ -541,28 +535,47 @@ def menu_pages(things):
         if rec and not any(k == rec or rec[-1] in '/-.' and k.startswith(rec) for k in things):
             rec = ''   # nothing keeps a record of it yet
         add(h, t, say, ([f'assets/{line["pic"]}.webp'] if 'pic' in line else []) + d.get('pic', []), f=line['shelf'], r=rec, m=int((re.match(r'\d+', d.get('time', '')) or [0])[0]))
+    S = make_safety
+    for p in S.PATHS:
+        add(f'safety.html#{p["id"]}', p['name'], p['lead'], [f'safety/{S.both(p)[0]["slug"]}.webp'], f='safety', k=[x['slug'] for x in S.both(p) if x['slug'] in S.ready], kt='{n} lessons', **{'for': p['id']})
+    for x in S.TRADES:
+        add(f'safety.html#{x["id"]}', x['name'], x['lead'], [f'safety/{S.of_trade(x)[0]["slug"]}.webp'], f='safety', k=[y['slug'] for y in S.of_trade(x) if y['slug'] in S.ready], kt='{n} lessons', **{'for': x['id']})
+    for p in S.PATHS:
+        add(f'safety-test.html?for={p["id"]}', p['name'] + ' test', f'{p["test"]} questions, and you see right away if you were right.', ['safety/your-rights.webp'], f='safety')
+    for s in S.ready:
+        add(f'course/{s}.html', S.LESSONS[s]['topic'], S.LESSONS[s]['short'], [f'safety/{s}.webp'], n=len(S.named(s)[1]), m=S.minutes(s), r=f'lesson/{s}', st=S.named(s)[1])
     return out
 
 
 def menu(things):
-    """Write menu.data.js and map.html, and stop when a page was built that the menu does not know."""
-    pages = menu_pages(things)
-    on = lambda place: [p['h'] for p in MENU['pages'] if place in p.get('on', []) and p['h'] in pages]
+    """Write menu.data.js and map.html, and stop when a page was built that the menu does not know, or when an address in it leads nowhere."""
+    pages, S = menu_pages(things), make_safety
     have = lambda name: (ROOT / name).exists()
     small = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    out = {
-        'ways': [{'id': w['id'], 't': w['name'], 'short': w['short'], 'h': w['h'], 'say': w['say'], 'i': w['icon'], 'p': f'assets/{w["pic"]}.webp' if have(f'assets/{w["pic"]}.webp') else 'assets/chiller.webp'} for w in MENU['ways']],
-        'groups': [{'t': name, 'c': [a, b], 'l': [f'course/{s}.html' for s in slugs], 'b': on('learn/' + name)} for name, slugs, a, b in GROUPS],
-        'exam': [h for h in pages if h.startswith('exam.html#section=')], 'pass': on('pass'), 'teach': on('teach'), 'build': on('build'),
-        'shelves': [{'id': s['id'], 't': s['name'], 'say': s['say'], 'h': s['h'], 'l': [h for h, p in pages.items() if p.get('f') == s['id']]} for s in MENU['shelves']],
-        'town': MENU['town'],
-        'has': {**{k: 1 for k, f in (('find', 'find.js'), ('city', 'city.js'), ('skills', 'skills.data.js')) if have(f)}, **({'still': 'assets/city.webp'} if have('assets/city.webp') else {})}, 'pages': pages}
+    made = {'groups': [{'name': name, 'l': [f'course/{s}.html' for s in slugs]} for name, slugs, *_ in GROUPS], 'courses': [{'name': 'OSHA 10 and OSHA 30', 'l': [f'safety.html#{p["id"]}' for p in S.PATHS]}],
+            'trades': [{'name': 'My trade', 'l': [f'safety.html#{x["id"]}' for x in S.TRADES]}], 'tests': [{'name': 'Practice tests', 'l': [f'safety-test.html?for={p["id"]}' for p in S.PATHS]}]}
+    ways = []
+    for w in MENU['ways']:
+        parts = [s for x in w['menu'] for s in (made[x] if isinstance(x, str) else [x])]
+        for s in parts:
+            for h in s['l']:
+                if h not in pages:
+                    sys.exit(f'src/menu.json, {w["name"]}, {s["name"]}: "{h}" is not an address the menu knows. Add a line for it to pages.')
+        ways.append({'id': w['id'], 't': w['name'], 'short': w['short'], 'h': w['h'], 'home': w['home'], 'say': w['say'], 'i': w['icon'], 'sec': [{'t': s['name'], 'l': s['l']} for s in parts]})
+    offered = {h for w in ways for s in w['sec'] for h in s['l']}
+    lost = [h for h in pages if h not in offered]
+    if lost:
+        sys.exit('In no drop-down of src/menu.json: ' + ', '.join(lost))
+    shelves = [{'id': s['id'], 't': s['name'], 'say': s['say'], 'h': s['h'], 'l': [h for h, p in pages.items() if p.get('f') == s['id']]} for s in MENU['shelves']]
+    has = {**{k: 1 for k, f in (('find', 'find.js'), ('city', 'city.js')) if have(f)}, **({'still': 'assets/city.webp'} if have('assets/city.webp') else {})}
+    out = {'ways': ways, 'shelves': [{k: v for k, v in s.items() if k != 'l'} for s in shelves if s['id'] != 'safety'], 'town': MENU['town'], 'has': has, 'pages': {h: {k: v for k, v in p.items() if k != 'p'} for h, p in pages.items()}}
     write('menu.data.js', '/* Made by make_site.py from src/menu.json. Edit that file, not this one. */\n' + f'window.MenuData={small(out)};\n')
     known_files = {*SHORT, *(re.split(r'[#?]', p['h'])[0] for p in MENU['pages'])}
     for f in sorted(ROOT.glob('*.html')):
         if f.name not in known_files:
             sys.exit(f'{f.name} is not in the menu. Add a line for it to src/menu.json.')
-    return map_page(out)
+    return map_page({'pages': pages, 'has': has, 'shelves': shelves, 'groups': [{'t': name, 'c': [a, b], 'l': [f'course/{s}.html' for s in slugs]} for name, slugs, a, b in GROUPS],
+                     'safety': [s for w in ways if w['id'] == 'safety' for s in w['sec'] if s['l'][0].startswith('course/')]})
 
 
 def map_page(d):
@@ -574,17 +587,19 @@ def map_page(d):
     def shelf(key, name, say, h, links, tag='ul'):
         return f'<section aria-labelledby="{key}-n"><header><h2 id="{key}-n"><a href="{h}">{escape(name)}</a></h2><p>{escape(say)}</p></header><{tag}>{"".join(map(row, links))}</{tag}></section>'
     lessons = ''.join(f'<section aria-labelledby="{slugged(g["t"])}-n" style="--from:{g["c"][0]};--to:{g["c"][1]}"><h3 id="{slugged(g["t"])}-n">{escape(g["t"])}</h3><ol>{"".join(map(row, g["l"]))}</ol></section>' for g in d['groups'])
+    safe = ''.join(f'<section aria-labelledby="{slugged(g["t"])}-s" style="--from:#ffc759;--to:#ff8f78"><h3 id="{slugged(g["t"])}-s">{escape(g["t"])}</h3><ol>{"".join(map(row, g["l"]))}</ol></section>' for g in d['safety'])
     all_lessons = next(s for s in d['shelves'] if s['id'] == 'lessons')
     body = f"""<body class="hub mapPage">
 {bar('map.html')}
 <main id="main">
 <header class="mapTop"><div class="mapTown">{img([d['has'].get('still', ''), 'assets/home-park.webp'], True)}</div><h1>The whole site</h1><p class="say">Everything here, on one page. Nothing is locked, so start anywhere.</p></header>
 <section class="mapLessons" aria-labelledby="lessons-n"><header><h2 id="lessons-n"><a href="{all_lessons['h']}">{escape(all_lessons['t'])}</a></h2><p>{escape(all_lessons['say'])}</p></header>{lessons}</section>
-{''.join(shelf(s['id'], s['t'], s['say'], s['h'], s['l'] if s['id'] != 'exam' else d['exam'] + s['l']) for s in d['shelves'] if s['l'])}
+{''.join(shelf(s['id'], s['t'], s['say'], s['h'], s['l']) for s in d['shelves'] if s['l'])}
+<section class="mapLessons" aria-labelledby="safety-l"><header><h2 id="safety-l"><a href="safety.html#topics">Every safety lesson</a></h2><p>{len(make_safety.ready)} lessons, {FACTS['safetysteps']} steps in 3D.</p></header>{safe}</section>
 </main>
 {FOOT}
 </body>"""
-    return page('map.html', 'The whole site on one page | Frostline', f'Every lesson, machine, building, test and teacher page on Frostline, sorted, with pictures. {len(MODULES)} HVAC/R lessons, the EPA 608 practice exam and more. Free, no account.', ['site.css', 'map.css'], body, 'CollectionPage')
+    return page('map.html', 'The whole site on one page | Frostline', f'Every lesson, machine, building, test and teacher page on Frostline, sorted, with pictures. {len(MODULES)} HVAC/R lessons, {len(make_safety.ready)} safety lessons, the EPA 608 practice exam and more. Free, no account.', ['site.css', 'map.css'], body, 'CollectionPage')
 
 
 # ---------- tiles: every page of choices is a wall of these ----------
@@ -666,7 +681,7 @@ def foot():
         return f'<div><a class="top" href="{{up}}{href}">{name}</a>' + ''.join(f'<a href="{{up}}{escape(h)}">{escape(n)}</a>' for n, h in links) + '</div>'
     behind = {k: [(t[0], t[1]) for b in d['bays'] for t in door_tiles(b)] for k, d in DOORS.items()}
     build = [t for t in behind['build'] if t[0] in ('Data center', 'House', 'School')] + [('Industrial park', 'system.html#park'), ('Training labs', 'design.html')]
-    columns = (column('Lessons', 'course.html', [(g[0], 'course.html#' + slugged(g[0])) for g in GROUPS] + [('My record', 'report.html')]) + column('Practice', 'practice.html', behind['practice'][:6]) + column('Build', 'build.html', build)
+    columns = (column('Lessons', 'course.html', [(g[0], 'course.html#' + slugged(g[0])) for g in GROUPS] + [('My record', 'report.html')]) + column('Safety Center', 'safety.html', [(x['name'], 'safety.html#' + x['id']) for x in make_safety.PATHS] + [('My trade', 'safety.html#trade'), ('All topics', 'safety.html#topics'), ('Practice test', 'safety-test.html')]) + column('Practice', 'practice.html', behind['practice'][:6]) + column('Build', 'build.html', build)
                + column('Go inside', 'inside.html', behind['inside']) + column('Teachers', 'instructor.html', [('For schools', 'schools.html'), ('Class page', 'class.html'), ('Lab sheets', 'lab-sheets.html'), ('Print a test', 'paper.html'), ('Skills map', 'skills.html'), ('Library', 'library.html'), ('All sources', 'sources.html'), ('About the author', 'instructor.html#about')]))
     return f"""<footer class="siteFoot"><nav class="map" aria-label="Site map">{columns}</nav>
 <div class="fine"><p class="realWarn">{WARN}</p><p class="made">Created by <a href="{HOME}" rel="author me">Jarret Orcutt</a>, instructional designer. I turn complex concepts into usable tools. <a href="{LINKEDIN}" rel="me">LinkedIn</a></p>
@@ -1060,6 +1075,8 @@ def home_page():
            # On a phone the town has a picture of its own. city.js uses the same two.
            'TOWN': '<picture><source media="(max-width:760px)" srcset="assets/city-phone.webp">' + img(['assets/city.webp']).replace('alt=""', 'alt="The town at dusk from above. A trade school stands in the middle, with a library, a hospital, a data center, shops and houses around it. In the hills behind, a gold mine is cut open to show its tunnels."') + '</picture>',
            'SEGMENTS': ''.join(f'<i data-seg="{s}" style="--c:{a}"></i>' for _, slugs, a, _ in GROUPS for s in slugs), 'JOBS': pick('Recovery calls', 'Recovery and evacuation bench', 'Find the fault', '24 V controls'),
+           'SAFETY': wall([(n, h, say, img([f'safety/{p}.webp'])) for n, h, say, p in (('OSHA 10', 'safety.html#con10', 'For construction or general industry. Every topic of the class.', 'con-falls'), ('OSHA 30', 'safety.html#con30', 'The longer course, for people who lead a crew.', 'con-steel'),
+               ('My trade', 'safety.html#trade', 'HVAC, welding, electrical, labor, shop work or crew lead.', 'live-parts'), ('Practice test', 'safety-test.html', 'See right away if you were right, and why.', 'your-rights'))]),
            'DUO': duo, 'GOOD': escape(GOOD), 'STORIES': told('stories'), 'ALSO': told('also')}
     body = fill(re.sub(r'<!--([A-Z]+)-->', lambda m: put[m[1]], read('home.html'))).rstrip()
     # Links to the old one-page site (index.html#calls and others) go on to the simulator.
@@ -1105,6 +1122,8 @@ def catalog():
     for name, slugs, *_ in GROUPS:
         for s in slugs:
             add(f'lesson/{s}', by[s]['title'], f'course/{s}.html', name, n=steps(s) or len(by[s]['quiz']), m=minutes(by[s]))
+    for s in make_safety.ready:
+        add(f'lesson/{s}', make_safety.LESSONS[s]['topic'], f'course/{s}.html', 'Safety Center', n=len(make_safety.named(s)[1]), m=make_safety.minutes(s))
     take('bench/')
     # Find the fault: a call number always hides the same fault, by the rule in faults/faults.js. One call for each fault, and the teacher sees which is which.
     faults = re.findall(r"^ (\w+):\{name:'([^']+)'", (ROOT / 'rig/cycle.js').read_text(encoding='utf-8'), re.M)
@@ -1225,6 +1244,7 @@ def build():
     urls.append(tour())
     urls.append(course_index())
     urls += course_pages()
+    urls += make_safety.build(sys.modules[__name__])
     urls.append(library())
     urls.append(make_lists.sources_page(sys.modules[__name__]))
     urls.append(make_lists.skills_page(sys.modules[__name__], things))

@@ -357,6 +357,7 @@
    ]
   },
   "Around and around": {
+   "first": "<p>Fresh water enters at a <b>float valve</b>. It shuts when full. The water collects in a pan at the bottom. A small pump lifts it to a pipe on top. That pipe spreads it onto the pad.</p>",
    "skill": "big-03",
    "src": [
     [
@@ -478,6 +479,7 @@
    ]
   },
   "Start it up right": {
+   "first": "<p>A cooler pushes new air in. Old air needs a way out, so a window opens before anything runs. The sliding part of a window is the <b>sash</b>. A pump wets the pad. The blower is the big fan. A dry pad makes hot air.</p>",
    "skill": "big-03",
    "src": [
     [
@@ -1235,6 +1237,7 @@
    ]
   },
   "Cool without the damp": {
+   "first": "<p>Water evaporating off a thin <b>plate</b> cools the plate. Heat can pass through a plate, but water cannot. A cold metal cup can chill your dry hand.</p>",
    "skill": "big-03",
    "src": [
     [
@@ -1370,6 +1373,7 @@
    ]
   },
   "Put it away for winter": {
+   "first": "<p>Freezing water swells and can break things. So a cooler is emptied before winter. Turn off <b>power</b> before hands go near. The pan keeps filling until the water supply is shut. A drain empties it. The pad is cleaned when no water runs.</p>",
    "skill": "big-03",
    "src": [
     [
@@ -1484,6 +1488,7 @@
    ]
   },
   "Cold water from a flame": {
+   "first": "<p>This machine uses heat instead of a big motor. Salty liquid soaks up water vapor. Heat boils the water back out, in a part called the <b>generator</b>. Look high on the right for tubes sitting in bubbling gold liquid.</p>",
    "skill": "big-04",
    "src": [
     [
@@ -1653,6 +1658,7 @@
    ]
   },
   "Follow one drop": {
+   "first": "<p>Water boils cold in the <b>evaporator</b>, low on the left. Salt water in the absorber, low on the right, soaks up vapor. A pump lifts that mix. Heat in the generator, upper right, boils water out. The condenser, upper left, makes it liquid.</p>",
    "skill": "big-04",
    "src": [
     [
@@ -1980,6 +1986,7 @@
    ]
   },
   "The leak you cannot hear": {
+   "first": "<p>This machine needs a deep <b>vacuum</b>, which means very low pressure inside. A leak lets air in and spoils it. A gauge is a dial or screen that shows a reading. One kind shows how good the vacuum is.</p>",
    "skill": "big-04",
    "src": [
     [

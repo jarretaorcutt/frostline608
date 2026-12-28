@@ -3,6 +3,7 @@
  "title": "Charging and finding the fault",
  "stops": {
   "Eyes before gauges": {
+   "first": "<p>A <b>filter</b> is a flat screen that catches dust. Air from the house hits it first. Then the air moves on into the machine. A clogged one chokes the air, like a stuffed nose. Look where the house air goes in.</p>",
    "skill": "job-02",
    "src": [
     [
@@ -141,6 +142,7 @@
    ]
   },
   "What feeds this coil?": {
+   "first": "<p>A <b>metering device</b> is a small part. It squeezes the refrigerant flow. Refrigerant is the fluid that carries heat. The part sits right before the coil. A <b>coil</b> is a set of many thin tubes.</p>",
    "skill": "cyc-09",
    "src": [
     [
@@ -443,6 +445,7 @@
    ]
   },
   "Take the reading": {
+   "first": "<p><b>Superheat</b> is the gas warming up after it boils. You check it where gas leaves the indoor coil. That fat pipe heads back to the pump outside, the compressor. It is called the <b>suction line</b>.</p>",
    "skill": "cyc-05",
    "src": [
     [
@@ -554,6 +557,7 @@
    ]
   },
   "What does it mean?": {
+   "first": "<p>Refrigerant enters the coil mostly liquid. It boils into gas as it soaks up heat. After the liquid is all gone, the gas gets warmer. That extra warming is <b>superheat</b>. A pot that boils dry early keeps getting hotter.</p>",
    "skill": "job-01",
    "src": [
     [
@@ -812,6 +816,7 @@
    ]
   },
   "Fix it the right way": {
+   "first": "<p>First, a <b>recovery machine</b> pulls refrigerant into a tank. Fix the leak only when it is empty. <b>Nitrogen</b> gas then tests the fix. A <b>vacuum pump</b> sucks out air and water. Last, a <b>scale</b> measures the new refrigerant going in.</p>",
    "skill": "vac-07",
    "src": [
     [

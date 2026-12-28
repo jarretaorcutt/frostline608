@@ -18,7 +18,7 @@
 /* ---------- footer: also a map ---------- */
 .siteFoot{border-top:1px solid #16303f;background:var(--deep);color:var(--mist);padding:46px var(--side) 40px;font:400 .95rem/1.55 var(--sans)}
 .siteFoot *{box-sizing:border-box}
-.siteFoot .map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 30px}
+.siteFoot .map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 26px}
 .siteFoot .map a{display:block;width:fit-content;max-width:100%;color:#b7cbd8;text-decoration:none;padding:5px 0;line-height:1.35}.siteFoot .map a:hover{color:#fff;text-decoration:underline;text-underline-offset:.22em}
 .siteFoot .map .top{color:#fff;font:750 1rem/1.4 var(--head);margin-bottom:4px}
 .siteFoot .fine{margin-top:34px;padding-top:22px;border-top:1px solid #16303f;font-size:.88rem}.siteFoot .fine p{max-width:84ch;margin:0 0 .6em}

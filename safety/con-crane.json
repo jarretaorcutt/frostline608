@@ -1,0 +1,1196 @@
+{
+ "sources": {
+  "otp-con-2024": {
+   "title": "OSHA Outreach Training Program, Construction Industry Procedures",
+   "short": "OSHA construction procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_Construction_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 30-hour class"
+  },
+  "cfr29-1926-251": {
+   "title": "29 CFR 1926.251: Rigging equipment for material handling",
+   "short": "29 CFR 1926.251",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.251",
+   "opened": "2026-12-27",
+   "note": "Checks and labels for slings and shackles"
+  },
+  "cfr29-1926-552": {
+   "title": "29 CFR 1926.552: Material hoists, personnel hoists, and elevators",
+   "short": "29 CFR 1926.552",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.552",
+   "opened": "2026-12-27",
+   "note": "Gates, signs and riders"
+  },
+  "cfr29-1926-555": {
+   "title": "29 CFR 1926.555: Conveyors",
+   "short": "29 CFR 1926.555",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.555",
+   "opened": "2026-12-27",
+   "note": "Stops, warnings and lockout"
+  },
+  "cfr29-1926-1401": {
+   "title": "29 CFR 1926.1401: Definitions (cranes and derricks)",
+   "short": "29 CFR 1926.1401",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1401",
+   "opened": "2026-12-27",
+   "note": "What counts as load, and who is qualified"
+  },
+  "cfr29-1926-1402": {
+   "title": "29 CFR 1926.1402: Ground conditions",
+   "short": "29 CFR 1926.1402",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1402",
+   "opened": "2026-12-27",
+   "note": "Firm ground, and who has to speak up"
+  },
+  "cfr29-1926-1404": {
+   "title": "29 CFR 1926.1404: Assembly/disassembly: general requirements",
+   "short": "29 CFR 1926.1404",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1404",
+   "opened": "2026-12-27",
+   "note": "Outriggers, pads and blocking"
+  },
+  "cfr29-1926-1412": {
+   "title": "29 CFR 1926.1412: Inspections",
+   "short": "29 CFR 1926.1412",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1412",
+   "opened": "2026-12-27",
+   "note": "Each shift, each month, each year"
+  },
+  "cfr29-1926-1413": {
+   "title": "29 CFR 1926.1413: Wire rope: inspection",
+   "short": "29 CFR 1926.1413",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1413",
+   "opened": "2026-12-27",
+   "note": "When a rope has to go"
+  },
+  "cfr29-1926-1417": {
+   "title": "29 CFR 1926.1417: Operation",
+   "short": "29 CFR 1926.1417",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1417",
+   "opened": "2026-12-27",
+   "note": "Limits, stop signals, wind and phones"
+  },
+  "cfr29-1926-1418": {
+   "title": "29 CFR 1926.1418: Authority to stop operation",
+   "short": "29 CFR 1926.1418",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1418",
+   "opened": "2026-12-27",
+   "note": "The operator may say no"
+  },
+  "cfr29-1926-1419": {
+   "title": "29 CFR 1926.1419: Signals: general requirements",
+   "short": "29 CFR 1926.1419",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1419",
+   "opened": "2026-12-27",
+   "note": "One signal person, and stop from anyone"
+  },
+  "cfr29-1926-1420": {
+   "title": "29 CFR 1926.1420: Signals: radio, telephone or other electronic transmission of signals",
+   "short": "29 CFR 1926.1420",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1420",
+   "opened": "2026-12-27",
+   "note": "Testing radios"
+  },
+  "cfr29-1926-1421": {
+   "title": "29 CFR 1926.1421: Signals: voice signals, additional requirements",
+   "short": "29 CFR 1926.1421",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1421",
+   "opened": "2026-12-27",
+   "note": "What a voice signal says"
+  },
+  "cfr29-1926-1422": {
+   "title": "29 CFR 1926.1422: Signals: hand signal chart",
+   "short": "29 CFR 1926.1422",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1422",
+   "opened": "2026-12-27",
+   "note": "Where the chart hangs"
+  },
+  "cfr29-1926-1424": {
+   "title": "29 CFR 1926.1424: Work area control",
+   "short": "29 CFR 1926.1424",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1424",
+   "opened": "2026-12-27",
+   "note": "The back end that swings"
+  },
+  "cfr29-1926-1425": {
+   "title": "29 CFR 1926.1425: Keeping clear of the load",
+   "short": "29 CFR 1926.1425",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1425",
+   "opened": "2026-12-27",
+   "note": "The way of the load, and who stands where"
+  },
+  "cfr29-1926-1427": {
+   "title": "29 CFR 1926.1427: Operator training, certification, and evaluation",
+   "short": "29 CFR 1926.1427",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1427",
+   "opened": "2026-12-27",
+   "note": "Who may run a crane"
+  },
+  "cfr29-1926-1428": {
+   "title": "29 CFR 1926.1428: Signal person qualifications",
+   "short": "29 CFR 1926.1428",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1428",
+   "opened": "2026-12-27",
+   "note": "Who may give signals"
+  },
+  "cfr29-1926-cc-a": {
+   "title": "29 CFR 1926 Subpart CC, Appendix A: Standard hand signals",
+   "short": "29 CFR 1926 Subpart CC, Appendix A",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2022,
+   "kind": "law",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2022-title29-vol8/pdf/CFR-2022-title29-vol8-part1926-subpartCC-appA.pdf",
+   "opened": "2026-12-27",
+   "note": "The drawings, in the official 2022 print"
+  }
+ },
+ "stops": {
+  "A place for the crane": {
+   "first": "<p>A crane is heavy, and so is its load. All of it pushes down on a few small spots. So a crane needs <b>firm, dry ground</b>. A tank, a pipe or a covered hole down below can cave in under it.</p>",
+   "src": [
+    [
+     "cfr29-1926-1402",
+     "paragraphs (b) and (c)"
+    ]
+   ],
+   "deep": {
+    "title": "Who has to tell you?",
+    "say": "<p>A crane company sees the top of the ground. It does not know what was buried years ago. So the rule puts that on whoever <b>runs the whole project</b>, most often the general contractor. They get the ground ready. And they tell what they know from their <b>drawings, plans and soil tests</b>.</p><p>If nobody runs the project, it falls on the employer who has the say over the ground. If you or the operator think the ground is bad, it goes back to them. Then it gets fixed before the crane goes up.</p>",
+    "job": "Ask one question by phone the day before: “Is there anything under the spot where the crane will stand?” Write down who answered.",
+    "rule": "OSHA: a crane is not set up unless the ground is firm, drained and level enough for what its maker asks. Pads, mats or blocks may be part of that.",
+    "src": [
+     [
+      "cfr29-1926-1402",
+      "paragraphs (b) to (e)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The general contractor says: “The drawing shows an old pipe there. But that is so long ago.” What do you do?",
+     "a": [
+      "Set the crane up, but go slowly",
+      "Find out what is there, or move the crane",
+      "Put bigger pads on it and start"
+     ],
+     "c": 1,
+     "not": [
+      "A slow crane weighs just as much. The pipe can still give way.",
+      "",
+      "Pads spread the push. But they do not fill a hollow space that nobody has looked at."
+     ],
+     "why": "You now know of a danger below. It has to be cleared up before the crane stands there. Moving it a few feet is often the quickest way.",
+     "src": [
+      [
+       "cfr29-1926-1402",
+       "paragraphs (b), (c)(2) and (e)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Set the legs": {
+   "first": "<p>A crane steadies itself on <b>legs</b>. First, beams slide out to the sides. Pads are flat plates that spread weight on the ground. Jacks push down and lift the tires. Last, check that it sits level.</p>",
+   "src": [
+    [
+     "cfr29-1926-1404",
+     "paragraph (q)"
+    ],
+    [
+     "cfr29-1926-1412",
+     "paragraph (d)(1)(x) and (xi)"
+    ]
+   ],
+   "deep": {
+    "title": "What a pad does",
+    "say": "<p>When the boom swings over one corner, that leg carries far more than its share. The steel foot is small. All of the push goes into a little patch of ground.</p><p>A pad does not take any weight away. It <b>spreads it</b>. Five times the area means one fifth of the push on each square foot. The pad goes under the foot of the jack and nowhere else. If you block under the beam, the leg can tip over that block.</p>",
+    "sum": {
+     "title": "One leg pushes with 20,000 pounds",
+     "rows": [
+      [
+       "Push of the leg",
+       20000,
+       "lb",
+       "p"
+      ],
+      [
+       "Size of the pad",
+       10,
+       "square feet",
+       "a"
+      ]
+     ],
+     "eq": "p/a",
+     "out": [
+      "On each square foot",
+      "lb",
+      0
+     ],
+     "note": "Made-up numbers. The bare foot has only 2 square feet. That would be 10,000 pounds on each."
+    },
+    "job": "While a beam or jack moves, the operator or a signal person watches it. Feet and hands stay out from under it.",
+    "rule": "OSHA: legs all the way out, or as the maker allows and the chart lists. They take the weight off the wheels. Blocks go only under the foot.",
+    "src": [
+     [
+      "cfr29-1926-1404",
+      "paragraph (q)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "There is a car in the way. One leg can go out only halfway. What now?",
+     "a": [
+      "Lift only over the other side",
+      "Check if the maker allows it, and use the chart for that setup",
+      "Put a second pad under it to make up for it"
+     ],
+     "c": 1,
+     "not": [
+      "The boom can swing, and the wrong chart lies in the cab. What does the maker say about this setup?",
+      "",
+      "A pad helps the ground. It does not make the crane any wider."
+     ],
+     "why": "A shorter leg makes the crane tip sooner. It is all right only if the maker allows that setup and there is a chart for it. Often it is easier to move the car.",
+     "src": [
+      [
+       "cfr29-1926-1404",
+       "paragraph (q)(1)"
+      ],
+      [
+       "cfr29-1926-1417",
+       "paragraph (o)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The cord inside the line": {
+   "src": [
+    [
+     "cfr29-1926-1424",
+     "paragraph (a)"
+    ]
+   ],
+   "deep": {
+    "title": "Room for one person?",
+    "say": "<p>The back end does not care if it meets air or a wall. If a wall is close by, the gap <b>opens and closes</b> each time the crane turns. You can walk in when it is wide, and be caught when it is narrow.</p><p>So look for the tightest spot before the first swing: walls, trucks, stacks of material. The line has to close off that spot too. If a line will not work there, OSHA allows <b>warning signs and bright marks</b> on the crane. Then the crew has to know what they mean.</p>",
+    "sum": {
+     "title": "The gap at the wall",
+     "rows": [
+      [
+       "Middle of the crane to the wall",
+       13,
+       "ft",
+       "w"
+      ],
+      [
+       "Middle to the back end",
+       11,
+       "ft",
+       "t"
+      ]
+     ],
+     "eq": "w-t",
+     "out": [
+      "Left for a person",
+      "ft",
+      0
+     ],
+     "note": "A gap like this crushes. Close it off, or move the crane."
+    },
+    "job": "Walk the circle with the operator while the crane stands still. Move what does not have to be there: tools, cords, the water jug.",
+    "rule": "OSHA: people who work near the crane are taught where it can hit or crush them. A line, rail or something like it marks the edge of that place.",
+    "src": [
+     [
+      "cfr29-1926-1424",
+      "paragraph (a)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Two cranes stand so close that their booms can reach the same spot. Who has to sort that out?",
+     "a": [
+      "The two operators, by eye",
+      "Whoever runs the whole project",
+      "The one who came last"
+     ],
+     "c": 1,
+     "not": [
+      "Each of them watches a load. Someone has to plan it ahead of time.",
+      "",
+      "Coming last does not give anybody the say over the whole site."
+     ],
+     "why": "The one who runs the project has to set up a system so the two cranes do not get in each other’s way. If nobody does, the employers work it out together.",
+     "src": [
+      [
+       "cfr29-1926-1424",
+       "paragraph (b)"
+      ]
+     ]
+    }
+   ]
+  },
+  "What counts as load?": {
+   "first": "<p>The rope holds more than the unit. It also holds the <b>hook block</b>, the heavy part with the hook, and the straps and bars under it. Each one has its weight written by it. Add them all to the weight of the unit.</p>",
+   "src": [
+    [
+     "cfr29-1926-1401",
+     "“Load”"
+    ],
+    [
+     "cfr29-1926-1417",
+     "paragraph (o)(3)"
+    ]
+   ],
+   "deep": {
+    "title": "Where the weight comes from",
+    "say": "<p>A guess is not enough. The weight comes from <b>the maker</b>, like the plate on the unit or the shipping paper. Or somebody works it out in a way the trade trusts. A steel beam is easy: feet times pounds for each foot.</p><p>There is one more way. The crane starts to lift with its own <b>scale</b>. If that shows more than <b>75 percent</b> of what the chart allows at the farthest point, the operator stops. First the weight has to be known for sure.</p>",
+    "sum": {
+     "title": "A smaller unit, same rigging",
+     "rows": [
+      [
+       "Unit",
+       3300,
+       "lb",
+       "u"
+      ],
+      [
+       "Spreader bars",
+       300,
+       "lb",
+       "b"
+      ],
+      [
+       "Slings and shackles",
+       100,
+       "lb",
+       "s"
+      ],
+      [
+       "Hook block",
+       200,
+       "lb",
+       "h"
+      ]
+     ],
+     "eq": "u+b+s+h",
+     "out": [
+      "On the hook",
+      "lb",
+      0
+     ],
+     "note": "This one is 800 pounds lighter. Look at the next step to see how much farther it may go."
+    },
+    "job": "Write the weights on a card and tape it up in the cab. Ask if anything was added: a curb, a second fan, water in the pan.",
+    "rule": "OSHA: the operator has to know that the load fits the chart, from a trusted source or with the scale of the crane. If the operator asks for the weight, they get it before the lift.",
+    "src": [
+     [
+      "cfr29-1926-1417",
+      "paragraph (o)(3)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Luis finds a sling with no tag. The printing is gone. It looks like new. What do you say?",
+     "a": [
+      "Use it for the light end",
+      "It stays on the ground",
+      "Use it, but double it up"
+     ],
+     "c": 1,
+     "not": [
+      "How do you know which end is light enough, if you do not know what the sling can hold?",
+      "",
+      "Twice something you do not know is still something you do not know."
+     ],
+     "why": "The tag says how much the sling can safely hold. Without a mark that you can read, it may not be used.",
+     "src": [
+      [
+       "cfr29-1926-251",
+       "paragraphs (a)(1) and (a)(2)(ii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Read the chart": {
+   "first": "<p>A <b>curb</b> here is a raised roof frame for a unit. The chart shows how much the crane may lift at each distance. Find the farthest distance that still allows your total weight.</p>",
+   "src": [
+    [
+     "cfr29-1926-1417",
+     "paragraph (o)"
+    ],
+    [
+     "cfr29-1926-1401",
+     "“Rated capacity”"
+    ]
+   ],
+   "deep": {
+    "title": "One chart is not all charts",
+    "say": "<p>The number belongs to <b>one setup</b>: this boom length, these legs, this counterweight. Change one of them and you need another page. Many cranes also have other numbers for the front than for the side.</p><p>Between two rows, take the <b>smaller number</b>. That is good practice, because then you are never over. The rule also says no to <b>dragging a load sideways</b>. A crane is strong up and down. Sideways, the boom can fold with much less.</p>",
+    "chart": {
+     "title": "4,700 pounds against the chart",
+     "x": [
+      "Out to",
+      "ft",
+      20,
+      40
+     ],
+     "y": [
+      "Pounds",
+      "lb",
+      0,
+      10000
+     ],
+     "lines": [
+      {
+       "name": "The chart allows",
+       "pts": [
+        [
+         20,
+         9000
+        ],
+        [
+         25,
+         6900
+        ],
+        [
+         30,
+         5400
+        ],
+        [
+         35,
+         4400
+        ],
+        [
+         40,
+         3600
+        ]
+       ]
+      },
+      {
+       "name": "Hangs on the hook",
+       "pts": [
+        [
+         20,
+         4700
+        ],
+        [
+         40,
+         4700
+        ]
+       ]
+      }
+     ],
+     "note": "Practice chart, made up. The lines cross before 35 feet. After that, the load is too heavy."
+    },
+    "job": "Pace off the distance yourself, from the middle of the crane to the middle of the curb. A drawing can be old.",
+    "rule": "OSHA: the crane is never used above what it is rated for, and the operator must not be told to do it. The chart is in the cab, in easy reach.",
+    "src": [
+     [
+      "cfr29-1926-1417",
+      "paragraphs (c)(1), (o) and (q)"
+     ],
+     [
+      "cfr29-1926-1401",
+      "“Rated capacity”"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The load is at 85 percent of the chart, and the general contractor says: “The makers leave some extra. Go two feet farther.” The chart says no. Who decides?",
+     "a": [
+      "The general contractor",
+      "The operator, and the answer is no",
+      "The one who pays for the crane"
+     ],
+     "c": 1,
+     "not": [
+      "Nobody may ask the operator to go over the chart. Not even them.",
+      "",
+      "Paying for it does not change the limit."
+     ],
+     "why": "Nobody may order the operator to go over the chart. An operator who sees a danger may stop, until a qualified person has made sure that it is safe.",
+     "src": [
+      [
+       "cfr29-1926-1417",
+       "paragraph (o)(2)"
+      ],
+      [
+       "cfr29-1926-1418",
+       "the whole section"
+      ]
+     ]
+    }
+   ]
+  },
+  "Three jobs, five people": {
+   "first": "<p>A crane operator needs two proofs. One is a license or certificate. The other is the employer's test. A <b>rigger</b> is skilled at hooking up loads. A qualified one is needed when people stand near. The signal person needs a passed test.</p>",
+   "src": [
+    [
+     "cfr29-1926-1427",
+     "paragraphs (a), (d) and (f)"
+    ],
+    [
+     "cfr29-1926-1428",
+     "paragraph (a)"
+    ],
+    [
+     "cfr29-1926-1425",
+     "paragraph (c)(3)"
+    ]
+   ],
+   "deep": {
+    "title": "What the paper must say",
+    "say": "<p>After the test, your company writes it down: the <b>name</b> of the operator, the name and <b>signature</b> of the person who tested, the <b>date</b>, and the <b>make, model and setup</b> of the crane. That paper is on the site.</p><p>So a test on a small crane does not cover a big one by itself. The new crane may be used without a new test only if your company can show that it takes no other skills. The card from outside runs out after <b>five years</b>.</p>",
+    "sum": {
+     "title": "How long is the card still good?",
+     "rows": [
+      [
+       "Good for",
+       5,
+       "years",
+       "n"
+      ],
+      [
+       "Already gone",
+       3,
+       "years",
+       "y"
+      ]
+     ],
+     "eq": "n-y",
+     "out": [
+      "Time left",
+      "years",
+      0
+     ],
+     "note": "Look at the day and the month on the card too."
+    },
+    "job": "When a crane comes with an operator, ask for both papers before it is set up. It is a normal question, and a good company has them ready.",
+    "rule": "OSHA: an operator is trained, holds a certificate or license, and is tested by the employer. A few machines are left out, like those made for 2,000 pounds or less.",
+    "src": [
+     [
+      "cfr29-1926-1427",
+      "paragraphs (a), (d)(4) and (f)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Kofi wants to learn. May he sit at the controls today?",
+     "a": [
+      "Yes, he has a card",
+      "No, never before the test",
+      "Yes, as a trainee, with a trainer who watches the whole time"
+     ],
+     "c": 2,
+     "not": [
+      "A card alone is not enough to work by yourself.",
+      "Then nobody could ever learn it. How can it be done safely?",
+      ""
+     ],
+     "why": "People may learn on the job. The trainer watches the whole time and knows the crane. The trainee gets only the work that they can do safely.",
+     "src": [
+      [
+       "cfr29-1926-1427",
+       "paragraph (b)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Say it with your arms": {
+   "first": "<p>Crane drivers read hand signals. A finger that points <b>up</b> and circles means lift. A finger that points <b>down</b> and circles means lower. A straight arm with one finger points the way to swing. A flat hand, swung back and forth, means stop.</p>",
+   "src": [
+    [
+     "cfr29-1926-1419",
+     "paragraphs (c), (f) and (k)"
+    ],
+    [
+     "cfr29-1926-1422",
+     "the whole section"
+    ],
+    [
+     "cfr29-1926-cc-a",
+     "both pages"
+    ]
+   ],
+   "deep": {
+    "title": "When arms are not enough",
+    "say": "<p>Sometimes the operator cannot see the roof. Then a <b>radio</b> takes over. Before the first lift, you test it on the site. The crane has a <b>channel of its own</b>, and the operator can listen with both hands free.</p><p>Words need a fixed order: <b>what</b> moves, <b>which way</b>, <b>how far</b>, and then stop. “Load down, five feet, three, two, one, load stop.” All directions are meant <b>as the operator sees them</b>. Your left can be the operator’s right.</p>",
+    "job": "Agree on the words before the lift, and repeat them once. If the radio goes quiet, the crane stops.",
+    "rule": "OSHA: hand signals follow the standard chart. If the operator needs signals and loses contact, the crane stops until it is back.",
+    "src": [
+     [
+      "cfr29-1926-1419",
+      "paragraphs (c), (f) and (k)"
+     ],
+     [
+      "cfr29-1926-1420",
+      "paragraphs (a) to (c)"
+     ],
+     [
+      "cfr29-1926-1421",
+      "paragraphs (a) and (b)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You are on the roof and face the crane. The load has to go to your right. What do you say on the radio?",
+     "a": [
+      "“Swing right.”",
+      "“Swing left.”",
+      "“Over here.”"
+     ],
+     "c": 1,
+     "not": [
+      "That is your right. The operator faces you. Which side is it for them?",
+      "",
+      "The operator cannot see where “here” is."
+     ],
+     "why": "Directions are always given as the operator sees them. If you face each other, your right is the operator’s left.",
+     "src": [
+      [
+       "cfr29-1926-1419",
+       "paragraph (k)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Somebody else says stop": {
+   "first": "<p>One person signals the crane. That is the rule for every signal but one. The <b>stop</b> signal is different. Anybody who sees danger may give it, from any company. The operator must obey it.</p>",
+   "src": [
+    [
+     "cfr29-1926-1417",
+     "paragraph (y)"
+    ],
+    [
+     "cfr29-1926-1419",
+     "paragraphs (h) and (j)"
+    ]
+   ],
+   "deep": {
+    "title": "Three seconds are a long way",
+    "say": "<p>Why not ask first? Because the load does not wait. Even a slow swing covers several feet while two people talk. A stop costs a minute. That is cheap.</p><p>There is a second stop signal, for when it is urgent: <b>both arms</b> out to the sides, palms down, swinging back and forth. And the operator can stop without any signal. If something does not look safe, they may refuse the lift, until a <b>qualified person</b> has made sure that it is safe.</p>",
+    "sum": {
+     "title": "While two people talk it over",
+     "rows": [
+      [
+       "Speed of the load",
+       2,
+       "feet a second",
+       "v"
+      ],
+      [
+       "Time",
+       3,
+       "seconds",
+       "t"
+      ]
+     ],
+     "eq": "v*t",
+     "out": [
+      "The load moved",
+      "ft",
+      0
+     ],
+     "note": "Made-up numbers, for a slow swing."
+    },
+    "job": "Teach the stop signal to everybody on the site, even to those who have nothing to do with the crane. It takes ten seconds.",
+    "rule": "OSHA: anybody who notices a safety problem has to give the stop signal. The operator has to follow it, no matter who gives it.",
+    "src": [
+     [
+      "cfr29-1926-1417",
+      "paragraph (y)"
+     ],
+     [
+      "cfr29-1926-1418",
+      "the whole section"
+     ],
+     [
+      "cfr29-1926-1419",
+      "paragraph (j)"
+     ],
+     [
+      "cfr29-1926-cc-a",
+      "“Emergency stop”"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The load hangs still, and Ines has gone. Who says when it goes on?",
+     "a": [
+      "Mila and Anh, when both agree that it is safe",
+      "Mila, when nothing has moved for a minute",
+      "The first one who gives the signal for up"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Waiting does not solve anything. What was the reason for the stop?",
+      "Only one person gives signals. And first the reason has to be gone."
+     ],
+     "why": "First you find out what was wrong and take care of it. The crane goes on when the operator and the signal person agree that it is solved.",
+     "src": [
+      [
+       "cfr29-1926-1419",
+       "paragraphs (g), (h) and (j)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The daily look": {
+   "first": "<p>A hook has a <b>latch</b>, a little gate across its opening. It keeps the lifting straps, called slings, from slipping off. Crane legs must sit on ground that does not sink. A dripping hose is trouble.</p>",
+   "src": [
+    [
+     "cfr29-1926-1412",
+     "paragraph (d)"
+    ],
+    [
+     "cfr29-1926-1417",
+     "paragraph (f)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "The rope tells you a lot",
+    "say": "<p>The wire rope carries it all, and it wears out from the inside too. Look for a <b>kink</b>, a crushed spot, rust, or strands that stand out like a <b>cage</b>. Count broken wires. <b>Six</b> spread over one turn of a strand, or <b>three in one strand</b>, are too many on a common hoist rope. Ropes built not to spin have tighter limits.</p><p>And measure it. If it got more than <b>5 percent</b> thinner, it stops. Then the rope is changed, the bad part is cut off, or the rope maker’s own limit decides.</p>",
+    "sum": {
+     "title": "How thin is too thin?",
+     "rows": [
+      [
+       "Rope when it was new",
+       0.5,
+       "in",
+       "d"
+      ],
+      [
+       "May get thinner by",
+       5,
+       "percent",
+       "p"
+      ]
+     ],
+     "eq": "d*(1-p/100)",
+     "out": [
+      "Not thinner than",
+      "in",
+      3
+     ],
+     "note": "That is only 25 thousandths of an inch. Your eye cannot see that."
+    },
+    "job": "Keep a rag and a caliper in the truck. Never slide your bare hand along a wire rope. A broken wire cuts deep.",
+    "rule": "OSHA: before each shift a competent person begins a look at the crane, and it is done before or during that shift. Once a month it is written down. Once a year a qualified person goes over all of it.",
+    "src": [
+     [
+      "cfr29-1926-1412",
+      "paragraphs (d), (e) and (f)"
+     ],
+     [
+      "cfr29-1926-1413",
+      "paragraph (a)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The latch on the hook is broken. The dispatcher says: “A new one comes at noon. Just be careful until then.” What do you do?",
+     "a": [
+      "Tie the sling to the hook with wire",
+      "Lift only the light things until noon",
+      "Tag the crane out until the latch is fixed"
+     ],
+     "c": 2,
+     "not": [
+      "Wire is not a latch. Who knows what it holds?",
+      "A light load can slip off just the same.",
+      ""
+     ],
+     "why": "The competent person decides if a fault is a danger. A hook that can lose its sling is one. Then the crane stays out of service until it is fixed.",
+     "src": [
+      [
+       "cfr29-1926-1412",
+       "paragraph (d)(2)"
+      ],
+      [
+       "cfr29-1926-1417",
+       "paragraph (f)(1)"
+      ],
+      [
+       "cfr29-1926-1425",
+       "paragraph (c)(2)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The wind picks up": {
+   "src": [
+    [
+     "cfr29-1926-1417",
+     "paragraphs (h), (n) and (o)"
+    ]
+   ],
+   "deep": {
+    "title": "Less wind, or closer in",
+    "say": "<p>You can wait. Or you can change the lift, so that it fits again. In the same wind, but only <b>25 feet</b> out, the practice chart starts at 6,900. Less 20 percent, that is still enough for 4,700.</p><p>But numbers are not everything. The wind also pushes the unit around, up on the roof, right next to people. So the <b>competent person</b> looks at both: does it fit the chart, and can the crew still hold it steady? If the answer to one of them is no, you wait.</p>",
+    "sum": {
+     "title": "The same wind, 25 feet out",
+     "rows": [
+      [
+       "Chart at 25 feet",
+       6900,
+       "lb",
+       "c"
+      ],
+      [
+       "Less for the wind",
+       20,
+       "percent",
+       "w"
+      ]
+     ],
+     "eq": "c*(1-w/100)",
+     "out": [
+      "May hang there",
+      "lb",
+      0
+     ],
+     "note": "Practice numbers. The manual of your crane has its own."
+    },
+    "job": "Look at the weather report the evening before, and at the wind sock before each lift. Agree on the number at which you stop while everybody is still calm.",
+    "rule": "OSHA: a competent person changes the setup or the work for wind, ice and snow. When a storm warning comes, they decide if the crane has to be secured.",
+    "src": [
+     [
+      "cfr29-1926-1417",
+      "paragraphs (h) and (n)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "It rained at night and froze. The crane stands there white with ice. The air is still. Is it ready?",
+     "a": [
+      "Yes, ice has no effect on the chart",
+      "Yes, if the lift is light",
+      "Not yet. A competent person has to look at it first"
+     ],
+     "c": 2,
+     "not": [
+      "Ice has weight, and it makes the ground and the pads slick.",
+      "A slick pad slides under a light load too.",
+      ""
+     ],
+     "why": "Ice and snow count just like wind. They add weight, and things slip. The competent person decides what has to change before the lift.",
+     "src": [
+      [
+       "cfr29-1926-1417",
+       "paragraph (n)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Nobody rides": {
+   "first": "<p>A <b>hoist</b> is a lift that carries materials up a building. This kind is not made to carry people. Each stop needs a closed gate. Then nobody steps into empty air.</p>",
+   "src": [
+    [
+     "cfr29-1926-552",
+     "paragraph (b)(1) and (b)(2)"
+    ]
+   ],
+   "deep": {
+    "title": "Other things that carry",
+    "say": "<p>There are hoists for <b>people</b>. They have a closed cab, and doors with locks that keep the car from moving while a door is open. They get tested at least <b>every three months</b>. That is a different machine.</p><p>And there are <b>conveyors</b>, for blocks or roof tiles. A <b>horn or bell</b> warns just before they start. Where they pass over people, a guard catches what falls. If one jams, you shut it off and <b>lock and tag</b> it, before a hand goes in.</p>",
+    "sum": {
+     "title": "25 sheets of drywall on a cart",
+     "rows": [
+      [
+       "Sheets",
+       25,
+       "",
+       "n"
+      ],
+      [
+       "One sheet",
+       70,
+       "lb",
+       "s"
+      ],
+      [
+       "Cart",
+       150,
+       "lb",
+       "c"
+      ]
+     ],
+     "eq": "n*s+c",
+     "out": [
+      "On the platform",
+      "lb",
+      0
+     ],
+     "note": "Made-up numbers. If the sign on the hoist says 2,000 pounds, this fits. Two more sheets do not."
+    },
+    "job": "Before you load a hoist, look for the sign with the limit. If you cannot find it, you do not know what it may carry.",
+    "rule": "OSHA: a sign that says no riders hangs on a material hoist. Each entrance has a gate or bar across the full width, with a latch and stripes in two colors.",
+    "src": [
+     [
+      "cfr29-1926-552",
+      "paragraphs (a)(2), (b)(1), (b)(2) and (c)"
+     ],
+     [
+      "cfr29-1926-555",
+      "paragraph (a)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The hoist has stopped between two floors. A mechanic wants to ride on it to find out why. Is that allowed?",
+     "a": [
+      "No, nobody ever rides",
+      "Yes, to inspect or repair it",
+      "Yes, anybody may, if it is slow"
+     ],
+     "c": 1,
+     "not": [
+      "There is one exception. What does a mechanic have to do up there?",
+      "",
+      "Slow does not matter. It is not made for people."
+     ],
+     "why": "The rule leaves out inspection and maintenance. For everybody else it is no, at any speed.",
+     "src": [
+      [
+       "cfr29-1926-552",
+       "paragraph (b)(1)(ii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Before it leaves the ground": {
+   "src": [
+    [
+     "cfr29-1926-1402",
+     "paragraph (b)"
+    ],
+    [
+     "cfr29-1926-1417",
+     "paragraph (o)(3)"
+    ],
+    [
+     "cfr29-1926-1419",
+     "paragraph (c)"
+    ],
+    [
+     "cfr29-1926-1421",
+     "paragraph (a)"
+    ],
+    [
+     "cfr29-1926-1425",
+     "paragraphs (a) and (b)"
+    ]
+   ],
+   "deep": {
+    "title": "Who may be close?",
+    "say": "<p>The place where the load could come down is bigger than the load. It can swing, tip or lose a part. In that zone you find <b>only the people who are needed</b>: to hook it up, to guide it, or to let it go.</p><p>On the roof it is the same. When the unit comes down, only those who <b>receive it</b> are close. Everybody else steps back. And while something hangs on the hook, the operator <b>stays at the controls</b>. Lunch waits until the load is down.</p>",
+    "job": "Say each name out loud at the meeting: “You hook. You signal. You two are on the roof.” Whoever hears no name stays outside the line.",
+    "rule": "OSHA: the load takes the way with the fewest people near it, as far as that can be done. The operator does not leave the controls while the load hangs, apart from a few narrow cases.",
+    "src": [
+     [
+      "cfr29-1926-1425",
+      "paragraphs (a) to (d)"
+     ],
+     [
+      "cfr29-1926-1417",
+      "paragraph (e)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The meeting is over. Then the second unit comes, and it is 600 pounds heavier. What do you do?",
+     "a": [
+      "Go on, the plan is made",
+      "Do the sum and the chart again, and tell the crew",
+      "Let the operator feel if it is too heavy"
+     ],
+     "c": 1,
+     "not": [
+      "The plan was for another weight. Which line on the sheet is not true any more?",
+      "",
+      "When you can feel it, it may be too late. The weight has to be known before."
+     ],
+     "why": "A plan is good only as long as its numbers are true. New weight, new spot, new person: go back to that line on the sheet.",
+     "src": [
+      [
+       "cfr29-1926-1417",
+       "paragraph (o)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "skill": [
+   "osha-35",
+   "Lead a lift: ground, chart, rigging, signals"
+  ],
+  "goal": "plan a lift from the ground up, check that the total weight fits the chart, and know who may do which job.",
+  "own": "Nothing leaves the ground until you know the total weight, the farthest point, and what the chart allows there.",
+  "src": [
+   [
+    "otp-con-2024",
+    "on the 30-hour topics"
+   ],
+   [
+    "cfr29-1926-251",
+    "paragraph (a)"
+   ],
+   [
+    "cfr29-1926-1401",
+    "“Load”"
+   ],
+   [
+    "cfr29-1926-1402",
+    "paragraphs (b) and (c)"
+   ],
+   [
+    "cfr29-1926-1404",
+    "paragraph (q)"
+   ],
+   [
+    "cfr29-1926-1412",
+    "paragraph (d)"
+   ],
+   [
+    "cfr29-1926-1417",
+    "paragraphs (n), (o) and (y)"
+   ],
+   [
+    "cfr29-1926-1419",
+    "paragraphs (h) and (j)"
+   ],
+   [
+    "cfr29-1926-1424",
+    "paragraph (a)"
+   ],
+   [
+    "cfr29-1926-1425",
+    "paragraphs (a) to (d)"
+   ],
+   [
+    "cfr29-1926-1427",
+    "paragraphs (a) and (f)"
+   ],
+   [
+    "cfr29-1926-1428",
+    "paragraph (a)"
+   ],
+   [
+    "cfr29-1926-552",
+    "paragraph (b)"
+   ]
+  ],
+  "body": "<p class=\"lede\">You do not have to run the crane to lead the lift. You have to ask the right questions, and wait until you have real answers.</p><h2>Before the crane comes</h2><ul class=\"plain\"><li>The ground is firm, drained and level enough. The general contractor has told you what lies below.</li><li>You know the way of the load, and nobody works under it.</li><li>There is room for the legs, all the way out, and for the back end that swings.</li></ul><h2>Who may do what</h2><table><thead><tr><th>Job</th><th>What you ask for</th></tr></thead><tbody><tr><td>Runs the crane</td><td>A valid certificate or license, and a written test by the employer for this crane</td></tr><tr><td>Hooks up the load</td><td>A qualified rigger, if anybody has to stand near the load to hook it up or guide it</td></tr><tr><td>Gives signals</td><td>A paper that names the kinds of signals: hands, radio or both</td></tr><tr><td>Looks the crane over each shift</td><td>A competent person: knows the dangers, and may stop the work</td></tr><tr><td>Says stop</td><td>Anybody</td></tr></tbody></table><h2>During the lift</h2><ul class=\"plain\"><li>One person gives signals. If they lose sight of each other, the crane stops.</li><li>The load does not go over the chart, not even for a moment.</li><li>Wind, ice or snow: the competent person changes the plan.</li><li>The operator stays at the controls while the load hangs.</li><li>Nobody rides on a hoist for material.</li></ul><aside class=\"worked\"><h3>Worked example: will it reach?</h3><p>A unit weighs 3,500 pounds. The spreader bars weigh 300, the slings and shackles 100, the hook block 200. The curb is 33 feet from the middle of the crane. The practice chart says 5,400 pounds at 30 feet and 4,400 at 35 feet.</p><ol><li>Add up what hangs there: 3,500 + 300 + 100 + 200 = 4,100 pounds</li><li>33 feet lies between two rows. Take the farther one, 35 feet</li><li>The chart allows 4,400 there. 4,100 is less, so it fits</li><li>Only 300 pounds are left. A curb that is tied to the unit could use that up</li></ol><p><b>It fits, but it is close.</b> Weigh or look up anything that is added, and watch the wind.</p></aside><h2>Where this fits in the OSHA 30</h2><p>In the 30-hour construction class, cranes, derricks, hoists, elevators and conveyors are one of the elective topics. Each class picks some of them. This lesson does not make you an operator, a rigger or a signal person. For that, you need the training and the test.</p>",
+  "quiz": [
+   {
+    "q": "A unit weighs 4,000 pounds. The rigging and the hook block weigh 500 more. Which number do you take to the chart?",
+    "a": [
+     "4,000",
+     "4,500",
+     "500"
+    ],
+    "c": 1,
+    "why": "Everything that hangs counts: the unit, the rigging and the hook block."
+   },
+   {
+    "q": "Somebody has a valid crane card, but your company has never tested them. May they run the crane alone?",
+    "a": [
+     "Yes, the card is enough",
+     "Yes, if the lift is light",
+     "No"
+    ],
+    "c": 2,
+    "why": "An operator needs both: the certificate or license, and the test by the employer."
+   },
+   {
+    "q": "A painter gives the stop signal, but the signal person waves the load on. What does the operator do?",
+    "a": [
+     "Stops",
+     "Follows the signal person",
+     "Slows down and looks"
+    ],
+    "c": 0,
+    "why": "The operator has to follow a stop signal from anybody."
+   }
+  ]
+ }
+}

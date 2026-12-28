@@ -3,6 +3,7 @@
  "title": "Motors and capacitors",
  "stops": {
   "Open one up": {
+   "first": "<p>Part of a motor stays still. Part of it spins. The spinning part is called the <b>rotor</b>. It sits in the center, on a metal rod called the shaft. Think of a wheel on its axle.</p>",
    "skill": "ele-06",
    "src": [
     [
@@ -235,6 +236,7 @@
    ]
   },
   "One winding is not enough": {
+   "first": "<p>A <b>winding</b> is a wire coil. Power makes it a magnet. The rotor follows poles that <b>travel</b> around it. Poles may only swell and flip in place. That tugs both ways. Shaking metal makes noise.</p>",
    "skill": "ele-06",
    "src": [
     [
@@ -994,6 +996,7 @@
    ]
   },
   "Count the poles": {
+   "first": "<p><b>rpm</b> means turns each minute. To get the speed of the poles, take 120 times 60 hertz. Then divide by the number of poles. Two poles give 3,600. The real motor turns a little slower than its poles.</p>",
    "skill": "ele-06",
    "src": [
     [
@@ -1080,6 +1083,7 @@
    ]
   },
   "Read the plate": {
+   "first": "<p>A capacitor's size is counted in <b>microfarads</b>. On a label it may be written µF or MFD. The motor's metal label, called the nameplate, lists what the motor needs.</p>",
    "skill": "ele-07",
    "src": [
     [
@@ -1365,6 +1369,7 @@
    ]
   },
   "Take the charge out": {
+   "first": "<p>A capacitor can hold electricity with the power off. Let it out all at once and it sparks. A <b>resistor</b> is a part that lets electricity through slowly. A bare metal tool lets it through all at once.</p>",
    "skill": "saf-01",
    "src": [
     [
@@ -1631,6 +1636,7 @@
    ]
   },
   "Measure what is left": {
+   "first": "<p>This capacitor is two in one can. Each has its own metal post, called a <b>terminal</b>. Both share the post marked C. Letters by the other two posts hint at what each one runs. Look at those letters.</p>",
    "skill": "ele-07",
    "src": [
     [
@@ -1859,6 +1865,7 @@
    ]
   },
   "A motor with a brain": {
+   "first": "<p>An ECM is a motor run by a small computer. The computer sits in a box called the <b>module</b>. It switches the coils on and off in turn. Faster switching spins the rotor faster. Look at the motor's end closest to you.</p>",
    "skill": "ele-06",
    "src": [
     [

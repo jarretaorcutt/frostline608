@@ -3,6 +3,7 @@
  "title": "Heat, pressure and state",
  "stops": {
   "Which way does heat go?": {
+   "first": "<p><b>Heat</b> always moves from the warmer thing to the cooler thing.</p><p>Hold a cold can. Heat leaves your warm hand and goes into the can. Cold does not move. Cold only means there is less heat.</p>",
    "skill": "heat-01",
    "src": [
     [
@@ -592,6 +593,7 @@
    ]
   },
   "Three ways to travel": {
+   "first": "<p>Heat can travel by <b>touch</b>. Think of a metal plate under a pot. It can ride in moving water or air.</p><p>It can also cross a gap as light. Here, a small spinner sits in a glass bulb. Light turns it.</p>",
    "skill": "heat-01",
    "src": [
     [
@@ -789,6 +791,7 @@
    ]
   },
   "The biggest job": {
+   "first": "<p>Changing water from one form to another takes <b>hidden heat</b>.</p><p>Turning liquid into steam is a much bigger change than warming it. The water must break apart and fly off. That takes far more heat.</p>",
    "skill": "heat-01",
    "src": [
     [
@@ -1064,6 +1067,7 @@
    ]
   },
   "What lets go first": {
+   "first": "<p>Some pots have a <b>relief valve</b>. It is a small safety part, usually near the top.</p><p>When pressure gets too high, it opens and lets steam out. Nobody has to touch it.</p>",
    "skill": "hot-05",
    "src": [
     [

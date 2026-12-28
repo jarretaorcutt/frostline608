@@ -3,6 +3,7 @@
  "title": "Cars and trucks: Section 609",
  "stops": {
   "One truck, two cold systems": {
+   "first": "<p>A <b>608 card</b> is for people who work on refrigerant in buildings, stores and freight units. A <b>609 card</b> is for the air conditioning that cools people in cars and trucks.</p>",
    "skill": "law-03",
    "src": [
     [
@@ -89,6 +90,7 @@
    ]
   },
   "Follow the refrigerant": {
+   "first": "<p>The <b>compressor</b> squeezes gas and makes it hot. The <b>condenser</b>, up front, cools it into liquid. The <b>receiver drier</b>, a small can, holds it. The <b>expansion valve</b> makes it turn cold. The <b>evaporator</b> cools the cab. Then back around.</p>",
    "skill": "vac-08",
    "src": [
     [
@@ -195,6 +197,7 @@
    ]
   },
   "The belt turns. The compressor does not.": {
+   "first": "<p>The belt spins the pulley all the time. The compressor turns only when the <b>clutch</b> grabs the pulley. The clutch is a round steel plate on the very front. When it lets go, the compressor stops.</p>",
    "skill": "vac-08",
    "src": [
     [
@@ -358,6 +361,7 @@
    ]
   },
   "What is in it?": {
+   "first": "<p>The <b>radiator</b> is a wide, thin part ahead of the engine. It cools the engine's water. Cars often carry stickers under the hood. A sticker can say what a system holds.</p>",
    "skill": "vac-08",
    "src": [
     [
@@ -560,6 +564,7 @@
    ]
   },
   "Hook up the low side": {
+   "first": "<p>A car system has two sides. The <b>low side</b> carries cool gas back to the compressor. Its pipe is the big one. The <b>high side</b> pipe is small. A <b>port</b> is the capped fitting where a hose clips on.</p>",
    "skill": "vac-08",
    "src": [
     [
@@ -662,6 +667,7 @@
    ]
   },
   "Both gauges read 71": {
+   "first": "<p>Inside a sealed system there can be liquid and gas together. While any liquid is left, <b>temperature</b> alone sets the pressure. A little liquid or a lot reads the same. A <b>gauge</b> reads pressure.</p>",
    "skill": "heat-03",
    "src": [
     [
@@ -934,6 +940,7 @@
    ]
   },
   "One part never goes back in": {
+   "first": "<p>A <b>receiver drier</b> is a small metal can. It is on the thin pipe. Beads inside soak up water, like a shoe box packet. It sits between the front condenser and the expansion valve.</p>",
    "skill": "vac-08",
    "src": [
     [
@@ -1030,6 +1037,7 @@
    ]
   },
   "Back into the same truck?": {
+   "first": "<p>Used vehicle refrigerant must be cleaned before going back in. That holds even for the same truck. <b>Recycled</b> means cleaned by an approved machine. <b>Reclaimed</b> means sent out and made like new.</p>",
    "skill": "law-05",
    "src": [
     [
@@ -1498,6 +1506,7 @@
    ]
   },
   "Paid in firewood": {
+   "first": "<p><b>Section 609 certification</b> is a card you earn by passing a test. It is needed by anyone paid to handle car cooling refrigerant. Pay does not have to be money. Trading goods counts too.</p>",
    "skill": "law-03",
    "src": [
     [

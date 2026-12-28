@@ -1,0 +1,1173 @@
+{
+ "sources": {
+  "cfr29-1910-146": {
+   "title": "29 CFR 1910.146: Permit-required confined spaces",
+   "short": "29 CFR 1910.146",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.146",
+   "opened": "2026-12-27",
+   "note": "The rule for general industry: signs, tests, permits, jobs and rescue"
+  },
+  "cfr29-1926-1201": {
+   "title": "29 CFR 1926.1201: Scope (confined spaces in construction)",
+   "short": "29 CFR 1926.1201",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1201",
+   "opened": "2026-12-27",
+   "note": "Examples of confined spaces on a building site"
+  },
+  "cfr29-1926-1202": {
+   "title": "29 CFR 1926.1202: Definitions (confined spaces in construction)",
+   "short": "29 CFR 1926.1202",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1202",
+   "opened": "2026-12-27",
+   "note": "What a confined space, a permit space and bad air are"
+  },
+  "cfr29-1926-1203": {
+   "title": "29 CFR 1926.1203: General requirements (confined spaces in construction)",
+   "short": "29 CFR 1926.1203",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1203",
+   "opened": "2026-12-27",
+   "note": "Who checks, who has to be told, and who coordinates"
+  },
+  "cfr29-1926-1204": {
+   "title": "29 CFR 1926.1204: Permit-required confined space program (construction)",
+   "short": "29 CFR 1926.1204",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1204",
+   "opened": "2026-12-27",
+   "note": "Tests, constant monitoring and isolation"
+  },
+  "cfr29-1926-1205": {
+   "title": "29 CFR 1926.1205: Permitting process (confined spaces in construction)",
+   "short": "29 CFR 1926.1205",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1205",
+   "opened": "2026-12-27",
+   "note": "Signing, canceling and keeping the permit"
+  },
+  "cfr29-1926-1206": {
+   "title": "29 CFR 1926.1206: Entry permit (confined spaces in construction)",
+   "short": "29 CFR 1926.1206",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1206",
+   "opened": "2026-12-27",
+   "note": "What has to be on the permit"
+  },
+  "cfr29-1926-1209": {
+   "title": "29 CFR 1926.1209: Duties of attendants (confined spaces in construction)",
+   "short": "29 CFR 1926.1209",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1209",
+   "opened": "2026-12-27",
+   "note": "What the attendant does, and does not do"
+  },
+  "cfr29-1926-1210": {
+   "title": "29 CFR 1926.1210: Duties of entry supervisors (confined spaces in construction)",
+   "short": "29 CFR 1926.1210",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1210",
+   "opened": "2026-12-27",
+   "note": "What is checked before the signature"
+  },
+  "cfr29-1926-1211": {
+   "title": "29 CFR 1926.1211: Rescue and emergency services (confined spaces in construction)",
+   "short": "29 CFR 1926.1211",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.1211",
+   "opened": "2026-12-27",
+   "note": "Harness, line, winch and rescue team"
+  },
+  "cfr29-1910-1000": {
+   "title": "29 CFR 1910.1000: Air contaminants",
+   "short": "29 CFR 1910.1000",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1000",
+   "opened": "2026-12-27",
+   "note": "Limits for toxic gases in general industry"
+  },
+  "cfr29-1926-55": {
+   "title": "29 CFR 1926.55: Gases, vapors, fumes, dusts, and mists (construction)",
+   "short": "29 CFR 1926.55",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.55",
+   "opened": "2026-12-27",
+   "note": "Limits for toxic gases on a building site"
+  },
+  "suruda-1994": {
+   "title": "Deadly rescue: The confined space hazard. Journal of Hazardous Materials 36, 45 to 53",
+   "short": "Suruda and others, Deadly rescue",
+   "by": "A. J. Suruda, T. A. Pettit, G. P. Noonan and R. M. Ronk, NIOSH",
+   "year": 1994,
+   "kind": "paper",
+   "url": "https://stacks.cdc.gov/view/cdc/204435/cdc_204435_DS1.pdf",
+   "opened": "2026-12-27",
+   "note": "How many of the dead had tried to rescue somebody"
+  },
+  "niosh-86-110": {
+   "title": "NIOSH Alert: Request for Assistance in Preventing Occupational Fatalities in Confined Spaces (publication 86-110)",
+   "short": "NIOSH 86-110",
+   "by": "National Institute for Occupational Safety and Health (NIOSH)",
+   "year": 1986,
+   "kind": "guide",
+   "url": "https://archive.cdc.gov/www_cdc_gov/niosh/docs/86-110/default.html",
+   "opened": "2026-12-27",
+   "note": "Why a rescue plan comes before the entry"
+  },
+  "otp-gi-2024": {
+   "title": "Outreach Training Program: General Industry Procedures",
+   "short": "OSHA general industry procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_General_Industry_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 10-hour class"
+  },
+  "otp-con-2024": {
+   "title": "OSHA Outreach Training Program, Construction Industry Procedures",
+   "short": "OSHA construction procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_Construction_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 10-hour class"
+  }
+ },
+ "stops": {
+  "Three signs": {
+   "src": [
+    [
+     "cfr29-1910-146",
+     "paragraph (b), “confined space”"
+    ],
+    [
+     "cfr29-1926-1202",
+     "“confined space”"
+    ]
+   ],
+   "deep": {
+    "title": "It does not have to look tight",
+    "say": "<p>“Confined” sounds like a tiny box. But a grain silo as big as a house is one, too. What counts is how you get out, not how much room you have.</p><p>The rule for building sites gives a long list: manholes, sewers, elevator pits, boilers, chillers, big ducts, water mains, precast concrete units, enclosed beams. Many of them are on a site for only a few weeks.</p><p>So ask again when the site changes. A tank is not a danger while it lies open on the truck. It can become a confined space the day somebody sets the lid on.</p>",
+    "tags": {
+     "tsVault": "All three signs"
+    },
+    "job": "Walk the job before the crew starts. Write down every hole, tank, pit, big duct and crawl space that a person could get into.",
+    "rule": "OSHA: your employer has to find out which spaces are permit spaces. On a building site, a competent person looks for them before work begins there.",
+    "src": [
+     [
+      "cfr29-1926-1201",
+      "paragraph (a)"
+     ],
+     [
+      "cfr29-1926-1203",
+      "paragraph (a)"
+     ],
+     [
+      "cfr29-1910-146",
+      "paragraph (c)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "An air duct is 3 feet high and 3 feet wide. A worker can crawl in through one small panel. Is it a confined space?",
+     "a": [
+      "No, it is only a duct",
+      "Yes. You fit in, it is hard to get out, and it is made for air, not for people",
+      "Only if it is longer than 25 feet"
+     ],
+     "c": 1,
+     "not": [
+      "What it is called does not matter. Go through the three signs.",
+      "",
+      "There is no such number. Go through the three signs."
+     ],
+     "why": "All three signs are there. The rule for building sites even names heating and cooling ducts as an example.",
+     "src": [
+      [
+       "cfr29-1926-1201",
+       "paragraph (a)"
+      ],
+      [
+       "cfr29-1926-1202",
+       "“confined space”"
+      ]
+     ]
+    }
+   ]
+  },
+  "Does it need a permit?": {
+   "src": [
+    [
+     "cfr29-1910-146",
+     "paragraphs (b) and (c)(6)"
+    ],
+    [
+     "cfr29-1926-1202",
+     "“permit-required confined space”"
+    ],
+    [
+     "cfr29-1926-1203",
+     "paragraph (f)"
+    ]
+   ],
+   "deep": {
+    "title": "A space can change its mind",
+    "say": "<p>“No permit” is not a label for life. It is true for this space, the way it is today.</p><p>Rain, a leak, glue, welding, a pump with an engine: each one can make a safe space deadly. Then the crew comes out, and somebody checks it again.</p><p>It works the other way, too. If the <b>only</b> danger is something that you can remove completely, a permit space can become a plain one for as long as the danger is gone. But <b>blowing air in does not count as removing it</b>. Turn off the blower, and the bad air may come back.</p>",
+    "tags": {
+     "tsCrawl": "Glue or a torch changes this"
+    },
+    "job": "Before you bring anything into a crawl space or a pit, ask: “Does this change the air?” If yes, stop and get it checked.",
+    "rule": "OSHA: when the use of a space changes in a way that adds danger, it is checked again and may have to be treated as a permit space.",
+    "src": [
+     [
+      "cfr29-1910-146",
+      "paragraphs (c)(6) and (c)(7)"
+     ],
+     [
+      "cfr29-1926-1203",
+      "paragraphs (f) and (g)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The crawl space was checked this morning: no permit. After lunch, a worker wants to glue pipe in there. The glue gives off strong vapor. What do you do?",
+     "a": [
+      "Go ahead. It passed this morning",
+      "Keep everybody out until it is checked again with the glue in mind",
+      "Go ahead, but leave the hatch open"
+     ],
+     "c": 1,
+     "not": [
+      "This morning there was no glue. The check does not cover it.",
+      "",
+      "An open hatch may not move enough air. Nobody has checked that."
+     ],
+     "why": "The work changed, so the danger changed. The space has to be looked at again, and it may now need a permit.",
+     "src": [
+      [
+       "cfr29-1910-146",
+       "paragraph (c)(6)"
+      ],
+      [
+       "cfr29-1926-1203",
+       "paragraph (f)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The sign on the hole": {
+   "first": "<p>Some spaces can kill. People nearby must be told where it is and why. A sign should warn of <b>danger</b> in words a stranger understands. It should also make clear that they must stay out.</p>",
+   "src": [
+    [
+     "cfr29-1910-146",
+     "paragraphs (c)(2) and (c)(3)"
+    ],
+    [
+     "cfr29-1926-1203",
+     "paragraphs (b) and (c)"
+    ]
+   ],
+   "deep": {
+    "title": "Who has to know?",
+    "say": "<p>On a plant site, one company may know every pit. Then it hires another company, and those workers know none of them.</p><p>So the plant has to <b>tell the other company</b>: there are permit spaces here, this is what is dangerous about them, and this is how we protect people. When the job is done, both sides talk about what went on.</p><p>A building site has one more duty. Whoever finds a permit space tells the <b>controlling contractor</b>, the company that runs the site, and does it in some other way than just a sign.</p>",
+    "tags": {
+     "tsSDanger": "Says what it is and what to do"
+    },
+    "job": "New crew on site? Walk them past the permit spaces. Do it before they unload.",
+    "rule": "OSHA: danger signs, or something that works just as well, so that workers know where the space is and why it is dangerous. If nobody is allowed in, the employer has to keep them out.",
+    "src": [
+     [
+      "cfr29-1910-146",
+      "paragraphs (c)(2), (c)(3) and (c)(8)"
+     ],
+     [
+      "cfr29-1926-1203",
+      "paragraphs (b) and (h)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Some painters on your site do not read English. The sign is up. Is that enough?",
+     "a": [
+      "Yes, the sign is up",
+      "No. Tell them in words that they understand, and show them the hole",
+      "Yes, if the sign is red"
+     ],
+     "c": 1,
+     "not": [
+      "A sign only works for people who can read it.",
+      "",
+      "The color gets their attention. It does not tell them what is wrong."
+     ],
+     "why": "The rule wants people to be told. The way you do it has to work for the people who are there.",
+     "src": [
+      [
+       "cfr29-1910-146",
+       "paragraph (c)(2)"
+      ],
+      [
+       "cfr29-1926-1203",
+       "paragraph (b)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Test before you open": {
+   "src": [
+    [
+     "cfr29-1910-146",
+     "paragraph (d)(5)(i) and appendix B, items (3) and (4)"
+    ],
+    [
+     "cfr29-1926-1204",
+     "paragraphs (c)(8) and (e)(1)"
+    ]
+   ],
+   "deep": {
+    "title": "Give the hose time",
+    "say": "<p>A meter does not answer at once. The air has to travel up the hose, and then the sensor needs time.</p><p>If you pull the hose up too early, you read the air from the <b>last</b> stop. That is how people get a good number from a bad place.</p><p>Test the meter before you go, too. The rules ask for one that is calibrated, which means checked against a known gas. And here the first test is at the lid, before it moves. This is good practice: gas that can burn may be right under it, and steel on steel can spark.</p>",
+    "sum": {
+     "title": "How long at each stop?",
+     "rows": [
+      [
+       "Length of the hose",
+       12,
+       "ft",
+       "l"
+      ],
+      [
+       "Time for each foot",
+       2,
+       "sec",
+       "s"
+      ],
+      [
+       "Time for the sensor",
+       60,
+       "sec",
+       "r"
+      ]
+     ],
+     "eq": "l*s+r",
+     "out": [
+      "Wait at least",
+      "sec",
+      0
+     ],
+     "note": "An example. The book that comes with your meter has the real numbers."
+    },
+    "job": "Say the number, the depth and the time out loud. Somebody writes it down right then.",
+    "rule": "OSHA: test before entry. Its guide says about 4 feet at a time in the direction you move, and at least as long as the maker of the meter says. On building sites, test before you change how air moves through the space.",
+    "src": [
+     [
+      "cfr29-1910-146",
+      "paragraph (c)(5)(ii)(C) and appendix B, items (3) and (4)"
+     ],
+     [
+      "cfr29-1926-1204",
+      "paragraph (e)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The test at the top is good. The hose is too short to reach the bottom. What now?",
+     "a": [
+      "Go in as far as the hose reached",
+      "Hold the meter in your hand and test on the way down",
+      "Stop, and get a longer hose before anybody goes in"
+     ],
+     "c": 2,
+     "not": [
+      "The bad air may start right below that.",
+      "Then you are the test. When it beeps, you are already in it.",
+      ""
+     ],
+     "why": "The whole space has to be tested from outside first. As soon as any part of your body goes through the opening, you have entered.",
+     "src": [
+      [
+       "cfr29-1910-146",
+       "paragraphs (b) “entry” and (d)(5)(i)"
+      ],
+      [
+       "cfr29-1926-1204",
+       "paragraph (e)(1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Which line first?": {
+   "first": "<p>A <b>meter</b> tests air. Check <b>oxygen</b>, the part of air you need, first. Most meters need it to read burning gas right. Next check gas that can catch fire. Last check <b>toxic</b> gas, which means poison gas.</p>",
+   "src": [
+    [
+     "cfr29-1910-146",
+     "paragraph (d)(5)(iii) and appendix B, item (5)"
+    ],
+    [
+     "cfr29-1926-1204",
+     "paragraph (e)(3)"
+    ]
+   ],
+   "deep": {
+    "title": "What does 10 percent LFL mean?",
+    "say": "<p>LFL is short for <b>lower flammable limit</b>. Below it, there is too little gas in the air to catch fire. Some meters say LEL. It means the same.</p><p>The meter does not show how much of the air is gas. It shows how far you are on the way to a fire. 100 percent on the meter means: it can burn now. 10 percent means: one tenth of the way.</p><p>You get out at one tenth, because gas is not spread evenly. One corner can hold much more than the spot where your meter is.</p>",
+    "sum": {
+     "title": "How little gas is that?",
+     "rows": [
+      [
+       "This gas can burn from",
+       5,
+       "% of the air",
+       "g"
+      ],
+      [
+       "The meter shows",
+       10,
+       "% LFL",
+       "m"
+      ]
+     ],
+     "eq": "g*m/100",
+     "out": [
+      "Gas in the air",
+      "%",
+      1
+     ],
+     "note": "5 percent is an example. Each gas has its own number, and the safety data sheet lists it."
+    },
+    "job": "Read the unit, not only the number. “10” can be percent of the LFL, or it can be ppm. Those are two different dangers.",
+    "rule": "OSHA: test for oxygen first, then for gases that can burn, then for toxic gases. You have the right to watch the test and to see the results.",
+    "src": [
+     [
+      "cfr29-1910-146",
+      "paragraphs (d)(5)(iii), (iv) and (vi), and appendix B, item (5)"
+     ],
+     [
+      "cfr29-1926-1202",
+      "“lower flammable limit”"
+     ],
+     [
+      "cfr29-1926-1204",
+      "paragraphs (e)(3), (e)(4) and (e)(6)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The meter says 14 percent oxygen and 0 percent flammable gas. Is there no gas that can burn?",
+     "a": [
+      "Right, zero is zero",
+      "You cannot be sure. With so little oxygen, the gas sensor may read wrong",
+      "Right, because gas needs oxygen to be there"
+     ],
+     "c": 1,
+     "not": [
+      "Look at the first number again. What does the gas sensor need?",
+      "",
+      "Gas can be there without oxygen. It may be what pushed the oxygen out."
+     ],
+     "why": "Most of these sensors need oxygen to work. That is the reason why oxygen comes first.",
+     "src": [
+      [
+       "cfr29-1910-146",
+       "appendix B, item (5)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Where does the blower stand?": {
+   "src": [
+    [
+     "cfr29-1910-146",
+     "paragraph (c)(5)(ii)(E)"
+    ],
+    [
+     "cfr29-1926-1203",
+     "paragraph (e)(2)(v)"
+    ]
+   ],
+   "deep": {
+    "title": "How long does it take?",
+    "say": "<p>Think of the vault as a box full of bad air. The blower has to push one whole box of new air in before the old air is even close to gone.</p><p>New and old air mix, so once is never enough. The number below is only for planning. <b>The meter decides</b> when it is good, not the clock.</p><p>Keep the duct short and straight, because every bend costs air. And never use oxygen from a cylinder to “freshen up” a space. That is good practice you should never break: with too much oxygen, clothes and hair burn like a torch.</p>",
+    "sum": {
+     "title": "One time through the vault",
+     "rows": [
+      [
+       "Length",
+       8,
+       "ft",
+       "l"
+      ],
+      [
+       "Width",
+       8,
+       "ft",
+       "w"
+      ],
+      [
+       "Depth of the room",
+       9,
+       "ft",
+       "d"
+      ],
+      [
+       "Air from the blower",
+       120,
+       "cubic ft a minute",
+       "q"
+      ]
+     ],
+     "eq": "l*w*d/q",
+     "out": [
+      "One change of air takes",
+      "min",
+      1
+     ],
+     "note": "Plain arithmetic, with the numbers of this example."
+    },
+    "tags": {
+     "tsBlower": "Clean air in"
+    },
+    "job": "Stand where the blower stands and take a look around. Engines, open cans, a dumpster, the vent of a building? Then move it.",
+    "rule": "OSHA, for entries that count on moving air alone: nobody goes in until the bad air is gone, the air comes from a clean source, it blows where the people are, and it keeps going until all of them are out.",
+    "src": [
+     [
+      "cfr29-1910-146",
+      "paragraph (c)(5)(ii)(E)"
+     ],
+     [
+      "cfr29-1926-1203",
+      "paragraph (e)(2)(v)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The duct hangs 2 feet below the lid. Sam will work at the bottom, 10 feet down. Is that good enough?",
+     "a": [
+      "Yes, air spreads by itself",
+      "No. The end of the duct has to reach the place where Sam works",
+      "Yes, if the blower is a big one"
+     ],
+     "c": 1,
+     "not": [
+      "It may only stir the air at the top. The bad air at the bottom stays.",
+      "",
+      "A big blower at the wrong spot still leaves the bottom as it was."
+     ],
+     "why": "The rule says that the air has to reach the area right where people are or will be. After you move the duct, test again.",
+     "src": [
+      [
+       "cfr29-1910-146",
+       "paragraph (c)(5)(ii)(E)(2)"
+      ],
+      [
+       "cfr29-1926-1203",
+       "paragraph (e)(2)(v)(B)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The number that says no": {
+   "first": "<p>Each air number has a safe limit. Oxygen must be between the two numbers. Burning gas must not go over its limit. Poison gas is counted in <b>ppm</b>, meaning tiny parts per million. It must be under its limit.</p>",
+   "src": [
+    [
+     "cfr29-1910-146",
+     "paragraph (b), “hazardous atmosphere”"
+    ],
+    [
+     "cfr29-1926-1202",
+     "“hazardous atmosphere”"
+    ]
+   ],
+   "deep": {
+    "title": "What does the rule call bad air?",
+    "say": "<p>Oxygen and burnable gas have the same numbers in both rule books. <b>Toxic gases</b> each have their own limit, and here the books can differ.</p><p>This toxic gas is hydrogen sulfide, or H2S. It forms in sewers. On a building site, the limit is <b>10 ppm</b> on average over 8 hours. In general industry there is a ceiling of <b>20 ppm</b>, with a short peak allowed. OSHA’s guide for sewer work sets the alarm at 10.</p><p>It is known for a smell like rotten eggs. But your nose is not a meter. Good practice: never go by the smell, and never by “I don’t smell anything.”</p>",
+    "chart": {
+     "title": "Flammable gas in this example",
+     "x": [
+      "Blower has run",
+      "min",
+      0,
+      20
+     ],
+     "y": [
+      "Flammable gas",
+      "% LFL",
+      0,
+      30
+     ],
+     "lines": [
+      {
+       "name": "Meter",
+       "pts": [
+        [
+         0,
+         28
+        ],
+        [
+         2,
+         18.8
+        ],
+        [
+         4,
+         12.6
+        ],
+        [
+         6,
+         8.4
+        ],
+        [
+         8,
+         5.7
+        ],
+        [
+         10,
+         3.8
+        ],
+        [
+         14,
+         1.7
+        ],
+        [
+         20,
+         0.5
+        ]
+       ]
+      }
+     ],
+     "limits": [
+      {
+       "y": 10,
+       "name": "No entry above this"
+      }
+     ],
+     "note": "It falls fast at first and then slows down."
+    },
+    "try": false,
+    "job": "Write the limits on a piece of tape and stick it on the meter. Then nobody has to guess when it beeps.",
+    "rule": "OSHA: oxygen below 19.5 or above 23.5 percent, flammable gas above 10 percent of the LFL, or a toxic gas above its limit is a hazardous atmosphere.",
+    "src": [
+     [
+      "cfr29-1910-146",
+      "paragraph (b) and appendix E, item (2)"
+     ],
+     [
+      "cfr29-1926-1202",
+      "“hazardous atmosphere”"
+     ],
+     [
+      "cfr29-1910-1000",
+      "table Z-2"
+     ],
+     [
+      "cfr29-1926-55",
+      "table 1, hydrogen sulfide"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The meter says: oxygen 24.2 percent, flammable gas 0, toxic gas 0. May Sam go in?",
+     "a": [
+      "Yes, more oxygen is better",
+      "No. Something is adding oxygen, and things burn much more easily",
+      "Yes, but only for 10 minutes"
+     ],
+     "c": 1,
+     "not": [
+      "Not here. Above 23.5 percent, a small spark can become a big fire.",
+      "",
+      "The air does not get safer because you are quick."
+     ],
+     "why": "Too much oxygen is a no, too. Look for the reason, for example a leaking oxygen hose, and fix it from outside.",
+     "src": [
+      [
+       "cfr29-1910-146",
+       "paragraph (b), “hazardous atmosphere”"
+      ],
+      [
+       "cfr29-1926-1202",
+       "“hazardous atmosphere”"
+      ]
+     ]
+    }
+   ]
+  },
+  "Close the pipe, twice": {
+   "first": "<p>One closed <b>valve</b>, like a faucet, can leak. So close two on the same pipe. Then open a small drain between them, so leaks spill out there. Last, lock or tag all three.</p>",
+   "src": [
+    [
+     "cfr29-1910-146",
+     "paragraph (b), “double block and bleed” and “isolation”"
+    ],
+    [
+     "cfr29-1926-1202",
+     "“double block and bleed” and “isolate”"
+    ]
+   ],
+   "deep": {
+    "title": "Before you open the door",
+    "say": "<p>There is one more trap: <b>pressure behind the door</b>. Even a little pressure on a big plate pushes with a lot of force. A loose bolt is all it takes, and the door flies open.</p><p>So let the pressure out first, and make sure that the vent is really open and not plugged. Look at the gauge, but do not trust it alone.</p><p>Things that move count, too. A mixer blade, a pump or a fan inside the space gets locked out before anybody goes in.</p>",
+    "sum": {
+     "title": "5 psi behind a round door",
+     "rows": [
+      [
+       "Half the width of the door",
+       10,
+       "in",
+       "r"
+      ],
+      [
+       "Pressure inside",
+       5,
+       "psi",
+       "p"
+      ]
+     ],
+     "eq": "3.14*r*r*p",
+     "out": [
+      "It pushes with",
+      "lb",
+      -1
+     ],
+     "note": "Plain arithmetic: the area of the door times the pressure."
+    },
+    "tags": {
+     "tsV2": "Shut and locked"
+    },
+    "job": "Follow every pipe with your finger from the space back to where it comes from. Each one gets a plate, a gap, or two valves and a drain.",
+    "rule": "OSHA: isolate the space. Ways to do that are a solid plate, a gap in the pipe, double block and bleed, and lockout or tagout. Anything that makes it unsafe to take off a cover is dealt with first.",
+    "src": [
+     [
+      "cfr29-1910-146",
+      "paragraphs (b), (c)(5)(ii)(A) and (d)(3)(iii)"
+     ],
+     [
+      "cfr29-1926-1204",
+      "paragraphs (c)(3) and (c)(8)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Both steam valves are shut and locked. Somebody closes the drain between them, “so it does not drip.” Is that all right?",
+     "a": [
+      "Yes, two shut valves are enough",
+      "No. The drain has to stay open and locked",
+      "Yes, if it only drips a little"
+     ],
+     "c": 1,
+     "not": [
+      "Then steam that leaks past the first valve builds up against the second one.",
+      "",
+      "The drip tells you that the first valve leaks. That is what the drain is for."
+     ],
+     "why": "The open drain gives a leak a safe way out. It is locked open or tagged open, like the valves are locked shut.",
+     "src": [
+      [
+       "cfr29-1910-146",
+       "paragraph (b), “double block and bleed”"
+      ]
+     ]
+    }
+   ]
+  },
+  "Three jobs at one hole": {
+   "src": [
+    [
+     "cfr29-1910-146",
+     "paragraphs (h), (i) and (j)"
+    ],
+    [
+     "cfr29-1926-1209",
+     "paragraphs (c), (d), (f) and (j)"
+    ],
+    [
+     "cfr29-1926-1202",
+     "“entry supervisor”"
+    ]
+   ],
+   "deep": {
+    "title": "When the attendant says “Out!”",
+    "say": "<p>The attendant does not need to be sure, and does not need to ask the boss. They order everybody out when one of four things happens.</p><p><b>One:</b> something is wrong that the permit does not allow, like a bad number on the meter. <b>Two:</b> somebody inside acts strange, slow or confused. <b>Three:</b> something outside could hurt them, like a truck that parks by the blower. <b>Four:</b> the attendant cannot do the job any more.</p><p>As an entrant you do not argue. You leave at once. If you feel sick or dizzy, you tell the attendant and get out on your own.</p>",
+    "tags": {
+     "tsBoard": "Who is in, right now"
+    },
+    "job": "Make up a signal before the entry. For example, a call every few minutes. No answer means: it is an emergency.",
+    "rule": "OSHA: at least one attendant is outside for the whole entry. They keep count, stay in touch, keep others away, and do no other work that gets in the way.",
+    "src": [
+     [
+      "cfr29-1910-146",
+      "paragraphs (d)(6), (h)(5) and (i)"
+     ],
+     [
+      "cfr29-1926-1209",
+      "paragraphs (d) to (j)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Somebody asks Noor to fetch a wrench from the truck, 100 feet away. “Only one minute.” What is right?",
+     "a": [
+      "Noor goes, but runs",
+      "Noor stays. Somebody else fetches the wrench",
+      "Noor goes and takes the radio along"
+     ],
+     "c": 1,
+     "not": [
+      "One minute without air is a long time for the person below.",
+      "",
+      "From the truck, Noor cannot see the hole, and cannot turn the winch."
+     ],
+     "why": "The attendant stays at the hole until another attendant takes over. No side jobs.",
+     "src": [
+      [
+       "cfr29-1910-146",
+       "paragraphs (i)(4) and (i)(10)"
+      ],
+      [
+       "cfr29-1926-1209",
+       "paragraphs (d) and (j)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Nobody answers": {
+   "src": [
+    [
+     "cfr29-1910-146",
+     "paragraphs (i)(4), (i)(7), (i)(9) and (k)(3)"
+    ],
+    [
+     "cfr29-1926-1211",
+     "paragraph (c)"
+    ],
+    [
+     "suruda-1994",
+     "on deaths from 1980 to 1988"
+    ]
+   ],
+   "deep": {
+    "title": "Why good people climb in",
+    "say": "<p>They see a friend in trouble, and they do not think of the air. They hold their breath and go. It does not work, because lifting a person takes far longer than one breath.</p><p>NIOSH warned about this in 1986. In the cases it looked at then, more than half of the dead were would-be rescuers. The later count over nine years found about 1 in 4. Both say the same thing: <b>the second death is one that you can stop.</b></p><p>An attendant may go in only if the company’s plan allows it, if they are trained and have the gear for a rescue, <b>and</b> if another attendant has taken over at the top.</p>",
+    "tags": {
+     "tsWinch": "Works from out here",
+     "tsNoor": "Stays up here"
+    },
+    "job": "Before each entry, lift the line and turn the crank once. Does it run free? Is the hook closed? You want to know that now.",
+    "rule": "OSHA: a chest or full body harness with a line to a winch or a fixed point outside, unless that would add danger or would not help. If the space goes straight down more than 5 feet, a mechanical device to lift people has to be there.",
+    "src": [
+     [
+      "niosh-86-110",
+      "on would-be rescuers"
+     ],
+     [
+      "suruda-1994",
+      "on deaths from 1980 to 1988"
+     ],
+     [
+      "cfr29-1910-146",
+      "paragraphs (i)(4) and (k)(3)"
+     ],
+     [
+      "cfr29-1926-1211",
+      "paragraph (c)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You crank, but the line is stuck. Rescue is on the way. What do you do?",
+     "a": [
+      "Climb in and free the line",
+      "Stay out, keep the blower running, and tell the rescue team what you see",
+      "Cut the line, so it does not hurt anybody"
+     ],
+     "c": 1,
+     "not": [
+      "That is the moment when the second person dies. You still have no air to breathe down there.",
+      "",
+      "Then nobody can be lifted at all."
+     ],
+     "why": "You help most from the top: fresh air down, others kept away, and clear facts for the team. How many people, how deep, and what the meter says.",
+     "src": [
+      [
+       "cfr29-1910-146",
+       "paragraphs (d)(9), (i)(4) and (i)(9)"
+      ],
+      [
+       "cfr29-1926-1209",
+       "paragraphs (d), (h) and (i)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Before you sign": {
+   "src": [
+    [
+     "cfr29-1910-146",
+     "paragraphs (e)(2), (e)(3), (f), (j)(2) and (j)(4), and appendix F"
+    ],
+    [
+     "cfr29-1926-1206",
+     "paragraph (l)"
+    ],
+    [
+     "cfr29-1926-1210",
+     "paragraphs (b) and (d)"
+    ]
+   ],
+   "deep": {
+    "title": "Can they get here in time?",
+    "say": "<p>“We call 911” sounds like a plan. But do they have a tripod? Do they know this vault? Are they out on another call right now? OSHA’s guide says that just posting that number is not enough.</p><p>How fast they must be depends on the danger. If the air could turn deadly quickly, the team has to <b>stand by at the hole</b>. If the worst that can happen is a broken bone, OSHA’s guide says that 10 or 15 minutes might be fine.</p><p>The team also needs to see the space ahead of time and practice in one like it.</p>",
+    "sum": {
+     "title": "From the call to the hole",
+     "rows": [
+      [
+       "They get the call",
+       1,
+       "min",
+       "a"
+      ],
+      [
+       "They drive here",
+       9,
+       "min",
+       "b"
+      ],
+      [
+       "They set up",
+       6,
+       "min",
+       "c"
+      ]
+     ],
+     "eq": "a+b+c",
+     "out": [
+      "Help is ready after",
+      "min",
+      0
+     ],
+     "note": "An example. Compare it with how long a person can last in the worst air that you expect."
+    },
+    "tags": {
+     "tsPRescue": "Who, and how to call"
+    },
+    "job": "Call them before you sign. Ask: “Are you free until 11?” Write down the name of the person who said yes.",
+    "rule": "OSHA: the permit names the space, the job, the time, the people, the dangers, how the space is isolated, the limits, the test results, rescue, ways to stay in touch and the gear. The supervisor checks it all, then signs, and only then people go in.",
+    "src": [
+     [
+      "cfr29-1910-146",
+      "paragraphs (f), (j)(4) and (k)(1), and appendix F, part A"
+     ],
+     [
+      "cfr29-1926-1206",
+      "paragraphs (a) to (p)"
+     ],
+     [
+      "cfr29-1926-1210",
+      "paragraphs (b) and (d)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Halfway through the job, the rescue team radios: “We have to leave for another call.” What do you do as entry supervisor?",
+     "a": [
+      "Let Sam finish, it is only 10 more minutes",
+      "Get Sam out, and stop until there is rescue again",
+      "Take over the rescue yourself"
+     ],
+     "c": 1,
+     "not": [
+      "Those are 10 minutes with nobody to help.",
+      "",
+      "You cannot be a rescue team alone, without the training and the gear."
+     ],
+     "why": "Rescue has to be there for the whole entry. On building sites, the team has to agree to tell you at once when it can no longer come.",
+     "src": [
+      [
+       "cfr29-1910-146",
+       "paragraphs (e)(5) and (j)(4)"
+      ],
+      [
+       "cfr29-1926-1210",
+       "paragraph (d)"
+      ],
+      [
+       "cfr29-1926-1211",
+       "paragraph (a)(3)(iii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Close it down": {
+   "first": "<p>Closing a job goes in order. First, be sure every person is out, and mark it. Then turn off and put away gear. Then close the hole. The <b>permit</b>, the written OK, is ended last.</p>",
+   "src": [
+    [
+     "cfr29-1910-146",
+     "paragraphs (d)(12), (e)(5) and (e)(6)"
+    ],
+    [
+     "cfr29-1926-1205",
+     "paragraphs (e) and (f)"
+    ]
+   ],
+   "deep": {
+    "title": "What building sites add",
+    "say": "<p>The two rule books are close. The one for construction asks for a few more things.</p><ul><li>A <b>competent person</b> finds the confined spaces before work begins.</li><li>The air is measured <b>all the time</b>, not just now and then. There are only a few exceptions.</li><li>If something could flood the space and you cannot close it off, there is an <b>early warning</b>.</li><li>One company, the <b>controlling contractor</b>, collects what everybody knows and passes it on. It lines up the work, so that one crew does not hurt another one.</li></ul><p>A trench falls under the digging rules, not under these.</p>",
+    "tags": {
+     "tsPermit": "Kept for a year or more",
+     "tsLid": "Closed again"
+    },
+    "job": "At the end, ask the crew one question: “What surprised you down there?” Write the answer on the permit.",
+    "rule": "OSHA: close off the space and cancel the permit when the job is done. Keep it for at least 1 year, and use it to make the next entry better.",
+    "src": [
+     [
+      "cfr29-1926-1203",
+      "paragraphs (a) and (h)"
+     ],
+     [
+      "cfr29-1926-1204",
+      "paragraphs (e)(1)(iii), (e)(2), (l) and (n)"
+     ],
+     [
+      "cfr29-1926-1201",
+      "paragraph (b)"
+     ],
+     [
+      "cfr29-1910-146",
+      "paragraphs (d)(12), (d)(14) and (e)(6)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You closed Vault 3 at noon. At 2 o’clock somebody finds that a tool was left at the bottom. The canceled permit still hangs there. What now?",
+     "a": [
+      "Go in quickly, the air was good at noon",
+      "Leave it, or start over: tests, attendant, rescue and a new permit",
+      "Write a new time on the old permit"
+     ],
+     "c": 1,
+     "not": [
+      "The blower is off, and it has been two hours. Nobody knows what the air is like.",
+      "",
+      "That permit is canceled. The tests on it are old, too."
+     ],
+     "why": "Each entry stands on its own. A canceled permit does not open again.",
+     "src": [
+      [
+       "cfr29-1910-146",
+       "paragraphs (e)(1), (e)(4) and (e)(5)"
+      ],
+      [
+       "cfr29-1926-1205",
+       "paragraphs (a), (d) and (e)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "skill": [
+   "osha-24",
+   "Tell when a tight space needs a permit, and stop a deadly entry"
+  ],
+  "goal": "tell a confined space from any other, know when it needs a permit, and keep people out until the air, the pipes and the rescue are ready.",
+  "own": "Never put any part of your body into a permit space before the air is tested, the permit is signed and the attendant is at the hole.",
+  "body": "<p class=\"lede\">A tank, a pit or a sewer vault can look empty and harmless. You cannot see bad air, and it can leave you too weak to climb back out. So the question is never “Can I fit in there?” It is “Who has checked it, and who gets me out?”</p><h2>Two questions</h2><ul class=\"plain\"><li><b>Is it a confined space?</b> You can get your whole body in. It is hard to get in or out. It is not made for people to stay in. All three have to be true.</li><li><b>Does it need a permit?</b> It has bad air or could get it, something can bury you, the shape can trap you, or there is any other serious danger. One is enough.</li></ul><h2>The numbers</h2><table><thead><tr><th>What the meter shows, in this order</th><th>Nobody goes in when it is</th></tr></thead><tbody><tr><td>1. Oxygen</td><td>below 19.5 or above 23.5 percent</td></tr><tr><td>2. Flammable gas</td><td>above 10 percent of the LFL</td></tr><tr><td>3. Toxic gas</td><td>above the limit for that gas</td></tr></tbody></table><h2>Before anybody goes in</h2><ul class=\"plain\"><li>Every pipe is closed off, drained and locked. Everything that moves is locked out.</li><li>The air is tested from outside: top, middle and bottom.</li><li>A blower brings clean air to the place where people work, and it keeps running.</li><li>The entrant wears a harness, with a line to a winch.</li><li>The attendant is at the hole and stays there.</li><li>Rescue is free and can be reached.</li><li>The entry supervisor has read every line of the permit and signed it.</li></ul><h2>If something goes wrong</h2><p>Everybody gets out. If somebody does not answer, call rescue and use the winch from outside. <b>Do not go in after them.</b></p><aside class=\"worked\"><h3>Worked example: can we send somebody in?</h3><p>A water meter pit is 7 feet deep, with a ladder and a round lid. It is 9 in the morning. The meter shows 20.6 percent oxygen at the top and 18.9 percent at the bottom. Flammable gas is 0, and toxic gas is 0. A blower is on the truck. Two workers are there.</p><ol><li>You fit in, it is hard to get out, and it is not made to stay in. It is a confined space</li><li>18.9 is below 19.5. The air is bad, so it needs a permit</li><li>Blow clean air to the bottom, and test again at all depths</li><li>It is deeper than 5 feet, straight down: harness, line and winch</li><li>One goes in, one is the attendant. The supervisor may be the attendant if trained for both. But who comes for a rescue? Nobody has asked</li></ol><p>Not yet. <b>First the air, then the winch, then rescue, then the signature. Then somebody goes in.</b></p></aside><h2>Two rule books</h2><p>Plants, shops and maintenance work use 29 CFR 1910.146. Building sites use 29 CFR 1926.1200 to 1926.1213. The numbers for oxygen and flammable gas are the same in both. Building sites have a few more duties, like measuring the air all the time. Not sure which one fits? Do what the stricter one says.</p>",
+  "quiz": [
+   {
+    "q": "The meter shows 20.8 percent oxygen, 15 percent of the LFL and 0 ppm toxic gas. May somebody go in?",
+    "a": [
+     "Yes, the oxygen is good",
+     "No, there is too much flammable gas",
+     "Yes, with a dust mask"
+    ],
+    "c": 1,
+    "why": "More than 10 percent of the LFL is a no, even when the other two numbers are fine. A mask does not stop a fire."
+   },
+   {
+    "q": "You are the attendant. The person inside stops answering. What do you do first?",
+    "a": [
+     "Go in and look",
+     "Call for rescue, and start to lift with the winch from outside",
+     "Wait a few minutes and call again"
+    ],
+    "c": 1,
+    "why": "The attendant stays outside. Rescue is called at once, and the harness and the line let you help from the top."
+   },
+   {
+    "q": "Which pipe is closed off well enough to send somebody into the tank?",
+    "a": [
+     "One valve, shut",
+     "One valve, shut, with a sign on it",
+     "Two valves shut and locked, with an open, locked drain between them"
+    ],
+    "c": 2,
+    "why": "One valve can leak. Double block and bleed gives a leak a safe way out. A solid plate or a gap in the pipe works, too."
+   }
+  ],
+  "src": [
+   [
+    "otp-gi-2024",
+    "on the topics of the class"
+   ],
+   [
+    "otp-con-2024",
+    "on the topics of the class"
+   ],
+   [
+    "cfr29-1910-146",
+    "paragraphs (b) to (k)"
+   ],
+   [
+    "cfr29-1926-1203",
+    "on who has to do what"
+   ]
+  ]
+ }
+}

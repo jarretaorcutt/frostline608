@@ -1,0 +1,1273 @@
+{
+ "sources": {
+  "cfr29-1910-106": {
+   "title": "29 CFR 1910.106: Flammable liquids",
+   "short": "29 CFR 1910.106",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.106",
+   "opened": "2026-12-27",
+   "note": "Flash points, cabinets, safety cans, bonding, waste"
+  },
+  "cfr29-1910-110": {
+   "title": "29 CFR 1910.110: Storage and handling of liquefied petroleum gases",
+   "short": "29 CFR 1910.110",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.110",
+   "opened": "2026-12-27",
+   "note": "How much propane may stand inside"
+  },
+  "cfr29-1910-120": {
+   "title": "29 CFR 1910.120: Hazardous waste operations and emergency response",
+   "short": "29 CFR 1910.120",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.120",
+   "opened": "2026-12-27",
+   "note": "Who may do what at a spill"
+  },
+  "cfr29-1910-38": {
+   "title": "29 CFR 1910.38: Emergency action plans",
+   "short": "29 CFR 1910.38",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-E/section-1910.38",
+   "opened": "2026-12-27",
+   "note": "Reporting, getting out, counting heads"
+  },
+  "cfr29-1910-138": {
+   "title": "29 CFR 1910.138: Hand protection",
+   "short": "29 CFR 1910.138",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-I/section-1910.138",
+   "opened": "2026-12-27",
+   "note": "Gloves that fit the hazard"
+  },
+  "cfr29-1910-151": {
+   "title": "29 CFR 1910.151: Medical services and first aid",
+   "short": "29 CFR 1910.151",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-K/section-1910.151",
+   "opened": "2026-12-27",
+   "note": "Flushing eyes and body"
+  },
+  "cfr29-1910-178": {
+   "title": "29 CFR 1910.178: Powered industrial trucks",
+   "short": "29 CFR 1910.178",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-N/section-1910.178",
+   "opened": "2026-12-27",
+   "note": "Battery acid"
+  },
+  "cfr29-1910-253": {
+   "title": "29 CFR 1910.253: Oxygen-fuel gas welding and cutting",
+   "short": "29 CFR 1910.253",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Q/section-1910.253",
+   "opened": "2026-12-27",
+   "note": "Cylinders: names, caps, moving, storing"
+  },
+  "cfr29-1910-1200": {
+   "title": "29 CFR 1910.1200: Hazard communication",
+   "short": "29 CFR 1910.1200",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Z/section-1910.1200",
+   "opened": "2026-12-27",
+   "note": "Labels and safety data sheets"
+  },
+  "cfr29-1910-1450": {
+   "title": "29 CFR 1910.1450: Occupational exposure to hazardous chemicals in laboratories",
+   "short": "29 CFR 1910.1450",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Z/section-1910.1450",
+   "opened": "2026-12-27",
+   "note": "Appendix A, advice for labs"
+  },
+  "cfr29-1926-152": {
+   "title": "29 CFR 1926.152: Flammable liquids",
+   "short": "29 CFR 1926.152",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.152",
+   "opened": "2026-12-27",
+   "note": "The same subject on a building site"
+  },
+  "cfr29-1926-441": {
+   "title": "29 CFR 1926.441: Batteries and battery charging",
+   "short": "29 CFR 1926.441",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.441",
+   "opened": "2026-12-27",
+   "note": "Battery acid on a building site"
+  },
+  "cfr29-1926-153": {
+   "title": "29 CFR 1926.153: Liquefied petroleum gas (LP-Gas)",
+   "short": "29 CFR 1926.153",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.153",
+   "opened": "2026-12-27",
+   "note": "Propane on a building site"
+  },
+  "cameo-gasoline": {
+   "title": "CAMEO Chemicals datasheet: Gasoline",
+   "short": "CAMEO, gasoline",
+   "by": "NOAA and EPA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://cameochemicals.noaa.gov/chemical/11498",
+   "opened": "2026-12-27",
+   "note": "Flash point, vapor and flashback"
+  },
+  "cameo-acetone": {
+   "title": "CAMEO Chemicals datasheet: Acetone",
+   "short": "CAMEO, acetone",
+   "by": "NOAA and EPA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://cameochemicals.noaa.gov/chemical/8",
+   "opened": "2026-12-27",
+   "note": "Flash point and vapor"
+  },
+  "cameo-diesel": {
+   "title": "CAMEO Chemicals datasheet: Diesel fuel",
+   "short": "CAMEO, diesel fuel",
+   "by": "NOAA and EPA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://cameochemicals.noaa.gov/chemical/11452",
+   "opened": "2026-12-27",
+   "note": "Flash point"
+  },
+  "cameo-propane": {
+   "title": "CAMEO Chemicals datasheet: Propane",
+   "short": "CAMEO, propane",
+   "by": "NOAA and EPA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://cameochemicals.noaa.gov/chemical/9018",
+   "opened": "2026-12-27",
+   "note": "Heavier than air"
+  },
+  "cameo-hydrogen": {
+   "title": "CAMEO Chemicals datasheet: Hydrogen",
+   "short": "CAMEO, hydrogen",
+   "by": "NOAA and EPA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://cameochemicals.noaa.gov/chemical/8729",
+   "opened": "2026-12-27",
+   "note": "Lighter than air"
+  },
+  "cameo-sulfuric": {
+   "title": "CAMEO Chemicals datasheet: Sulfuric acid",
+   "short": "CAMEO, sulfuric acid",
+   "by": "NOAA and EPA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://cameochemicals.noaa.gov/chemical/5193",
+   "opened": "2026-12-27",
+   "note": "Heat when it meets water"
+  },
+  "cameo-hydrochloric": {
+   "title": "CAMEO Chemicals datasheet: Hydrochloric acid, solution",
+   "short": "CAMEO, hydrochloric acid, solution",
+   "by": "NOAA and EPA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://cameochemicals.noaa.gov/chemical/3598",
+   "opened": "2026-12-27",
+   "note": "What the fumes do"
+  },
+  "cameo-calhypo": {
+   "title": "CAMEO Chemicals datasheet: Calcium hypochlorite",
+   "short": "CAMEO, calcium hypochlorite",
+   "by": "NOAA and EPA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://cameochemicals.noaa.gov/chemical/10826",
+   "opened": "2026-12-27",
+   "note": "An oxidizer, and what it must not touch"
+  },
+  "erg-128": {
+   "title": "Emergency Response Guidebook 2024, Guide 128",
+   "short": "ERG 2024, Guide 128",
+   "by": "U.S. Department of Transportation, PHMSA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://cameochemicals.noaa.gov/erg_guides/en/Guide_128.pdf",
+   "opened": "2026-12-27",
+   "note": "Flammable liquids: distances and vapor"
+  },
+  "erg-157": {
+   "title": "Emergency Response Guidebook 2024, Guide 157",
+   "short": "ERG 2024, Guide 157",
+   "by": "U.S. Department of Transportation, PHMSA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://cameochemicals.noaa.gov/erg_guides/en/Guide_157.pdf",
+   "opened": "2026-12-27",
+   "note": "Corrosive substances: distances, upwind, first aid"
+  },
+  "otp-gi-2024": {
+   "title": "Outreach Training Program: General Industry Procedures",
+   "short": "OSHA general industry procedures",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2024,
+   "kind": "guide",
+   "url": "https://www.osha.gov/sites/default/files/OTP_General_Industry_Procedures_2024.pdf",
+   "opened": "2026-12-27",
+   "note": "The topics of the 10-hour class"
+  },
+  "cfr29-1926-350": {
+   "title": "29 CFR 1926.350: Gas welding and cutting",
+   "short": "29 CFR 1926.350",
+   "by": "U.S. Department of Labor, OSHA",
+   "year": 2026,
+   "kind": "law",
+   "url": "https://www.ecfr.gov/current/title-29/section-1926.350",
+   "opened": "2026-12-27",
+   "note": "Cylinders, hoses and torches on a building site"
+  }
+ },
+ "stops": {
+  "It lights in the cold": {
+   "src": [
+    [
+     "cfr29-1910-106",
+     "paragraphs (a)(14) and (a)(19)"
+    ],
+    [
+     "cameo-gasoline",
+     "flash point"
+    ],
+    [
+     "cameo-acetone",
+     "flash point"
+    ],
+    [
+     "cameo-diesel",
+     "flash point"
+    ]
+   ],
+   "deep": {
+    "title": "Heat moves the line",
+    "say": "<p>OSHA puts liquids that burn into four groups. Categories 1 and 2 can light below 73.4°F. Category 3 goes up to 140°F, and category 4 up to 199.4°F. Above that, the word “flammable” is not used.</p><p>But the number on the sheet is for a liquid you leave alone. Warm it up, or spray it, and it lights more easily. That is why OSHA is stricter with a liquid that is <b>heated to within 30 degrees</b> of its flash point.</p>",
+    "sum": {
+     "title": "When does warm diesel get stricter rules?",
+     "rows": [
+      [
+       "Flash point of this diesel",
+       125,
+       "°F",
+       "f"
+      ],
+      [
+       "OSHA’s margin",
+       30,
+       "°F",
+       "m"
+      ]
+     ],
+     "eq": "f-m",
+     "out": [
+      "Stricter from",
+      "°F",
+      0
+     ],
+     "note": "Your diesel may have another number. Use the one on its data sheet."
+    },
+    "job": "Look up the flash point of the three liquids your crew uses most. It is in section 9 of the safety data sheet. Write them on one card.",
+    "rule": "General industry and construction both use these four groups. Your state or your fire department may have a stricter number.",
+    "src": [
+     [
+      "cfr29-1910-106",
+      "paragraphs (a)(14) and (a)(19)(i) to (iv)"
+     ],
+     [
+      "cfr29-1910-1200",
+      "paragraph (g)(2)(ix)"
+     ],
+     [
+      "cameo-diesel",
+      "flash point"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A parts washer heats a cleaner to 120°F. Its flash point is 140°F. How do you treat it?",
+     "a": [
+      "Like water, it is under 140",
+      "Like a liquid that lights more easily",
+      "It is fine as long as the lid is off"
+     ],
+     "c": 1,
+     "not": [
+      "It is only 20 degrees away. OSHA draws the line at 30.",
+      "",
+      "An open lid lets more vapor out."
+     ],
+     "why": "It is heated to within 30 degrees of its flash point. Then the rules for an easier-to-light liquid apply.",
+     "src": [
+      [
+       "cfr29-1910-106",
+       "paragraph (a)(19)(iii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Where the vapor goes": {
+   "first": "<p>A <b>solvent</b> is a liquid used to clean parts. Its vapor is gas that rises off it, like gasoline smell. This vapor sinks low and creeps along. A flame near the floor can light it.</p>",
+   "src": [
+    [
+     "cfr29-1910-106",
+     "paragraphs (e)(2)(iv)(a) and (c)"
+    ],
+    [
+     "cameo-gasoline",
+     "fire hazard"
+    ],
+    [
+     "cameo-acetone",
+     "general description"
+    ]
+   ],
+   "deep": {
+    "title": "Heavy or light?",
+    "say": "<p>Solvent, gasoline and propane go <b>down</b>. They fill pits, drains and stairwells first. Hydrogen goes <b>up</b>. It comes off a lift truck battery while it charges, and it can collect under the ceiling.</p><p>So the question for each room is: where would it go, and what is there? For the heavy ones look at floor heaters, motors, outlets low on the wall and floor drains. For hydrogen look at lamps and heaters up high.</p>",
+    "job": "Get down on one knee at the wash bench and look along the floor. Everything you see at that height is in the path.",
+    "rule": "General industry: no open flame or other spark source anywhere the vapor may travel. In construction, the number is 50 feet from where these liquids are used, unless something safely separates them.",
+    "src": [
+     [
+      "cfr29-1910-106",
+      "paragraph (e)(2)(iv)(c)"
+     ],
+     [
+      "cfr29-1926-152",
+      "paragraph (f)(3)"
+     ],
+     [
+      "cameo-propane",
+      "general description"
+     ],
+     [
+      "cameo-hydrogen",
+      "general description"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A lab keeps a small bottle of solvent cold. May it go in the lunchroom refrigerator?",
+     "a": [
+      "Yes, the cold stops the vapor",
+      "Yes, if the bottle has a label",
+      "No, only in one built for flammable liquids"
+     ],
+     "c": 2,
+     "not": [
+      "You saw it: some of them light far below zero.",
+      "A label does not stop a spark. And food is in there.",
+      ""
+     ],
+     "why": "A normal refrigerator can spark inside. OSHA’s advice for labs is one that is rated for flammable liquids, with no food in it.",
+     "src": [
+      [
+       "cfr29-1910-1450",
+       "appendix A, on flammable-rated refrigerators"
+      ]
+     ]
+    }
+   ]
+  },
+  "Pour without a spark": {
+   "src": [
+    [
+     "cfr29-1910-106",
+     "paragraphs (e)(2)(iv)(d) and (e)(6)(ii)"
+    ]
+   ],
+   "deep": {
+    "title": "Two wires, two jobs",
+    "say": "<p>The <b>ground wire</b> takes a charge from the drum into the earth. The <b>bond wire</b> makes sure the drum and the can have the same charge. You need the second one because the can may stand on something that does not carry a charge.</p><p>And never push the liquid out with air pressure. OSHA leaves you four ways: closed pipes, a safety can, a pump through the top, or a faucet that shuts by itself.</p>",
+    "tags": {
+     "hmGround": "Drum to the building’s ground"
+    },
+    "job": "Scratch a small bright spot on the can and on the drum, and mark both. Then everybody knows where the clamp goes.",
+    "rule": "General industry asks for the bond wire when the liquid lights below 100°F. In construction it is needed for all liquids of categories 1, 2 and 3 that go from one container to another.",
+    "src": [
+     [
+      "cfr29-1910-106",
+      "paragraphs (e)(2)(iv)(d) and (e)(6)(ii)"
+     ],
+     [
+      "cfr29-1926-152",
+      "paragraph (e)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The pump is broken. Someone wants to put a little shop air on the drum to push the solvent out. What do you say?",
+     "a": [
+      "No air pressure on that drum, ever",
+      "OK, but under 5 psi",
+      "OK, if the bond wire is on"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "OSHA gives no low number that would be fine. It says no.",
+      "The wire stops a spark. It does not stop the drum from giving way."
+     ],
+     "why": "The rule does not allow moving these liquids out of a container with air pressure. Get another pump.",
+     "src": [
+      [
+       "cfr29-1910-106",
+       "paragraph (e)(2)(iv)(d)"
+      ]
+     ]
+    }
+   ]
+  },
+  "The can somebody “improved”": {
+   "first": "<p>A <b>safety can</b> is a fuel can with a special lid. A spring pulls the lid shut by itself. That keeps the vapor inside. Anything holding the lid open stops the can from doing its job.</p>",
+   "src": [
+    [
+     "cfr29-1910-106",
+     "paragraphs (a)(29) and (e)(2)(iv)(a)"
+    ]
+   ],
+   "deep": {
+    "title": "Which container for which liquid?",
+    "say": "<p>How big a container may be depends on what it is made of and how easily the liquid lights. For the ones that light most easily, like some light solvents, a glass bottle may hold <b>one pint</b>. A safety can may hold <b>two gallons</b>. For acetone it is <b>five</b>. Gasoline can be in either group, so read its data sheet.</p><p>So a big glass jar of gasoline on a workbench breaks the rule even if the lid is on and the label is right.</p>",
+    "chart": {
+     "title": "The largest safety can",
+     "x": [
+      "Category",
+      "",
+      1,
+      4
+     ],
+     "y": [
+      "Gallons",
+      "gal",
+      0,
+      6
+     ],
+     "lines": [
+      {
+       "name": "Safety can",
+       "pts": [
+        [
+         1,
+         2
+        ],
+        [
+         1.99,
+         2
+        ],
+        [
+         2,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ]
+      },
+      {
+       "name": "Glass or plastic",
+       "pts": [
+        [
+         1,
+         0.125
+        ],
+        [
+         1.99,
+         0.125
+        ],
+        [
+         2,
+         0.25
+        ],
+        [
+         2.99,
+         0.25
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         4,
+         1
+        ]
+       ]
+      }
+     ],
+     "note": "Category 1 lights most easily. Gasoline can be 1 or 2. It depends on where it boils, and its data sheet tells you."
+    },
+    "job": "Collect cans at the end of one shift. Press each lid open and let go. The ones that don’t snap shut get a red tag that same day.",
+    "rule": "OSHA’s table gives the largest size. Safety cans end at 5 gallons, metal drums at 60. In construction, use approved containers too. A plastic can from the hardware store is not a safety can.",
+    "src": [
+     [
+      "cfr29-1910-106",
+      "paragraph (d)(2) and table H-12"
+     ],
+     [
+      "cfr29-1926-152",
+      "paragraph (a)(1)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A worker brings gasoline in a clean water bottle, only for today. What do you do?",
+     "a": [
+      "Allow it for one day",
+      "Take it out of use now",
+      "Write “gas” on it"
+     ],
+     "c": 1,
+     "not": [
+      "One day is long enough for somebody to drink from it, or light it.",
+      "",
+      "A name is good, but the bottle is still too big and too weak."
+     ],
+     "why": "Plastic bottles are held to one quart or less for liquids like this, and nobody expects fuel in a water bottle. Pour it into a safety can.",
+     "src": [
+      [
+       "cfr29-1910-106",
+       "table H-12"
+      ]
+     ]
+    }
+   ]
+  },
+  "How full may the cabinet be?": {
+   "first": "<p>A yellow <b>cabinet</b> stores liquids that burn. Think of acetone or gasoline. One cabinet may hold 60 gallons at most. The space on its shelves does not set the limit.</p>",
+   "src": [
+    [
+     "cfr29-1910-106",
+     "paragraphs (d)(3)(i) and (d)(3)(ii)"
+    ]
+   ],
+   "deep": {
+    "title": "And what stands outside it?",
+    "say": "<p>Diesel and other liquids that light above 140°F get more room: <b>120 gallons</b> in one cabinet. Check the data sheet, because some diesel lights below 140°F and counts with the first group.</p><p>Outside a cabinet or a storage room there is a limit too. In one fire area of the building: <b>25 gallons</b> of category 1, and <b>120 gallons</b> in small containers of the other three. After that you need more cabinets, or a storage room built for it.</p>",
+    "sum": {
+     "title": "The most in one area on a building site",
+     "rows": [
+      [
+       "Cabinets allowed",
+       3,
+       "cabinets",
+       "n"
+      ],
+      [
+       "Gasoline in each",
+       60,
+       "gallons",
+       "g"
+      ]
+     ],
+     "eq": "n*g",
+     "out": [
+      "Together",
+      "gallons",
+      0
+     ],
+     "note": "For liquids that light at 140°F or lower. More needs a storage room built for it."
+    },
+    "job": "Add up what stands <b>outside</b> your cabinet right now: on benches, on carts, under tables. That is the number nobody knows.",
+    "rule": "General industry: 60 and 120 gallons to a cabinet. In construction the same numbers count for a cabinet, with no more than <b>three cabinets</b> in one storage area, and no more than 25 gallons in a room outside of one.",
+    "src": [
+     [
+      "cfr29-1910-106",
+      "paragraphs (d)(3)(i) and (e)(2)(ii)(b)"
+     ],
+     [
+      "cfr29-1926-152",
+      "paragraphs (b)(1) and (b)(3)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The cabinet has a sticky door. Somebody keeps it open with a brick. What is wrong with that?",
+     "a": [
+      "Nothing, the liquids are in the cans",
+      "In a fire, the heat goes right in",
+      "The cans get dusty"
+     ],
+     "c": 1,
+     "not": [
+      "Cans leak vapor when they get hot.",
+      "",
+      "Look at what the cabinet is for."
+     ],
+     "why": "The double steel wall and the latch only work when it is shut. Get the door fixed, and shut it until then.",
+     "src": [
+      [
+       "cfr29-1910-106",
+       "paragraph (d)(3)(ii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Acid goes into the water": {
+   "first": "<p>Acid burns. First have an <b>eyewash</b> ready, a fountain that rinses eyes. Then put on protective gear. Acid and water make heat. So water goes in first, and acid is poured into it.</p>",
+   "src": [
+    [
+     "cfr29-1910-178",
+     "paragraphs (g)(2), (g)(6) and (g)(7)"
+    ],
+    [
+     "cfr29-1910-151",
+     "paragraph (c)"
+    ],
+    [
+     "cfr29-1910-138",
+     "paragraph (a)"
+    ],
+    [
+     "cameo-sulfuric",
+     "air and water reactions"
+    ]
+   ],
+   "deep": {
+    "title": "Four small things in the battery corner",
+    "say": "<p>Sulfuric acid also eats metal. When it does, it gives off <b>hydrogen</b>, a gas that lights very easily. So the tub and the tools must be made of something acid can’t hurt.</p><p>OSHA wants four things where batteries are charged: something to flush and neutralize spilled acid, fire protection, a guard so trucks can’t hit the chargers, and air that carries fumes away.</p>",
+    "job": "Ask one person to walk from the battery corner to the eyewash with their eyes shut and a hand on your arm. You will find out what is in the way.",
+    "rule": "General industry: acid goes into water, and carboys, the big acid jugs, need a tilter or a siphon. An eyewash has to be in the work area. OSHA gives no number of steps for it. In construction the same work needs face shields, aprons and rubber gloves, and flushing water within 25 feet.",
+    "src": [
+     [
+      "cfr29-1910-178",
+      "paragraphs (g)(2), (g)(6) and (g)(7)"
+     ],
+     [
+      "cfr29-1910-151",
+      "paragraph (c)"
+     ],
+     [
+      "cfr29-1926-441",
+      "paragraph (a)"
+     ],
+     [
+      "cameo-sulfuric",
+      "reactivity profile"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Acid splashed in someone’s eye. How long do you flush?",
+     "a": [
+      "Until it stops hurting",
+      "One minute, then drive to the doctor",
+      "At least 30 minutes, and call 911"
+     ],
+     "c": 2,
+     "not": [
+      "Pain can stop while the acid still does harm.",
+      "One minute is much too short for acid.",
+      ""
+     ],
+     "why": "The guide for emergencies with acids says to flush with running water for at least 30 minutes. Somebody else makes the call.",
+     "src": [
+      [
+       "erg-157",
+       "first aid"
+      ]
+     ]
+    }
+   ]
+  },
+  "Four moves before it rolls": {
+   "first": "<p>A <b>cylinder</b> is a metal gas tank. Its valve opens and shuts the gas. A regulator, a part with dials, screws onto the valve. A cap guards the valve. A chain holds the tank on a cart.</p>",
+   "src": [
+    [
+     "cfr29-1910-253",
+     "paragraphs (b)(2)(iii), (b)(2)(iv), (b)(5)(ii)(D), (b)(5)(ii)(F) and (b)(5)(iii)(D)"
+    ]
+   ],
+   "deep": {
+    "title": "What the rack is for",
+    "say": "<p>Acetylene cylinders stand with the <b>valve end up</b>, when they are stored. Lying down in a corner “just for tonight” is against the rule, full or empty.</p><p>There is a limit for indoors, too: <b>2,000 cubic feet</b> of fuel gas in one place, not counting what is in use or hooked up. More needs its own room or the outdoors. And don’t lift a cylinder by its cap. The cap protects the valve. It is no handle.</p>",
+    "sum": {
+     "title": "How many acetylene cylinders may stand inside?",
+     "rows": [
+      [
+       "Fuel gas allowed",
+       2000,
+       "cubic feet",
+       "a"
+      ],
+      [
+       "Say one full cylinder holds",
+       140,
+       "cubic feet",
+       "b"
+      ]
+     ],
+     "eq": "a/b",
+     "out": [
+      "That is",
+      "cylinders",
+      1
+     ],
+     "note": "Only whole ones count, so 14. Cylinders come in many sizes. Read the number on yours."
+    },
+    "job": "Count your fuel gas cylinders and read the cubic feet on each tag. Your supplier can tell you if a tag is hard to read.",
+    "rule": "The regulator may stay on only when the cylinder rides on a special truck made for it. In construction the rule (1926.350) also wants the valve shut and the cap on before it is moved, and the cylinder upright.",
+    "src": [
+     [
+      "cfr29-1910-253",
+      "paragraphs (b)(3), (b)(3)(ii), (b)(5)(ii)(C) and (b)(5)(ii)(D)"
+     ],
+     [
+      "cfr29-1926-350",
+      "paragraph (a)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "You find a cylinder that hisses at the valve, and tightening the packing nut does not stop it. Where does it go?",
+     "a": [
+      "Outdoors, away from anything that can light it",
+      "Back in the rack, with a tag",
+      "Into a steel locker"
+     ],
+     "c": 0,
+     "not": [
+      "",
+      "Then the gas fills the store.",
+      "A closed box is the worst place for it."
+     ],
+     "why": "A fuel gas cylinder that leaks and can’t be stopped goes outdoors, away from sparks and flames, with a tag. Then call the supplier.",
+     "src": [
+      [
+       "cfr29-1910-253",
+       "paragraph (b)(5)(iii)(F)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Bad neighbors": {
+   "first": "<p>An <b>oxidizer</b> feeds a fire. It can set oil, paper and wood burning by touching them. With acid, it makes chlorine gas, which harms people. It needs a spot away from all of those.</p>",
+   "src": [
+    [
+     "cfr29-1910-1200",
+     "paragraph (g)(2)(vii) and (g)(2)(x)"
+    ],
+    [
+     "cfr29-1910-106",
+     "paragraph (d)(7)(iv)"
+    ],
+    [
+     "cameo-calhypo",
+     "reactivity profile and fire hazard"
+    ]
+   ],
+   "deep": {
+    "title": "Sort by what they do to each other",
+    "say": "<p>Don’t sort by the alphabet or by the size of the box. Sort by what happens when two of them leak at the same time.</p><p>Fuel stays away from what feeds a fire. Acid stays away from chlorine products. Stuff that reacts with water stays away from sprinklers, sinks and liquids that burn. OSHA says that last one flat out: it may <b>not be in the same room</b> with liquids that burn.</p>",
+    "job": "Pick two things that stand side by side in your store. Look at section 10 on both sheets. If one names the other, move one today.",
+    "rule": "OSHA has no single chart that says what goes next to what. It makes the maker write it on the safety data sheet, and it makes you have the sheet. For oxygen there is a number: 20 feet from fuel, or a wall.",
+    "src": [
+     [
+      "cfr29-1910-1200",
+      "paragraph (g)(2)"
+     ],
+     [
+      "cfr29-1910-106",
+      "paragraph (d)(7)(iv)"
+     ],
+     [
+      "cfr29-1910-253",
+      "paragraph (b)(4)(iii)"
+     ],
+     [
+      "cameo-calhypo",
+      "reactivity profile"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The tub of pool chlorine has a small tear, and powder is on the floor. A helper wants to sweep it up with the shop broom. Is that OK?",
+     "a": [
+      "Yes, it is dry powder",
+      "Yes, if they wear a dust mask",
+      "No, the oil in that broom can set it off"
+     ],
+     "c": 2,
+     "not": [
+      "Dry powder is exactly what lights oil.",
+      "A mask does not keep the powder off the oil.",
+      ""
+     ],
+     "why": "Oil, sweepings and wood can catch fire when they touch it. The sheet says to use a clean shovel and a clean, dry container.",
+     "src": [
+      [
+       "cameo-calhypo",
+       "reactivity profile and non-fire response"
+      ]
+     ]
+    }
+   ]
+  },
+  "Count the empty ones too": {
+   "first": "<p><b>Propane</b> is a fuel gas in metal tanks. An empty tank still has some gas inside. So the rule counts every used tank as full. Count each one at its full weight of gas.</p>",
+   "src": [
+    [
+     "cfr29-1910-110",
+     "paragraphs (f)(2)(ii) to (f)(2)(v) and (f)(4)(i)"
+    ]
+   ],
+   "deep": {
+    "title": "Outside is not just “out the door”",
+    "say": "<p>Outside they need a place that keeps people from <b>playing with the valves</b>, like a locked cage, and good practice is a spot no truck can back into. Up to 500 pounds may stand right beside the building. Over that, distance starts to count.</p><p>You also need a fire extinguisher at the place where they stand, rated <b>8-B:C or bigger</b>. Look for those marks on its label. In construction it has to be 20-B:C.</p>",
+    "sum": {
+     "title": "How many may stay inside?",
+     "rows": [
+      [
+       "The limit",
+       300,
+       "pounds",
+       "l"
+      ],
+      [
+       "Gas in one full cylinder",
+       33,
+       "pounds",
+       "c"
+      ]
+     ],
+     "eq": "l/c",
+     "out": [
+      "That is",
+      "cylinders",
+      1
+     ],
+     "note": "Only whole ones count, so 9. Change the second number if you use 43-pound or 20-pound cylinders."
+    },
+    "job": "Send empties out the day they come off a truck. Then your count inside is honest without a calculator.",
+    "rule": "General industry: 300 pounds inside, in a building the public does not use. <b>Construction is much stricter: none may be stored inside a building.</b>",
+    "src": [
+     [
+      "cfr29-1910-110",
+      "paragraphs (f)(4)(i), (f)(6) and (f)(7)"
+     ],
+     [
+      "cfr29-1926-153",
+      "paragraphs (j) to (l)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "The rack for the nine cylinders would fit nicely beside the stairs. What do you say?",
+     "a": [
+      "Good, it is out of the way",
+      "No, not near stairs or exits",
+      "OK, if a sign is on it"
+     ],
+     "c": 1,
+     "not": [
+      "People have to get past it if there is a fire.",
+      "",
+      "A sign does not move the propane."
+     ],
+     "why": "Inside a building, propane may not stand near exits, stairs or places people use to get out.",
+     "src": [
+      [
+       "cfr29-1910-110",
+       "paragraph (f)(2)(ii)"
+      ]
+     ]
+    }
+   ]
+  },
+  "“I can just roll it over”": {
+   "src": [
+    [
+     "cfr29-1910-120",
+     "paragraphs (a)(3), (q)(1), (q)(6)(i) and (q)(6)(iii)"
+    ],
+    [
+     "cfr29-1910-38",
+     "paragraph (c)"
+    ],
+    [
+     "cameo-hydrochloric",
+     "health hazard"
+    ]
+   ],
+   "deep": {
+    "title": "Who may do what?",
+    "say": "<p><b>Anyone who may find a leak</b> learns to see it, stay away and tell. <b>Operations</b> level: at least 8 hours. They keep it from spreading, from a safe distance. <b>Technician</b> level: at least 24 hours. They go to the leak and stop it.</p><p>A small spill is different. If people who work with the stuff can soak it up safely right there, it is not an emergency. They need the right gear and training for that. The line is not the size alone. It is: can we handle this <b>without anybody getting hurt</b>?</p>",
+    "chart": {
+     "title": "Hours of training before you may…",
+     "x": [
+      "Level",
+      "",
+      1,
+      3
+     ],
+     "y": [
+      "Hours",
+      "h",
+      0,
+      30
+     ],
+     "lines": [
+      {
+       "name": "At least",
+       "pts": [
+        [
+         1,
+         0
+        ],
+        [
+         1.49,
+         0
+        ],
+        [
+         1.5,
+         8
+        ],
+        [
+         2.49,
+         8
+        ],
+        [
+         2.5,
+         24
+        ],
+        [
+         3,
+         24
+        ]
+       ]
+      }
+     ],
+     "note": "1: see it and tell. OSHA gives no number of hours here. 2: contain it from a distance. 3: go to the leak and stop it."
+    },
+    "job": "Write one line for each liquid in your store: “up to this much, we clean it up. Over that, we leave.” Do it now, not next to a puddle.",
+    "rule": "If your plan is that everybody leaves and nobody helps, you need an <b>emergency action plan</b>. If anybody is to help, you need a response plan and trained people. ",
+    "src": [
+     [
+      "cfr29-1910-120",
+      "paragraphs (a)(3), (q)(1) and (q)(6)(i) to (iii)"
+     ],
+     [
+      "cfr29-1910-38",
+      "paragraph (c)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A one-quart bottle of floor cleaner breaks. Your crew has gloves, glasses and absorbent, and knows how to use them. What now?",
+     "a": [
+      "Everybody out, call 911",
+      "Clean it up the way you were trained",
+      "Leave it for the night shift"
+     ],
+     "c": 1,
+     "not": [
+      "For one quart of a mild cleaner, that is more than it takes.",
+      "",
+      "Somebody slips on it before then."
+     ],
+     "why": "A small spill that the people right there can soak up safely is not an emergency in this rule. That is ordinary cleanup.",
+     "src": [
+      [
+       "cfr29-1910-120",
+       "paragraph (a)(3)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Upwind and uphill": {
+   "first": "<p>Wind carries fumes along with it. <b>Upwind</b> means the side the wind comes from, where air arrives clean. Many vapors settle in low places, so higher ground helps too.</p>",
+   "src": [
+    [
+     "erg-157",
+     "public safety"
+    ],
+    [
+     "erg-128",
+     "public safety and fire hazard"
+    ],
+    [
+     "cfr29-1910-38",
+     "paragraph (c)(4)"
+    ]
+   ],
+   "deep": {
+    "title": "How far is far?",
+    "say": "<p>150 feet is only the start, for a liquid acid or fuel. For a big spill of a liquid that burns, the same guide says to think about clearing <b>1,000 feet downwind</b>. If a tank is in a fire, it is much more. So take the first numbers and let the fire department change them.</p><p>And think about the way there. Nobody should have to walk <b>past the leak</b> to reach the meeting point. Then count heads. OSHA’s rule wants a way to do that.</p>",
+    "sum": {
+     "title": "150 feet in steps",
+     "rows": [
+      [
+       "Keep clear, on every side",
+       150,
+       "feet",
+       "d"
+      ],
+      [
+       "One normal step",
+       2.5,
+       "feet",
+       "s"
+      ]
+     ],
+     "eq": "d/s",
+     "out": [
+      "That is about",
+      "steps",
+      0
+     ],
+     "note": "Walk it off once in your yard. It is farther than you think."
+    },
+    "job": "Tie a strip of light cloth to the fence. Then everybody can see the wind before they pick a way out.",
+    "rule": "OSHA asks for a plan with ways out and a way to count everybody. It names no distance. 150 feet and “upwind and uphill” come from the guidebook that emergency crews use.",
+    "src": [
+     [
+      "erg-128",
+      "public safety and evacuation"
+     ],
+     [
+      "erg-157",
+      "public safety"
+     ],
+     [
+      "cfr29-1910-38",
+      "paragraph (c)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "Everybody is at the hill. The wind turns and blows right at you. What do you do?",
+     "a": [
+      "Stay, that is the meeting point",
+      "Go back in for the head count list",
+      "Move everybody to the second point, then count again"
+     ],
+     "c": 2,
+     "not": [
+      "A meeting point with fumes in it is no good any more.",
+      "Nobody goes back in.",
+      ""
+     ],
+     "why": "Stay upwind, even if that means you move. That is why the plan has two points.",
+     "src": [
+      [
+       "erg-157",
+       "public safety"
+      ],
+      [
+       "cfr29-1910-38",
+       "paragraph (c)(4)"
+      ]
+     ]
+    }
+   ]
+  },
+  "Your Friday check": {
+   "src": [
+    [
+     "cfr29-1910-106",
+     "paragraphs (d)(5)(i) and (e)(9)(iii)"
+    ],
+    [
+     "cfr29-1910-253",
+     "paragraph (b)(1)(ii)"
+    ],
+    [
+     "cfr29-1910-1200",
+     "paragraph (f)(6)"
+    ]
+   ],
+   "deep": {
+    "title": "Rags that light by themselves",
+    "say": "<p>Rags with some oils can get warm <b>all by themselves</b>. In a pile the heat can’t get out, and the pile can catch fire at night, with nobody there. OSHA has this on its list of things that start fires.</p><p>The order of your check is your own rule. Good practice is to ask: which of these can hurt someone <b>before Monday</b>? That one comes first.</p>",
+    "sum": {
+     "title": "What does this check cost?",
+     "rows": [
+      [
+       "Minutes for one check",
+       10,
+       "minutes",
+       "m"
+      ],
+      [
+       "Checks in a year",
+       50,
+       "checks",
+       "n"
+      ]
+     ],
+     "eq": "m*n/60",
+     "out": [
+      "That is",
+      "hours a year",
+      1
+     ],
+     "note": "Time your own round and put it in."
+    },
+    "job": "Give the last person out on Friday one job: take the rag can outside and empty it. Put a name next to it.",
+    "rule": "General industry: waste and rags that burn go into covered metal cans and out every day. Nothing that burns may block exits or stairs. Construction says the same about the ways out.",
+    "src": [
+     [
+      "cfr29-1910-106",
+      "paragraphs (e)(6)(i), (e)(9)(iii) and (d)(5)(i)"
+     ],
+     [
+      "cfr29-1926-152",
+      "paragraph (a)(2)"
+     ]
+    ]
+   },
+   "more": [
+    {
+     "q": "A spray bottle on the bench has clear liquid in it and no label. What do you do with it?",
+     "a": [
+      "Smell it, then write the name on it",
+      "Take it out of use until somebody knows for sure",
+      "Pour it down the drain"
+     ],
+     "c": 1,
+     "not": [
+      "Never sniff to find out. And a guess on a label is worse than none.",
+      "",
+      "You don’t know what it does in the drain."
+     ],
+     "why": "Containers at work need a label that says what is in them and what it can do. If nobody knows, nobody uses it.",
+     "src": [
+      [
+       "cfr29-1910-1200",
+       "paragraph (f)(6)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "page": {
+  "goal": "store fuel, gas and acid so they stay apart and stay put, and keep your crew out of a leak that is not their job.",
+  "own": "If I don’t know what it is or who is trained for it, nobody on my crew touches it.",
+  "src": [
+   [
+    "otp-gi-2024",
+    "on the 30-hour topics"
+   ],
+   [
+    "cfr29-1910-106",
+    "paragraphs (a), (d) and (e)"
+   ],
+   [
+    "cfr29-1910-110",
+    "paragraph (f)"
+   ],
+   [
+    "cfr29-1910-253",
+    "paragraph (b)"
+   ],
+   [
+    "cfr29-1910-178",
+    "paragraph (g)"
+   ],
+   [
+    "cfr29-1910-120",
+    "paragraph (q)"
+   ],
+   [
+    "cfr29-1910-1200",
+    "paragraphs (f) and (g)"
+   ],
+   [
+    "cfr29-1926-152",
+    "paragraph (b)"
+   ],
+   [
+    "cfr29-1926-153",
+    "paragraph (j)"
+   ],
+   [
+    "erg-157",
+    "public safety"
+   ]
+  ],
+  "body": "<p class=\"lede\">A store with fuel, gas and acid is quiet for years. What keeps it that way is a handful of habits: lids shut, cylinders chained, a few numbers you know by heart, and a lead who can say no.</p>\n<h2>Fire needs vapor</h2>\n<ul class=\"plain\"><li><b>Flash point.</b> If the room is warmer than that number, one spark is enough.</li><li><b>Low and far.</b> Most of these vapors creep along the floor. Look at the whole path, not only the bench.</li><li><b>Shut.</b> The pan, the can and the cabinet. An open one makes vapor all day.</li><li><b>Bond, then pour.</b> Metal to metal, before the faucet opens.</li></ul>\n<h2>The numbers to know</h2>\n<table><thead><tr><th>What</th><th>General industry</th><th>Construction</th></tr></thead><tbody><tr><td>Gasoline and other liquids that light at 140°F or lower, in one cabinet</td><td>60 gallons</td><td>60 gallons, three cabinets at most in one area</td></tr><tr><td>Liquids that light above 140°F, in one cabinet</td><td>120 gallons</td><td>120 gallons</td></tr><tr><td>Largest safety can</td><td>5 gallons, only 2 for category 1</td><td>5 gallons</td></tr><tr><td>Propane stored inside, no public</td><td>300 pounds, empties count as full</td><td>none</td></tr><tr><td>Keep clear of a leaking acid or fuel drum at first</td><td colspan=\"2\">150 feet on every side (emergency guidebook)</td></tr></tbody></table>\n<h2>Gas and acid</h2>\n<p>Before a cylinder moves: valve shut, regulator off, cap on, chain around it. Before acid gets mixed: eyewash tested, face shield, apron and gloves on, water in the tub first. Before anything new goes on a shelf: read sections 7 and 10 of its data sheet.</p>\n<h2>When it leaks</h2>\n<p>Ask one question: can the people right here soak it up without getting hurt? If yes, they clean it up. If no, everybody goes upwind and uphill, you count heads, and trained people do the rest. You don’t become a responder because you are the lead.</p>\n<aside class=\"worked\"><h3>Worked example: one delivery, three places</h3><p>A truck brings 50 gallons of gasoline, four propane cylinders of 33 pounds, and a tub of pool chlorine. The cabinet already holds 20 gallons of acetone. Seven propane cylinders stand inside.</p><ol><li>Cabinet: 60 minus 20 leaves <b>40 gallons</b>. Ten gallons go into a second cabinet.</li><li>Propane: 7 plus 4 is 11, and 11 × 33 is <b>363 pounds</b>. That is over 300, so <b>two</b> go into the cage outside. 9 × 33 is 297.</li><li>Pool chlorine: section 10 says no oil, no acid, nothing that burns. It gets the <b>dry stand</b> of its own.</li></ol><p>It takes five minutes with a pencil, before the driver opens the truck.</p></aside>",
+  "quiz": [
+   {
+    "q": "The cabinet holds 45 gallons of gasoline, and there is space on the shelf. How much more may go in?",
+    "a": [
+     "15 gallons",
+     "35 gallons",
+     "As much as fits"
+    ],
+    "c": 0,
+    "why": "60 gallons is the most for one cabinet with liquids like gasoline. 60 minus 45 is 15."
+   },
+   {
+    "q": "A worker without responder training wants to plug a leaking acid drum. What do you say?",
+    "a": [
+     "Yes, if you wear gloves",
+     "Yes, but be quick",
+     "No. Get away, keep people out, call"
+    ],
+    "c": 2,
+    "why": "Going to the leak to stop it takes responder training, 24 hours at least, and the right gear."
+   },
+   {
+    "q": "What goes into the tub first when you mix battery acid?",
+    "a": [
+     "The acid",
+     "The water",
+     "Both at once"
+    ],
+    "c": 1,
+    "why": "Acid goes into water. The other way around it can boil and throw acid at you."
+   }
+  ],
+  "skill": [
+   "osha-30",
+   "Store fuel, gas and acid so they stay apart and stay put"
+  ]
+ }
+}
